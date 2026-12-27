@@ -250,7 +250,7 @@ class LiveBootstrapContractTests(unittest.TestCase):
             self.assertEqual(run.call_args.args[0], prefix / "app" / "install.py")
 
     def test_installer_exit_code_is_returned(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with mock.patch.dict(bootstrap.NATIVE_ARCHIVES, clear=True), tempfile.TemporaryDirectory() as tmp:
             top = bootstrap.ARCHIVE_TOP
             archive = Path(tmp) / "r.zip"
             write_archive(archive, {f"{top}/install.py": b"import sys\nsys.exit(4)\n"})
@@ -259,6 +259,7 @@ class LiveBootstrapContractTests(unittest.TestCase):
                 stack.enter_context(mock.patch.object(bootstrap, "RELEASE_SHA256", bootstrap.sha256_file(archive)))
                 stack.enter_context(mock.patch.object(bootstrap, "installed_prefix", return_value=Path(tmp) / "none"))
                 stack.enter_context(mock.patch.object(bootstrap.sys, "platform", "win32"))
+                stack.enter_context(mock.patch.dict(bootstrap.NATIVE_ARCHIVES, clear=True))
                 self.assertEqual(bootstrap.main(["--quiet", "--archive", str(archive)]), 4)
 
 
