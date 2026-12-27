@@ -37,14 +37,15 @@ import urllib.request
 import zipfile
 
 
-RELEASE_VERSION = "1.5.2"
-RELEASE_URL = "https://github.com/hoopsmc/HOI4-Live-Tools/releases/download/v1.5.2/hoi4-live-tools-1.5.2.zip"
-RELEASE_SHA256 = "16714e48fd539aef652d691b1ae9736ae7bb57d7386b926934b2ec160fb56444"
-RELEASE_SIZE = 9025279
+RELEASE_VERSION = "1.6.0"
+RELEASE_URL = "https://github.com/hoopsmc/HOI4-Live-Tools/releases/download/v1.6.0/hoi4-live-tools-1.6.0.zip"
+RELEASE_SHA256 = "682cbc7e74e82eb46e3df44b255cb3dee77d5191609d966335f03b7814a8e164"
+RELEASE_SIZE = 9158888
 # install.py takes the native runtime beside the ZIP: {sys.platform: (release platform, SHA-256, size)}. It is pinned
 # here like the ZIP, because install.py alone would only compare it with the release's own checksum file.
 NATIVE_ARCHIVES = {
-    "darwin": ("macos-arm64", "4533c8b3f9f76b2c861c91eac28e7efd0a1a19f7a241c03762293ec5ce6abd20", 16949974),
+    "darwin": ("macos-arm64", "c92bed157a7da650d17b6a8e0984aa45c587443e7b300963bf69fe0b7874dfaa", 17100310),
+    "win32": ("windows-x86_64", "d2e7878342deda3c733f668883a6aa464664b4eb60178a4a0b7aa02b92b9affd", 12400193),
 }
 ARCHIVE_TOP = f"hoi4-live-tools-{RELEASE_VERSION}"
 ALLOWED_HOSTS = ("github.com",)
