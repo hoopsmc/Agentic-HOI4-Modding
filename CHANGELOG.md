@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The checks of a large mod no longer run for minutes: `check.py` lists the mod's files once per run, keeps what it read out of each file and reads only what changed, runs once at a time per mod (a second caller waits and takes the result) and runs at low priority. `check.py changed` also reports findings in other files that name what was changed, such as a removed text key.
 - The Blender adapter, Tripo tools and repair scripts use HOI4 Blender Tools for both mesh and animation files. Setup supports Blender 5.3 and installs 5.3.1 when needed. The optional Blender Lab integration pairs the 1.0.3 server with its matching add-on.
 
 - The guide covers the 47 abilities in HOI4 Script Extender 0.2.0, which works on the open beta 1.20.3.0.bb4c (9926). The division events now also cover surrender, disbanding and scripted removal or creation. After a mod closes or opens a border, the rule changes at once and the drawn line follows with the next redraw.
