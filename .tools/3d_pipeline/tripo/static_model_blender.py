@@ -28,14 +28,12 @@ It prints `STATIC_MODEL_DONE` and writes the report the request names.
 
 from __future__ import annotations
 
-import importlib
 import json
 import math
 import sys
 from pathlib import Path
 from types import SimpleNamespace
 
-import addon_utils
 import bmesh
 import bpy
 import numpy as np
@@ -69,13 +67,7 @@ name = request["name"]
 out = Path(request["out"])
 report: dict = {"kind": kind, "name": name}
 
-for module in addon_utils.modules():
-    if module.__name__.endswith("io_pdx_mesh"):
-        addon_utils.enable(module.__name__, default_set=False)
-        bie = importlib.import_module(module.__name__ + ".pdx_blender.blender_import_export")
-        break
-else:
-    raise SystemExit("io_pdx_mesh is not installed for this Blender; run bootstrap_3d_workflow.py")
+from bl_ext.user_default.hoi4_blender_tools import blender_io, blender_export
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -215,13 +207,9 @@ def scrolling_tracks(track_vertices, rule):
     are reported, so the tread takes their colour."""
 
     mesh = model.data
-    track_material = bie.create_shader(SimpleNamespace(shader=[rule["shader"]], diff=[f"{name}_tracks_diffuse.dds"], n=[f"{name}_tracks_normal.dds"],
+    track_material = blender_io.create_shader(SimpleNamespace(shader=[rule["shader"]], diff=[f"{name}_tracks_diffuse.dds"], n=[f"{name}_tracks_normal.dds"],
                                                        spec=[f"{name}_tracks_specular.dds"]), f"PDXmat_{name}Tracks", str(out))
-    # the tread files are written after Blender (static_model.py), so io_pdx_mesh made named placeholders with no path, and
-    # the exporter writes a texture's path: give each its file name, or the mesh's material names an empty file
-    for node in track_material.node_tree.nodes:
-        if node.type == "TEX_IMAGE" and node.image is not None and not node.image.filepath:
-            node.image.filepath = str(Path(out) / node.image.name)
+    # The material stores the eventual filenames even before the tread textures exist.
     mesh.materials.append(track_material)
     slot = len(mesh.materials) - 1
     members_set = set(int(i) for i in track_vertices)
@@ -237,7 +225,7 @@ def scrolling_tracks(track_vertices, rule):
     for polygon, face_uvs in zip(faces, corners):
         polygon.material_index = slot
         for loop_index, (u, v) in zip(polygon.loop_indices, face_uvs):
-            uv[loop_index].uv = (float(u), 1.0 - float(v))  # io_pdx_mesh writes v as 1 - the Blender v
+            uv[loop_index].uv = (float(u), 1.0 - float(v))  # HOI4 Blender Tools writes v as 1 - the Blender v
     v_all = np.concatenate([c[:, 1] for c in corners]) if corners else np.zeros(1)
     report["tracks"] = {"faces": len(faces), "material_index": slot, "v_span": round(float(np.ptp(v_all)), 3), "v_round_the_loop": True}
 
@@ -930,7 +918,7 @@ slab, report["slab"] = static_slab.square_mesh(model.data, kind)
 positions, triangles = arrays(model)
 low, high = positions.min(axis=0), positions.max(axis=0)
 textures = request["textures"]
-material = bie.create_shader(SimpleNamespace(shader=[contract["shader"]], diff=[textures["diffuse"]], n=[textures["normal"]], spec=[textures["specular"]]),
+material = blender_io.create_shader(SimpleNamespace(shader=[contract["shader"]], diff=[textures["diffuse"]], n=[textures["normal"]], spec=[textures["specular"]]),
                              f"PDXmat_{name}Shape", str(out))
 model.data.materials.clear()
 model.data.materials.append(material)
@@ -1032,7 +1020,7 @@ if contract.get("collision"):
     scene.collection.objects.link(collision)
     for polygon in box_mesh.polygons:
         polygon.use_smooth = True
-    box_mesh.materials.append(bie.create_shader(SimpleNamespace(shader=["Collision"]), "PDXmat_collision", str(out)))
+    box_mesh.materials.append(blender_io.create_shader(SimpleNamespace(shader=["Collision"]), "PDXmat_collision", str(out)))
     if rig:
         collision.vertex_groups.new(name="root").add(list(range(8)), 1.0, "REPLACE")
         collision.parent = rig
@@ -1300,7 +1288,7 @@ if rig is not None and request.get("motion"):
         path = out / f"{name}_{role}.anim"
         bpy.context.view_layer.objects.active = rig
         scene.frame_start, scene.frame_end = 1, frames
-        bie.export_animfile(str(path), frame_start=1, frame_end=frames, uniform_scale=True)
+        blender_export.export_animfile(str(path), frame_start=1, frame_end=frames, target=rig, fps=sk.HOI4_FPS)
         clip_reports[role] = {**clip_reports.get(role, {}), "frames": frames, "file": path.name, **rules}
     for pose in rig.pose.bones:
         pose.location, pose.rotation_quaternion = Vector(), Quaternion()
@@ -1316,7 +1304,7 @@ for obj in [model] + ([collision] if collision else []) + locators:
     obj.select_set(True)
 bpy.context.view_layer.objects.active = model
 mesh_path = out / f"{name}.mesh"
-bie.export_meshfile(str(mesh_path), exp_mesh=True, exp_skel=rig is not None, exp_locs=True, exp_selected=True, as_blendshape=False,
+blender_export.export_meshfile(str(mesh_path), exp_mesh=True, exp_skel=rig is not None, exp_locs=True, exp_selected=True, as_blendshape=False,
                     split_verts=False, sort_verts="+", plain_txt=False)
 report["mesh"] = mesh_path.name
 report["triangles"] = triangle_count(model)

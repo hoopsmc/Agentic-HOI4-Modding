@@ -1,4 +1,4 @@
-"""The free mesh repair, end to end in Blender on a small synthetic unit. Skipped where Blender with io_pdx_mesh is not installed (CI)."""
+"""The free mesh repair, end to end in Blender on a small synthetic unit. Skipped where Blender with HOI4 Blender Tools is not installed (CI)."""
 
 from __future__ import annotations
 
@@ -144,7 +144,7 @@ class LongLoops(unittest.TestCase):
         self.assertEqual(sent["max_hole_edges"], 16)
 
 
-@unittest.skipUnless(blender_available(), "Blender with io_pdx_mesh is not installed here")
+@unittest.skipUnless(blender_available(), "Blender with HOI4 Blender Tools is not installed here")
 class RepairInBlender(unittest.TestCase):
     def test_the_normals_repair_fixes_normals_and_touches_nothing_else(self) -> None:
         with tempfile.TemporaryDirectory() as folder:

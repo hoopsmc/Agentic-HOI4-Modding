@@ -14,7 +14,7 @@ Blender, so the tests can reach them and the Blender stage (`tripo/static_model_
 
 Coordinates: geometry rules work in Blender space (x lateral, y along the model with the front toward -y,
 z up). Vanilla files are in PDX space (x lateral, y up, z along the model with the front toward -z);
-`io_pdx_mesh` swaps y and z (`SPACE_MATRIX`), and so does `to_blender`.
+HOI4 Blender Tools swaps y and z, and so does `to_blender`.
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ PIPELINE_ROOT = Path(__file__).resolve().parents[1]
 CONFIG = PIPELINE_ROOT / "config" / "static_kinds.json"
 KINDS = ("building", "landmark", "ship", "vehicle", "plane", "artillery")
 HOI4_FPS = 30
-# io_pdx_mesh's SPACE_MATRIX: PDX (x, y up, z) <-> Blender (x, y, z up). It is its own inverse.
+# Coordinate conversion: PDX (x, y up, z) <-> Blender (x, y, z up). It is its own inverse.
 SWAP = np.array([[1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 1.0, 0.0]])
 
 

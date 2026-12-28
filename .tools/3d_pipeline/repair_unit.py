@@ -46,7 +46,7 @@ PIPELINE_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PIPELINE_ROOT))
 
 import check_unit_files
-from lib import heavy_job, pdx_deform, pdx_ground, pdx_motion, stage_verdict, stretch_smooth
+from lib import heavy_job, pdx_write, pdx_deform, pdx_ground, pdx_motion, stage_verdict, stretch_smooth
 from review_unit import find_blender
 
 BLENDER_SCRIPT = PIPELINE_ROOT / "blender" / "repair_mesh.py"
@@ -121,8 +121,9 @@ def repair(folder: Path, out: Path, repairs: List[str], stem: Optional[str], max
     mesh_repairs = [name for name in repairs if name in MESH_REPAIRS]
     blender_report: dict = {}
     if mesh_repairs:
+        pdx_write.supply_missing_bounds(files / mesh.name)
         request = {
-            "mesh": str(mesh.resolve()),
+            "mesh": str((files / mesh.name).resolve()),
             "out": str((files / mesh.name).resolve()),
             "report": str((out / "blender_report.json").resolve()),
             "repairs": mesh_repairs,
@@ -136,7 +137,7 @@ def repair(folder: Path, out: Path, repairs: List[str], stem: Optional[str], max
         request_path = out / "repair_request.json"
         request_path.write_text(json.dumps(request, indent=1), encoding="utf-8", newline="\n")
         completed = heavy_job.run(
-            [str(find_blender()), "-b", "--python", str(BLENDER_SCRIPT), "--", str(request_path.resolve())],
+            [str(find_blender()), "-b", "--factory-startup", "--offline-mode", "--python-exit-code", "1", "--python", str(BLENDER_SCRIPT), "--", str(request_path.resolve())],
             capture_output=True,
             text=True,
             encoding="utf-8",

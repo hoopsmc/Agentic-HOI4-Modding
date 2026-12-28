@@ -45,7 +45,6 @@ import math
 import sys
 from pathlib import Path
 
-import addon_utils
 import bmesh
 import bpy
 
@@ -53,15 +52,10 @@ request = json.loads(Path(sys.argv[sys.argv.index("--") + 1]).read_text(encoding
 repairs = set(request["repairs"])
 report = {"input": request["mesh"], "output": request["out"], "objects": {}}
 
-for module in addon_utils.modules():
-    if module.__name__.endswith("io_pdx_mesh"):
-        addon_utils.enable(module.__name__, default_set=False)
-        break
-else:
-    raise SystemExit("io_pdx_mesh is not installed for this Blender; run bootstrap_3d_workflow.py")
+from bl_ext.user_default.hoi4_blender_tools import blender_io, blender_export
 
 bpy.ops.wm.read_homefile(use_empty=True)
-bpy.ops.io_pdx_mesh.import_mesh(filepath=request["mesh"], chk_locs=True)
+blender_io.import_meshfile(request["mesh"])
 scene = bpy.context.scene
 rig = next((o for o in scene.objects if o.type == "ARMATURE"), None)
 
@@ -454,9 +448,9 @@ def _split_at_repeats(ring):
 
 
 def is_collision(obj):
-    """A static model's selection box: the game's `Collision` shader (io_pdx_mesh keeps it on the material)."""
+    """A static model's selection box: the game's `Collision` shader."""
 
-    return "collision" in obj.name.lower() or any(slot.material and str(slot.material.get("shader", "")).lower() == "collision" for slot in obj.material_slots)
+    return "collision" in obj.name.lower() or any(slot.material and str(slot.material.get("hoi4_shader", "")).lower() == "collision" for slot in obj.material_slots)
 
 
 LEAN_DEGREES = 45.0  # STATIC-SHADING's limit (lib/static_kinds.SHADING_LEAN_DEGREES)
@@ -465,8 +459,7 @@ LEAN_COS = math.cos(math.radians(LEAN_DEGREES))
 for obj in [o for o in scene.objects if o.type == "MESH"]:
     entry = {"triangles_before": len(obj.data.polygons)}
     if is_collision(obj):
-        # io_pdx_mesh imports every face sharp, and a sharp box exports one vertex a corner of each face (24).
-        # Smooth with no custom normals it exports its 8 corners again, as vanilla's selection boxes have.
+        # Keep the eight corners of the collision box shared.
         if "sharp_face" in obj.data.attributes:
             obj.data.attributes.remove(obj.data.attributes["sharp_face"])
         if "custom_normal" in obj.data.attributes:  # Blender 4.1 and later keep custom normals as this attribute
@@ -474,9 +467,7 @@ for obj in [o for o in scene.objects if o.type == "MESH"]:
         entry["kept_as_imported"] = "collision shape"
         report["objects"][obj.name] = entry
         continue
-    # io_pdx_mesh imports every face as sharp, so corner normals read back as flat face normals and
-    # the exporter splits every corner: the unit would shade faceted. Clear the flag so the imported
-    # smooth normals apply, then keep each corner's normal through the edits.
+    # Keep authored corner normals through the edit.
     if "sharp_face" in obj.data.attributes:
         obj.data.attributes.remove(obj.data.attributes["sharp_face"])
     corner_normals = [tuple(n.vector) for n in obj.data.corner_normals]
@@ -616,6 +607,6 @@ for obj in [o for o in scene.objects if o.type == "MESH"]:
     report["objects"][obj.name] = entry
 
 Path(request["out"]).parent.mkdir(parents=True, exist_ok=True)
-bpy.ops.io_pdx_mesh.export_mesh(filepath=request["out"], chk_mesh=True, chk_skel=True, chk_locs=True, chk_selected=False)
+blender_export.export_meshfile(request["out"], exp_selected=False)
 Path(request["report"]).write_text(json.dumps(report, indent=1), encoding="utf-8")
 print("REPAIR_DONE", request["out"])

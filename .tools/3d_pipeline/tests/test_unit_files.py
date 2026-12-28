@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import math
 import struct
 import sys
 import tempfile
@@ -39,26 +40,43 @@ def _obj(name: str, depth: int) -> bytes:
     return b"[" * depth + name.encode("latin-1") + b"\0"
 
 
-def write_mesh(path: Path, bones: list[str], influences: int = 4, triangles: int = 2, tx: dict | None = None) -> None:
-    data = b"@@b@" + _obj("object", 1) + _obj("unit_shape", 2) + _obj("mesh", 3)
-    vertices = triangles + 2
-    data += _prop("p", "f", [0.0] * (3 * vertices))
-    data += _prop("tri", "i", [index for t in range(triangles) for index in (0, t + 1, t + 2)])
+def write_mesh(path: Path, bones: list[str], influences: int = 4, triangles: int = 4, tx: dict | None = None) -> None:
+    data = b"@@b@" + _prop("pdxasset", "i", [1, 0]) + _obj("object", 1) + _obj("unit_shape", 2) + _obj("mesh", 3)
+    # A closed tetrahedron with a rig, consumable by both the kit and HOI4 Blender Tools.
+    vertices = 4
+    data += _prop("p", "f", [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1])
+    data += _prop("n", "f", [0.0, 0.0, -1.0] * vertices)
+    data += _prop("ta", "f", [1.0, 0.0, 0.0, 1.0] * vertices)
+    data += _prop("u0", "f", [0.0, 0.0] * vertices)
+    data += _prop("tri", "i", [0, 2, 1, 0, 1, 3, 0, 3, 2, 1, 2, 3][:triangles * 3])
     data += _obj("material", 4) + _prop("shader", "s", ["PdxMeshAdvanced"]) + _prop("diff", "s", ["unit_diffuse.dds"])
     if bones:
         data += _obj("skin", 4) + _prop("bones", "i", [influences])
+        data += _prop("ix", "i", [ix for v in range(vertices) for ix in (int(v == 2 and len(bones) > 1), -1, -1, -1)])
+        data += _prop("w", "f", [1.0, 0.0, 0.0, 0.0] * vertices)
         data += _obj("skeleton", 3)
+        identity = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
         for index, bone in enumerate(bones):
             data += _obj(bone, 4) + _prop("ix", "i", [index])
-            if tx and bone in tx:
-                data += _prop("tx", "f", tx[bone])
+            if index:
+                data += _prop("pa", "i", [0])
+            data += _prop("tx", "f", (tx or {}).get(bone, identity))
     path.write_bytes(data)
 
 
 def write_anim(path: Path, joints: list[str], animated: bool = True, fps: float = 30.0, samples: int = 24) -> None:
-    data = b"@@b@" + _obj("info", 1) + _prop("fps", "f", [fps]) + _prop("sa", "i", [samples]) + _prop("j", "i", [len(joints)])
+    data = b"@@b@" + _prop("pdxasset", "i", [1, 0]) + _obj("info", 1) + _prop("fps", "f", [fps]) + _prop("sa", "i", [samples]) + _prop("j", "i", [len(joints)])
     for joint in joints:
-        data += _obj(joint, 2) + _prop("sa", "s", ["q" if animated else ""])
+        data += _obj(joint, 2) + _prop("sa", "s", ["t" if animated else ""])
+        data += _prop("t", "f", [0, 0, 0]) + _prop("q", "f", [0, 0, 0, 1]) + _prop("s", "f", [1])
+    data += _obj("samples", 1)
+    if animated:
+        # Keep the base on the ground while the tip leans in a different direction for each role.
+        role = path.stem.rsplit("_", 1)[-1]
+        angle = math.pi * sorted(LAND_ROLES).index(role) / len(LAND_ROLES) if role in LAND_ROLES else 0
+        offsets = [0.2 * math.sin(math.tau * i / samples) for i in range(samples)]
+        data += _prop("t", "f", [v for x in offsets for j in range(len(joints))
+                                 for v in ((x * math.cos(angle), 0, x * math.sin(angle)) if j == 1 else (0, 0, 0))])
     path.write_bytes(data)
 
 
@@ -132,7 +150,7 @@ class CheckUnitFiles(unittest.TestCase):
             self.assertEqual([item.rule for item in self.run_check(folder, "infantry_melee") if item.severity == "error"], [])
 
     def test_a_soldiers_clip_must_play_at_30_a_vehicles_need_not(self) -> None:
-        # A Blender scene from factory settings runs at 24, and io_pdx_mesh writes the scene's rate.
+        # A Blender scene from factory settings runs at 24, and the export must explicitly target the game rate.
         bones = ["Hips", "Spine", "Head"]
         with tempfile.TemporaryDirectory() as name:
             folder = Path(name)

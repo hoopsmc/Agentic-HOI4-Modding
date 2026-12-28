@@ -5,7 +5,7 @@ Usage (from the repository root):
     py -3.13 -B .tools/3d_pipeline/review_unit.py gfx/models/units/<unit> --mod-root . --out <job>/review
     py -3.13 -B .tools/3d_pipeline/review_unit.py gfx/models/units/<unit> --out <job>/review --record reviewer_reply.md
 
-The first form imports the `.mesh` and every `.anim` of the unit into Blender with io_pdx_mesh,
+The first form imports the `.mesh` and every `.anim` of the unit into Blender with HOI4 Blender Tools,
 renders each clip from six views (front, left, back, right, the HOI4 map camera, below) at
 fixed frames, one every `REVIEW_STEP` frames (half a second) and the last, plus the frames a kit check
 flagged (`--findings`) and the clip's worst-stretch and worst-ground frames, and writes the contact

@@ -9,15 +9,27 @@ set "PROJECT_RECORD=%PIPELINE_ROOT%\config\blender_mcp_project.txt"
 set "UV_RECORD=%PIPELINE_ROOT%\config\uv_executable.txt"
 set "BRIDGE_HOST_RECORD=%PIPELINE_ROOT%\config\blender_mcp_host.txt"
 set "BRIDGE_PORT_RECORD=%PIPELINE_ROOT%\config\blender_mcp_port.txt"
-set "UV_PROJECT_ENVIRONMENT=%PIPELINE_ROOT%\vendor\blender_mcp_venv"
+set "UV_PROJECT_ENVIRONMENT="
+for %%V in (3.13 3.12 3.11) do (
+    py -%%V -V >nul 2>nul
+    if not errorlevel 1 (
+        set "PYTHON_EXE=py -%%V"
+        goto bootstrap
+    )
+)
+python -c "import sys; sys.exit(not (3, 11) <= sys.version_info[:2] <= (3, 13))" >nul 2>nul
+if errorlevel 1 (
+    echo Blender Lab MCP needs Python 3.11 through 3.13. 1>&2
+    exit /b 2
+)
 set "PYTHON_EXE=python"
-where python >nul 2>nul
-if errorlevel 1 set "PYTHON_EXE=py -3"
-%PYTHON_EXE% "%BOOTSTRAP%" --quiet
+
+:bootstrap
+%PYTHON_EXE% "%BOOTSTRAP%" --quiet --with-blender-lab --without-meshy --without-motion-library
 if errorlevel 1 exit /b %errorlevel%
 
 if not exist "%PROJECT_RECORD%" (
-  echo The bootstrap did not record the resolved latest Blender MCP project.
+  echo The bootstrap did not record the pinned Blender Lab MCP project.
   exit /b 3
 )
 set /p BLENDER_MCP_PROJECT=<"%PROJECT_RECORD%"
@@ -25,7 +37,8 @@ if "%BLENDER_MCP_PROJECT%"=="" (
   echo The bootstrap recorded an empty Blender MCP project.
   exit /b 3
 )
-if not exist "%BRIDGE_HOST_RECORD%" if not exist "%BRIDGE_PORT_RECORD%" (
+if not exist "%BRIDGE_HOST_RECORD%" exit /b 3
+if not exist "%BRIDGE_PORT_RECORD%" (
   echo The bootstrap did not record the resolved Blender MCP bridge.
   exit /b 3
 )
@@ -40,14 +53,15 @@ if "%UV_EXE%"=="" if exist "%UV_RECORD%" set /p UV_EXE=<"%UV_RECORD%"
 if not exist "%UV_EXE%" for /f "delims=" %%U in ('where uv.exe 2^>nul') do if not defined UV_FOUND set "UV_FOUND=%%U"
 if defined UV_FOUND set "UV_EXE=%UV_FOUND%"
 if not exist "%UV_EXE%" (
-  echo uv.exe is required for the resolved latest Blender MCP route.
+  echo uv.exe is required for the pinned Blender Lab MCP route.
   exit /b 3
 )
 if not exist "%BLENDER_MCP_PROJECT%\pyproject.toml" (
-  echo Resolved latest Blender MCP project is missing: %BLENDER_MCP_PROJECT%
+  echo Pinned Blender Lab MCP project is missing: %BLENDER_MCP_PROJECT%
   exit /b 4
 )
 
+set "UV_PROJECT_ENVIRONMENT=%PIPELINE_ROOT%\vendor\blender_mcp_venv"
 "%UV_EXE%" --directory "%BLENDER_MCP_PROJECT%" run blender-mcp
 exit /b %errorlevel%
 

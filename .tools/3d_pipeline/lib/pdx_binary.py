@@ -1,7 +1,6 @@
 """Read Paradox binary `.mesh` and `.anim` files without Blender.
 
-The format is the one io_pdx_mesh 0.91 writes and reads (`pdx_data.py`): the
-header `@@b@`, then objects (`[` repeated once per depth level, a zero-ended
+The binary format starts with the header `@@b@`, then objects (`[` repeated once per depth level, a zero-ended
 name) and properties (`!`, a one-byte name length, the name, a type byte `i`,
 `f` or `s`, a 32-bit count and the values). This reader only measures files;
 it never writes one.

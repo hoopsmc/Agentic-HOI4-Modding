@@ -285,7 +285,7 @@ def ensure_gltf_metallic_roughness_map(job: Path, source_rel: str) -> Dict[str, 
 def pack_pdx_normal_map(job: Path, normal_source_rel: str) -> Dict[str, Any]:
     """Pack a conventional RGB tangent normal into HOI4's PDX ``n`` layout.
 
-    The pinned ``io_pdx_mesh`` material route reads the PDX normal texture's
+    The game reads the PDX normal texture's
     green channel as tangent X, its alpha channel as tangent Y, and supplies a
     constant tangent Z. The provider's RGB normal therefore needs R=unused,
     G=source.R, B=unused, and A=source.G. The previous pack put source.R in

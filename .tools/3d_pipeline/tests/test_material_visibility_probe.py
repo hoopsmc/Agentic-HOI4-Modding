@@ -56,10 +56,10 @@ class MaterialVisibilityGuards(unittest.TestCase):
                 probe.validate_visibility_request(self.req)
 
     def test_action_requires_exact_rig_and_hash(self):
-        self.payload["action_name"] = "io_pdx_rigAction"
+        self.payload["action_name"] = "unit_rigAction"
         with self.assertRaises(ValueError):
             probe.validate_visibility_request(self.req)
-        self.payload["target_armature_name"] = "io_pdx_rig"
+        self.payload["target_armature_name"] = "unit_rig"
         with self.assertRaises(ValueError):
             probe.validate_visibility_request(self.req)
         self.payload["material_visibility"]["expected_action_sha256"] = "A" * 64

@@ -170,7 +170,7 @@ def wing_numbers(role: str, positions: np.ndarray, posed: Sequence[np.ndarray], 
                  worlds: Dict[str, np.ndarray]) -> dict:
     """TRIPO-WING-STRETCH, TRIPO-WING-FRONT and TRIPO-WING-EDGE-ON's numbers for one clip, measured as `tripo/tripo_checks.py` does on the
     exported files (every `CLIP_STEP` frame, the face share on every second of those). The check reads the `.mesh` in the file's own
-    axes, which io_pdx_mesh writes as the scene's mirror image (it swaps y and z), so its left is the scene's right and its map camera
+    axes, which the exporter writes as the scene's mirror image (it swaps y and z), so its left is the scene's right and its map camera
     stands on the other side: the posed points are mirrored the same way before they are measured."""
 
     up, front, height = planned["up"], planned["front"], planned["height"]

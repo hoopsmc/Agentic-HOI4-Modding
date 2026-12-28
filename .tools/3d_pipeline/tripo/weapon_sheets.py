@@ -242,7 +242,7 @@ def preview_settings(jobs_config: Optional[Path], unit: Optional[str], entity_sc
 def reference_maps(mesh: Path) -> Dict:
     """A vanilla mesh's body maps for `render_tiles`, read from the mesh's own material (`diff`, `spec`): vanilla textures often carry
     another name than the mesh (`western_european_infantry.mesh` uses `western_europe_infantry_diffuse.dds`). The mesh renders in place,
-    so io_pdx_mesh finds its other materials' maps (a tank's tracks) beside it."""
+    so HOI4 Blender Tools finds its other materials' maps (a tank's tracks) beside it."""
 
     diffuse: Dict[str, str] = {}
     specular: Dict[str, str] = {}

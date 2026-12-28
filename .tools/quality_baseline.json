@@ -193,12 +193,8 @@
    "B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling": 1,
    "BLE001 Do not catch blind exception: `Exception`": 1,
    "C901 discover_blender_installs": 16,
-   "C901 ensure_io_pdx_mesh": 17,
    "C901 find_blender": 17,
-   "C901 safe_extract": 19,
-   "PLR0915 ensure_io_pdx_mesh": 58,
-   "PLR0915 main": 69,
-   "PLR0915 safe_extract": 56
+   "PLR0915 main": 69
   },
   ".tools/3d_pipeline/check_unit_files.py": {
    "C901 check_files": 32,
@@ -280,10 +276,6 @@
    "F401 `hashlib` imported but unused": 1,
    "F401 `json` imported but unused": 1,
    "F401 `sysconfig` imported but unused": 1
-  },
-  ".tools/3d_pipeline/tests/test_io_pdx_compat.py": {
-   "F401 `copy.deepcopy` imported but unused": 1,
-   "RUF100 Unused `noqa` directive (non-enabled: `E402`)": 2
   },
   ".tools/3d_pipeline/tests/test_partition_image_consumers.py": {
    "B023 Function definition does not bind loop variable `mapping`": 1

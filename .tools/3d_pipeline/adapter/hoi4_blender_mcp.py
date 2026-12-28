@@ -152,17 +152,20 @@ def _run(job_id: str, operation: str, payload: Dict[str, Any]) -> Dict[str, Any]
         str(BLENDER),
         "--factory-startup",
         "--background",
+        "--offline-mode",
+        "--python-exit-code",
+        "1",
         "--python",
         str(MODULE_ROOT / "blender_worker.py"),
         "--",
         "--request",
         str(request_path),
-        "--io-pdx-root",
-        CONFIG["io_pdx_mesh_root"],
+        "--blender-tools-root",
+        CONFIG["hoi4_blender_tools_root"],
     ]
     worker_env = os.environ.copy()
     worker_env["HOI4_WORKER_REQUEST"] = str(request_path)
-    worker_env["HOI4_IO_PDX_ROOT"] = CONFIG["io_pdx_mesh_root"]
+    worker_env["HOI4_BLENDER_TOOLS_ROOT"] = CONFIG["hoi4_blender_tools_root"]
     completed = subprocess.run(
         command,
         cwd=str(REPO_ROOT),
@@ -682,7 +685,7 @@ def hoi4_blender_export_mesh(
     split_verts: bool = False,
     checkpoint_rel: str | None = None,
 ) -> Dict[str, Any]:
-    """Export the approved collection through io_pdx_mesh."""
+    """Export the approved collection through HOI4 Blender Tools."""
 
     return _run(
         job_id,
@@ -698,7 +701,7 @@ def hoi4_blender_export_animation(
     action_name: str,
     output_rel: str,
 ) -> Dict[str, Any]:
-    """Export one audited Blender action through io_pdx_mesh."""
+    """Export one audited Blender action through HOI4 Blender Tools."""
 
     return _run(
         job_id,

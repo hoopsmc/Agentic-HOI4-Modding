@@ -83,7 +83,7 @@ class AdapterHarness:
                     "adapter_version": "test",
                     "job_root": str(self.root / "jobs"),
                     "blender_executable": str(self.root / "blender.exe"),
-                    "io_pdx_mesh_root": str(self.root / "io_pdx_mesh"),
+                    "hoi4_blender_tools_root": str(self.root / "hoi4_blender_tools"),
                     "operations": [],
                     "source_files_sha256": {
                         path.name: hashlib.sha256(path.read_bytes()).hexdigest().upper()
@@ -184,7 +184,7 @@ class ConverterResolutionTests(unittest.TestCase):
 
 
 class DependencyLockRerunTests(unittest.TestCase):
-    """Defect 3: a successful bootstrap rewrote the lock without the io_pdx_mesh evidence."""
+    """Defect 3: a successful bootstrap rewrote the lock without the hoi4_blender_tools evidence."""
 
     def payload(self) -> dict:
         return {
@@ -199,7 +199,7 @@ class DependencyLockRerunTests(unittest.TestCase):
             "blender_executable": "blender.exe",
             "blender_shortcut": None,
             "blender_version": "5.2.0",
-            "io_pdx_mesh": {},
+            "hoi4_blender_tools": {},
         }
 
     def test_second_bootstrap_reads_its_own_dependency_record(self) -> None:
@@ -212,11 +212,11 @@ class DependencyLockRerunTests(unittest.TestCase):
                 PIPELINE_ROOT / "config/dependencies.lock.json",
                 pipeline_root / "config/dependencies.lock.json",
             )
-            first = bootstrap.resolve_io_pdx_mesh(pipeline_root)
+            first = bootstrap.resolve_blender_tools(pipeline_root)
             for _ in range(2):
                 bootstrap.write_dependency_record(root, self.payload())
-                rerun = bootstrap.resolve_io_pdx_mesh(pipeline_root)
-                self.assertEqual(rerun["compatibility"], first["compatibility"])
+                rerun = bootstrap.resolve_blender_tools(pipeline_root)
+                self.assertEqual(rerun, first)
             pinned = json.loads((pipeline_root / "config/dependencies.lock.json").read_text(encoding="utf-8"))
             written = json.loads((pipeline_root / "config/dependencies.resolved.json").read_text(encoding="utf-8"))
         # The committed lock is never rewritten; the machine's record goes to the git-ignored resolved file.
@@ -230,8 +230,8 @@ class DependencyLockRerunTests(unittest.TestCase):
             root = Path(temp)
             (root / ".tools/3d_pipeline/config").mkdir(parents=True)
             bootstrap.write_dependency_record(root, self.payload())
-            with self.assertRaisesRegex(bootstrap.SetupError, "compatibility evidence is missing"):
-                bootstrap.resolve_io_pdx_mesh(root / ".tools/3d_pipeline")
+            with self.assertRaisesRegex(bootstrap.SetupError, "dependency lock"):
+                bootstrap.resolve_blender_tools(root / ".tools/3d_pipeline")
 
     def test_main_reads_the_lock_from_the_selected_project(self) -> None:
         tree = ast.parse((PIPELINE_ROOT / "bootstrap_3d_workflow.py").read_text(encoding="utf-8"))
@@ -241,7 +241,7 @@ class DependencyLockRerunTests(unittest.TestCase):
             for node in ast.walk(main)
             if isinstance(node, ast.Call)
             and isinstance(node.func, ast.Name)
-            and node.func.id == "resolve_io_pdx_mesh"
+            and node.func.id == "resolve_blender_tools"
         ]
         self.assertEqual(len(calls), 1)
         self.assertEqual([ast.unparse(argument) for argument in calls[0].args], ["pipeline_root"])

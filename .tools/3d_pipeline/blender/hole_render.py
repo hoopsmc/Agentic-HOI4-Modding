@@ -20,8 +20,10 @@ import math
 import sys
 from pathlib import Path
 
-import addon_utils
 import bpy
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "adapter"))
+import hoi4_export
 import numpy as np
 from mathutils import Vector
 
@@ -34,13 +36,8 @@ source = Path(request["source"])
 if source.suffix.lower() == ".glb":
     bpy.ops.import_scene.gltf(filepath=str(source))
 else:
-    for module in addon_utils.modules():
-        if module.__name__.endswith("io_pdx_mesh"):
-            addon_utils.enable(module.__name__, default_set=False)
-            break
-    else:
-        raise SystemExit("io_pdx_mesh is not installed for this Blender; run bootstrap_3d_workflow.py")
-    bpy.ops.io_pdx_mesh.import_mesh(filepath=str(source), chk_locs=True)
+    from bl_ext.user_default.hoi4_blender_tools import blender_io, blender_export, worker
+    blender_io.import_meshfile(str(source))
 rig = next((o for o in scene.objects if o.type == "ARMATURE"), None)
 meshes = [o for o in scene.objects if o.type == "MESH" and "collision" not in o.name.lower()]
 for o in scene.objects:
@@ -198,7 +195,7 @@ for clip in request.get("clips", []):
         break
     action = bpy.data.actions.new(clip["name"])
     rig.animation_data.action = action
-    bpy.ops.io_pdx_mesh.import_anim(filepath=clip["path"], int_start=1)
+    hoi4_export.import_clip(blender_export, worker, clip["path"], rig, bpy.context.scene)
     actions[clip["name"]] = rig.animation_data.action
     start = len(results)
     measure(clip["name"], [frame + 1 for frame in clip["frames"]])

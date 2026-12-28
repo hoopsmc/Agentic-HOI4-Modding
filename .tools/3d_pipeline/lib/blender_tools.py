@@ -1,8 +1,6 @@
-"""HOI4 Blender Tools, installed by the 3D setup, as a second reader of a unit's finished files.
+"""Run the HOI4 Blender Tools file checks alongside the kit's independent parser.
 
-The kit writes `.mesh` and `.anim` through io_pdx_mesh and reads them back with its own parser. This add-on is written
-independently of both, so a file it refuses has a fault the first two share or miss. Its checks need no Blender: they run in a
-Python of their own.
+The checks run in a separate Python process without starting Blender.
 """
 
 from __future__ import annotations

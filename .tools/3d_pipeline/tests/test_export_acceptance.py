@@ -1,7 +1,7 @@
 """An export is not accepted unless the exporter could be heard.
 
 The adapter reports `warnings: null` plus an `exporter_report` whose status is
-`not_captured` when io_pdx_mesh's logger was out of reach; the client refuses to
+`not_captured` when the exporter returned no usable issue list; the client refuses to
 hand such an export on, unless the asset profile records an `exporter_report`
 exception. Captured warnings are recorded and returned, but do not block.
 """
@@ -24,14 +24,14 @@ from lib import profile_gates as gates
 
 
 def captured(*records: tuple[str, str], warnings: list | None = None) -> dict:
-    items = [{"channel": "logging:io_pdx", "level": level, "message": message} for level, message in records]
+    items = [{"channel": "hoi4_blender_tools", "level": level, "message": message} for level, message in records]
     return {
         "mesh": "export/mesh/unit.mesh",
         "warnings": [f"{item['level']}: {item['message']}" for item in items] if warnings is None else warnings,
         "exporter_report": {
             "status": "captured",
             "reason": None,
-            "channels": ["logging:io_pdx", "python_warnings"],
+            "channels": ["hoi4_blender_tools", "python_warnings"],
             "records": items,
             "warning_count": sum(item["level"] == "WARNING" for item in items),
             "error_count": sum(item["level"] == "ERROR" for item in items),
@@ -46,7 +46,7 @@ def not_captured() -> dict:
         "warnings": None,
         "exporter_report": {
             "status": "not_captured",
-            "reason": "io_pdx_mesh exposes no IO_PDX_LOG logger, so exporter output cannot be captured.",
+            "reason": "HOI4 Blender Tools returned no usable issue list.",
             "channels": ["python_warnings"],
             "records": [],
             "warning_count": 0,
@@ -68,7 +68,7 @@ class ExporterReportFailureTests(unittest.TestCase):
     def test_an_export_nobody_could_hear_blocks_and_says_why(self) -> None:
         [failure] = gates.exporter_report_failures(not_captured())
         self.assertIn("not captured", failure)
-        self.assertIn("IO_PDX_LOG", failure)
+        self.assertIn("issue list", failure)
 
     def test_an_exporter_error_blocks(self) -> None:
         [failure] = gates.exporter_report_failures(captured(("ERROR", "could not write node")))
@@ -115,7 +115,7 @@ class ClientAcceptanceTests(unittest.TestCase):
 
     def test_a_profile_exception_accepts_an_uncaptured_export_and_records_it(self) -> None:
         (self.job / "job.yaml").write_text(json.dumps({"profile": "static_prop"}), encoding="utf-8")
-        exception = {"check": "exporter_report", "reason": "Exporter logger is muted by the studio build."}
+        exception = {"check": "exporter_report", "reason": "Structured export reporting is unavailable on the studio build."}
         with mock.patch.object(blender_client, "job_profile_exception", return_value=exception) as lookup:
             accepted = self.accept(not_captured())
         lookup.assert_called_once_with(self.job, "exporter_report")

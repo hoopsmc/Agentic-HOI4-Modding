@@ -35,7 +35,6 @@ Blender's axes: Z up. The kit's units face -Y.
 
 from __future__ import annotations
 
-import importlib
 import math
 import os
 import sys
@@ -667,7 +666,7 @@ def lowest_regions(frame: Optional[int] = None, top: int = 3) -> List[tuple]:
 def clear_sharp_faces(mesh_name: str) -> int:
     """Remove the per-face `sharp_face` flags an import leaves and smooth every polygon. Returns how many faces were sharp.
 
-    io_pdx_mesh splits every corner of a flat-shaded face, so a mesh edited after import can export
+    A flat-shaded face can require distinct vertices for each corner, so a mesh edited after import can export
     with far more than 65,535 vertices in one stream (UNIT-STREAM-VERTICES fails after export). Clearing
     the flags brings the count back to the source count. Custom corner normals stay as they are.
     """
@@ -695,24 +694,11 @@ def clear_sharp_faces(mesh_name: str) -> int:
 def export_clip(action_name: str, path: str, fps: int = 30) -> int:
     """Export one action as a `.anim` at 30 fps with exactly its own frames, and check the file. Returns the sample count.
 
-    Never export with `bpy.ops.io_pdx_mesh.export_anim`: it ignores its start and end frames unless the
-    scene's custom-range setting is on, and exports the scene's frame range, so clips came out padded
-    or cut short. This calls io_pdx_mesh's `export_animfile` with the action's range, restores the
-    scene's range afterwards, and raises when the written sample count is not the action's frame count.
-
-    HOI4 units play at 30 frames a second, and io_pdx_mesh writes the scene's rate. A scene started
-    from factory settings runs at 24. When the scene is not at 30, the action's keys are scaled first so
-    the clip lasts as long in game as it played in the scene (24 to 30 is 1.25 times the frames), and
-    the scene is left at 30 so later previews match the game. The written rate is checked too.
+    Write the action's range and check the sample count and rate. Retiming the keys
+    from a 24 fps scene keeps the duration when the game plays them at 30 fps.
     """
+    from bl_ext.user_default.hoi4_blender_tools import blender_export
 
-    import addon_utils
-
-    module = next((m for m in addon_utils.modules() if m.__name__.endswith("io_pdx_mesh")), None)
-    if module is None:
-        raise RuntimeError("io_pdx_mesh is not installed for this Blender")
-    addon_utils.enable(module.__name__, default_set=False)
-    pdx = importlib.import_module(module.__name__ + ".pdx_blender.blender_import_export")
     rig = arm()
     action = bpy.data.actions[action_name]
     rig.animation_data_create()
@@ -733,7 +719,7 @@ def export_clip(action_name: str, path: str, fps: int = 30) -> int:
     bpy.context.view_layer.objects.active = rig  # the exporter takes the active object as the rig
     try:
         scene.frame_start, scene.frame_end = start, end
-        pdx.export_animfile(str(path), frame_start=start, frame_end=end, uniform_scale=True)
+        blender_export.export_animfile(str(path), frame_start=start, frame_end=end, target=rig, fps=target)
     finally:
         scene.frame_start, scene.frame_end = saved[0], saved[1]
         scene.frame_set(saved[2])

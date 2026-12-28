@@ -456,7 +456,7 @@ def _component_material(req, h, job, material_name, spec, *, max_dimension=1024)
     for role,path in paths.items():
         image=h['_load_texture_image'](path,image_names[role],non_color=role!='diffuse')
         if tuple(image.size) != next(iter(sizes)): raise ValueError('DDS decoder dimensions mismatch.')
-        node=material.node_tree.nodes.new('ShaderNodeTexImage'); node.name='HOI4_'+role.upper()+'_TEXTURE'; node.image=image
+        node = h['_material_texture_node'](material, role, image)
         if role=='normal':
             separate=material.node_tree.nodes.new('ShaderNodeSeparateColor'); separate.mode='RGB'
             combine=material.node_tree.nodes.new('ShaderNodeCombineColor'); combine.mode='RGB'
@@ -489,7 +489,7 @@ def _component_material(req, h, job, material_name, spec, *, max_dimension=1024)
             material.node_tree.links.new(inverse.outputs[0],shader.inputs['Roughness'])
         else:
             material.node_tree.links.new(node.outputs['Color'],shader.inputs['Base Color'])
-    pdx=h['load_pdx'](req['io_pdx_root'])
+    pdx=h['load_pdx'](req['blender_tools_root'])
     material[pdx['PDX_SHADER']]='PdxMeshAdvanced'; material['hoi4_pdx_shader']='PdxMeshAdvanced'
     material['hoi4_component_material_spec_sha256']=digest(spec)
     material['hoi4_component_material_maps']=json.dumps(spec,sort_keys=True)

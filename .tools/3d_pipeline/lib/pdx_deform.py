@@ -56,7 +56,7 @@ class SkinnedMesh:
 
 
 def _matrix_from_tx(tx: List[float]) -> np.ndarray:
-    """The 12 `tx` floats are a column-major 3x4 inverse bind matrix (io_pdx_mesh's layout)."""
+    """The 12 `tx` floats are a column-major 3x4 inverse bind matrix."""
 
     values = np.asarray(tx, dtype=float)
     matrix = np.eye(4)
