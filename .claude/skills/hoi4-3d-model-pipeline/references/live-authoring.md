@@ -24,7 +24,7 @@ Free live work comes before any paid clip or new generation.
 
 1. Use an interactive Blender MCP with code execution and viewport screenshots (the Blender Lab MCP
    the kit pins). Run your own Blender instance on its own port, and never drive another author's.
-2. Open the unit's last checkpoint `.blend`, or import the exported `.mesh` with io_pdx_mesh. Repair
+2. Open the unit's last checkpoint `.blend`, or import the exported `.mesh` with HOI4 Blender Tools. Repair
    the mesh first with `repair_unit.py` (winding, bridges, weights) so you author on a clean body.
 3. Load the helpers once per session:
 
@@ -205,7 +205,7 @@ route: rig and animate it here, and the checks judge it against vanilla's vehicl
 - UNIT-NORMALS means corner normals point against their faces and shade as pale flat facets. The winding
   repair keeps imported normals, so flip those corner normals, or recalculate them on a welded copy and
   copy the result back.
-- If an edit leaves the per-face `sharp_face` flags from the import, io_pdx_mesh splits every corner and a
+- If an edit leaves the per-face `sharp_face` flags from the import, the exporter can split every corner and a
   stream goes past 65,535 vertices (UNIT-STREAM-VERTICES fails after export). Clear them first with
   `h.clear_sharp_faces(mesh)`, which also smooths every face and returns how many were sharp.
 
@@ -214,13 +214,9 @@ route: rig and animate it here, and the checks judge it against vanilla's vehicl
 1. Run `h.normalize_quaternion_keys(action)` on every clip first. A key and its negation are the same
    rotation, but when two keys sit in opposite hemispheres the blend between them turns the long way
    (a blade sweeps through the ground). It flips those keys and returns how many it changed.
-   Export each clip with `h.export_clip(action, path)`, never with the io_pdx_mesh export operator: the
-   operator ignores its start and end frames unless the scene's custom-range setting is on and exports
-   the scene's range, so clips came out padded or cut to 80 or 85 samples. `export_clip` uses the action's
-   own range and fails when the file's sample count differs. It also writes the clip at 30 frames a
-   second, the rate vanilla soldiers and horses play at. io_pdx_mesh writes the scene's rate, and a scene
-   from factory settings runs at 24. When the scene is not at 30, `export_clip` first scales the action's
-   keys so the clip keeps the length it played in the scene, then leaves the scene at 30.
+   Export each clip with `h.export_clip(action, path)`. It uses the action's own range, checks the
+   written sample count and writes 30 frames a second by default. From a 24 fps scene it retimes
+   the keys to preserve playback duration and leaves the scene at 30.
    `h.setup_scene()` sets 30 in a new scene before any action exists, so author at 30 from the start. Then run `check_unit_files.py` with `--mod-root` (it also compares the clips with the mod's
    other units). Every rule must pass, including UNIT-ANIM-KNEE, UNIT-SEAM, UNIT-ANIM-STILL,
    UNIT-ANIM-SAME and UNIT-ANIM-SHARED.

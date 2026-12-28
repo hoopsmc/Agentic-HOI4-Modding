@@ -556,7 +556,7 @@ def build_layout(landmarks: Dict[str, object]) -> Layout:
             add(Bone(name, _t(chain[index], g), _t(chain[index + 1], g), parent))
             parent = name
     saddle = np.asarray(landmarks["saddle"], dtype=float)
-    # An attach node points along +Y with no roll, so io_pdx_mesh exports it with an identity
+    # An attach node points along +Y with no roll, so HOI4 Blender Tools exports it with an identity
     # rotation, as vanilla cavalry_horse.mesh stores its Saddle_Node; a node pointing up exports
     # turned 90 degrees and the engine would tip the attached rider over.
     carrier = "Spine"

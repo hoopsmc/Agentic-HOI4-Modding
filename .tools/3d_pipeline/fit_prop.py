@@ -41,7 +41,7 @@ from typing import Dict, List, Optional
 PIPELINE_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PIPELINE_ROOT))
 
-from lib import heavy_job, stage_verdict
+from lib import heavy_job, pdx_write, stage_verdict
 from lib.model_dds import write_dxt5
 from pack_pdx_material import ensure_gltf_metallic_roughness_map, pack_pdx_normal_map, pack_pdx_specular_map
 from review_unit import find_blender, owned_anims
@@ -103,6 +103,7 @@ def fit(args: argparse.Namespace) -> dict:
     if files.exists():
         shutil.rmtree(files)
     shutil.copytree(folder, files, ignore=shutil.ignore_patterns("review", "*.blend*"))
+    pdx_write.supply_missing_bounds(files / mesh.name)
     prop_stem = args.prop_stem or f"{mesh.stem}_prop"
     textures = pack_textures(find_textures(args.prop.resolve(), args.textures), out, files, prop_stem, args.size, args.gamma)
     anims = [str(path) for path in owned_anims(files, mesh.stem, [m.stem for m in meshes])]
@@ -123,7 +124,7 @@ def fit(args: argparse.Namespace) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     (out / "fit_request.json").write_text(json.dumps(request, indent=1), encoding="utf-8", newline="\n")
     completed = heavy_job.run(
-        [str(find_blender()), "-b", "--python", str(BLENDER_SCRIPT), "--", str(out / "fit_request.json")],
+        [str(find_blender()), "-b", "--factory-startup", "--offline-mode", "--python-exit-code", "1", "--python", str(BLENDER_SCRIPT), "--", str(out / "fit_request.json")],
         capture_output=True,
         text=True,
         encoding="utf-8",

@@ -1,4 +1,4 @@
-"""Blender is pinned to the lock's supported minors, and io_pdx_mesh is hash-checked on each.
+"""Blender is pinned to the lock's supported minors, and HOI4 Blender Tools supports the full set.
 
 Everything here runs on fake directory trees and a fake `blender --version`;
 no Blender, network or add-on installation is involved.
@@ -7,14 +7,11 @@ no Blender, network or add-on installation is involved.
 from __future__ import annotations
 
 import ast
-import io
 import json
 import os
-import shutil
 import sys
 import tempfile
 import unittest
-import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -25,7 +22,6 @@ sys.path.insert(0, str(PIPELINE_ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import bootstrap_3d_workflow as bootstrap
-from test_io_pdx_compat import compatibility_resolution, sha256, source_archive
 
 
 def load_lock() -> dict:
@@ -41,14 +37,14 @@ class SupportedMinorLockTests(unittest.TestCase):
         (root / "config/dependencies.lock.json").write_text(json.dumps(lock), encoding="utf-8")
         return root
 
-    def test_checked_in_lock_supports_exactly_blender_51_and_52(self) -> None:
-        self.assertEqual(bootstrap.supported_blender_minors(), ["5.1", "5.2"])
+    def test_checked_in_lock_supports_exactly_blender_51_through_53(self) -> None:
+        self.assertEqual(bootstrap.supported_blender_minors(), ["5.1", "5.2", "5.3"])
 
-    def test_checked_in_lock_covers_every_supported_minor_with_the_compat_archive(self) -> None:
+    def test_checked_in_lock_covers_every_supported_minor_with_the_blender_tools_release(self) -> None:
         lock = load_lock()["compatibility"]
-        self.assertEqual(set(lock["blender"]["supported_minors"]), set(lock["io_pdx_mesh"]["blender_minors"]))
+        self.assertEqual(set(lock["blender"]["supported_minors"]), set(lock["hoi4_blender_tools"]["blender_minors"]))
         self.assertEqual(
-            set(bootstrap.resolve_io_pdx_mesh()["compatibility"]["blender_minors"]),
+            set(bootstrap.resolve_blender_tools()["blender_minors"]),
             set(bootstrap.supported_blender_minors()),
         )
 
@@ -83,14 +79,14 @@ class SupportedMinorLockTests(unittest.TestCase):
         with self.assertRaisesRegex(bootstrap.SetupError, "cannot be read"):
             bootstrap.supported_blender_minors(Path(tempfile.gettempdir()) / "no-such-pipeline-root")
 
-    def test_compat_archive_minors_must_equal_the_supported_minors(self) -> None:
-        for compat_minors in (["5.2"], ["5.1", "5.2", "5.3"], ["5.1"]):
+    def test_blender_tools_release_minors_must_equal_the_supported_minors(self) -> None:
+        for compat_minors in (["5.2"], ["5.1", "5.2", "5.3", "5.4"], ["5.1"]):
             lock = load_lock()
-            lock["compatibility"]["io_pdx_mesh"]["blender_minors"] = compat_minors
+            lock["compatibility"]["hoi4_blender_tools"]["blender_minors"] = compat_minors
             with self.subTest(compat_minors=compat_minors), self.assertRaisesRegex(
                 bootstrap.SetupError, "exactly the supported Blender minors"
             ):
-                bootstrap.resolve_io_pdx_mesh(self.pipeline_with_lock(lock))
+                bootstrap.resolve_blender_tools(self.pipeline_with_lock(lock))
 
     def test_main_selects_blender_from_the_selected_projects_lock(self) -> None:
         tree = ast.parse((PIPELINE_ROOT / "bootstrap_3d_workflow.py").read_text(encoding="utf-8"))
@@ -153,10 +149,11 @@ class FindBlenderTests(unittest.TestCase):
     def test_highest_supported_minor_wins_over_older_and_unsupported_builds(self) -> None:
         self.install("Blender 4.4", "4.4.3")
         self.install("Blender 5.1", "5.1.2")
-        newest = self.install("Blender 5.2", "5.2.1")
-        self.install("Blender 5.3", "5.3.0")
+        self.install("Blender 5.2", "5.2.1")
+        newest = self.install("Blender 5.3", "5.3.1")
+        self.install("Blender 5.4", "5.4.0")
         executable, shortcut, version = bootstrap.find_blender()
-        self.assertEqual((executable, shortcut, version), (newest, None, "5.2.1"))
+        self.assertEqual((executable, shortcut, version), (newest, None, "5.3.1"))
 
     def test_blender_51_is_accepted_when_it_is_the_only_supported_build(self) -> None:
         self.install("Blender 4.4", "4.4.3")
@@ -170,13 +167,13 @@ class FindBlenderTests(unittest.TestCase):
 
     def test_only_unsupported_builds_are_refused_with_a_clear_message(self) -> None:
         self.install("Blender 4.4", "4.4.3")
-        self.install("Blender 5.3", "5.3.0")
+        self.install("Blender 5.4", "5.4.0")
         with self.assertRaises(bootstrap.UnsupportedBlenderError) as raised:
             bootstrap.find_blender()
         message = str(raised.exception)
-        self.assertIn("Blender 5.1 or 5.2 is required", message)
+        self.assertIn("Blender 5.1 or 5.2 or 5.3 is required", message)
         self.assertIn("4.4.3", message)
-        self.assertIn("5.3.0", message)
+        self.assertIn("5.4.0", message)
 
     def test_no_blender_at_all_keeps_the_discovery_error(self) -> None:
         with self.assertRaisesRegex(bootstrap.SetupError, "No usable Blender executable") as raised:
@@ -224,134 +221,6 @@ class FindBlenderTests(unittest.TestCase):
         (pipeline / "config/dependencies.lock.json").write_text(json.dumps(lock), encoding="utf-8")
         self.assertNotEqual(bootstrap.find_blender(pipeline)[0], newest)
         self.assertEqual(bootstrap.find_blender(pipeline)[2], "5.1.2")
-
-
-class InstalledIoPdxHashTests(unittest.TestCase):
-    """ensure_io_pdx_mesh keeps an install only when its locked patched files hash correctly."""
-
-    MINORS = ("5.1", "5.2")
-
-    def setUp(self) -> None:
-        temp = tempfile.TemporaryDirectory()
-        self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name)
-        self.source = source_archive()
-        self.resolution = compatibility_resolution(self.source)
-        self.expected = self.resolution["compatibility"]["installed_patch_files_sha256"]
-        self.extractions: list[Path] = []
-        self.after_extract = None
-
-    def install_root(self, minor: str) -> Path:
-        return self.root / "appdata/Blender Foundation/Blender" / minor / "extensions/user_default/io_pdx_mesh"
-
-    def ensure(self, minor: str, patch_level: str = "2") -> dict:
-        original_extract = bootstrap.safe_extract
-
-        def record_extract(archive, destination: Path) -> None:
-            self.extractions.append(destination)
-            original_extract(archive, destination)
-            if self.after_extract is not None:
-                self.after_extract(destination)
-
-        def fake_download(_url: str, destination: Path) -> None:
-            destination.write_bytes(self.source)
-
-        with patch.dict(os.environ, {"APPDATA": str(self.root / "appdata"), "BLENDER_USER_RESOURCES": ""}), patch.object(bootstrap, "WINDOWS", True), patch.object(
-            bootstrap, "run", return_value=f"Blender {minor}.{patch_level}"
-        ), patch.object(bootstrap, "download", side_effect=fake_download), patch.object(
-            bootstrap, "safe_extract", side_effect=record_extract
-        ):
-            return bootstrap.ensure_io_pdx_mesh(self.root / "pipeline", Path("blender.exe"), self.resolution)
-
-    def installed_hashes(self, minor: str) -> dict[str, str]:
-        root = self.install_root(minor)
-        return {relative: sha256((root / relative).read_bytes()) for relative in self.expected}
-
-    def test_fresh_install_writes_and_verifies_the_patched_files_on_each_minor(self) -> None:
-        for minor in self.MINORS:
-            with self.subTest(minor=minor):
-                result = self.ensure(minor)
-                self.assertTrue(result["compatibility_applied"])
-                self.assertEqual(result["blender_minor"], minor)
-                self.assertEqual(result["version"], "0.91.0")
-                self.assertEqual(result["installed_patch_files_sha256"], self.expected)
-                self.assertEqual(self.installed_hashes(minor), self.expected)
-
-    def test_a_matching_install_is_kept_without_extracting_again(self) -> None:
-        for minor in self.MINORS:
-            with self.subTest(minor=minor):
-                self.ensure(minor)
-                before = len(self.extractions)
-                again = self.ensure(minor)
-                self.assertEqual(len(self.extractions), before)
-                self.assertEqual(again["installed_patch_files_sha256"], self.expected)
-
-    def test_same_version_text_is_not_enough_to_keep_an_unpatched_install(self) -> None:
-        for minor in self.MINORS:
-            with self.subTest(minor=minor):
-                install = self.install_root(minor)
-                install.mkdir(parents=True)
-                with zipfile.ZipFile(io.BytesIO(self.source)) as archive:
-                    for member in archive.namelist():
-                        destination = install / Path(*Path(member).parts[1:])
-                        destination.parent.mkdir(parents=True, exist_ok=True)
-                        destination.write_bytes(archive.read(member))
-                self.assertNotEqual(self.installed_hashes(minor), self.expected)
-                before = len(self.extractions)
-                self.ensure(minor)
-                self.assertEqual(len(self.extractions), before + 1)
-                self.assertEqual(self.installed_hashes(minor), self.expected)
-
-    def test_an_edited_or_missing_patched_file_forces_a_reinstall_on_each_minor(self) -> None:
-        for minor in self.MINORS:
-            for damage in ("append", "delete"):
-                with self.subTest(minor=minor, damage=damage):
-                    self.ensure(minor)
-                    target = self.install_root(minor) / "pdx_blender/blender_import_export.py"
-                    if damage == "append":
-                        target.write_bytes(target.read_bytes() + b"# edited\n")
-                    else:
-                        target.unlink()
-                    before = len(self.extractions)
-                    self.ensure(minor)
-                    self.assertEqual(len(self.extractions), before + 1)
-                    self.assertEqual(self.installed_hashes(minor), self.expected)
-
-    def test_an_install_that_still_fails_its_hash_after_extraction_is_an_error(self) -> None:
-        for minor in self.MINORS:
-            with self.subTest(minor=minor):
-                self.after_extract = lambda staging: next(staging.rglob("__init__.py")).write_bytes(b"tampered\n")
-                with self.assertRaisesRegex(bootstrap.SetupError, "failed hash verification: __init__.py"):
-                    self.ensure(minor)
-                self.after_extract = None
-                shutil.rmtree(self.install_root(minor).parent, ignore_errors=True)
-
-    def test_unsupported_minor_is_refused_and_leaves_the_verified_cache_and_user_folder_alone(self) -> None:
-        for minor in ("4.4", "5.0", "5.3"):
-            with self.subTest(minor=minor):
-                cache = self.root / "pipeline/vendor/io_pdx_mesh/0.91-io_pdx_mesh.zip"
-                with self.assertRaises(bootstrap.UnsupportedBlenderError):
-                    self.ensure(minor)
-                self.assertTrue(cache.is_file())
-                self.assertFalse((self.root / "appdata/Blender Foundation/Blender" / minor).exists())
-
-    def test_a_tampered_cache_is_still_deleted_on_a_supported_minor(self) -> None:
-        cache = self.root / "pipeline/vendor/io_pdx_mesh/0.91-io_pdx_mesh.zip"
-        cache.parent.mkdir(parents=True)
-        cache.write_bytes(b"tampered")
-        with patch.dict(os.environ, {"APPDATA": str(self.root / "appdata"), "BLENDER_USER_RESOURCES": ""}), patch.object(bootstrap, "WINDOWS", True), patch.object(
-            bootstrap, "run", return_value="Blender 5.1.2"
-        ), self.assertRaisesRegex(bootstrap.SetupError, "size"):
-            bootstrap.ensure_io_pdx_mesh(self.root / "pipeline", Path("blender.exe"), self.resolution)
-        self.assertFalse(cache.exists())
-
-    def test_patch_mismatch_helper_reports_missing_and_changed_files(self) -> None:
-        install = self.install_root("5.1")
-        self.assertEqual(sorted(bootstrap.installed_patch_mismatches(install, self.expected)), sorted(self.expected))
-        self.ensure("5.1")
-        self.assertEqual(bootstrap.installed_patch_mismatches(install, self.expected), [])
-        (install / "__init__.py").write_bytes(b"changed")
-        self.assertEqual(bootstrap.installed_patch_mismatches(install, self.expected), ["__init__.py"])
 
 
 if __name__ == "__main__":

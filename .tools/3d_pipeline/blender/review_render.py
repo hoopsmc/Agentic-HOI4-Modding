@@ -23,8 +23,10 @@ import math
 import sys
 from pathlib import Path
 
-import addon_utils
 import bpy
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "adapter"))
+import hoi4_export
 import numpy as np
 from mathutils import Matrix, Vector
 
@@ -32,20 +34,15 @@ request = json.loads(Path(sys.argv[sys.argv.index("--") + 1]).read_text(encoding
 out = Path(request["out"])
 out.mkdir(parents=True, exist_ok=True)
 
-for module in addon_utils.modules():
-    if module.__name__.endswith("io_pdx_mesh"):
-        addon_utils.enable(module.__name__, default_set=False)
-        break
-else:
-    raise SystemExit("io_pdx_mesh is not installed for this Blender; run bootstrap_3d_workflow.py")
+from bl_ext.user_default.hoi4_blender_tools import blender_io, blender_export, worker
 
 bpy.ops.wm.read_homefile(use_empty=True)
 scene = bpy.context.scene
-bpy.ops.io_pdx_mesh.import_mesh(filepath=request["mesh"], chk_locs=True)
+blender_io.import_meshfile(request["mesh"])
 rig = next((o for o in scene.objects if o.type == "ARMATURE"), None)
 def is_collision(o):
     # the selection box: named for it in our units, a plain "pCube1" with the Collision shader in vanilla's
-    return "collision" in o.name.lower() or any(slot.material and slot.material.get("shader") == "Collision" for slot in o.material_slots)
+    return "collision" in o.name.lower() or any(slot.material and slot.material.get("hoi4_shader") == "Collision" for slot in o.material_slots)
 
 
 meshes = [o for o in scene.objects if o.type == "MESH" and not is_collision(o)]
@@ -54,22 +51,12 @@ for o in scene.objects:
         o.hide_render = True
 
 # A mount's rider (`attach`): the rider entity's mesh, drawn on the mount's node at the rider entity's scale, playing its own clip per
-# mount clip. io_pdx_mesh finds the armature to animate by bone name, and the two rigs can share names (Spine, Head), so while one rig's
-# clip is imported the other rig's armature data is swapped for an empty one.
+# mount clip. Assign each action to its own armature even when the rigs share bone names.
 ATTACH = request.get("attach") or {}
 rider_rig = None
-_empty_armature = bpy.data.armatures.new("review_empty")
 if ATTACH:
     before = set(scene.objects)
-    # The importer looks for an existing armature by bone name too, so the mount's is hidden while the rider comes in.
-    mount_data = rig.data if rig is not None else None
-    if rig is not None:
-        rig.data = _empty_armature
-    try:
-        bpy.ops.io_pdx_mesh.import_mesh(filepath=ATTACH["mesh"], chk_locs=True)
-    finally:
-        if rig is not None:
-            rig.data = mount_data
+    blender_io.import_meshfile(ATTACH["mesh"])
     added = [o for o in scene.objects if o not in before]
     rider_rig = next((o for o in added if o.type == "ARMATURE"), None)
     for o in added:
@@ -102,28 +89,17 @@ def place_rider():
         return
     bpy.context.view_layer.update()
     node = rig.pose.bones[ATTACH["node"]]
-    # Both rigs come in with io_pdx_mesh's own object transform: the rider's rest is taken into the mount's armature space first.
+    # Both rigs come in with HOI4 Blender Tools's own object transform: the rider's rest is taken into the mount's armature space first.
     rider_rig.matrix_world = rig.matrix_world @ node.matrix @ Matrix.Diagonal((ATTACH["scale"],) * 3 + (1.0,)) @ rig.matrix_world.inverted() @ RIDER_REST
     bpy.context.view_layer.update()
 
 
 def import_clip(target, path):
-    """Import one .anim onto `target` (the mount's or the rider's rig), the other rig hidden from io_pdx_mesh's bone-name lookup."""
+    hoi4_export.import_clip(blender_export, worker, path, target, bpy.context.scene)
 
-    other = rider_rig if target is rig else rig
-    saved = other.data if other is not None else None
-    if other is not None:
-        other.data = _empty_armature
-    try:
-        target.animation_data_create()
-        target.animation_data.action = bpy.data.actions.new(Path(path).stem)
-        bpy.ops.io_pdx_mesh.import_anim(filepath=path, int_start=1)
-    finally:
-        if other is not None:
-            other.data = saved
 
 # A stream on vanilla's scrolling shader (a tank's track runs, `PdxMeshAdvancedAnim`) keeps the textures its own
-# material names (io_pdx_mesh loaded them beside the mesh), not the shape's body map. Its tread scrolls in a move
+# material names (HOI4 Blender Tools loaded them beside the mesh), not the shape's body map. Its tread scrolls in a move
 # clip as the game scrolls it, by the entity's `texture_anim_speed` UV units a second.
 SCROLLING = "PdxMeshAdvancedAnim"
 OWN_MAP_MARK = "_ash_"  # lib/tripo_burn.ASH_MARK
@@ -134,7 +110,7 @@ for o in meshes:
         found = [n.image for n in material.node_tree.nodes if n.type == "TEX_IMAGE" and n.image] if material is not None and material.node_tree else []
         # A stream whose material names its own diffuse map (a burn death's ash heap, lib/tripo_burn.py) keeps it too, not the shape's
         own_diffuse = any(OWN_MAP_MARK in i.name.lower() for i in found)
-        if material is not None and (material.get("shader") == SCROLLING or own_diffuse) and material.node_tree:
+        if material is not None and (material.get("hoi4_shader") == SCROLLING or own_diffuse) and material.node_tree:
             own_maps[material.name] = {
                 "diffuse": next((i for i in found if "diff" in i.name.lower()), found[0] if found else None),
                 "specular": next((i for i in found if "spec" in i.name.lower()), None),
@@ -370,7 +346,7 @@ camera_data.type = "ORTHO"
 camera = bpy.data.objects.new("review", camera_data)
 scene.collection.objects.link(camera)
 scene.camera = camera
-# io_pdx_mesh imports units facing -Y with Z up. (azimuth, elevation) in degrees; azimuth 0 faces the unit.
+# HOI4 Blender Tools imports units facing -Y with Z up. (azimuth, elevation) in degrees; azimuth 0 faces the unit.
 VIEWS = {"front": (0, 8), "left": (90, 8), "back": (180, 8), "right": (270, 8), "hoi4": (25, 55), "below": (200, -25)}
 # A request may add views (`view_angles`: name -> [azimuth, elevation]) and zoom (`ortho_share`: the frame is that
 # many times the unit's largest extent; default 1.45), as `weapon_sheets.py` does for close-ups, or a fixed `ortho_scale`.
@@ -720,7 +696,7 @@ AIM_SPEED = {"fire": 1.1, "smoke": 0.4}  # an aimed jet travels this many height
 
 
 def _locator_aim(emitter):
-    """The world direction an aimed locator sends its particles: its mesh +Y axis, which io_pdx_mesh's frame change puts on the empty's local Z.
+    """The world direction an aimed locator sends its particles: its mesh +Y axis, which HOI4 Blender Tools's frame change puts on the empty's local Z.
     None when the locator is no empty (the stand-in then rises, as before)."""
 
     empty = next((o for o in scene.objects if o.type == "EMPTY" and o.name.split(".")[0] == emitter.get("locator")), None)

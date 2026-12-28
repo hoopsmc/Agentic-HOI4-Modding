@@ -12,14 +12,12 @@ import struct
 import sys
 import sysconfig
 import unittest
-import xml.etree.ElementTree as ET
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
 ADAPTER = ROOT / '.tools/3d_pipeline/adapter'
 sys.path.insert(0, str(ADAPTER))
 import assembly_yaw
-import animation_root_export
 import explicit_vertex_remap
 import manual_creature_rig
 import mesh_winding_repair
@@ -146,54 +144,6 @@ class YawRegressions(unittest.TestCase):
             with self.subTest(objects=objects), self.assertRaises(ValueError):
                 assembly_yaw.validate_yaw({**self.payload, 'object_names': objects})
 
-
-class ExportedRootRegressions(unittest.TestCase):
-    def fixture(self):
-        tree = ET.Element('File')
-        info = ET.SubElement(tree, 'info')
-        info.set('j', [2])
-        root = ET.SubElement(info, 'Root')
-        for key, values in {'t': [0., 0., 0.], 'q': [0., 0., 0., 1.], 's': [1.], 'sa': ['']}.items():
-            root.set(key, values)
-        child = ET.SubElement(info, 'Body')
-        child.set('t', [1., 2., 3.])
-        child.set('q', [0., 0., 0., 1.])
-        samples = ET.SubElement(tree, 'samples')
-        samples.set('q', [0., 0., 0., 1., .5, .5, .5, .5])
-        expected = {'Root': {'t': [0., 0., .001], 'q': [0., 2**-.5, 0., 2**-.5]}}
-        return tree, expected
-
-    def test_constant_yaw_root_and_serialized_readback_preserve_samples(self):
-        tree, expected = self.fixture()
-        before_samples = copy.deepcopy(tree.find('samples').attrib)
-        before_child = copy.deepcopy(tree.find('info').find('Body').attrib)
-        proof = animation_root_export.align_initial_root_records(tree, expected)
-        self.assertEqual(set(proof['changes']), {'Root'})
-        node = tree.find('info').find('Root')
-        for field in ('t', 'q'):
-            node.set(field, [struct.unpack('<f', struct.pack('<f', v))[0] for v in node.get(field)])
-        animation_root_export.verify_initial_root_records(tree, expected, proof['retained_fields_sha256'])
-        self.assertEqual(tree.find('samples').attrib, before_samples)
-        self.assertEqual(tree.find('info').find('Body').attrib, before_child)
-
-    def test_already_aligned_initial_root_is_noop(self):
-        tree, expected = self.fixture()
-        animation_root_export.align_initial_root_records(tree, expected)
-        self.assertEqual(animation_root_export.align_initial_root_records(tree, expected)['changes'], {})
-
-    def test_sample_change_is_rejected(self):
-        tree, expected = self.fixture()
-        proof = animation_root_export.align_initial_root_records(tree, expected)
-        tree.find('samples').set('q', [1., 0., 0., 0.])
-        with self.assertRaises(RuntimeError):
-            animation_root_export.verify_initial_root_records(tree, expected, proof['retained_fields_sha256'])
-
-    def test_missing_root_and_nonunit_quaternion_rejected(self):
-        for bad in ({'Unknown': {'t': [0., 0., 0.], 'q': [0., 0., 0., 1.]}},
-                    {'Root': {'t': [0., 0., 0.], 'q': [0., 0., 0., 2.]}}):
-            tree, _ = self.fixture()
-            with self.assertRaises(ValueError):
-                animation_root_export.align_initial_root_records(tree, bad)
 
 if __name__ == '__main__':
     unittest.main()

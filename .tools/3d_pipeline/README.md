@@ -33,9 +33,9 @@ python .tools/3d_pipeline/bootstrap_3d_workflow.py `
 ```
 
 Every run installs, for the current user and without administrator rights, only pinned inputs that it checks
-against `config/dependencies.lock.json`: Blender 5.2.3 from download.blender.org when no supported Blender is
+against `config/dependencies.lock.json`: Blender 5.3.1 from download.blender.org when no supported Blender is
 installed (`compatibility.blender.portable`, exact size and SHA-256 per platform), uv 0.13.10 from its GitHub release
-(`compatibility.uv`), io_pdx_mesh 0.91 and HOI4 Blender Tools 0.1.0 (`compatibility.hoi4_blender_tools`, installed with
+(`compatibility.uv`), HOI4 Blender Tools 0.1.0 (`compatibility.hoi4_blender_tools`, installed with
 Blender's own extension command, no window). The adapter's Python dependencies come from the committed
 `adapter/uv.lock` through `uv sync --locked`, and the wrappers start it with `uv run --locked`. The adapter requires the
 `mcp` 1.x SDK, because its `FastMCP` server API does not exist in `mcp` 2.x. The host tools' packages (numpy, Pillow,
@@ -51,19 +51,13 @@ With a Meshy key the bootstrap also verifies the pinned Meshy MCP 0.6.9 package 
 upstream head `f7fe59e0df5050d8ccf70d118ec084f39a725638`) and its complete
 3,950-file runtime tree (SHA-256 `25ee1fcbe68f931c1786725a252dff4b5e06a0f464c6ac13ffb0e31bb88506cd`). The tree leaves out only what npm itself writes at the top of `node_modules` (`.package-lock.json` and the `.bin` command shims), which differs between npm versions. `scripts/refresh_meshy_runtime_pin.py` recomputes the values after a lock change.
 `--with-blender-lab` also installs the unrestricted Blender Lab MCP at source commit
-`dbbf836ad4b1025f14a2b3b504c43903f39e0b04`, enables its Blender add-on and probes its loopback bridge. It is a
+`2cea8d566dde07fbac28a61d698909d69724e853` (v1.0.3), enables its Blender add-on and probes its loopback bridge. It is a
 development aid for kit maintainers, and the Tripo route never needs it.
 
-Blender is pinned to the minors in the lock's `compatibility.blender.supported_minors`
-(5.1 and 5.2). The bootstrap selects the highest supported minor and refuses any
-other, including a `BLENDER_EXE` that names an unsupported build. Every supported
-minor installs the same deterministic io_pdx_mesh compatibility archive, derived
-from the checksum-locked upstream 0.91 bytes. The derived archive fixes the
-removed Python `imp` imports, guards the removed `Material.shadow_method`, and
-uses `bpy.context.temp_override` for object joining. The bootstrap verifies the
-derived archive digest and each installed patched file on every minor; it
-preserves the upstream archive unchanged. A Blender 5.1 `io_pdx_mesh` whose
-patched files do not match the lock is replaced.
+Blender 5.1, 5.2 and 5.3 are supported. Setup picks the newest supported installation.
+It checks the HOI4 Blender Tools archive and installed files, enables the add-on
+and records its path for the adapter. Both the adapter and the authoring helpers
+use the add-on for mesh and animation I/O. The kit parses the result independently.
 
 Credential routes, the one REST exception (the bootstrap's own bounded balance
 request that verifies the key) and the rest of the start gates are in the
@@ -283,7 +277,7 @@ bones so tails, weapons, and similar appendages do not define the floor.
 - Repair or reject holes, loose components, non-manifold edges, degenerates,
   missing semantic components, invalid weights, and ungrounded actions. The
   gates fail closed: `candidate_gate` blocks on a missing measurement, the
-  texture cap is read from the PNG header, and an uncaptured io_pdx_mesh
+  texture cap is read from the PNG header, and an missing HOI4 Blender Tools
   export report is refused. Limits and per-profile `exceptions` are in
   `config/asset_profiles.json` (see the guide's Fail-closed gates). The
   topology checks count position-welded geometry, so UV seams are not holes or
@@ -294,7 +288,7 @@ bones so tails, weapons, and similar appendages do not define the floor.
   is glossiness (`255 - roughness`), not raw roughness.
 - Use the selected installed shader. Static map-building precedent currently
   uses `PdxMeshAdvancedSnow` and a 4.0 m runtime X/Y ceiling.
-- Export only through the locked io_pdx_mesh route, then reimport or parse the
+- Export only through the locked HOI4 Blender Tools route, then reimport or parse the
   actual `.mesh` and every `.anim` and retain byte-level evidence.
 - Sample loop actions at start, quarter, midpoint, three-quarter, and end.
 - Select source exports before runtime synchronization and record source and

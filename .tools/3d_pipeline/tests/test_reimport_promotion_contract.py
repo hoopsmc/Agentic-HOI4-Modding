@@ -92,7 +92,7 @@ class PromotionContracts(unittest.TestCase):
         self.write_receipt()
         self.ns, self.tree = load_worker()
         self.collection = Block("Collection")
-        self.material = Block("Material", {"shader": "PdxMeshAdvanced"}, use_nodes=True)
+        self.material = Block("Material", {"hoi4_shader": "PdxMeshAdvanced"}, use_nodes=True)
         self.rig = Block("Rig", type="ARMATURE", data=Block("RigData", bones=["Root", "Gun"]), matrix_world=MatrixDouble(), users_collection=[self.collection])
         self.mesh = Block("Body", type="MESH", data=Block("MeshData", vertices=[1, 2, 3], polygons=[1], materials=[self.material], shape_keys=None), matrix_world=MatrixDouble(), users_collection=[self.collection], modifiers=[types.SimpleNamespace(type="ARMATURE", object=self.rig)])
         self.action = Block("RetainedAction", users=1, use_fake_user=True)

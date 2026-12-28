@@ -9,7 +9,6 @@ import datetime as dt
 import errno
 import hashlib
 import importlib.util
-import io
 import json
 import os
 import pkgutil
@@ -38,12 +37,7 @@ MESHY_RUNTIME_LOCK_SHA256 = "3b828796bf810e4bd5ca2ad424359dfd2f6edbeb385c7c45326
 MESHY_RUNTIME_TREE_SHA256 = "25ee1fcbe68f931c1786725a252dff4b5e06a0f464c6ac13ffb0e31bb88506cd"
 MESHY_RUNTIME_FILE_COUNT = 3950
 BLENDER_MCP_REPOSITORY = "https://projects.blender.org/lab/blender_mcp.git"
-BLENDER_MCP_REVISION = "dbbf836ad4b1025f14a2b3b504c43903f39e0b04"
-IO_PDX_RELEASE = "0.91"
-IO_PDX_ASSET_NAME = "blender-io_pdx_mesh.zip"
-IO_PDX_DOWNLOAD_URL = "https://github.com/ross-g/io_pdx_mesh/releases/download/0.91/blender-io_pdx_mesh.zip"
-IO_PDX_SHA256 = "a683df08318cb700014c7fe9a3d15139e5fb2313c7e98715204263e48931f7c2"
-IO_PDX_SIZE = 235195
+BLENDER_MCP_REVISION = "2cea8d566dde07fbac28a61d698909d69724e853"
 BLENDER_TOOLS_ID = "hoi4_blender_tools"
 BLENDER_TOOLS_MODULE = f"bl_ext.user_default.{BLENDER_TOOLS_ID}"
 ADDON_ENABLED_MARK = "HOI4_ADDON_ENABLED="
@@ -412,7 +406,7 @@ def select_supported_blender(
         seen = "; ".join(f"{version} at {executable}" for version, executable, _ in sorted(found, key=lambda item: (item[0], str(item[1]))))
         raise UnsupportedBlenderError(
             f"Blender {' or '.join(supported)} is required, but only unsupported builds were found ({seen}). "
-            "Install a supported Blender minor; the pinned io_pdx_mesh exporter has only been verified on those."
+            "Install a supported Blender version for HOI4 Blender Tools."
         )
     version, executable, shortcut = max(
         usable, key=lambda item: (version_tuple(item[0]) or (0, 0, 0), str(item[1]))
@@ -936,7 +930,7 @@ def resolve_blender_mcp() -> dict:
         "ref_type": "commit",
         "ref": BLENDER_MCP_REVISION,
         "commit": BLENDER_MCP_REVISION,
-        "resolution": "reviewed newest source commit pinned by the package",
+        "resolution": "Blender Lab MCP v1.0.3 release commit",
     }
 
 
@@ -979,75 +973,52 @@ def ensure_blender_mcp(pipeline_root: Path, resolution: dict) -> Path:
     raise SetupError(f"Resolved Blender MCP checkout has no discoverable Python project: {vendor_root}")
 
 
-def safe_extract(archive: zipfile.ZipFile, destination: Path) -> None:
+def validate_extension_archive(archive: zipfile.ZipFile, destination: Path) -> None:
     members = archive.infolist()
     if len(members) > MAX_ARCHIVE_FILES:
-        raise SetupError("The io_pdx_mesh archive contains too many entries.")
-    if destination.exists() and any(destination.iterdir()):
-        raise SetupError("The io_pdx_mesh extraction destination is not empty.")
-    destination.mkdir(parents=True, exist_ok=True)
+        raise SetupError("The Blender extension archive contains too many entries.")
     root = destination.resolve()
     seen: set[str] = set()
     expanded = 0
-    try:
-        for member in members:
-            name = member.filename
-            relative = PurePosixPath(name)
-            if (
-                not name
-                or "\\" in name
-                or relative.is_absolute()
-                or any(part in ("", ".", "..") for part in relative.parts)
-            ):
-                raise SetupError("The io_pdx_mesh archive contains an unsafe path.")
-            collision_key = relative.as_posix().casefold()
-            if collision_key in seen:
-                raise SetupError("The io_pdx_mesh archive contains duplicate or case-colliding paths.")
-            seen.add(collision_key)
-            mode = (member.external_attr >> 16) & 0o170000
-            if mode == stat.S_IFLNK:
-                raise SetupError("The io_pdx_mesh archive contains a symbolic link.")
-            if mode not in (0, stat.S_IFREG, stat.S_IFDIR):
-                raise SetupError("The io_pdx_mesh archive contains a special file.")
-            if member.flag_bits & 0x1:
-                raise SetupError("The io_pdx_mesh archive contains an encrypted entry.")
-            if member.file_size > MAX_ARCHIVE_ENTRY_BYTES:
-                raise SetupError("The io_pdx_mesh archive contains an oversized entry.")
-            expanded += member.file_size
-            if expanded > MAX_ARCHIVE_EXPANDED_BYTES:
-                raise SetupError("The io_pdx_mesh archive expands beyond its reviewed byte limit.")
-            if (
-                member.file_size > 1024 * 1024
-                and (
-                    member.compress_size == 0
-                    or member.file_size / member.compress_size > MAX_ARCHIVE_COMPRESSION_RATIO
-                )
-            ):
-                raise SetupError("The io_pdx_mesh archive has an unsafe compression ratio.")
-            target = (destination / Path(*relative.parts)).resolve()
-            try:
-                target.relative_to(root)
-            except ValueError as exc:
-                raise SetupError("The io_pdx_mesh archive escaped its destination.") from exc
-            if member.is_dir():
-                target.mkdir(parents=True, exist_ok=True)
-                continue
-            target.parent.mkdir(parents=True, exist_ok=True)
-            written = 0
-            with archive.open(member, "r") as source, target.open("xb") as output:
-                while True:
-                    chunk = source.read(1024 * 1024)
-                    if not chunk:
-                        break
-                    written += len(chunk)
-                    if written > member.file_size or written > MAX_ARCHIVE_ENTRY_BYTES:
-                        raise SetupError("The io_pdx_mesh archive entry exceeded its declared size.")
-                    output.write(chunk)
-            if written != member.file_size:
-                raise SetupError("The io_pdx_mesh archive entry size did not match its evidence.")
-    except Exception:
-        shutil.rmtree(destination, ignore_errors=True)
-        raise
+    for member in members:
+        name = member.filename
+        relative = PurePosixPath(name)
+        if (
+            not name
+            or "\\" in name
+            or relative.is_absolute()
+            or any(part in ("", ".", "..") for part in relative.parts)
+        ):
+            raise SetupError("The Blender extension archive contains an unsafe path.")
+        collision_key = relative.as_posix().casefold()
+        if collision_key in seen:
+            raise SetupError("The Blender extension archive contains duplicate or case-colliding paths.")
+        seen.add(collision_key)
+        mode = (member.external_attr >> 16) & 0o170000
+        if mode == stat.S_IFLNK:
+            raise SetupError("The Blender extension archive contains a symbolic link.")
+        if mode not in (0, stat.S_IFREG, stat.S_IFDIR):
+            raise SetupError("The Blender extension archive contains a special file.")
+        if member.flag_bits & 0x1:
+            raise SetupError("The Blender extension archive contains an encrypted entry.")
+        if member.file_size > MAX_ARCHIVE_ENTRY_BYTES:
+            raise SetupError("The Blender extension archive contains an oversized entry.")
+        expanded += member.file_size
+        if expanded > MAX_ARCHIVE_EXPANDED_BYTES:
+            raise SetupError("The Blender extension archive expands beyond its reviewed byte limit.")
+        if (
+            member.file_size > 1024 * 1024
+            and (
+                member.compress_size == 0
+                or member.file_size / member.compress_size > MAX_ARCHIVE_COMPRESSION_RATIO
+            )
+        ):
+            raise SetupError("The Blender extension archive has an unsafe compression ratio.")
+        target = (destination / Path(*relative.parts)).resolve()
+        try:
+            target.relative_to(root)
+        except ValueError as exc:
+            raise SetupError("The Blender extension archive escaped its destination.") from exc
 
 
 def manifest_version(install_root: Path) -> str | None:
@@ -1164,7 +1135,10 @@ def configure_blender_extension(
     port = int(bridge["port"])
     code = (
         "import bpy\n"
-        f"addon = bpy.context.preferences.addons.get({module_literal})\n"
+        f"name = {module_literal}\n"
+        "if name not in bpy.context.preferences.addons:\n"
+        "    bpy.ops.preferences.addon_enable(module=name)\n"
+        "addon = bpy.context.preferences.addons.get(name)\n"
         "if addon is None:\n"
         "    print('CODEX_EXTENSION_CONFIGURED=0')\n"
         "else:\n"
@@ -1184,7 +1158,7 @@ def ensure_blender_mcp_addon(
     blender_executable: Path,
     blender_mcp_project: Path,
     blender_mcp: dict,
-    io_pdx_mesh: dict,
+    blender_tools: dict,
     bridge: dict,
 ) -> dict:
     checkout_root = pipeline_root / "vendor" / "blender_mcp"
@@ -1194,7 +1168,7 @@ def ensure_blender_mcp_addon(
     if not addon_version or not addon_id:
         raise SetupError(f"The latest Blender MCP checkout has no usable add-on manifest: {addon_source}")
 
-    preferred_root = Path(io_pdx_mesh["install_root"]).parent
+    preferred_root = Path(blender_tools["install_root"]).parent
     repo_info = resolve_blender_extension_repo(blender_executable, preferred_root, addon_id)
     extension_repo = repo_info["module"]
     extension_root = repo_info["directory"]
@@ -1313,7 +1287,7 @@ def adapter_source_hashes(adapter_root: Path) -> dict[str, str]:
     sources = sorted(adapter_root.glob("*.py"), key=lambda path: path.name)
     local_modules = {path.stem for path in sources}
     # numpy is bundled with every Blender build; only the Blender-side worker modules import it.
-    external_modules = {"bpy", "bmesh", "mathutils", "numpy", "mcp", "io_pdx_mesh", "io_anim_bvh"}
+    external_modules = {"bpy", "bmesh", "mathutils", "numpy", "mcp", "hoi4_blender_tools", "io_anim_bvh"}
     stdlib_modules = getattr(sys, "stdlib_module_names", None)
     if stdlib_modules is None:  # Python 3.9 has no stdlib_module_names.
         stdlib_root = sysconfig.get_path("stdlib")
@@ -1360,7 +1334,7 @@ def materialize_hoi4_adapter(
     pipeline_root: Path,
     uv_executable: Path,
     blender_executable: Path,
-    io_pdx_mesh: dict,
+    blender_tools: dict,
 ) -> dict:
     """Install and lock the repository-owned production adapter without exposing arbitrary Python."""
 
@@ -1404,11 +1378,11 @@ def materialize_hoi4_adapter(
         "repository_root": root.resolve().as_posix(),
         "job_root": job_root.as_posix(),
         "blender_executable": blender_executable.resolve().as_posix(),
-        "io_pdx_mesh_root": Path(io_pdx_mesh["install_root"]).resolve().as_posix(),
+        "hoi4_blender_tools_root": Path(blender_tools["install_root"]).resolve().as_posix(),
         "allowed_read_roots": [
             root.resolve().as_posix(),
             game_root.as_posix(),
-            Path(io_pdx_mesh["install_root"]).resolve().as_posix(),
+            Path(blender_tools["install_root"]).resolve().as_posix(),
         ],
         "approved_reference_roots": {
             "vanilla": game_root.as_posix(),
@@ -1451,203 +1425,12 @@ def materialize_hoi4_adapter(
     }
 
 
-def resolve_io_pdx_mesh(pipeline_root: Path = PIPELINE_ROOT) -> dict:
-    _validate_https_url(IO_PDX_DOWNLOAD_URL, GITHUB_DOWNLOAD_HOSTS)
-    lock_path = pipeline_root / "config" / "dependencies.lock.json"
-    lock = json.loads(lock_path.read_text(encoding="utf-8")) if lock_path.is_file() else {}
-    compatibility = lock.get("compatibility", {}).get("io_pdx_mesh")
-    if not isinstance(compatibility, dict):
-        raise SetupError("The io_pdx_mesh compatibility evidence is missing from the dependency lock.")
-    if compatibility.get("source_sha256", "").lower() != IO_PDX_SHA256:
-        raise SetupError("The io_pdx_mesh source hash disagrees with its compatibility lock.")
-    blender_minors = compatibility.get("blender_minors")
-    if not isinstance(blender_minors, list) or not blender_minors or not all(
-        isinstance(value, str) and re.fullmatch(r"\d+\.\d+", value) for value in blender_minors
-    ):
-        raise SetupError("The io_pdx_mesh compatibility lock has invalid Blender version selectors.")
-    supported_minors = supported_blender_minors(pipeline_root)
-    if set(blender_minors) != set(supported_minors):
-        raise SetupError(
-            "The io_pdx_mesh compatibility archive must cover exactly the supported Blender minors "
-            f"({', '.join(supported_minors)}); it lists {', '.join(blender_minors)}."
-        )
-    return {
-        "release": IO_PDX_RELEASE,
-        "download_url": IO_PDX_DOWNLOAD_URL,
-        "asset_name": IO_PDX_ASSET_NAME,
-        "sha256": IO_PDX_SHA256,
-        "size": IO_PDX_SIZE,
-        "compatibility": compatibility,
-        "resolution": "pinned GitHub release asset with SHA-256",
-    }
-
-
-def resolve_io_pdx_archive(source_archive: bytes, blender_minor: str, resolution: dict) -> dict:
-    """Derive the locked compatibility archive for a supported Blender minor.
-
-    Every supported minor installs the derived archive. Blender 5.x bundles
-    Python 3.13, which has no `imp` module, and the upstream 0.91 archive imports
-    it; the derived archive also carries the Blender 4.x operator and shader
-    fixes. An unsupported minor is refused rather than given the upstream archive.
-    """
-    if len(source_archive) != resolution["size"]:
-        raise SetupError("The pinned io_pdx_mesh archive failed size verification.")
-    source_hash = hashlib.sha256(source_archive).hexdigest().upper()
-    if source_hash != resolution["sha256"].upper():
-        raise SetupError("The pinned io_pdx_mesh archive failed SHA-256 verification.")
-
-    compatibility = resolution.get("compatibility", {})
-    supported_minors = compatibility.get("blender_minors", [])
-    if blender_minor not in supported_minors:
-        raise UnsupportedBlenderError(
-            f"Blender {blender_minor} is not a supported minor for the pinned io_pdx_mesh "
-            f"(supported: {', '.join(supported_minors)})."
-        )
-    if compatibility.get("source_size") != resolution["size"]:
-        raise SetupError("The io_pdx_mesh source size disagrees with its compatibility lock.")
-    if compatibility.get("source_sha256", "").upper() != source_hash:
-        raise SetupError("The io_pdx_mesh source hash disagrees with its compatibility lock.")
-    try:
-        from build_io_pdx_py313_compat import compatibility_archive_bytes
-
-        install_archive = compatibility_archive_bytes(source_archive)
-    except (ImportError, OSError, ValueError, zipfile.BadZipFile) as exc:
-        raise SetupError("The locked io_pdx_mesh compatibility archive could not be built safely.") from exc
-    install_hash = hashlib.sha256(install_archive).hexdigest().upper()
-    if (
-        len(install_archive) != compatibility.get("archive_size")
-        or install_hash != compatibility.get("archive_sha256", "").upper()
-    ):
-        raise SetupError("The derived io_pdx_mesh archive failed its compatibility lock.")
-    expected_patch_hashes = compatibility.get("installed_patch_files_sha256", {})
-    if not isinstance(expected_patch_hashes, dict) or not expected_patch_hashes:
-        raise SetupError("The io_pdx_mesh installed patch-file evidence is missing.")
-    required_patch_files = {
-        "__init__.py",
-        "pdx_maya/maya_ui.py",
-        "pdx_blender/blender_import_export.py",
-    }
-    if set(expected_patch_hashes) != required_patch_files:
-        raise SetupError("The io_pdx_mesh compatibility lock has an unexpected installed-file set.")
-    for relative, digest in expected_patch_hashes.items():
-        if (
-            not isinstance(relative, str)
-            or relative.startswith("/")
-            or "\\" in relative
-            or ":" in relative
-            or any(part in {"", ".", ".."} for part in relative.split("/"))
-            or not isinstance(digest, str)
-            or re.fullmatch(r"[0-9A-Fa-f]{64}", digest) is None
-        ):
-            raise SetupError("The io_pdx_mesh compatibility lock contains an unsafe path or file hash.")
-
-    return {
-        "source_sha256": source_hash,
-        "install_archive": install_archive,
-        "install_archive_sha256": install_hash,
-        "compatibility_applied": True,
-        "expected_patch_hashes": expected_patch_hashes,
-    }
-
-
-def installed_patch_mismatches(install_root: Path, expected_patch_hashes: dict) -> list[str]:
-    """List locked patched files that are missing or whose SHA-256 differs from the lock."""
-    mismatched: list[str] = []
-    for relative, expected_hash in sorted(expected_patch_hashes.items()):
-        installed_file = install_root / Path(*PurePosixPath(relative).parts)
-        if (
-            not installed_file.is_file()
-            or hashlib.sha256(installed_file.read_bytes()).hexdigest().upper() != expected_hash.upper()
-        ):
-            mismatched.append(relative)
-    return mismatched
-
-
-def ensure_io_pdx_mesh(pipeline_root: Path, blender_executable: Path, resolution: dict) -> dict:
-    version_output = run([str(blender_executable), "--version"], doing="ask Blender for its version")
-    match = re.search(r"Blender (\d+)\.(\d+)", version_output)
-    if not match:
-        raise SetupError("Unable to determine Blender minor version for io_pdx_mesh installation.")
-    minor = f"{match.group(1)}.{match.group(2)}"
-    extension_root = blender_user_resources(minor) / "extensions/user_default"
-    install_root = extension_root / "io_pdx_mesh"
-
-    safe_release = re.sub(r"[^A-Za-z0-9._-]+", "_", resolution["release"])
-    cache = pipeline_root / "vendor" / "io_pdx_mesh" / f"{safe_release}-{resolution['asset_name']}"
-    cache.parent.mkdir(parents=True, exist_ok=True)
-    if not cache.exists():
-        download(resolution["download_url"], cache)
-    archive_bytes = cache.read_bytes()
-    try:
-        selected_archive = resolve_io_pdx_archive(archive_bytes, minor, resolution)
-    except UnsupportedBlenderError:
-        raise  # the cached archive verified; only this Blender build is refused
-    except SetupError:
-        cache.unlink(missing_ok=True)
-        raise
-    archive_hash = selected_archive["source_sha256"]
-    install_archive = selected_archive["install_archive"]
-    install_archive_hash = selected_archive["install_archive_sha256"]
-    compatibility_applied = selected_archive["compatibility_applied"]
-    expected_patch_hashes = selected_archive["expected_patch_hashes"]
-    desired_version = version_tuple(resolution["release"])
-    installed_version = manifest_version(install_root)
-    # An existing install is kept only when its locked patched files match their hashes.
-    installed_matches = (
-        installed_version is not None
-        and desired_version is not None
-        and version_tuple(installed_version) == desired_version
-        and not installed_patch_mismatches(install_root, expected_patch_hashes)
-    )
-
-    if not installed_matches:
-        extension_root.mkdir(parents=True, exist_ok=True)
-        staging = extension_root / f".io_pdx_mesh_staging_{os.getpid()}"
-        if staging.exists():
-            shutil.rmtree(staging)
-        staging.mkdir(parents=True, exist_ok=True)
-        with zipfile.ZipFile(io.BytesIO(install_archive)) as archive:
-            safe_extract(archive, staging)
-        manifests = list(staging.rglob("blender_manifest.toml"))
-        if len(manifests) != 1:
-            shutil.rmtree(staging, ignore_errors=True)
-            raise SetupError("The latest io_pdx_mesh archive did not contain exactly one extension manifest.")
-        source_root = manifests[0].parent
-        resolved_manifest_version = manifest_version(source_root)
-        if not resolved_manifest_version:
-            shutil.rmtree(staging, ignore_errors=True)
-            raise SetupError("The latest io_pdx_mesh manifest has no version.")
-        if install_root.exists():
-            shutil.rmtree(install_root)
-        install_root.parent.mkdir(parents=True, exist_ok=True)
-        shutil.move(str(source_root), str(install_root))
-        shutil.rmtree(staging, ignore_errors=True)
-        installed_version = resolved_manifest_version
-
-    if not (install_root / "blender_manifest.toml").exists():
-        raise SetupError(f"io_pdx_mesh installation is incomplete: {install_root}")
-    mismatched = installed_patch_mismatches(install_root, expected_patch_hashes)
-    if mismatched:
-        raise SetupError(f"The installed io_pdx_mesh compatibility file failed hash verification: {mismatched[0]}")
-    installed_patch_hashes = {relative: digest.upper() for relative, digest in expected_patch_hashes.items()}
-    return {
-        "release": resolution["release"],
-        "version": installed_version,
-        "download_url": resolution["download_url"],
-        "archive": cache.as_posix(),
-        "sha256": archive_hash,
-        "installed_archive_sha256": install_archive_hash,
-        "compatibility_applied": compatibility_applied,
-        "installed_patch_files_sha256": installed_patch_hashes,
-        "installed_extension_id": "io_pdx_mesh",
-        "blender_minor": minor,
-        "install_root": install_root.resolve().as_posix(),
-    }
-
-
 def resolve_blender_tools(pipeline_root: Path = PIPELINE_ROOT) -> dict:
     """The pinned HOI4 Blender Tools release from the lock, which must fit every Blender the kit supports."""
-    lock = json.loads((pipeline_root / "config" / "dependencies.lock.json").read_text(encoding="utf-8"))
+    try:
+        lock = json.loads((pipeline_root / "config" / "dependencies.lock.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise SetupError("Cannot read the HOI4 Blender Tools dependency lock.") from exc
     url = lock.get("sources", {}).get(BLENDER_TOOLS_ID)
     entry = lock.get("compatibility", {}).get(BLENDER_TOOLS_ID)
     if not isinstance(url, str) or not isinstance(entry, dict) or not all(entry.get(key) for key in ("version", "sha256", "size")):
@@ -1661,6 +1444,7 @@ def resolve_blender_tools(pipeline_root: Path = PIPELINE_ROOT) -> dict:
 def blender_tools_damage(install_root: Path, archive: Path) -> Optional[str]:
     """The first file of the pinned archive that is missing or changed in the installed add-on, or None."""
     with zipfile.ZipFile(archive) as package:
+        validate_extension_archive(package, install_root)
         for name in package.namelist():
             installed = install_root / Path(*PurePosixPath(name).parts)
             if not name.endswith("/") and (not installed.is_file() or installed.read_bytes() != package.read(name)):
@@ -1728,15 +1512,6 @@ def ensure_blender_tools(pipeline_root: Path, blender_executable: Path, blender_
         "blender_minor": minor,
         "install_root": install_root.resolve().as_posix(),
     }
-
-
-def ensure_mesh_add_ons(pipeline_root: Path, blender_executable: Path, blender_version: str, io_resolution: dict) -> Tuple[dict, dict]:
-    """The exporter the kit writes files with, and HOI4 Blender Tools, which reads them again and lets the user edit them."""
-    pin = resolve_blender_tools(pipeline_root)
-    return (
-        ensure_io_pdx_mesh(pipeline_root, blender_executable, io_resolution),
-        ensure_blender_tools(pipeline_root, blender_executable, blender_version, pin),
-    )
 
 
 THREE_D_MCP_ROUTES = {
@@ -2063,8 +1838,7 @@ def write_dependency_record(root: Path, payload: dict) -> Path:
                 "shortcut": payload["blender_shortcut"],
                 "version": payload["blender_version"],
             },
-            "io_pdx_mesh": payload["io_pdx_mesh"],
-            BLENDER_TOOLS_ID: payload.get(BLENDER_TOOLS_ID),
+            BLENDER_TOOLS_ID: payload[BLENDER_TOOLS_ID],
         },
         "policy": policy,
     }
@@ -2263,16 +2037,16 @@ def main() -> int:
         else:
             blender_mcp = dict(LAB_SKIPPED)
             blender_mcp_project = None
-        io_resolution = resolve_io_pdx_mesh(pipeline_root)
+        pin = resolve_blender_tools(pipeline_root)
         # These steps start Blender several times (add-on checks, the bridge probe): wait for any other kit Blender first.
         with machine_turn(heavy_job):
-            io_pdx_mesh, blender_tools = ensure_mesh_add_ons(pipeline_root, blender_executable, blender_version, io_resolution)
+            blender_tools = ensure_blender_tools(pipeline_root, blender_executable, blender_version, pin)
             blender_hoi4_adapter = materialize_hoi4_adapter(
                 root,
                 pipeline_root,
                 uv_executable,
                 blender_executable,
-                io_pdx_mesh,
+                blender_tools,
             )
             if with_lab:
                 addon_source = pipeline_root / "vendor" / "blender_mcp" / "addon" / "blender_mcp_addon"
@@ -2282,7 +2056,7 @@ def main() -> int:
                     blender_executable,
                     blender_mcp_project,
                     blender_mcp,
-                    io_pdx_mesh,
+                    blender_tools,
                     bridge,
                 )
                 blender_bridge = ensure_blender_bridge(blender_executable, bridge)
@@ -2322,7 +2096,6 @@ def main() -> int:
             "blender_mcp": blender_mcp,
             "blender_mcp_addon": blender_mcp_addon,
             "blender_bridge": blender_bridge,
-            "io_pdx_mesh": io_pdx_mesh,
             BLENDER_TOOLS_ID: blender_tools,
             "blender_hoi4_adapter": blender_hoi4_adapter,
             "motion_library": motion_library,

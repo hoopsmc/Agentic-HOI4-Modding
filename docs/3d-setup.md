@@ -4,9 +4,8 @@ This page gets your computer ready to turn a picture into an animated HOI4 unit.
 
 The setup installs everything the kit needs for this user only, with no administrator rights. Every download is pinned to one version and checked against its SHA-256 before it is used:
 
-- **Blender 5.2.3** from blender.org, only when no Blender 5.1 or 5.2 is installed. An installed Blender 5.1 or 5.2 is used as it is.
-- **The HOI4 mesh add-on** `io_pdx_mesh` 0.91 for that Blender. It reads and writes HOI4's `.mesh` and `.anim` files.
-- **[HOI4 Blender Tools](https://github.com/hoopsmc/hoi4-blender-tools)** 0.1.0 for that Blender. You can open finished units with it, see them at map size, change them and export a copy. The kit also uses it to check every unit a second time. After the setup, restart Blender if it was open.
+- **Blender 5.3.1** from blender.org when no supported version is installed. Setup selects the newest installed Blender in the 5.1, 5.2 and 5.3 series.
+- **[HOI4 Blender Tools](https://github.com/hoopsmc/hoi4-blender-tools)** 0.1.0 opens, previews and exports `.mesh` and `.anim` files. The kit uses the same add-on for its exports and checks the files independently. Restart Blender if it was open.
 - **uv** 0.13.10, which runs the kit's Blender adapter from its committed lock file.
 - **Three Python packages** (numpy, Pillow and SciPy) at the versions the kit is tested with.
 
@@ -94,9 +93,9 @@ Where the setup puts Blender when it installs it:
 
 | | Folder |
 | --- | --- |
-| Windows | `%LOCALAPPDATA%\Programs\Blender 5.2.3` |
-| macOS | `~/Applications/Blender 5.2.3.app` |
-| Linux | `~/.local/share/hoi4-kit/blender-5.2.3` |
+| Windows | `%LOCALAPPDATA%\Programs\Blender 5.3.1` |
+| macOS | `~/Applications/Blender 5.3.1.app` |
+| Linux | `~/.local/share/hoi4-kit/blender-5.3.1` |
 
 uv goes to `%LOCALAPPDATA%\hoi4-kit` on Windows, `~/Library/Application Support/hoi4-kit` on macOS and `~/.local/share/hoi4-kit` on Linux.
 
@@ -160,7 +159,7 @@ What the MCP route does not do, and where those steps stay:
 
 ```text
 PASS  python: Python 3.13.5
-PASS  blender: Blender 5.2.3 at ...
+PASS  blender: Blender 5.3.1 at ...
 FAIL  blender adapter: not set up for this folder
       fix: Run py -3.13 .tools/3d_pipeline/bootstrap_3d_workflow.py.
 ```
@@ -171,7 +170,7 @@ Run it again after each fix until it ends with "Ready for 3D units." Your agent 
 
 ## Choices
 
-- **A particular Blender.** Set `BLENDER_EXE` to its executable before the setup. It must be Blender 5.1 or 5.2. The setup refuses any other version, because the HOI4 mesh add-on is checked only on those.
+- **A particular Blender.** Set `BLENDER_EXE` to a supported executable (5.1, 5.2 or 5.3). Setup refuses an unsupported selection.
 - **Your own uv.** Set `UV_EXE` to it before the setup.
 - **The game folder.** The size checks compare your unit with vanilla's units. The kit finds the game in your Steam libraries. If it is elsewhere, set `HOI4_GAME_DIR` to its folder (in Steam, right-click the game, then Manage, then Browse local files), or record it once with `.tools/check.py setup --save-game-dir <folder>`, and run the setup again.
 - **Meshy.** Only Meshy jobs need a Meshy key (account through the [Meshy referral link](https://www.meshy.ai/?utm_source=meshy&utm_medium=referral-program&utm_content=PDYWQV&share_type=invite-friends)). Without a key the setup skips Meshy, which is all the Tripo route needs.
@@ -185,8 +184,8 @@ The setup stops at the first problem and prints one line that starts with `3D wo
 | `could not be downloaded from ...` | Check the internet connection, and any proxy or firewall that blocks blender.org or github.com. Run the setup again. Steps that finished are not repeated. |
 | `failed its SHA-256 check` | The file changed on the way and was deleted. Run the setup again. If it fails twice, report it on the kit's issue page. |
 | `does not start: error while loading shared libraries` | Linux only: install the libraries listed above. |
-| `has no pinned blender build for this machine` | Your computer is not one of the supported kinds. Install Blender 5.1 or 5.2 yourself and set `BLENDER_EXE`. |
-| `BLENDER_EXE points to Blender 4.x` | Point `BLENDER_EXE` at Blender 5.1 or 5.2, or unset it. |
+| `has no pinned blender build for this machine` | Your computer is not one of the supported kinds. Install Blender 5.1, 5.2 or 5.3 yourself and set `BLENDER_EXE`. |
+| `BLENDER_EXE points to Blender 4.x` | Point `BLENDER_EXE` at Blender 5.1, 5.2 or 5.3, or unset it. |
 | `Another 3D job of the kit is still using Blender` | Let the other job finish or close it, then run the setup again. |
 | `did not install` or `did not switch on HOI4 Blender Tools` | Close Blender, then run the setup again. |
 | `The disk is full` | Free about 6 GB on that drive, then run the setup again. |

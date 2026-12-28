@@ -77,7 +77,7 @@
           3.1972126007,
           2.0818576813
         ],
-        "measurement": "io_pdx_mesh import of the installed facility_land.mesh and vanilla gfx/entities/buildings.gfx"
+        "measurement": "Blender import of the installed facility_land.mesh and vanilla gfx/entities/buildings.gfx"
       },
       "footprint": {
         "axes": [
@@ -161,7 +161,7 @@
         "mesh_height": 7.3518242835,
         "entity_scale": 0.8,
         "runtime_height": 5.8814594268,
-        "measurement": "io_pdx_mesh import, main polySurface106 object, collision object excluded"
+        "measurement": "Blender import, main polySurface106 object, collision object excluded"
       },
       "texture_max_dimension": 1024,
       "triangle_range": {
@@ -259,7 +259,7 @@
         "mesh_height": 7.3518242835,
         "entity_scale": 0.8,
         "runtime_height": 5.8814594268,
-        "measurement": "io_pdx_mesh import, main polySurface106 object, collision object excluded"
+        "measurement": "Blender import, main polySurface106 object, collision object excluded"
       },
       "texture_max_dimension": 1024,
       "triangle_range": {
@@ -359,7 +359,7 @@
         "mesh_height": 7.3518242835,
         "entity_scale": 0.8,
         "runtime_height": 5.8814594268,
-        "measurement": "io_pdx_mesh import, main polySurface106 object, collision object excluded"
+        "measurement": "Blender import, main polySurface106 object, collision object excluded"
       },
       "texture_max_dimension": 1024,
       "triangle_range": {

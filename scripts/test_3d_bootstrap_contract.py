@@ -147,7 +147,7 @@ class BlenderOnlyBootstrapTests(unittest.TestCase):
 
     STEPS = (
         "find_blender", "ensure_uv", "verify_generation_profiles", "resolve_blender_mcp", "ensure_blender_mcp",
-        "resolve_io_pdx_mesh", "materialize_hoi4_adapter", "resolve_blender_bridge_settings",
+        "resolve_blender_tools", "materialize_hoi4_adapter", "resolve_blender_bridge_settings",
         "ensure_blender_mcp_addon", "ensure_blender_bridge", "register_claude_routes", "ensure_motion_library", "ensure_host_packages",
     )
 
@@ -166,7 +166,7 @@ class BlenderOnlyBootstrapTests(unittest.TestCase):
 
         patches.append(mock.patch.object(BOOTSTRAP, "find_blender", side_effect=find_blender))
         patches.append(mock.patch.object(BOOTSTRAP, "ensure_uv", return_value=Path("uv.exe")))
-        patches.append(mock.patch.object(BOOTSTRAP, "ensure_mesh_add_ons", return_value=({"version": "0.91"}, {"version": "0.1.0"})))
+        patches.append(mock.patch.object(BOOTSTRAP, "ensure_blender_tools", return_value={"version": "0.1.0"}))
         patches.append(mock.patch.object(BOOTSTRAP, "ensure_blender_mcp", return_value=Path("project")))
         patches.append(mock.patch.object(BOOTSTRAP, "register_claude_routes", return_value="skipped"))
         forbidden = {
@@ -222,7 +222,7 @@ class DependencyBoundaryTests(unittest.TestCase):
         with mock.patch.object(BOOTSTRAP, "run") as run:
             resolution = BOOTSTRAP.resolve_blender_mcp()
         run.assert_not_called()
-        self.assertEqual(resolution["commit"], "dbbf836ad4b1025f14a2b3b504c43903f39e0b04")
+        self.assertEqual(resolution["commit"], "2cea8d566dde07fbac28a61d698909d69724e853")
         self.assertEqual(resolution["repository"], BOOTSTRAP.BLENDER_MCP_REPOSITORY)
         with mock.patch.object(BOOTSTRAP, "run") as run:
             with self.assertRaisesRegex(BOOTSTRAP.SetupError, "package pin"):
@@ -368,17 +368,19 @@ class DependencyBoundaryTests(unittest.TestCase):
         self.assertNotIn('command = "python', config.lower())
 
 
-    def test_tampered_cached_io_pdx_archive_is_deleted_before_extraction(self) -> None:
+    def test_changed_blender_tools_zip_never_reaches_blender(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            resolution = BOOTSTRAP.resolve_io_pdx_mesh()
-            cache = root / "vendor/io_pdx_mesh" / f"{resolution['release']}-{resolution['asset_name']}"
+            pin = BOOTSTRAP.resolve_blender_tools()
+            cache = BOOTSTRAP.blender_tools_archive(root, pin)
             cache.parent.mkdir(parents=True)
             cache.write_bytes(b"tampered")
-            with mock.patch.object(BOOTSTRAP, "run", return_value="Blender 4.3.0"), \
-                mock.patch.dict(os.environ, {"APPDATA": str(root / "appdata")}, clear=False), \
+            with mock.patch.object(BOOTSTRAP, "download", side_effect=lambda url, p, *args: p.write_bytes(b"broken")), \
+                mock.patch.object(BOOTSTRAP, "run") as run, \
+                mock.patch.object(BOOTSTRAP, "blender_user_resources", return_value=root), \
                 self.assertRaisesRegex(BOOTSTRAP.SetupError, "size"):
-                BOOTSTRAP.ensure_io_pdx_mesh(root, Path("C:/Blender/blender.exe"), resolution)
+                BOOTSTRAP.ensure_blender_tools(root, Path("blender"), "5.3.1", pin)
+            run.assert_not_called()
             self.assertFalse(cache.exists())
 
     def test_npx_is_found_where_the_agent_tools_bootstrap_installs_node(self) -> None:
@@ -436,7 +438,7 @@ class DependencyBoundaryTests(unittest.TestCase):
             with zipfile.ZipFile(payload) as archive, self.assertRaisesRegex(
                 BOOTSTRAP.SetupError, "duplicate"
             ):
-                BOOTSTRAP.safe_extract(archive, destination)
+                BOOTSTRAP.validate_extension_archive(archive, destination)
             self.assertFalse(destination.exists())
 
     def test_archive_traversal_and_extreme_compression_are_rejected(self) -> None:
@@ -451,11 +453,11 @@ class DependencyBoundaryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             with zipfile.ZipFile(traversal) as archive, self.assertRaises(BOOTSTRAP.SetupError):
-                BOOTSTRAP.safe_extract(archive, root / "traversal")
+                BOOTSTRAP.validate_extension_archive(archive, root / "traversal")
             with zipfile.ZipFile(compressed) as archive, self.assertRaisesRegex(
                 BOOTSTRAP.SetupError, "compression ratio"
             ):
-                BOOTSTRAP.safe_extract(archive, root / "compressed")
+                BOOTSTRAP.validate_extension_archive(archive, root / "compressed")
 
 
 if __name__ == "__main__":

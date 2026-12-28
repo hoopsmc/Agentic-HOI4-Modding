@@ -1,6 +1,6 @@
 ---
 name: hoi4-3d-model-pipeline
-description: "Creates, rigs, animates, processes, exports, audits, and documents bounded HOI4 3D model packages from one approved source-informed picture per geometry task. The default route is Tripo in the user's own browser (by hand or through Claude in Chrome, no API and no key), then the Blender HOI4 adapter and io_pdx_mesh. Meshy is an optional provider kept only for jobs made before the Tripo route. A custom unit is complete on the game's own counters and sounds, and bespoke counter art is an optional upgrade. Does not perform final gameplay, GFX, or sound-definition wiring or claim in-game completion."
+description: "Creates, rigs, animates, processes, exports, audits, and documents bounded HOI4 3D model packages from one approved source-informed picture per geometry task. The default route is Tripo in the user's own browser (by hand or through Claude in Chrome, no API and no key), then the Blender HOI4 adapter and HOI4 Blender Tools. Meshy is an optional provider kept only for jobs made before the Tripo route. A custom unit is complete on the game's own counters and sounds, and bespoke counter art is an optional upgrade. Does not perform final gameplay, GFX, or sound-definition wiring or claim in-game completion."
 tools: Read, Grep, Glob, Bash, Edit, Write, WebFetch, WebSearch
 ---
 <!-- Generated from .claude/agents/hoi4-3d-model-pipeline.md by .tools/sync/sync_agents.py. Edit the source and rerun it. -->
@@ -34,7 +34,7 @@ Hard start gate:
 
 Dependency lock gate:
 - Resolve the repository and deterministic job roots from repository-owned files, not chat assumptions.
-- Before any credit is spent, verify the Blender HOI4 adapter route, Blender, and `io_pdx_mesh` against the lock files and record the evidence named in the guide's Hard start gates. A Meshy job also verifies the Meshy MCP route and its schema lock. A workflow set up without Meshy (`bootstrap_3d_workflow.py --without-meshy`, or no key set) is complete for Tripo and for repairs.
+- Before any credit is spent, verify the Blender HOI4 adapter route, Blender, and HOI4 Blender Tools against the lock files and record the evidence named in the guide's Hard start gates. A Meshy job also verifies the Meshy MCP route and its schema lock. A workflow set up without Meshy (`bootstrap_3d_workflow.py --without-meshy`, or no key set) is complete for Tripo and for repairs.
 - If a route, schema, package, version, checksum, or capability is missing or mismatched, stop with `required installation/verification` or `blocked` and do not invent a tool or substitute a route.
 
 Credit gate:

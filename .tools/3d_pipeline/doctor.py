@@ -124,27 +124,6 @@ def check_blender(report: Report, bootstrap: Any) -> Optional[Path]:
     return Path(executable)
 
 
-def check_io_pdx(report: Report, bootstrap: Any, blender_version_minor: Optional[str]) -> None:
-    if blender_version_minor is None:
-        report.add("WARN", "hoi4 mesh add-on", "skipped: no supported Blender found")
-        return
-    root = bootstrap.blender_user_resources(blender_version_minor) / "extensions/user_default/io_pdx_mesh"
-    if not (root / "blender_manifest.toml").is_file():
-        report.add("FAIL", "hoi4 mesh add-on", f"io_pdx_mesh is not installed for Blender {blender_version_minor} ({root})", f"Run {setup_command()}.")
-        return
-    try:
-        lock = json.loads((PIPELINE_ROOT / "config/dependencies.lock.json").read_text(encoding="utf-8"))
-        expected = lock["compatibility"]["io_pdx_mesh"]["installed_patch_files_sha256"]
-        mismatched = bootstrap.installed_patch_mismatches(root, expected)
-    except Exception as exc:  # noqa: BLE001
-        report.add("FAIL", "hoi4 mesh add-on", f"cannot verify io_pdx_mesh: {exc}", f"Run {setup_command()}.")
-        return
-    if mismatched:
-        report.add("FAIL", "hoi4 mesh add-on", f"io_pdx_mesh file changed: {mismatched[0]}", f"Run {setup_command()} (it reinstalls the add-on).")
-    else:
-        report.add("PASS", "hoi4 mesh add-on", f"io_pdx_mesh verified at {root}")
-
-
 def blender_tools_problem(bootstrap: Any, root: Path, blender: Path) -> Optional[tuple]:
     """(status, detail, fix) of the first thing wrong with the installed add-on, or None."""
     from lib import blender_tools
@@ -287,7 +266,6 @@ def run_checks() -> Report:
         for row in report.rows:
             if row["check"] == "blender" and row["status"] == "PASS":
                 minor = bootstrap.blender_minor_of(row["detail"].split()[1])
-    check_io_pdx(report, bootstrap, minor)
     check_blender_tools(report, bootstrap, minor, blender)
     check_uv_and_adapter(report, bootstrap)
     check_presets(report)

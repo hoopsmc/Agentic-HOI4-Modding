@@ -275,7 +275,7 @@ def partition_skeletal_mesh_export_batches(req, api):
                 raise ValueError("Skeletal partition requires one existing armature modifier and no shape keys or geometry modifiers.")
             if not obj.data.polygons or any(len(f.vertices) != 3 for f in obj.data.polygons):
                 raise ValueError("Skeletal partition requires an already triangular mesh.")
-            if not obj.data.materials or any(m is None or not m.get("shader") for m in obj.data.materials):
+            if not obj.data.materials or any(m is None or not m.get("hoi4_shader") for m in obj.data.materials):
                 raise ValueError("Every source material slot must be a nonempty PDX material.")
         report["geometry_before"] = api.geometry_metrics()
         report["weights_before"] = api.weight_metrics()

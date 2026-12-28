@@ -67,7 +67,7 @@ Images come from `hoi4-imagegen`, which HOI4 Agentic Setup installs. It makes th
 python .tools/mcp/bootstrap_hoi4_live_tools.py
 ```
 
-Reconnect the client and follow the [live-testing setup guide](https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/.claude/skills/hoi4-live-playtest/references/setup.md). The optional 3D workflow prepares Blender and `io_pdx_mesh` through its own bootstrap and makes models in Tripo's web app, which needs no API key.
+Reconnect the client and follow the [live-testing setup guide](https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/.claude/skills/hoi4-live-playtest/references/setup.md). The optional 3D workflow prepares Blender and HOI4 Blender Tools through its own bootstrap and makes models in Tripo's web app, which needs no API key.
 
 ## Watch the workflow
 

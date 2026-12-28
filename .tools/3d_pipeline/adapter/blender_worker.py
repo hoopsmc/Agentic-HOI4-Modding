@@ -27,6 +27,7 @@ import bmesh
 from mathutils import Euler, Matrix, Quaternion, Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
+import hoi4_export
 from exporter_log_capture import exporter_warnings, run_captured
 from mesh_components import count_connected_components
 from normalization_convergence import evaluate_convergence_step
@@ -56,7 +57,7 @@ def shortest_quaternion_angle(left: Quaternion, right: Quaternion) -> float:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--request", default=os.environ.get("HOI4_WORKER_REQUEST"))
-    parser.add_argument("--io-pdx-root", default=os.environ.get("HOI4_IO_PDX_ROOT"))
+    parser.add_argument("--blender-tools-root", default=os.environ.get("HOI4_BLENDER_TOOLS_ROOT"))
     args, _ = parser.parse_known_args()
     return args
 
@@ -81,43 +82,31 @@ def within(root: Path, value: str, *, allow_missing: bool = False) -> Path:
     return path
 
 
-def load_pdx(io_pdx_root: str) -> Dict[str, Any]:
-    """Load the locked addon without relying on a UI context."""
-
-    addon_root = Path(io_pdx_root).resolve()
-    if not (addon_root / "blender_manifest.toml").exists():
-        raise FileNotFoundError(addon_root / "blender_manifest.toml")
-    package_parent = addon_root.parent
-    if str(package_parent) not in sys.path:
-        sys.path.insert(0, str(package_parent))
-    try:
-        import io_pdx_mesh  # type: ignore
-    except ImportError:
-        raise RuntimeError(f"Unable to import io_pdx_mesh from {addon_root}")
-    if not hasattr(bpy.ops, "io_pdx_mesh") or not hasattr(bpy.ops.io_pdx_mesh, "import_mesh"):
-        io_pdx_mesh.register()
-    from io_pdx_mesh.pdx_blender.blender_import_export import (  # type: ignore
-        PDX_MESHINDEX,
-        PDX_SHADER,
-        export_animfile,
-        export_meshfile,
-        import_animfile,
-        import_meshfile,
-        list_scene_pdx_meshes,
-        set_mesh_index,
-    )
-
+def load_pdx(blender_tools_root: str) -> Dict[str, Any]:
+    """Use the exact HOI4 Blender Tools installation selected by setup, even in factory mode."""
+    root = Path(blender_tools_root).resolve()
+    manifest = root / "blender_manifest.toml"
+    if root.name != "hoi4_blender_tools" or not manifest.is_file():
+        raise FileNotFoundError(f"Run 3D setup to install HOI4 Blender Tools at {root}")
+    if str(root.parent) not in sys.path:
+        sys.path.append(str(root.parent))
+    import hoi4_blender_tools as tools
+    if Path(tools.__file__).resolve().parent != root:
+        raise RuntimeError(f"HOI4 Blender Tools was loaded from a different installation: {tools.__file__}")
+    from hoi4_blender_tools import blender_io, blender_export, worker
     return {
-        "module": io_pdx_mesh,
-        "PDX_MESHINDEX": PDX_MESHINDEX,
-        "PDX_SHADER": PDX_SHADER,
-        "export_animfile": export_animfile,
-        "export_meshfile": export_meshfile,
-        "import_animfile": import_animfile,
-        "import_meshfile": import_meshfile,
-        "list_scene_pdx_meshes": list_scene_pdx_meshes,
-        "set_mesh_index": set_mesh_index,
-        "manifest": str(addon_root / "blender_manifest.toml"),
+        "module": tools,
+        "worker": worker,
+        "backend": blender_export,
+        "PDX_MESHINDEX": blender_io.PDX_MESHINDEX,
+        "PDX_SHADER": blender_io.PDX_SHADER,
+        "import_meshfile": blender_io.import_meshfile,
+        "export_meshfile": blender_export.export_meshfile,
+        "import_animfile": blender_export.import_animfile,
+        "export_animfile": blender_export.export_animfile,
+        "list_scene_pdx_meshes": blender_export.list_scene_pdx_meshes,
+        "set_mesh_index": blender_export.set_mesh_index,
+        "manifest": str(manifest),
     }
 
 
@@ -167,6 +156,11 @@ def clear_scene() -> None:
         for obj in list(default.objects):
             default.objects.unlink(obj)
         bpy.data.collections.remove(default)
+    # Native import links to the active collection. Removing it can leave
+    # bpy.context.collection empty until the view layer is rebound.
+    layer = bpy.context.view_layer
+    layer.update()
+    layer.active_layer_collection = layer.layer_collection
 
 
 def import_candidate(source: Path) -> List[bpy.types.Object]:
@@ -239,12 +233,12 @@ def import_vanilla_reference(
         str(reference_path),
         imp_mesh=True,
         imp_skel=False,
-        imp_locs=True,
-        join_materials=True,
+        imp_locs=False,
+        join_materials=False,
     )
     imported = [obj for obj in bpy.data.objects if obj not in before]
     if not imported:
-        raise RuntimeError(f"io_pdx_mesh imported no objects from vanilla reference {reference_path}.")
+        raise RuntimeError(f"HOI4 Blender Tools imported no objects from vanilla reference {reference_path}.")
 
     collection = new_collection("00_REFERENCE_VANILLA")
     for obj in imported:
@@ -720,7 +714,7 @@ def armatures(working_only: bool = True) -> List[bpy.types.Object]:
 
 
 def prepare_pdx_export_transforms() -> Dict[str, Any]:
-    """Bake the rig object scale into armature data before io_pdx_mesh export."""
+    """Bake the rig object scale into armature data before HOI4 Blender Tools export."""
 
     rigs = armatures()
     if not rigs:
@@ -972,7 +966,7 @@ def prepare_export_coordinate_checkpoint(req: Dict[str, Any]) -> Dict[str, Any]:
     checkpoint = within(job, payload["checkpoint_rel"], allow_missing=True)
     requested_action = explicit_action_name(payload.get("action_name"), "action_name")
     requested_armature = explicit_safe_name(payload.get("target_armature_name"), "target_armature_name")
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     rig, action, frame_start, frame_end = select_armature_and_action(requested_action)
     if rig.name != requested_armature:
         raise RuntimeError(
@@ -1010,7 +1004,7 @@ def prepare_export_coordinate_checkpoint(req: Dict[str, Any]) -> Dict[str, Any]:
         source_scale=float(conversion["armature_data_scale_factor"]),
     )
     save_blend(checkpoint)
-    bpy.ops.wm.open_mainfile(filepath=str(checkpoint))
+    bpy.ops.wm.open_mainfile(filepath=str(checkpoint), use_scripts=False)
     reopened_rig, reopened_action, reopened_start, reopened_end = select_armature_and_action(requested_action)
     if reopened_rig.name != requested_armature or (reopened_start, reopened_end) != (frame_start, frame_end):
         raise RuntimeError("Export-coordinate checkpoint changed target armature or action frame range after reopen.")
@@ -1128,6 +1122,23 @@ def _sanitize_pdx_material(material: bpy.types.Material) -> None:
             material.node_tree.nodes.remove(node)
 
 
+def _bind_material_map(material, role, image):
+    key = {"diffuse": "hoi4_diff", "normal": "hoi4_n", "specular": "hoi4_spec"}[role]
+    material[key] = image.name if image.name.lower().endswith(".dds") else image.name + ".dds"
+
+
+def _material_texture_node(material, role, image):
+    name = f"HOI4_{role.upper()}_TEXTURE"
+    node = material.node_tree.nodes.get(name)
+    if node is None:
+        node = material.node_tree.nodes.new("ShaderNodeTexImage")
+        node.name = name
+    node.image = image
+    node.label = f"HOI4 {role} texture"
+    _bind_material_map(material, role, image)
+    return node
+
+
 def bind_texture_sources(job: Path, payload: Dict[str, Any]) -> List[Dict[str, Any]]:
     """Bind explicit provider maps to the working materials before export."""
 
@@ -1170,12 +1181,7 @@ def bind_texture_sources(job: Path, payload: Dict[str, Any]) -> List[Dict[str, A
                     continue
                 _sanitize_pdx_material(material)
                 shader = _principled_shader(material)
-                node = material.node_tree.nodes.get(f"HOI4_{role.upper()}_TEXTURE")
-                if node is None:
-                    node = material.node_tree.nodes.new("ShaderNodeTexImage")
-                    node.name = f"HOI4_{role.upper()}_TEXTURE"
-                node.image = image
-                node.label = f"HOI4 {role} texture"
+                node = _material_texture_node(material, role, image)
                 node_count += 1
                 if role == "diffuse":
                     target = shader.inputs.get("Base Color")
@@ -1198,11 +1204,7 @@ def bind_texture_sources(job: Path, payload: Dict[str, Any]) -> List[Dict[str, A
                             material.node_tree.links.remove(link)
                         material.node_tree.links.new(normal_node.outputs["Normal"], target)
                 elif role == "specular":
-                    # io_pdx_mesh 0.91 reads the Blender Roughness input when
-                    # emitting the PDX material's `spec` texture slot. The
-                    # engine-side specular map is therefore bound here, not to
-                    # Blender's scalar specular-IOR control.
-                    target = shader.inputs.get("Roughness")
+                    target = shader.inputs.get("Specular IOR Level")
                     if target is not None:
                         for link in list(target.links):
                             material.node_tree.links.remove(link)
@@ -1222,7 +1224,7 @@ def bind_texture_sources(job: Path, payload: Dict[str, Any]) -> List[Dict[str, A
 def tag_pdx_materials(pdx: Dict[str, Any]) -> Dict[str, Any]:
     material_names: List[str] = []
     for index, obj in enumerate(mesh_objects()):
-        pdx["set_mesh_index"](obj.data, index)
+        pdx["set_mesh_index"](obj, index)
         for material in obj.data.materials:
             if material is None:
                 continue
@@ -1628,7 +1630,7 @@ def normalize_geometry(target_height: float) -> Dict[str, Any]:
 def verify_saved_normalization(checkpoint: Path, target_height: float) -> Dict[str, Any]:
     """Reopen a checkpoint and fail if its measured height differs from its report."""
 
-    bpy.ops.wm.open_mainfile(filepath=str(checkpoint))
+    bpy.ops.wm.open_mainfile(filepath=str(checkpoint), use_scripts=False)
     persisted_geometry = geometry_metrics(position_weld_distance=GATE_POSITION_WELD_DISTANCE)
     persisted_height = float(persisted_geometry["dimensions"][2])
     tolerance = max(1e-5, abs(target_height) * 1e-5)
@@ -1666,7 +1668,7 @@ def stabilize_saved_normalization(
     previous_delta = None
     max_corrections = 8
     for corrections_applied in range(max_corrections + 1):
-        bpy.ops.wm.open_mainfile(filepath=str(checkpoint))
+        bpy.ops.wm.open_mainfile(filepath=str(checkpoint), use_scripts=False)
         persisted_geometry = geometry_metrics(position_weld_distance=GATE_POSITION_WELD_DISTANCE)
         persisted_height = float(persisted_geometry["dimensions"][2])
         tolerance = max(1e-5, abs(target_height) * 1e-5)
@@ -3222,7 +3224,7 @@ def prepare(req: Dict[str, Any], pdx: Dict[str, Any]) -> Dict[str, Any]:
             "pre_export": str(pre_export.relative_to(job)).replace("\\", "/"),
         },
         "previews": previews,
-        "io_pdx_mesh_manifest": pdx["manifest"],
+        "hoi4_blender_tools_manifest": pdx["manifest"],
     }
     report_path = job / "blender" / "reports" / f"{runtime_stem}_prepare.json"
     report_path.parent.mkdir(parents=True, exist_ok=True)
@@ -4177,7 +4179,7 @@ def inspect(req: Dict[str, Any]) -> Dict[str, Any]:
         return inspect_mesh_region(req)
     job = Path(req["job_root"]).resolve()
     blend = within(job, req["payload"]["blend_rel"])
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     materials = []
     for material in bpy.data.materials:
         if not material.use_nodes or material.node_tree is None:
@@ -4385,7 +4387,7 @@ def extract_textures(req: Dict[str, Any]) -> Dict[str, Any]:
     job = Path(req["job_root"]).resolve()
     payload = req["payload"]
     blend = within(job, payload["blend_rel"])
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     processed = job / "textures" / "processed"
     processed.mkdir(parents=True, exist_ok=True)
     records = []
@@ -4425,7 +4427,7 @@ def extract_textures(req: Dict[str, Any]) -> Dict[str, Any]:
         if not relink_nodes:
             relink_nodes = all_image_nodes()
         if not relink_nodes:
-            # io_pdx_mesh may retain image datablocks while omitting source
+            # HOI4 Blender Tools may retain image datablocks while omitting source
             # material tags; the explicit caller mapping is safe here.
             relink_nodes = [(None, image) for image in bpy.data.images if image.name in dds_map]
         for _, image in relink_nodes:
@@ -4463,7 +4465,7 @@ def bake_static_mesh_transforms(req: Dict[str, Any]) -> Dict[str, Any]:
     if not math.isfinite(tolerance) or tolerance <= 0.0 or tolerance > 1e-3:
         raise RuntimeError("bounds_tolerance must be finite and within (0, 0.001].")
 
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     working = mesh_objects()
     if not working:
         raise RuntimeError("Static transform baking found no approved hoi4_working mesh objects.")
@@ -4589,7 +4591,7 @@ def partition_static_mesh_export_batches(req: Dict[str, Any]) -> Dict[str, Any]:
     if maximum_triangles < 1:
         raise RuntimeError("The export batch vertex ceiling cannot contain one triangle.")
 
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     working = mesh_objects()
     if not working:
         raise RuntimeError("Static export batching found no approved hoi4_working mesh objects.")
@@ -4713,12 +4715,6 @@ def partition_static_mesh_export_batches(req: Dict[str, Any]) -> Dict[str, Any]:
     report_path = job / "blender" / "reports" / "static_export_batch_partition.json"
     report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return report
-
-
-def exported_mesh_streams(text_path: Path) -> List[Dict[str, Any]]:
-    """Read actual arrays at object/material depth through the locked parser."""
-    from skeletal_export_partition import exported_mesh_streams as read_streams
-    return read_streams(text_path)
 
 
 PROMOTION_METADATA_KEYS = (
@@ -4906,7 +4902,7 @@ def _promotion_targets(context: Dict[str, Any]) -> List[bpy.types.Object]:
         row = context["receipt_meshes"][obj.name]
         if not obj.data.vertices or len(obj.data.polygons) != row.get("polygons") or [mat.name if mat else None for mat in obj.data.materials] != row.get("materials"):
             raise ValueError("Promotion topology/material identity differs from the accepted receipt.")
-        if not obj.data.materials or any(mat is None or not mat.use_nodes or not mat.get("shader") for mat in obj.data.materials):
+        if not obj.data.materials or any(mat is None or not mat.use_nodes or not mat.get("hoi4_shader") for mat in obj.data.materials):
             raise ValueError("Promotion requires the accepted PDX material bindings.")
         if obj.data.shape_keys:
             raise ValueError("Promotion does not support shape-key proof scenes.")
@@ -5008,6 +5004,18 @@ def _promotion_orphan_image_consumers(record: Dict[str, Any], removed_materials:
     )
 
 
+def _promotion_empty_render_result(image, content, native_users, owners):
+    """Blender drops its unowned, empty render buffer on the next save."""
+    return (getattr(image, "type", None) == "RENDER_RESULT" and image.source == "VIEWER"
+            and not owners and not native_users and image.users == 0
+            and not image.use_fake_user and not image.use_extra_user
+            and image.library is None and image.override_library is None
+            and not image.filepath and not image.packed_files and not image.has_data
+            and not len(image.pixels) and not content.get("properties")
+            and content["missing_data_sentinel"] and not content["packed_hashes"]
+            and not content["file_sha256"] and not content["pixel_sha256"])
+
+
 def _promotion_image_retention(images: Dict[str, Any], material_retention: Dict[str, Any]) -> Dict[str, Any]:
     """Cross-check native ID users, direct node references, and embedded tree ownership."""
     blocks = sorted(bpy.data.images, key=lambda block: block.name)
@@ -5038,6 +5046,8 @@ def _promotion_image_retention(images: Dict[str, Any], material_retention: Dict[
         allowed_ids = set(owners) | {material.node_tree for material in owners}
         native_users = user_map[image]
         content = images[image.name]
+        if _promotion_empty_render_result(image, content, native_users, owners):
+            continue
         record = {
             "record_sha256": _promotion_digest(content), "users": image.users,
             "local": image.library is None and image.override_library is None,
@@ -5054,7 +5064,7 @@ def _promotion_image_retention(images: Dict[str, Any], material_retention: Dict[
         record["consumer_map_complete"] = all(material in native_users or material.node_tree in native_users for material in owners)
         record["exclusive_orphan_consumers"] = record["consumer_map_complete"] and _promotion_orphan_image_consumers(record, [name for name, row in material_retention["inventory"].items() if row["discardable_orphan"] and _promotion_discardable_material(row)])
         inventory[image.name] = record
-    return {"inventory": inventory, "content_sha256": _promotion_digest(images)}
+    return {"inventory": inventory, "content_sha256": _promotion_digest({name: images[name] for name in inventory})}
 
 
 def _promotion_reopen_comparison(before: Dict[str, Any], after: Dict[str, Any]) -> Dict[str, Any]:
@@ -5252,12 +5262,26 @@ def _promotion_fingerprint(job: Path, target_names: Iterable[str], *, exclude_ac
     scene = bpy.context.scene
     sections = {"objects": objects, "geometry": geometry, "rigs": rigs, "materials": materials, "images": images, "actions": actions,
                 "scene": {"fps": scene.render.fps, "fps_base": scene.render.fps_base, "frame": scene.frame_current, "subframe": scene.frame_subframe, "start": scene.frame_start, "end": scene.frame_end, "properties": _promotion_properties(scene), "collections": {collection.name: {"objects": sorted(obj.name for obj in collection.objects), "children": sorted(child.name for child in collection.children), "properties": _promotion_properties(collection)} for collection in bpy.data.collections}}}
-    material_retention = _promotion_material_retention(materials)
-    result = {"sha256": {key: _promotion_digest(value) for key, value in sections.items()}, "material_retention": material_retention, "image_retention": _promotion_image_retention(images, material_retention), "mesh_counts": {name: {key: row[key] for key in ("vertices", "polygons", "loops")} for name, row in geometry.items()}, "actions": sorted(actions), "objects": sorted(objects)}
-    if include_sections:
-        result["sections"] = sections
     if image_cache_stats is not None:
         image_cache_stats.update(image_stats, unique_images=len(images), cache_enabled=cache_image_records)
+    return _promotion_summary(sections, include_sections)
+
+
+def _promotion_summary(sections, include_sections):
+    materials = _promotion_material_retention(sections["materials"])
+    images = _promotion_image_retention(sections["images"], materials)
+    sections["images"] = {name: sections["images"][name] for name in images["inventory"]}
+    result = {
+        "sha256": {key: _promotion_digest(value) for key, value in sections.items()},
+        "material_retention": materials,
+        "image_retention": images,
+        "mesh_counts": {name: {key: row[key] for key in ("vertices", "polygons", "loops")}
+                        for name, row in sections["geometry"].items()},
+        "actions": sorted(sections["actions"]),
+        "objects": sorted(sections["objects"]),
+    }
+    if include_sections:
+        result["sections"] = sections
     return result
 
 
@@ -5535,7 +5559,7 @@ def approved_export_locators(job: Path, job_id: str, working: List[bpy.types.Obj
     for mesh in working:
         modifiers = [modifier for modifier in mesh.modifiers if modifier.type == "ARMATURE"]
         if modifiers and modifiers[0].object is not None:
-            exported_rigs.add(modifiers[0].object)  # matches io_pdx_mesh get_rig_from_mesh
+            exported_rigs.add(modifiers[0].object)
     locators = []
     for obj in bpy.context.scene.objects:
         if not obj.get("hoi4_export_locator", False):
@@ -5578,14 +5602,14 @@ def export_mesh(req: Dict[str, Any], pdx: Dict[str, Any]) -> Dict[str, Any]:
         raise ValueError("Explicit export checkpoint must be a new sibling .blend; overwrite is forbidden.")
     output.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
-    pdx = load_pdx(req["io_pdx_root"])
+    pdx = load_pdx(req["blender_tools_root"])
     working = [
         obj for obj in bpy.context.scene.objects
         if obj.type == "MESH" and obj.get("hoi4_working", False)
     ]
     if not working:
         raise RuntimeError("Mesh export found no approved hoi4_working mesh objects.")
-    pdx_meshes = set(pdx["list_scene_pdx_meshes"]())
+    pdx_meshes = hoi4_export.tagged_meshes(working, pdx)
     locators = approved_export_locators(job, req["job_id"], [obj for obj in working if obj in pdx_meshes])
     locator_local = {obj.name: _locator_bone_world(obj.parent, obj.parent_bone).inverted() @ obj.matrix_world for obj in locators}
     export_transforms = prepare_pdx_export_transforms()
@@ -5607,7 +5631,7 @@ def export_mesh(req: Dict[str, Any], pdx: Dict[str, Any]) -> Dict[str, Any]:
             if not old_output.is_file():
                 raise RuntimeError(f"Mesh export target is not a file: {old_output}")
             old_output.unlink()
-    # Locator serialization uses rest-bone matrices in io_pdx_mesh 0.91.0.
+    # Locator serialization uses rest-bone matrices.
     # Evaluate only the approved locator rigs in REST, then restore their pose
     # display state even if the exporter fails; no action keys are changed.
     locator_pose_positions = {obj.parent: obj.parent.data.pose_position for obj in locators}
@@ -5626,12 +5650,6 @@ def export_mesh(req: Dict[str, Any], pdx: Dict[str, Any]) -> Dict[str, Any]:
             exp_selected=True,
             as_blendshape=False,
             debug_mode=True,
-            # The HOI4 renderer's supported vertex/index envelope is materially
-            # lower than the per-loop vertex stream produced by split_verts=True.
-            # The pinned 0.91 exporter has an O(n^2) de-duplication pass when this
-            # is false, but the shared-vertex route is required for runtime-safe
-            # humanoid exports. A diagnostic may opt into split vertices explicitly.
-            split_verts=bool(payload.get("split_verts", False)),
             sort_verts="+",
             plain_txt=True,
         )
@@ -5639,8 +5657,7 @@ def export_mesh(req: Dict[str, Any], pdx: Dict[str, Any]) -> Dict[str, Any]:
         for rig, pose_position in locator_pose_positions.items():
             rig.data.pose_position = pose_position
         bpy.context.view_layer.update()
-    text_output = output.with_suffix(".txt")
-    streams = exported_mesh_streams(text_output)
+    streams = hoi4_export.streams(output, pdx["worker"])
     from skeletal_export_partition import require_bounded_export_streams
     require_bounded_export_streams(streams)
     save_blend(exported_checkpoint)
@@ -5667,6 +5684,7 @@ def export_mesh(req: Dict[str, Any], pdx: Dict[str, Any]) -> Dict[str, Any]:
         "exporter_report": exporter_report,
     }
     report = job / "blender" / "reports" / "export_mesh.json"
+    report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return result
 
@@ -5823,7 +5841,7 @@ def import_animation_action(req: Dict[str, Any]) -> Dict[str, Any]:
 
     if checkpoint == blend or checkpoint.exists():
         raise ValueError("Animation transfer requires a new sibling checkpoint.")
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     if bpy.data.actions.get(action_name) is not None:
         raise ValueError("Animation transfer requires a new target action name.")
     audited_target_promotion = {
@@ -6625,7 +6643,7 @@ def import_bvh_animation_action(req: Dict[str, Any]) -> Dict[str, Any]:
             + json.dumps(mismatches, sort_keys=True)
         )
 
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     matching_targets = [rig for rig in armatures() if rig.name == target_armature_name]
     if len(armatures()) != 1 or len(matching_targets) != 1:
         raise RuntimeError("BVH retarget requires exactly one explicitly named working target armature.")
@@ -6724,7 +6742,7 @@ def import_bvh_animation_action(req: Dict[str, Any]) -> Dict[str, Any]:
         }
     )
 
-    bpy.ops.wm.open_mainfile(filepath=str(checkpoint))
+    bpy.ops.wm.open_mainfile(filepath=str(checkpoint), use_scripts=False)
     target_action = bpy.data.actions.get(target_action_name)
     target_rig = bpy.data.objects.get(target_armature_name)
     if target_action is None or target_rig is None or target_rig.type != "ARMATURE":
@@ -6782,7 +6800,7 @@ def import_bvh_animation_action(req: Dict[str, Any]) -> Dict[str, Any]:
     signature_before = action_curve_signature(target_action)
     target_action.use_fake_user = True
     save_blend(checkpoint)
-    bpy.ops.wm.open_mainfile(filepath=str(checkpoint))
+    bpy.ops.wm.open_mainfile(filepath=str(checkpoint), use_scripts=False)
     reopened_action = bpy.data.actions.get(target_action_name)
     reopened_rig = bpy.data.objects.get(target_armature_name)
     if reopened_action is None or reopened_rig is None:
@@ -6858,7 +6876,7 @@ def retime_animation_action(req: Dict[str, Any]) -> Dict[str, Any]:
     if source_fps <= 0.0 or target_fps <= 0.0:
         raise ValueError("Animation retiming requires positive source and target FPS values.")
 
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     rigs = armatures()
     matching_rigs = [rig for rig in rigs if rig.name == target_armature_name]
     if len(rigs) != 1 or len(matching_rigs) != 1:
@@ -6951,82 +6969,18 @@ def retime_animation_action(req: Dict[str, Any]) -> Dict[str, Any]:
     return result
 
 
-def normalize_exported_animation_scales(
-    output: Path,
-    pdx: Dict[str, Any],
-    translation_scale: float,
-) -> Dict[str, Any]:
-    """Keep animation samples from changing the authored unit scale at runtime."""
-
-    from io_pdx_mesh import pdx_data  # type: ignore
-
-    root_xml = pdx_data.read_meshfile(str(output))
-    info_xml = root_xml.find("info")
-    samples_xml = root_xml.find("samples")
-    initial_values_changed = 0
-    sample_values_changed = 0
-    initial_translation_values_changed = 0
-    sample_translation_values_changed = 0
-
-    if info_xml is not None:
-        for bone_xml in info_xml:
-            values = bone_xml.get("s")
-            if values is None:
-                continue
-            initial_values_changed += sum(1 for value in values if abs(float(value) - 1.0) > 1e-6)
-            bone_xml.set("s", [1.0 for _ in values])
-        if abs(translation_scale - 1.0) > 1e-6:
-            for bone_xml in info_xml:
-                values = bone_xml.get("t")
-                if values is None:
-                    continue
-                initial_translation_values_changed += len(values)
-                bone_xml.set("t", [float(value) * translation_scale for value in values])
-
-    if samples_xml is not None:
-        values = samples_xml.get("s")
-        if values:
-            sample_values_changed = sum(1 for value in values if abs(float(value) - 1.0) > 1e-6)
-            samples_xml.set("s", [1.0 for _ in values])
-        values = samples_xml.get("t")
-        if values and abs(translation_scale - 1.0) > 1e-6:
-            sample_translation_values_changed = len(values)
-            samples_xml.set("t", [float(value) * translation_scale for value in values])
-
-    if (
-        initial_values_changed
-        or sample_values_changed
-        or initial_translation_values_changed
-        or sample_translation_values_changed
-    ):
-        pdx_data.write_animfile(str(output), root_xml)
-        text_path = output.with_suffix(".txt")
-        text_path.write_text(f"{pdx_data.PDXData(root_xml)}\n", encoding="utf-8")
-
-    return {
-        "policy": "normalize_exported_bone_scales_and_preserve_mesh_unit_translations",
-        "translation_scale": translation_scale,
-        "initial_scale_values_changed": initial_values_changed,
-        "sample_scale_values_changed": sample_values_changed,
-        "initial_translation_values_changed": initial_translation_values_changed,
-        "sample_translation_values_changed": sample_translation_values_changed,
-        "remaining_non_unit_initial_scales": 0,
-        "remaining_non_unit_sample_scales": 0,
-    }
-
-
 def export_animation(req: Dict[str, Any], pdx: Dict[str, Any]) -> Dict[str, Any]:
     job = Path(req["job_root"]).resolve()
     payload = req["payload"]
     blend = within(job, payload["blend_rel"])
     output = within(job, payload["output_rel"], allow_missing=True)
     output.parent.mkdir(parents=True, exist_ok=True)
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
-    pdx = load_pdx(req["io_pdx_root"])
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
+    pdx = load_pdx(req["blender_tools_root"])
     rig, action, start, end = select_armature_and_action(payload["action_name"])
     export_transforms = prepare_pdx_export_transforms()
     from anim_frame_range import HOI4_FPS, retime_action, verify_fps, verify_frame_range
-    # io_pdx_mesh writes the scene's rate into the file, and a scene from factory settings runs at 24.
+    # A scene from factory settings runs at 24 fps.
     # The keys were placed at the scene's rate (the glTF import converts seconds with it), so they are
     # scaled to keep the clip's length in seconds, then the clip is written at HOI4's 30.
     scene = bpy.context.scene
@@ -7047,13 +7001,15 @@ def export_animation(req: Dict[str, Any], pdx: Dict[str, Any]) -> Dict[str, Any]
         str(output),
         frame_start=start,
         frame_end=end,
+        target=rig,
+        fps=HOI4_FPS,
         uniform_scale=True,
         plain_txt=True,
     )
-    scale_normalization = normalize_exported_animation_scales(output, pdx, 1.0)
-    from animation_root_export import correct_exported_initial_roots
-    initial_root_world_pose = correct_exported_initial_roots(output, rig, start, bpy)
-    # One sample per frame of the action: io_pdx_mesh's operator exports the scene's range instead.
+    expected = hoi4_export.expected_roots(rig, pdx["backend"], start, bpy)
+    tree = pdx["worker"].read(output)
+    scale_normalization, initial_root_world_pose = hoi4_export.transform_report(output, tree, expected, start)
+    # Require one serialized sample per frame of this action.
     samples = verify_frame_range(output, start, end)
     written_fps = verify_fps(output, HOI4_FPS)
     result = {
@@ -7080,6 +7036,7 @@ def export_animation(req: Dict[str, Any], pdx: Dict[str, Any]) -> Dict[str, Any]
         "exporter_report": exporter_report,
     }
     report = job / "blender" / "reports" / f"export_anim_{safe_name(action.name)[:32]}_{hashlib.sha256(action.name.encode()).hexdigest()[:10]}.json"
+    report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return result
 
@@ -7200,7 +7157,7 @@ def author_humanoid_rig(req: Dict[str, Any]) -> Dict[str, Any]:
     blend = within(job, payload["blend_rel"])
     checkpoint = within(job, payload["checkpoint_rel"], allow_missing=True)
     rig_name = safe_name(str(payload.get("rig_name") or "hoi4_humanoid_armature"))
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     working = mesh_objects()
     if not working:
         raise RuntimeError("Humanoid rigging found no approved working meshes.")
@@ -7682,7 +7639,7 @@ def author_humanoid_actions(req: Dict[str, Any]) -> Dict[str, Any]:
     payload = req["payload"]
     blend = within(job, payload["blend_rel"])
     checkpoint = within(job, payload["checkpoint_rel"], allow_missing=True)
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     rigs = armatures()
     if len(rigs) != 1:
         raise RuntimeError(f"Humanoid action authoring requires exactly one armature, found {len(rigs)}.")
@@ -7864,7 +7821,7 @@ def author_locomotion_action(req: Dict[str, Any]) -> Dict[str, Any]:
     payload = req["payload"]
     blend = within(job, payload["blend_rel"])
     checkpoint = within(job, payload["checkpoint_rel"], allow_missing=True)
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     rigs = armatures()
     if not rigs:
         raise RuntimeError("Locomotion authoring requires a working armature.")
@@ -8182,7 +8139,7 @@ def segment_creature_components(req: Dict[str, Any]) -> Dict[str, Any]:
     component_prefix = safe_name(str(payload.get("component_prefix") or "elephant_component"))
     blend = within(job, payload["blend_rel"])
     checkpoint = within(job, payload["checkpoint_rel"], allow_missing=True)
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     working = mesh_objects()
     if not working:
         raise RuntimeError("Creature segmentation found no working meshes.")
@@ -8523,7 +8480,7 @@ def isolate_humanoid_weapon(req: Dict[str, Any]) -> Dict[str, Any]:
     if not (0.0 <= stock_advance <= 2.0 and 0.0 <= stock_link_advance <= 2.0):
         raise ValueError("Weapon stock assembly advances must remain between 0 and 2 metres.")
 
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     working = mesh_objects()
     by_name = {obj.name: obj for obj in working}
     weapon_names = [f"{prefix}_{index:03d}" for index in requested]
@@ -8722,7 +8679,7 @@ def attach_rigid_weapon_from_checkpoint(req: Dict[str, Any]) -> Dict[str, Any]:
     # Inspect the source checkpoint independently before any append. Linked data,
     # parents, constraints, animation, and object-referencing modifiers would turn
     # the single-object append into an implicit dependency import and are rejected.
-    bpy.ops.wm.open_mainfile(filepath=str(source))
+    bpy.ops.wm.open_mainfile(filepath=str(source), use_scripts=False)
     if bpy.data.libraries:
         raise RuntimeError("Source weapon checkpoint contains linked Blender libraries.")
     source_matches = [obj for obj in bpy.data.objects if obj.name == source_object_name]
@@ -8756,7 +8713,7 @@ def attach_rigid_weapon_from_checkpoint(req: Dict[str, Any]) -> Dict[str, Any]:
         "bounds": bounds_record([source_object]),
     }
 
-    bpy.ops.wm.open_mainfile(filepath=str(target))
+    bpy.ops.wm.open_mainfile(filepath=str(target), use_scripts=False)
     if bpy.data.libraries:
         raise RuntimeError("Target rig checkpoint contains linked Blender libraries.")
     target_rigs = [obj for obj in bpy.data.objects if obj.name == armature_name]
@@ -8988,7 +8945,7 @@ def calibrate_creature_scale(req: Dict[str, Any]) -> Dict[str, Any]:
     entity_scale = float(payload.get("runtime_entity_scale", 0.8))
     if target_runtime <= 0.0 or entity_scale <= 0.0:
         raise RuntimeError("Creature scale calibration requires positive target and entity scale.")
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     working = mesh_objects()
     by_name = {obj.name: obj for obj in working}
     missing = sorted(set(rider_names) - set(by_name))
@@ -9222,7 +9179,7 @@ def author_winged_biped_rig(req: Dict[str, Any]) -> Dict[str, Any]:
     blend = within(job, payload["blend_rel"])
     checkpoint = within(job, payload["checkpoint_rel"], allow_missing=True)
     rig_name = safe_name(str(payload.get("rig_name") or "winged_biped_armature"))
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     working = mesh_objects()
     if not working:
         raise RuntimeError("Winged biped rigging found no working meshes.")
@@ -9366,7 +9323,7 @@ def author_creature_rig(req: Dict[str, Any]) -> Dict[str, Any]:
     rig_name = safe_name(str(payload.get("rig_name") or "elephant_shared_base_armature"))
     if weight_mode not in {"semantic", "automatic_body", "automatic_semantic"}:
         raise ValueError(f"Unsupported creature rig weight mode: {weight_mode}")
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     working = mesh_objects()
     if not working:
         raise RuntimeError("Creature rigging found no working meshes.")
@@ -9548,7 +9505,7 @@ def author_winged_biped_action(req: Dict[str, Any]) -> Dict[str, Any]:
     action_name = safe_name(str(payload.get("action_name") or f"winged_biped_{role}"))
     if role not in {"idle", "move", "attack", "death"}:
         raise ValueError(f"Unsupported winged biped action role: {role}")
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     rigs = armatures()
     if len(rigs) != 1:
         raise RuntimeError(f"Winged biped action authoring requires exactly one armature, found {len(rigs)}.")
@@ -9747,7 +9704,7 @@ def author_creature_action(req: Dict[str, Any]) -> Dict[str, Any]:
     allowed_roles = {"idle", "move", "retreat", "deploy", "supply_load", "attack", "impact", "death"}
     if role not in allowed_roles:
         raise ValueError(f"Unsupported creature action role: {role}")
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     rigs = armatures()
     if len(rigs) != 1:
         raise RuntimeError(f"Creature action authoring requires exactly one armature, found {len(rigs)}.")
@@ -9991,7 +9948,7 @@ def correct_action_grounding(req: Dict[str, Any]) -> Dict[str, Any]:
             "the adapter does not author or synthesize replacement body motion."
         )
 
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     rigs = armatures()
     matching_rigs = [rig for rig in rigs if rig.name == target_armature_name]
     if len(rigs) != 1 or len(matching_rigs) != 1:
@@ -10185,7 +10142,7 @@ def offset_action_root(req: Dict[str, Any]) -> Dict[str, Any]:
     if axis_index not in {0, 1, 2}:
         raise ValueError("Root offset axis_index must be 0, 1, or 2.")
 
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     rigs = armatures()
     if len(rigs) != 1:
         raise RuntimeError(f"Root offset requires exactly one working armature, found {len(rigs)}.")
@@ -10257,6 +10214,13 @@ def offset_action_root(req: Dict[str, Any]) -> Dict[str, Any]:
     return report
 
 
+def _reimport_animation(pdx, imported, anim):
+    rigs = imported["armatures"]
+    if len(rigs) != 1:
+        raise RuntimeError(f"Expected one armature for {anim.name}, found {len(rigs)}")
+    hoi4_export.import_clip(pdx["backend"], pdx["worker"], anim, rigs[0], bpy.context.scene)
+
+
 def reimport_export(req: Dict[str, Any], pdx: Dict[str, Any]) -> Dict[str, Any]:
     job = Path(req["job_root"]).resolve()
     payload = req["payload"]
@@ -10313,17 +10277,17 @@ def reimport_export(req: Dict[str, Any], pdx: Dict[str, Any]) -> Dict[str, Any]:
             }
         )
     clear_scene()
-    pdx = load_pdx(req["io_pdx_root"])
-    pdx["import_meshfile"](
+    pdx = load_pdx(req["blender_tools_root"])
+    imported = pdx["import_meshfile"](
         str(mesh),
         imp_mesh=True,
         imp_skel=True,
         imp_locs=True,
-        join_materials=True,
+        join_materials=False,
         bonespace=False,
     )
     if anim is not None:
-        pdx["import_animfile"](str(anim), frame_start=1)
+        _reimport_animation(pdx, imported, anim)
     proof_name = safe_name(
         payload.get("proof_name")
         or f"{mesh.stem}_{Path(payload['anim_rel']).stem if payload.get('anim_rel') else 'mesh'}"
@@ -10437,7 +10401,7 @@ def sanitize_runtime_candidate(req: Dict[str, Any]) -> Dict[str, Any]:
         payload.get("output_blend_rel", "blender/checkpoints/07_runtime_candidate_sanitized.blend"),
         allow_missing=True,
     )
-    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.ops.wm.open_mainfile(filepath=str(blend), use_scripts=False)
     weight_only = bool(payload.get("weight_only", False))
     if weight_only and payload.get("target_height_m") is not None:
         raise ValueError("weight_only cleanup cannot be combined with target_height_m normalization.")
@@ -10487,7 +10451,7 @@ def save_checkpoint_operation(req: Dict[str, Any]) -> Dict[str, Any]:
     source = within(job, payload["blend_rel"])
     stage = safe_name(payload["stage"])
     destination = job / "blender" / "checkpoints" / f"{stage}.blend"
-    bpy.ops.wm.open_mainfile(filepath=str(source))
+    bpy.ops.wm.open_mainfile(filepath=str(source), use_scripts=False)
     save_blend(destination)
     return {
         "source": str(source.relative_to(job)).replace("\\", "/"),
@@ -10496,19 +10460,15 @@ def save_checkpoint_operation(req: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def health(req: Dict[str, Any]) -> Dict[str, Any]:
-    pdx = load_pdx(req["io_pdx_root"])
-    manifest = Path(req["io_pdx_root"]).resolve() / "blender_manifest.toml"
+    pdx = load_pdx(req["blender_tools_root"])
+    manifest = Path(req["blender_tools_root"]).resolve() / "blender_manifest.toml"
     return {
         "blender_version": ".".join(str(part) for part in bpy.app.version),
         "blender_binary": bpy.app.binary_path,
-        "io_pdx_mesh_manifest": str(manifest),
-        "io_pdx_mesh_loaded": True,
-        "io_pdx_mesh_operators": [
-            hasattr(bpy.ops.io_pdx_mesh, "import_mesh"),
-            hasattr(bpy.ops.io_pdx_mesh, "export_mesh"),
-            hasattr(bpy.ops.io_pdx_mesh, "import_anim"),
-            hasattr(bpy.ops.io_pdx_mesh, "export_anim"),
-        ],
+        "hoi4_blender_tools_manifest": str(manifest),
+        "hoi4_blender_tools_version": pdx["module"].__version__,
+        "hoi4_blender_tools_loaded": True,
+        "import_functions": [pdx["import_meshfile"].__name__, pdx["import_animfile"].__name__],
         "export_functions": [
             pdx["export_meshfile"].__name__,
             pdx["export_animfile"].__name__,
@@ -10561,7 +10521,7 @@ def run(req: Dict[str, Any]) -> Dict[str, Any]:
         return attach_rigid_weapon_from_checkpoint(req)
     pdx = None
     if operation not in {"health", "inspect_scene", "review_humanoid_components", "save_checkpoint", "author_locator", "promote_accepted_reimport", "patch_existing_humanoid_action_phases", "sanitize_runtime_candidate", "retime_animation_action", "offset_action_root", "bake_static_mesh_transforms", "partition_static_mesh_export_batches", "prepare_export_coordinate_checkpoint"}:
-        pdx = load_pdx(req["io_pdx_root"])
+        pdx = load_pdx(req["blender_tools_root"])
     if operation == "health":
         return health(req)
     if operation == "prepare_candidate":
@@ -10623,11 +10583,11 @@ def run(req: Dict[str, Any]) -> Dict[str, Any]:
 
 def main() -> int:
     args = parse_args()
-    if not args.request or not args.io_pdx_root:
-        print(json.dumps({"error": "worker request or io_pdx_root was not provided"}, sort_keys=True))
+    if not args.request or not args.blender_tools_root:
+        print(json.dumps({"error": "worker request or blender_tools_root was not provided"}, sort_keys=True))
         return 2
     request = json.loads(Path(args.request).read_text(encoding="utf-8"))
-    request["io_pdx_root"] = args.io_pdx_root
+    request["blender_tools_root"] = args.blender_tools_root
     try:
         result = run(request)
         print(json.dumps(result, sort_keys=True))

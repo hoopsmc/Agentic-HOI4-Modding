@@ -1,12 +1,7 @@
 """Check that an exported `.anim` holds one sample per frame of its action, at HOI4's 30 frames a second.
 
-io_pdx_mesh's animation export operator (`bpy.ops.io_pdx_mesh.export_anim`) uses its start and end
-frames only when the scene's "custom range" export setting is on; otherwise it exports the scene's
-frame range. Clips exported in a live session came out padded or cut to whatever range the scene last
-held (80 or 85 samples). The kit exports with `export_animfile` and the action's own range, and checks
-the written file here.
-
-io_pdx_mesh also writes the scene's frame rate into the file. A scene started from Blender's factory
+The exporter receives the action's own range. Taking the current scene range
+instead padded or cut earlier clips to 80 or 85 frames. A scene started from Blender's factory
 settings runs at 24, so every clip of one mod came out at 24 while vanilla soldiers, riders and horses
 play at 30 (and Paradox's own exporter knows only 15, 30 and 60). `retime_action` scales an action's
 keys so it keeps its length in seconds at 30, then the exporter runs at 30 and `verify_fps` checks the

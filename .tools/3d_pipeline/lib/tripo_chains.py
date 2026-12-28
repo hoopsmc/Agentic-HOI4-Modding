@@ -1333,7 +1333,7 @@ SIDE_COVER_SLACK = 0.02
 # `FACE_SWEEP_MAX` and the tilts of the top back from 0 to `FACE_TILT_MAX` in `FACE_TURN_STEP`, the turn whose smallest face share over the
 # side views and both map cameras is largest, and the turns are smoothed over `FACE_TURN_WINDOW` frames. Both map cameras: the review
 # sheets render the unit as the scene holds it, while tripo/tripo_checks.py reads the exported `.mesh` in the file's own axes, which
-# io_pdx_mesh writes as the scene's mirror image (it swaps y and z), so its map camera stands on the unit's other side. Only the chain
+# the exporter writes as the scene's mirror image (it swaps y and z), so its map camera stands on the unit's other side. Only the chain
 # bones past the root take the turn (`wing_pose_rotations`): the root keeps the role's own turn, so the skin where the wing grows from the
 # shoulders turns no further. Replayed on the round 4 demon (tripo/chain_replay.py, measured as the check reads the export), with a 40
 # degree tilt: a swing of at most 48 degrees (the fold room) left the attack's side views at 36%, 60 degrees gave 50% to 57%, 70 gave 49%

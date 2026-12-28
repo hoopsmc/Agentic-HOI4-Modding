@@ -28,8 +28,7 @@ File rules (always):
   animates bones the mesh does not have, or moves nothing. A model kind whose vanilla clip of a role moves
   nothing (a towed gun's idle, its contract's `rules.vanilla_clips.still`) is not failed for that role.
 - UNIT-ANIM-FPS: a soldier's, rider's or creature's clip that does not play at 30 frames a second, as
-  vanilla's do (30.0 to 30.9). A Blender scene from factory settings runs at 24, and io_pdx_mesh writes
-  the scene's rate. For a vehicle, plane or ship type (`calibration_group`), a warning outside 10 to 60
+  vanilla's do (30.0 to 30.9). A Blender scene from factory settings runs at 24, so clips need explicit retiming. For a vehicle, plane or ship type (`calibration_group`), a warning outside 10 to 60
   (vanilla's run at 15, 30 or 60).
 - UNIT-ROLE-MISSING: a role the unit type needs has no `<stem>_<role>.anim`.
 - UNIT-DDS-UNREADABLE, UNIT-DDS-SIZE: a texture that does not parse, or is not a power of two or
@@ -40,9 +39,9 @@ File rules (always):
   or glossiness over 140); it renders as white speckles on the map.
 - UNIT-DDS-EMISSIVE (warning): a normal map whose blue channel is not black. `PdxMeshAdvanced`
   reads normals as RRxG and uses blue as emissive light.
-- UNIT-SECOND-READER: HOI4 Blender Tools, which the 3D setup installs and which reads the files independently of the kit
-  and of io_pdx_mesh, refuses a mesh, or a clip on its mesh. A warning instead when the add-on itself cannot run. Skipped
-  when the add-on is not installed.
+- UNIT-SECOND-READER: HOI4 Blender Tools refuses a mesh or a clip on its mesh. The kit's parser
+  checks the same files independently. A reader failure gives a warning. Without the add-on this
+  additional check is skipped.
 
 Surface and deformation rules (always; limits are the largest values measured on vanilla units by
 `calibrate_deformation.py`, stored in `config/deformation_calibration.json`, for the unit type's

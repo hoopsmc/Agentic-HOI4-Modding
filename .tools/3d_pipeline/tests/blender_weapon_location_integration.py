@@ -78,7 +78,7 @@ def check_anim_keeps_the_weapon_location() -> None:
     """Key the weapon bone's location, export an .anim with the addon's own exporter and read it back: the weapon's translation varies."""
 
     config = json.loads((PIPELINE_ROOT / "config" / "blender_hoi4_adapter.json").read_text(encoding="utf-8"))
-    pdx = blender_worker.load_pdx(config["io_pdx_mesh_root"])
+    pdx = blender_worker.load_pdx(config["hoi4_blender_tools_root"])
     rig = make_rig("Export", 1.0)
     bpy.context.view_layer.objects.active = rig
     bpy.ops.object.mode_set(mode="POSE")

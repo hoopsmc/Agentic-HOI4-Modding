@@ -414,7 +414,7 @@ def _obj(name: str, depth: int) -> bytes:
 
 
 def write_anim(path: Path, bones: Sequence[str], rows: Sequence[Sequence[tuple]], fps: float = EXPORT_FPS) -> None:
-    """An `.anim` of the frames' rows (`author`), in io_pdx_mesh's layout: every joint keyed in translation, rotation and scale."""
+    """An `.anim` of the frames' rows (`author`), in game order: every joint keyed in translation, rotation and scale."""
 
     data = b"@@b@" + _obj("info", 1) + _prop("sa", "i", [len(rows)]) + _prop("j", "i", [len(bones)]) + _prop("fps", "f", [fps])
     for index, name in enumerate(bones):
@@ -508,7 +508,7 @@ NECK_BONES = ("Neck_01", "Neck_02", "Head")
 
 
 def _write_binds(mesh_path: Path, out_path: Path, inverse: Dict[str, np.ndarray]) -> None:
-    """Write `out_path`: `mesh_path` with the named joints' inverse bind matrices (`tx`, io_pdx_mesh's column-major 3x4) replaced."""
+    """Write `out_path`: `mesh_path` with the named joints' inverse bind matrices (`tx`, column-major 3x4) replaced."""
 
     data = bytearray(Path(mesh_path).read_bytes())
     position, path = 4, []

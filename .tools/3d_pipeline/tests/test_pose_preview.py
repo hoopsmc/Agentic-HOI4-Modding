@@ -73,8 +73,8 @@ class Frame(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             logs = Path(temp) / "logs" / "adapter"
             logs.mkdir(parents=True)
-            (logs / "a.result.json").write_text("[io_pdx] INFO: a log line\n" + json.dumps({"status": "pass"}) + "\n", encoding="utf-8")
-            (logs / "b.result.json").write_text("[io_pdx] INFO: a log line\n" + json.dumps({"landmarks": plain}) + "\ntrailing\n", encoding="utf-8")
+            (logs / "a.result.json").write_text("[HOI4] INFO: a log line\n" + json.dumps({"status": "pass"}) + "\n", encoding="utf-8")
+            (logs / "b.result.json").write_text("[HOI4] INFO: a log line\n" + json.dumps({"landmarks": plain}) + "\ntrailing\n", encoding="utf-8")
             read = pp.read_landmarks(Path(temp))
         self.assertAlmostEqual(float(read["height"]), float(landmarks["height"]))
         self.assertIsInstance(read["legs"]["Front_Left"]["top"], np.ndarray)

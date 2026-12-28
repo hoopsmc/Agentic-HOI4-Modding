@@ -10,6 +10,20 @@ from test_reimport_promotion_contract import Block, load_worker
 
 
 class OrphanImageRetention(unittest.TestCase):
+    def test_only_the_empty_unowned_render_buffer_can_disappear(self):
+        image = types.SimpleNamespace(
+            type="RENDER_RESULT", source="VIEWER", users=0, use_fake_user=False,
+            use_extra_user=False, library=None, override_library=None, filepath="",
+            packed_files=(), has_data=False, pixels=(),
+        )
+        content = dict(missing_data_sentinel=True, packed_hashes=[], file_sha256="", pixel_sha256="")
+        empty = self.ns["_promotion_empty_render_result"]
+        self.assertTrue(empty(image, content, [], []))
+        self.assertFalse(empty(image, content, [], ["material"]))
+        for retained in (dict(type="IMAGE", source="FILE", filepath="missing.dds"),
+                         dict(has_data=True, pixels=[0.0]), dict(use_fake_user=True)):
+            self.assertFalse(empty(types.SimpleNamespace(**{**vars(image), **retained}), content, [], []))
+
     def setUp(self):
         self.ns, _ = load_worker()
         temporary = tempfile.TemporaryDirectory()

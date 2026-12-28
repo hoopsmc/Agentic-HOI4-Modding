@@ -132,7 +132,7 @@ class CheckUnitFiles(unittest.TestCase):
             self.assertEqual([item.rule for item in self.run_check(folder, "infantry_melee") if item.severity == "error"], [])
 
     def test_a_soldiers_clip_must_play_at_30_a_vehicles_need_not(self) -> None:
-        # A Blender scene from factory settings runs at 24, and io_pdx_mesh writes the scene's rate.
+        # A Blender scene from factory settings runs at 24, and the export must explicitly target the game rate.
         bones = ["Hips", "Spine", "Head"]
         with tempfile.TemporaryDirectory() as name:
             folder = Path(name)

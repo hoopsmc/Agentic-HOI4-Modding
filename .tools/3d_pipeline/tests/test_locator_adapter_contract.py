@@ -202,7 +202,7 @@ class LocatorAdapterContractTests(unittest.TestCase):
         self.source.write_bytes(b"fixture-not-a-blend")
         self.req = {
             "job_id": "test_unit", "job_root": str(self.job), "operation": "author_locator",
-            "io_pdx_root": "not-invoked",
+            "blender_tools_root": "not-invoked",
             "payload": {
                 "blend_rel": "blender/checkpoints/accepted.blend",
                 "checkpoint_rel": "blender/checkpoints/with_muzzle.blend",

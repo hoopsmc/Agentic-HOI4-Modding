@@ -13,9 +13,9 @@ import struct
 from pathlib import Path
 from typing import Dict, Optional
 
-from .pdx_binary import PdxNode
+from .pdx_binary import PdxNode, read
 
-# A property name is written without a terminating NUL (io_pdx_mesh and vanilla files both: a read and a write give the same bytes)
+# A property name is written without a terminating NUL.
 NAME_NUL = False
 
 
@@ -60,3 +60,20 @@ def dump(root: PdxNode, kinds: Optional[Dict[str, str]] = None) -> bytes:
 
 def write(path: Path, root: PdxNode, kinds: Optional[Dict[str, str]] = None) -> None:
     Path(path).write_bytes(dump(root, kinds))
+
+
+def supply_missing_bounds(mesh: Path) -> None:
+    """Supply optional bounds in the working copy before importing it with Blender Tools 0.1.0."""
+    tree = read(mesh)
+    changed = False
+    for part in tree.walk():
+        if part.name != "mesh" or part.child("aabb") is not None:
+            continue
+        points = part.properties.get("p", [])
+        if not points or len(points) % 3:
+            continue
+        bounds = {key: [fn(points[i::3]) for i in range(3)] for key, fn in (("min", min), ("max", max))}
+        part.children.append(PdxNode("aabb", part.depth + 1, bounds))
+        changed = True
+    if changed:
+        write(mesh, tree)
