@@ -28,6 +28,9 @@ _CAPTURE_SPEC = importlib.util.spec_from_file_location(
 )
 exporter_log_capture = importlib.util.module_from_spec(_CAPTURE_SPEC)
 _CAPTURE_SPEC.loader.exec_module(exporter_log_capture)
+_EXPORT_SPEC = importlib.util.spec_from_file_location("hoi4_export", PIPELINE_ROOT / "adapter" / "hoi4_export.py")
+hoi4_export = importlib.util.module_from_spec(_EXPORT_SPEC)
+_EXPORT_SPEC.loader.exec_module(hoi4_export)
 
 
 class VectorDouble(list):
@@ -184,6 +187,7 @@ def load_worker():
     namespace = {
         "Path": Path, "math": math, "os": os, "re": re, "hashlib": hashlib, "json": json,
         "Matrix": MatrixDouble, "LOCATOR_REGISTRY_VERSION": 1, "LOCATOR_TRANSFORM_TOLERANCE": 1e-5,
+        "hoi4_export": hoi4_export,
         "run_captured": exporter_log_capture.run_captured,
         "exporter_warnings": exporter_log_capture.exporter_warnings,
     }
@@ -218,7 +222,7 @@ class LocatorAdapterContractTests(unittest.TestCase):
         self.rig = ObjectDouble("Accepted Rig", "ARMATURE", props={"hoi4_working": True})
         self.rig.data = types.SimpleNamespace(bones=Objects([self.bone]), library=None, pose_position="POSE")
         self.rig.pose = types.SimpleNamespace(bones=Objects([self.bone]))
-        self.mesh = ObjectDouble("Body", "MESH", props={"hoi4_working": True})
+        self.mesh = ObjectDouble("Body", "MESH", props={"hoi4_working": True}, data=types.SimpleNamespace(materials=[]))
         self.mesh.modifiers = [types.SimpleNamespace(type="ARMATURE", object=self.rig)]
         self.objects = Objects([self.rig, self.mesh])
         self.bpy = types.SimpleNamespace(
@@ -534,7 +538,7 @@ class LocatorAdapterContractTests(unittest.TestCase):
             captured["pose_position"] = self.rig.data.pose_position
             raise RuntimeError("test-only exporter sentinel")
 
-        self.ns["load_pdx"] = Mock(return_value={"export_meshfile": exporter, "list_scene_pdx_meshes": lambda: [self.mesh]})
+        self.ns["load_pdx"] = Mock(return_value={"export_meshfile": exporter, "set_mesh_index": Mock(), "list_scene_pdx_meshes": lambda: [self.mesh]})
         self.ns["prepare_pdx_export_transforms"] = Mock(return_value={"armature_data_scale_factor": 1.0})
         self.req["payload"] = {"blend_rel": "blender/checkpoints/accepted.blend", "output_rel": "export/mesh/test.mesh"}
         with self.assertRaisesRegex(RuntimeError, "test-only exporter sentinel"):
@@ -555,7 +559,7 @@ class LocatorAdapterContractTests(unittest.TestCase):
             captured.extend(obj.name for obj in self.bpy.context.selected_objects)
             raise RuntimeError("test-only exporter sentinel")
 
-        self.ns["load_pdx"] = Mock(return_value={"export_meshfile": exporter, "list_scene_pdx_meshes": lambda: []})
+        self.ns["load_pdx"] = Mock(return_value={"export_meshfile": exporter, "set_mesh_index": Mock(), "list_scene_pdx_meshes": lambda: []})
         self.ns["prepare_pdx_export_transforms"] = Mock(return_value={})
         self.req["payload"] = {"blend_rel": "blender/checkpoints/accepted.blend", "output_rel": "export/mesh/test.mesh"}
         with self.assertRaisesRegex(RuntimeError, "test-only exporter sentinel"):
@@ -577,7 +581,7 @@ class LocatorAdapterContractTests(unittest.TestCase):
             captured["local"] = self.ns["locator_records"]([locator])[0]["bone_local_matrix"]
             raise RuntimeError("test-only exporter sentinel")
 
-        self.ns["load_pdx"] = Mock(return_value={"export_meshfile": exporter, "list_scene_pdx_meshes": lambda: [self.mesh]})
+        self.ns["load_pdx"] = Mock(return_value={"export_meshfile": exporter, "set_mesh_index": Mock(), "list_scene_pdx_meshes": lambda: [self.mesh]})
         self.ns["prepare_pdx_export_transforms"] = prepare
         self.req["payload"] = {"blend_rel": "blender/checkpoints/accepted.blend", "output_rel": "export/mesh/test.mesh"}
         with self.assertRaisesRegex(RuntimeError, "test-only exporter sentinel"):
