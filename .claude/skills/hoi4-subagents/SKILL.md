@@ -24,7 +24,7 @@ Quick routing. The full roster, with model tiers and each role's boundaries, is 
 - 3D: `hoi4_3d_model_pipeline`
 - text and audio: `hoi4_quote_remark_researcher`, `hoi4_audio_researcher`, and the three `hoi4_super_event_*` researchers below
 - audits with small patches: `hoi4_focus_tree_auditor`, `hoi4_decision_mission_auditor`, `hoi4_country_package_auditor`, `hoi4_localisation_auditor`, `hoi4_scripted_system_architect`, and `hoi4_event_ui_worker` for an event-owned UI only
-- read-only audits: `hoi4_feature_completion_auditor`, `hoi4_ai_probability_auditor`
+- read-only audits: `hoi4_feature_completion_auditor` for completeness and player enjoyment, `hoi4_ai_probability_auditor` for weights
 - tables: `hoi4_spreadsheet_doc_worker`
 
 How to work:
@@ -48,6 +48,8 @@ Costly to miss, with the full text in the references: `hoi4_event_ui_worker` onl
 - [Active small patches](references/active-small-patches.md): Read before spawning or briefing a patch-capable agent, before any patch to an AI weight or probability (audit-patch-compare cycle), or when deciding whether a fix is a small patch or needs a plan. It holds the "Active small-patch agents" subsection.
 - [MCP evidence in handoffs](references/mcp-evidence-in-handoffs.md): Read before routing a task that touches focus trees, event chains, technology or doctrine trees, weighted logic, scripted GUI or maps, and before writing or accepting a handoff that cites MCP evidence. Covers: MCP evidence in handoffs.
 - [Improvement and spreadsheet routing](references/planning-and-spreadsheet-routing.md): Read before deploying `hoi4_improvement_loop_planner` again for a feature, or before routing work to `hoi4_spreadsheet_doc_worker`. Covers: Improvement routing; Optional spreadsheet and workbook routing.
+
+For gameplay, put the same example from [player enjoyment](../hoi4-feature-planning/SKILL.md#player-enjoyment) in the designer, builder and review briefs. Give the completion auditor the intended experience, example state, prototype if any and available play evidence. Leave out the author's verdict. Route a concrete finding to the person who owns the design or implementation and verify the repair in the same example.
 
 ## Fork context rule
 

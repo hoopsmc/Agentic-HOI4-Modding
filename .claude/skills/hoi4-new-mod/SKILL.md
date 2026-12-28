@@ -15,6 +15,8 @@ The skill works the same for any idea and any model. It never assumes a setting 
 - The request is big (below), even when the mod already exists.
 - The user returns to a mod that has `docs/mod/ledger.json`: follow the session routine below before anything else.
 
+For gameplay, put one [player enjoyment](../hoi4-feature-planning/SKILL.md#player-enjoyment) example in the feature's existing acceptance lines. Give it to the builder and the completion auditor. A passing ledger check cannot judge the experience.
+
 Each ledger feature that needs a deep design still gets its own spec through `hoi4-feature-planning`, and one feature the user asks for on its own uses `hoi4-feature-planning` directly.
 
 ## Big or small
