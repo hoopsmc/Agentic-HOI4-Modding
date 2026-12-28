@@ -1,6 +1,6 @@
 # HOI4 Live Tools provider reference
 
-HOI4 Live Tools 1.6.0 supports Windows x64 and Apple silicon Macs on the HOI4 open beta **1.20.3.0.bb4c (9926)**. Use only operations advertised by `hoi4-live`. Keep the existing Linux installation until its reader is verified on 9926.
+Runs on Windows and macOS. Experimental, slower and not thoroughly tested. The operations below apply only when advertised by `hoi4-live`.
 
 HOI4 Live Tools is an MCP server, registered as `hoi4-live`, that drives a running Hearts of Iron IV on Windows or macOS through the game's own interface and console. Its tools appear as `hoi4_status`, `hoi4_load`, `hoi4_fire_event` and so on (Claude Code lists them as `mcp__hoi4-live__*`). It is how an agent turns a source change into observed game behavior: set up a state, trigger the content, run time, capture every popup, and read the log delta and the save.
 
@@ -11,7 +11,7 @@ Live testing runs as the user decided. Use this provider when the recorded in-ga
 ## Before the first call
 
 1. Confirm the server is connected: the `hoi4_*` tools are listed. If not, the user installs it with HOI4 Agentic Setup or `python install.py` from the release (see `references/setup.md`); tell them and stop the live part. Do not script the desktop yourself.
-2. Call `hoi4_status` once. Check the process, window, playset, lock holder and session mode (`play`, `test` or `campaign`). Review the recent saves, screen, date and open popups before acting.
+2. Call `hoi4_status` once. It reports the process, window, playset, session mode (`test` or `campaign`), lock holder, recent saves, screen, date and open popups. Everything that follows starts from it.
 3. Check the playset: the mod under test must be enabled. The game reads mods only at launch, so a changed playset needs a restart.
 4. Take the desktop lock for a multi-step run: `hoi4_lock action=acquire purpose=<short text>`; release it when you finish or fail. If another holder has it, wait or report; never break a live holder's lock.
 
@@ -21,7 +21,7 @@ Loading a save costs one to three minutes, saving about one, and starting the ga
 
 - **Reuse the running game and the loaded position.** `hoi4_status` first; launch only when no game runs (`hoi4_launch`), load a save only to start or to change the position, never to repeat a check.
 - **Repeat only the step that failed.** When one step of a longer sequence fails, fix the cause and call that step again on the running game. Run the whole sequence again only when the step is about persistence, meaning what a save shows.
-- **Read before saving.** On Windows, use the clock and state tools for current values and check their reported source. In test mode, `hoi4_memory {"query":"events"}` reads the open event and its choices. Use `hoi4_screen`, `hoi4_ocr` and `hoi4_hover` for visible detail. Save when a file answers the question, such as a `hoi4_save_query` or a persistence check. For persistence, save once, reload and compare.
+- **No needless save or reload.** Read state without a file: `hoi4_screen`, `hoi4_ocr`, `hoi4_hover`, the output of `hoi4_eval_effect` and `hoi4_console`. Save (`hoi4_save`) only when a file answers the question: a `hoi4_save_query`, a diff, a briefing's deep sections, or a persistence check. One save per question; one save, load and diff per feature for persistence.
 - **One checkpoint save, used sparingly.** Save a clean checkpoint once after setup and go back to it only when a case contaminated the state (mutually exclusive branches, world-end paths, country creation). Independent checks share the loaded position.
 - **Mark the logs, then read the delta once.** `hoi4_logs set_mark=<name>` before the action, `hoi4_logs log=error since=<name>` after it.
 - **Short, bounded time.** `hoi4_time action=step days=N` with `popups=stop` (or `choices`) and a small N; never leave open-ended speed running.
@@ -79,9 +79,9 @@ For a longer campaign (advance, brief, act, journal), `hoi4_advance` and `hoi4_j
 ## Safety
 
 - Input goes to the game window only. Never send keys or clicks to other windows or steal focus.
-- Use the desktop server’s `hoi4live_*` saves for tests. Keep the player’s saves and settings intact. If a native server offers `hoi4_save_edit`, it writes a separate `EDITED_<name>_<n>.hoi4` copy for a test setup. Disclose that copy in the result.
+- The server writes only `hoi4live_*` saves, never deletes anything and never edits `settings.txt`. It changes the playset only through `hoi4_telemetry enable|disable|restore`.
 - Do not quit the game unless the task calls for it (`hoi4_shutdown confirm=true`).
-- Console commands, event firing and scripted effects require `test` mode at startup. Both `play` and `campaign` refuse test tools.
+- `test` mode allows console commands, events and effects; `campaign` mode refuses them.
 
 ## Failures
 
@@ -98,16 +98,14 @@ State which cases ran live, the saves and marks used, the observed popups, value
 
 ## Installation
 
-The `hoi4-live` MCP server controls the desktop and reads the game, its saves and its error log. Windows can launch HOI4 with a playset. On macOS, attach to a game started with the intended mods. The separate `hoi4-live-play` server provides native play on macOS when registered.
-
-The native reader checks the game build before reading. On Windows, a refused sample or a different build leaves the clock and state tools using their other sources. A direct native query reports the refusal. On macOS, reading an event does not guarantee its option buttons are accessible. Check the [platform limits for 9926](https://github.com/hoopsmc/HOI4-Live-Tools/blob/v1.6.0/docs/STATUS.md#limits-on-macos) before relying on a particular window.
+HOI4 Live Tools is an MCP server that lets an agent drive a running Hearts of Iron IV on Windows or macOS: launch and load games, read the screen (date, popups, text, the top bar, tooltips, open panels, the map), run time while answering events, fire events and effects through the console, save, query the plain-text save, read the error log, and summarise the player's country.
 This page belongs to the `hoi4-live-playtest` skill and covers installation, registration and troubleshooting; the skill itself describes how agents use the server.
 
 It is separate from HOI4 Agent Tools (`hoi4_agent_tools`), which works on source files and never touches the running game.
 
 ## Requirements
 
-- Windows 10 or 11 on x64, or macOS on Apple silicon. Use HOI4 1.20.3.0.bb4c (9926) in a window or borderless with interface scale 1.
+- Windows 10 or 11, or macOS, and Hearts of Iron IV, windowed or borderless, with the interface scale at 1.
 - Python 3.9 or newer for the installer (on macOS, Apple's command-line tools Python or python.org). The installer creates a private environment with `numpy`, `Pillow` and `opencv-python-headless`, plus the PyObjC frameworks on macOS; nothing else is installed globally.
 - Windows: the Windows OCR English language component (installed with an English Windows display language). macOS: OCR uses the built-in Vision framework.
 - macOS: the app that starts the server (the terminal or coding client) needs Screen Recording and Accessibility permission in System Settings. A tool that lacks one returns an error that names it.
@@ -118,18 +116,16 @@ It is separate from HOI4 Agent Tools (`hoi4_agent_tools`), which works on source
 
 **With HOI4 Agentic Setup.** Select **HOI4 Live Tools** under the optional workflows. The app installs the common skill and this provider reference, then runs the pinned bootstrap with `--register none`, verifies the release SHA-256 and installs the runtime for the current user. The app manages project registrations for the selected clients. The project readiness page shows **ready**, or **incomplete** with the reason.
 
-HOI4 Agentic Setup pins 1.6.0 for Windows and macOS. Both get the desktop server. The Windows reader checks the player, clock, factory counts, script data and open events. Windows actions still use the keyboard and mouse. Use a visible label for a mod button and Find for a state ID. The Mac runtime can also issue orders and save or reload a game. Saving needs the game window in front.
+HOI4 Agentic Setup installs the release this package pins, 1.5.2: on macOS the native runtime (over 200 tools, for HOI4 1.20.3.0, build A7252CC4) and the Python server; on Windows the Python server, which reads HOI4 1.20.3.0 from the screen (confirmed in a live check on that build). The bootstrap puts `"mode": "test"` into `config.json` of the install folder, so every session starts in testing mode. Without it Live Tools starts in play mode and the test tools (`hoi4_fire_event`, `hoi4_eval_effect`, `hoi4_console`) refuse. A mode the user wrote there stays. A campaign is started by its own tools.
 
-The kit bootstrap sets `"mode": "test"` in the installation's `config.json` unless a mode is already set. A manual install defaults to play mode. Set test mode at startup to use `hoi4_fire_event`, `hoi4_eval_effect` or `hoi4_console`.
-
-**By hand.** Run the appropriate installer for 1.6.0 on macOS or Windows.
+**By hand.** One line installs 1.5.2:
 
 ```bash
-curl -fsSL https://github.com/hoopsmc/HOI4-Live-Tools/releases/download/v1.6.0/install.sh | sh
+curl -fsSL https://github.com/hoopsmc/HOI4-Live-Tools/releases/download/v1.5.2/install.sh | sh
 ```
 
 ```powershell
-irm https://github.com/hoopsmc/HOI4-Live-Tools/releases/download/v1.6.0/install.ps1 | iex
+irm https://github.com/hoopsmc/HOI4-Live-Tools/releases/download/v1.5.2/install.ps1 | iex
 ```
 
 Or download `hoi4-live-tools-<version>.zip` from <https://github.com/hoopsmc/HOI4-Live-Tools/releases>, unpack it anywhere and run `python install.py` on Windows or `python3 install.py` on macOS. The release's [Install guide](https://github.com/hoopsmc/HOI4-Live-Tools/blob/master/docs/INSTALL.md) lists the one-time macOS steps (memory access, Accessibility, Screen Recording).
@@ -181,8 +177,8 @@ Codex's default tool timeout (60 seconds) is too short for loading a save or ste
 
 - Live testing stays user-owned unless the user asks for it; the `hoi4-live-playtest` skill enforces that.
 - All agents on one desktop share a lock (`hoi4_live_desktop.lock` in the system temporary folder). A run holds it with `hoi4_lock`, and every acting tool refuses to type outside the game window.
-- For telemetry playset changes, use `hoi4_telemetry enable|disable|restore`. It backs up `dlc_load.json` first.
-- A campaign refuses test tools with `test_tool_not_in_campaign`. Once in campaign mode the desktop server cannot switch back to testing. Use a separate test session for the console, events and effects.
+- The server writes only `hoi4live_*` saves, never deletes anything, and changes the playset only through `hoi4_telemetry enable|disable|restore`, which backs up `dlc_load.json` first.
+- With test mode on, as set up above, every session is a testing session unless a campaign is started: console commands, events and effects are open, and in a campaign a test tool marks the run instead of being refused. In 1.4.2, `test` mode allows them and `campaign` mode, the default, refuses them.
 
 ## Settings
 

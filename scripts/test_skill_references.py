@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 # Names in the same shape that are not skills or agents: MCP server names and a bundled binary.
-OTHER_NAMES = {"hoi4-live", "hoi4-live-play", "hoi4-agent-tools", "hoi4-engine"}
+OTHER_NAMES = {"hoi4-live", "hoi4-agent-tools", "hoi4-engine"}
 SOURCES = ("CLAUDE_template.md", "docs", ".claude/skills", ".claude/agents", "hoi4_wiki")
 
 

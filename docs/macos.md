@@ -38,6 +38,4 @@ Select HOI4 Live Tools as the live-testing provider. Setup runs the pinned boots
 
 The app that starts the server (the terminal or coding client) needs Screen Recording and Accessibility permission in System Settings. A tool that lacks one returns an error that names it. See [the provider reference](../.claude/skills/hoi4-live-playtest/references/hoi4-live-tools.md) for manual installation, registration and troubleshooting.
 
-The kit pins HOI4 Live Tools 1.6.0 for Apple silicon. Its native runtime reads HOI4 1.20.3.0.bb4c (9926). The kit sets testing mode unless you already chose a mode. A manual install starts in play mode. Follow the [provider setup](../.claude/skills/hoi4-live-playtest/references/hoi4-live-tools.md#install) and run `hoi4-live doctor` for the permission and memory-access checks.
-
-Start the game with your mods before attaching. Keep its window in front while saving. On 9926 the native runtime can list events, but it cannot find their option buttons. Check [the other macOS limits](https://github.com/hoopsmc/HOI4-Live-Tools/blob/v1.6.0/docs/STATUS.md#limits-on-macos) before planning an automated test.
+The pinned release is HOI4 Live Tools 1.5.2: the native runtime for HOI4 1.20.3.0 (build A7252CC4) on Apple silicon and the Python server. Every session starts in testing mode. Install it with HOI4 Agentic Setup or by hand as the provider reference shows, then run `hoi4-live doctor` for the one-time permission steps.
