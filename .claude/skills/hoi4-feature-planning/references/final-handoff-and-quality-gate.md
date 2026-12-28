@@ -46,6 +46,7 @@ Create a coding-agent implementation prompt that summarizes the finished feature
 The prompt must tell the coding agent to:
 
 - implement the feature according to the spec
+- carry the [player enjoyment](../SKILL.md#player-enjoyment) example into the build and review, including the first cue, the hard choice, what changes and how the player notices
 - implement all mapped decisions, variants, escalation variants, focus trees, custom tags, country packages, achievements, assets, and sourced text or audio packages included in the spec
 - implement the mapped cost and sacrifice model, avoiding boring political power or command power only decisions when the spec calls for XP, equipment, manpower, stability, war support, fuel, supply, units, local support, foreign access, or other concrete costs
 - implement focus trees according to the path design, with coherent non-linear branches, route locks, side paths, convergence nodes, hidden routes, focus filter tags or search categories, varied reward types, proper icons, final localisation written from the spec direction, AI behavior, feature integration, and no filler shortcuts
@@ -83,7 +84,7 @@ A good goal prompt should include:
 - the text and audio research prompt file path when relevant
 - the achievement prompt file path
 - the required skills or docs to follow
-- the top design non-negotiables
+- the top design non-negotiables, including why the player would choose to take part
 - the requirement to create all required static and animated assets, static fallbacks, tags, starting divisions, reinforcement pathways, non-linear focus trees based on the mapped paths, focus filter tags, decisions, escalation variants, achievements, and docs
 - the requirement to research and source final presentation titles, button text, quotes, cultural remarks, slogans, allusions, and audio through the proper text and audio research workflow when sourced text or audio exists
 - the requirement to spawn `hoi4_improvement_loop_planner` near completion and resolve its addendum or closure handoff before claiming completion

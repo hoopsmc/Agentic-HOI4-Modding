@@ -76,11 +76,18 @@ When the idea is already detailed, preserve the core direction and improve struc
 
 ## 3. Design purpose
 
-The goal is to create a feature that feels like a layered mod system, not a basic popup.
+Player enjoyment comes first. Design a concrete moment worth playing and carry it into the acceptance criteria and builder brief. Build atmosphere, escalation, lore, replay value and visual support around it.
 
-The feature should have atmosphere, player choice, consequences, escalation, lore, replay value, and enough visual support to feel finished.
+### Player enjoyment
 
-The design should be ambitious. Do not get lazy, conservative, or minimal unless the feature is genuinely small. Depth matters more than speed. Take the time needed to research, compare patterns, think through consequences, and design the feature as if the coding agent will implement exactly what is written.
+- From the player's first cue, can they tell what they can do, why it matters and what they risk? Follow a real choice through its consequence. Would another approach change their plans? Can they recognise and enjoy the result, even if it comes later?
+- Why take part? A close escape, a discovery, progress towards a goal, a story worth following or the pleasure of mastering a hard move can be enough. Optional play can earn attention without a penalty for skipping it.
+- Try the common path again at campaign pace. Where would an ordinary player give up reading, stop clicking or ignore repeated upkeep? Keep difficult trade-offs, uncertainty and earned rewards. Make the controls obvious, put detail within reach and cut chores.
+- Could the same idea play better? For example, choosing which pass receives the last supplies can be tense. Confirming the same shipment every week adds work. Let the order stand until conditions change and show what the garrison held.
+
+Use this moment in the prototype when there is one and in the existing gameplay review. A weak moment needs a specific cause and a repair by the responsible designer or builder. Recheck the affected choice and stop when it works. Skip speculative polish and extra review rounds.
+
+Match depth to the idea. Research, compare patterns and think through consequences so a builder can implement the full design as written.
 
 The finished spec should make the coding agent feel that the feature has already been designed in full.
 

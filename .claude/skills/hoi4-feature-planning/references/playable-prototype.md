@@ -32,7 +32,8 @@ Do not offer one for routine content. Routine content means a single event, a fe
    - ignoring the mechanic
    - using it normally
    - optimising it
-   They must play differently. If optimising is free, or ignoring costs nothing, the design has no real decision yet. Change the design, not the page.
+   Compare what each path offers from the same start. If one strategy wins for free or the promised difference never appears, repair the choice. Optional discoveries can be their own reward.
+   Apply [Player enjoyment](../SKILL.md#player-enjoyment) here. Try the common action twice without coaching. Fix anything that buries the stakes, repeats busywork or hides the result, and carry the example into the existing handoff for comparison in play.
 6. Show the page to the user with its path and one line on what to try. Their changes go into the design file, and you rebuild the page.
 
 ## What comes next

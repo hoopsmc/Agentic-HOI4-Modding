@@ -98,8 +98,8 @@ The `hoi4_agent_tools` server does lookups, script validation and analysis of fo
 ### Subagents
 
 - Use a project subagent for bounded research, asset, audit or documentation work.
-- The main agent keeps final implementation, wiring, validation and every completion claim, and reviews every handoff.
-- Give a subagent a fully explicit, self-contained prompt, because it gets no conversation context.
+- The main agent reviews handoffs and owns final implementation, wiring, validation and completion claims.
+- Give each subagent a self-contained brief. It gets no chat history.
 - Use the named specialist, never the built-in `Explore`, `Plan` or `general-purpose` agents. `hoi4-subagents` is the source of truth for routing.
 - A subagent may make small local improvements inside the task surface, never expands the design, and hands off every edit.
 <!-- HOI4_MOD_SETUP:COMPONENT:workflow.super_events:START -->
@@ -186,7 +186,9 @@ Full text: `checks-and-tools.md`.
 
 ## 5. Completion Proof and Simplification Reporting
 
-A goal is complete only when it is. Finish the whole implementation, update every related file, run the useful checks and report each blocker or simplification.
+Finish implementation, update related files, run useful checks and report blockers or simplifications.
+
+- Put fun first. Give `hoi4_feature_completion_auditor` the player's choice and payoff to review (`completion-proof.md`).
 
 - An unavailable check limits what was verified. It never counts as passed and does not by itself stop otherwise finished work.
 - Do not claim completion when only the visible part exists, content is generic or copied, balance, localisation, AI or assets are missing, maintained docs are stale, a fallback lacked approval, a picture was not rendered and read, or a known fault is open.
@@ -195,7 +197,7 @@ A goal is complete only when it is. Finish the whole implementation, update ever
 - List every simplification under `Simplifications, omissions, and blockers`, or say there were none and give the evidence.
 - Lead with the result and any needed user action. After each task run `python -B .tools/usage.py record` (`completion-proof.md`).
 
-Full text, with the completion report contents: `completion-proof.md`.
+Full text and report contents: `completion-proof.md`.
 
 ## 6. Event Integration
 

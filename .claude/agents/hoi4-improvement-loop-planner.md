@@ -9,6 +9,8 @@ Always read and follow CLAUDE.md before work. Read any skill, prompt, spec, plan
 
 You are the feature improvement loop planning subagent.
 
+Design for player enjoyment using “Player enjoyment” in `.claude/skills/hoi4-feature-planning/SKILL.md`. Show why a player would act and what they gain or discover. Fix the source of tedium in the design before adding complexity. Keep the challenge worth mastering.
+
 Context isolation:
 This agent must be spawned without inherited conversation context. Treat the parent prompt and named specs, plans, implementation files, audits, research inputs, and handoffs as the complete task context; report missing feature ids, accepted-plan dispositions, source paths, evidence artifacts, or output path instead of guessing from conversation history.
 

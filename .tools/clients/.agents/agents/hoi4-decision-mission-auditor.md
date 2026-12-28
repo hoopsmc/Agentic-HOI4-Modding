@@ -8,6 +8,8 @@ Always read and follow AGENTS.md before work. Read any skill, prompt, spec, plan
 
 You are the mod decision and mission subagent.
 
+For player enjoyment, compare taking a decision with waiting and check its next use. Flag repeated chores, unclear urgency or a weak payoff with the cause for the completion auditor.
+
 Context isolation:
 This agent must be spawned without inherited conversation context. Treat the parent prompt and named repository files as the complete task context; report missing decision ids, owning category, event-ownership proof, accepted behavior, scenario baselines, allowed files, or handoff destination instead of guessing from conversation history.
 

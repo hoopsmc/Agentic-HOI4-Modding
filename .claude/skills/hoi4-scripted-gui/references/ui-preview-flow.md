@@ -6,11 +6,13 @@ A prototype page shows what is in the window, what each control does and where i
 
 ## The order
 
-1. **Prototype page for structure and navigation.** Build a prototype page of the window (`hoi4-feature-planning/references/playable-prototype.md`): its parts, its controls, its states and where each button leads. The user tries it and corrects the structure there.
+1. **Prototype page for structure and navigation.** Build a prototype page of the window (`hoi4-feature-planning/references/playable-prototype.md`): its parts, its controls, its states and where each button leads. Try a real choice and its repeat use for [player enjoyment](../../hoi4-feature-planning/SKILL.md#player-enjoyment) before drawing the target. The user tries it and corrects the structure there.
 2. **Style previews with `hoi4-imagegen`.** Generate one to three pictures of the whole window with the parts of that page and its real texts (`hoi4-feature-assets/references/generation-and-review.md`). Add each one with `preview.py add --kind concept`, which labels it "STYLE PREVIEW, NOT THE IMPLEMENTATION". Every time you show one, tell the user that it is the target and not the window yet. When it invents or drops a control, correct the picture before anybody chooses it.
 3. **The user picks or corrects, with both in front of them.** Show the prototype page and the style previews together, each labelled, with your recommendation. The chosen picture then has the page's structure, so nothing is left open between the two.
 4. **Implementation.** Take the chosen picture apart and build it as [From the reference to the window](../SKILL.md#from-the-reference-to-the-window) says.
 5. **The render of the real files decides.** Render the built window with `hoi4.gui_render` (and the map render where the window sits on the map) at true size, check it, and show it beside the chosen style preview. The user confirms this render before you call the window ready. Record the answer with `preview.py feedback <id> --verdict accepted`. `preview.py gate --final` holds a window whose last shown picture is a style preview, or whose render the user has not confirmed.
+
+Compare the same interaction in the finished window with the prototype. Pass the action and result to the gameplay reviewer with the available in-game evidence under `hoi4-live-playtest`. A render can show a readable cost. Only play can show whether paying it feels worthwhile.
 
 ## Rules
 

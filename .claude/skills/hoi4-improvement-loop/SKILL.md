@@ -15,6 +15,7 @@ Open the reference that matches the work (see the Reference map) before writing 
 
 Always apply these rules:
 
+- Start with [player enjoyment](../hoi4-feature-planning/SKILL.md#player-enjoyment). Locate the choice a player would skip and explain why. Try a clearer cue, less upkeep or a more satisfying consequence before adding another system. Keep strategic depth and close the finding as soon as the changed interaction works.
 - Write a real addendum shaped by the mechanic, not a checklist. Name the route, action, state group, cost, reveal condition, failure consequence, asset family and AI behavior (full guidance in `references/addendum-writing.md`).
 - Run the loop after a meaningful tranche of work and before a feature is called finished, but never stack passes: no new planner pass until the previous addendum is implemented, folded into `docs/specs/<feature_slug>/`, queued with a reason, or rejected with a reason (Deployment cadence below).
 - Stop when more mechanics would bloat the system, and write a closure handoff of only the final small tasks (Stop condition below).

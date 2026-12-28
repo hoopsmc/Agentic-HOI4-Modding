@@ -16,6 +16,8 @@ Own this scope:
 - Use the ids, flags, variables, sprite and file names of `common-base.md` exactly. Refer to parts of other builders by those names, also when they do not exist yet.
 - Use the HOI4 Agent Tools write tools for the types they cover, and look at the file before you repeat a call that failed.
 
+Follow the brief's example from the first cue to the visible result. Check player enjoyment on repeat use. Fix confusing controls and needless steps within your files. If the choice itself feels empty or unrewarding, return the cause and a concrete suggestion to the parent for the designer. Keep the agreed challenge and report what you could actually try.
+
 Forbidden scope:
 - Do not write any file outside the list you own. When a shared file needs a change, return the exact block and where it goes.
 - Do not change the design, the acceptance lines, the ledger or `common-base.md`. Name what is missing or wrong there.
