@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Pin HOI4 Live Tools 1.6.0 (was 1.5.2).
+- The HOI4 Live Tools setup checks the native runtime it downloads against a size and SHA-256 pinned in the kit, as it does for the release archive.
 - The checks of a large mod no longer run for minutes: `check.py` lists the mod's files once per run, keeps what it read out of each file and reads only what changed, runs once at a time per mod (a second caller waits and takes the result) and runs at low priority. `check.py changed` also reports findings in other files that name what was changed, such as a removed text key.
 - The Blender adapter, Tripo tools and repair scripts use HOI4 Blender Tools for both mesh and animation files. Setup supports Blender 5.3 and installs 5.3.1 when needed. The optional Blender Lab integration pairs the 1.0.3 server with its matching add-on.
 
@@ -10,7 +12,6 @@
 - Manual setup says where the Agent Tools server gets the game folder (`HOI4_GAME_ROOT`) and which command Linux and macOS register, and the kit's tool tests skip what a manual install does not have.
 - A window built from a picture now looks like the picture. The guides told the agent to take only the mood from it, so it built base-game frames and buttons, and the reviewer compared the result with a base-game window. The reference is now taken apart: a measured list of parts, one texture per part, live texts on top, and reference and render side by side until a fresh reader finds nothing large that differs. New tool `.tools/preview/reference_parts.py` (`measure`, `cut`, `compare`), and `preview.py` gives the reviewer the concept itself.
 - Pin HOI4 Agent Tools 4.25.0 (was 4.24.1), measured on Windows, Linux and macOS by the pin workflow. The 47-tool contract is unchanged.
-- Pin HOI4 Live Tools 1.5.2 (was 1.5.1).
 - A 3D setup problem now ends in one plain line that says what to do, the setup no longer waits for free memory, and it switches HOI4 Blender Tools on again when it was off.
 - The 3D setup also installs HOI4 Blender Tools 0.1.0 in your Blender (pinned, checked against its SHA-256). You can open a finished unit, see it at map size, change it and export a copy. A damaged copy is repaired by the next setup run, and a newer version you installed yourself stays.
 - The unit check lets HOI4 Blender Tools read every finished mesh and clip a second time (`UNIT-SECOND-READER`). It finds faults that the kit's own check missed, such as skin weights that do not add up to one.
