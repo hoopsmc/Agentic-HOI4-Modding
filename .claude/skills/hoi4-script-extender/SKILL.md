@@ -7,9 +7,9 @@ description: Use for `hse_` names, `hse/insertions` files, or wishes beyond norm
 
 The HOI4 Script Extender is a separate, experimental program for players on Windows. It gives a mod moments to react to, map changes during play and window changes that normal script does not have. HOI4 Agentic Setup puts it into the game folder (`winmm.dll` beside `hoi4.exe`). Never copy, build or replace that file yourself: send the user to Setup, **Update and repair**, **Add or remove parts**.
 
-It works only on the game build its release names: 0.1.1 on the open beta 1.20.3.0.bb4c (9926), 0.1.0 only on the older open beta 1.20.3.0.ffbb (02c5). On any other build it stays off and the game runs as usual. So a mod must stay complete without it, unless the user decided otherwise.
+Version **0.2.0** runs on Windows x64 with HOI4 open beta **1.20.3.0.bb4c (9926)**. Other game builds leave it off. Version 0.1.1 targeted the same beta and 0.1.0 targeted 1.20.3.0.ffbb (02c5). Use the 0.2.0 installer to remove 0.2.0. Earlier installers do not recognize its DLL.
 
-Multiplayer: every player needs the same version of the extender and the same mods. This is new and not tested yet. In 0.1.1 the effects pause in shared games.
+Multiplayer remains unverified. Everyone needs the same game, extender and mods. Shared games disable rules and on-actions. Startup triggers can still answer yes, which can suppress the fallback. See [multiplayer and visual mode](https://github.com/hoopsmc/hoi4-script-extender/blob/v0.2.0/docs/MULTIPLAYER.md).
 
 ## Decide once, with the user
 
@@ -17,7 +17,7 @@ Ask this in the first consultation of a feature that would use it, with the othe
 
 | Answer | What it means for the mod |
 |---|---|
-| Optional (suggest this) | Every use has a fallback in normal script. Players on macOS, Linux or another game build, and players without the extender, get the fallback. In 0.1.0 and 0.1.1 a player who has it installed in a shared game gets neither the ability nor the fallback, so with these versions the mod's description says to remove it before multiplayer. |
+| Optional (suggest this) | Give each feature a normal script fallback for players on other platforms or builds and for players without the extender. Check the shared-game behavior separately. |
 | Required | The mod says so in its description and shows one short event at the start when any `hse_feature_` trigger it needs is not true. `hse_present` alone is not enough: it stays yes when a single ability is off. |
 | Not at all | Plain script only. Do not mention the extender in the mod. |
 
@@ -32,7 +32,7 @@ Reach for normal script first. Use the extender where the game has no effect, tr
 | To change the map, a rule or the screen | a flag that begins with `hse_` |
 | To change a window or text file of the game without replacing it | a file in `hse/insertions/`, see [insertions](references/insertions.md) |
 
-The names, scopes, limits and the state of proof of every ability are in [abilities.md](references/abilities.md). Read the row before you write the line. `hse_` belongs to the extender: the mod's own flags, triggers and events keep the mod's prefix (here `vrn_`).
+Read the matching [ability row](references/abilities.md) for the name, scope, limits and evidence. Keep `hse_` for extender calls. Prefix your own flags, triggers and events with your mod's tag (here `vrn_`). Check the individual feature before promising a camera route, scene or cross-campaign memory. Those require optional builds.
 
 ### The trigger files
 
@@ -89,14 +89,14 @@ on_actions = {
 
 ## Rules that are easy to miss
 
-- **A flag acts after the next game hour.** Nothing changes while the game is paused, except where the ability list says "at once".
+- **Most flags take effect on the next game hour.** Some visual effects continue in real time during a pause, including a light pulse and the cursor beam.
 - **Flags are saved.** Clear a flag when its reason ends. Clearing brings the old map back, it does not undo script effects, orders or captured land.
 - **One request per place.** Two different terrain flags on one state, or on one province, cancel each other. Clear the old flag before you set the next.
 - **"Time only" moments** do not fire for changes that script makes while the game is paused.
-- **Ground colours** are cosmetic. Red goes before blue, and both before burned, frost and dark.
+- **Ground colours** are cosmetic. Pulse overrides glow. Within a style the priority is red, green, gold, blue, violet, then white. Weather overlays leave the simulation unchanged.
 - **A closed state** cannot be entered. Take divisions, supply hubs and capitals into account before you close it, and never close the last way out of a country without a reason in the design.
 - **Heavy moments:** battles and trade fire often. Keep their effects short, with no loop over all countries.
-- **Multiplayer:** in 0.1.0 and 0.1.1 an ability can answer yes in a shared game although its hourly work pauses. With these versions, tell players to remove the extender before multiplayer.
+- **Visual mode in 0.2.0.** An empty `hse-shared.txt` beside `hoi4.exe` leaves trigger files unchanged for the whole process. Only `interface`, `gfx` and `localisation` insertions apply. Set cosmetic flags on every computer outside feature checks. Restart to change modes. Versions 0.1.0 and 0.1.1 ignore the marker.
 
 ## Check it
 
@@ -107,14 +107,14 @@ on_actions = {
 
 ## Test it in the game
 
-Test only as the recorded in-game testing answer allows (`hoi4-live-playtest`). Test twice: with the extender, and without it. For the second run ask the user to remove it in Setup under **Add or remove parts** and to add it again afterwards. In that run `hse.log` still shows the previous start, so check its date.
+Follow the recorded testing choice in `hoi4-live-playtest`. Check the feature and its fallback in separate starts. For the fallback in 0.2.0, an empty `hse-disabled.txt` beside `hoi4.exe` disables all modules, file changes and updates before startup. It takes precedence over `hse-shared.txt`. Check for a fresh `OFF: hse-disabled.txt` log entry. Preserve any pre-existing markers. For older releases use Setup's **Add or remove parts** and check the log date, since removing the DLL leaves the earlier log in place.
 
 - Read `%LOCALAPPDATA%\hoi4-script-extender\hse.log` yourself after the start. `ON: game version ...` means that it works. `OFF: ...` gives the reason, usually another game build. `<module> stays off: ...` names one missing ability.
 - For flags and moments let at least one hour pass, then look for the line of your ability, such as `map: state 64 is closed` or `hse_on_battle_won: [Country(..), ..]`.
 - Insertions are logged when the game reads the file: `insertions: 2 pieces in ...\interface\alerts.gui`. `0 pieces`, `conflicts or finds no place`, `nothing to change` and `left out` mean that a change is missing.
 - `<trigger>: expected a single fallback trigger` means that the trigger file is not exact.
-- `Single player not detected` means that the hourly abilities are off.
-- Say plainly which abilities you saw working. "Tested without the game" in the list means that nobody has seen that ability in a running game yet: tell the user before you build a feature on it, and test it first.
+- `SHARED GAME: rules are off` means the simulation features are inactive. Existing flags can still affect the picture.
+- Report what you saw in this build. Test features marked experimental or tested only outside the game before relying on them.
 
 ## Hand over
 

@@ -4,7 +4,7 @@ What this package does not do yet, or has not been tested on. Each line says wha
 
 ## Tools
 
-- **HOI4 Live Tools 1.5.2.** Experimental, so treat its results as a second opinion and check the error log. On macOS the native runtime reads only HOI4 1.20.3.0 build A7252CC4 (other builds answer `unsupported_build`); the Windows Python server passed a live check on 1.20.3.0.
+- **HOI4 Live Tools 1.6.0.** The Windows x64 and Apple silicon readers require HOI4 1.20.3.0.bb4c (9926). Windows clock and state queries can fall back to other sources. Check the source before comparing values. On macOS, some windows and controls remain unavailable, including event option buttons. See [the verified limits](https://github.com/hoopsmc/HOI4-Live-Tools/blob/v1.6.0/docs/STATUS.md). Keep the existing Linux installation pending verification of its reader on 9926.
 - **Intel Macs.** HOI4 Agent Tools ships an Intel Mac engine since 4.22.3, but the kit's bootstrap still refuses Intel Macs and the engine has not been run on one. Intel Macs stay unsupported.
 
 ## 3D
