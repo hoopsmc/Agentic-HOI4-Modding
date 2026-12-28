@@ -3,7 +3,7 @@
 Builds an empty mod in a scratch home, copies the kit in as `docs/manual-setup.md`
 says, installs HOI4 Agent Tools with the kit's bootstrap, runs the Claude Code
 hooks, then does a small mod task through the MCP server: a focus tree, an
-event, their localisation, validation and a render. No model, account, API key
+event, their localisation and a window from a synthetic game library. No model, account, API key
 or game is needed.
 
     python3 -B scripts/e2e_clean_install.py               # Linux or macOS
@@ -77,14 +77,31 @@ def new_mod(mod: Path, env: dict[str, str]) -> None:
     run(["git", "init", "-q"], mod, env)
 
 
-def register_server(mod: Path, entry: Path) -> None:
+def register_server(mod: Path, entry: Path, game: Path) -> None:
     """docs/linux.md, "Manual client registration": native Node and the package entry, not the Windows .cmd."""
     path = mod / ".mcp.json"
     config = json.loads(path.read_text(encoding="utf-8"))
     server = config["mcpServers"]["hoi4_agent_tools"]
     server["command"] = shutil.which("node")
     server["args"] = [str(entry)]
+    server["env"]["HOI4_GAME_ROOT"] = str(game)
     path.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
+def game_fixture(game: Path) -> None:
+    """Only this nonstandard library contains the test window and its sprite."""
+    interface = game / "interface"
+    interface.mkdir(parents=True)
+    (interface / "manual.gui").write_text(
+        'guiTypes = { containerWindowType = { name = "manual_game_window" size = { width = 64 height = 48 } '
+        'iconType = { name = "mark" spriteType = "GFX_manual_mark" } } }\n', encoding="utf-8")
+    (interface / "manual.gfx").write_text(
+        'spriteTypes = { spriteType = { name = "GFX_manual_mark" texturefile = "gfx/interface/manual.tga" } }\n',
+        encoding="utf-8")
+    texture = game / "gfx/interface/manual.tga"
+    texture.parent.mkdir(parents=True)
+    # Uncompressed 16 by 16, 24-bit BGR.
+    texture.write_bytes(bytes.fromhex("000002000000000000000000100010001820") + bytes((48, 96, 180)) * 256)
 
 
 def run_hooks(mod: Path, env: dict[str, str]) -> None:
@@ -127,9 +144,10 @@ def learning_task(mod: Path, env: dict[str, str]) -> None:
 class Server:
     """A minimal MCP stdio client: newline-delimited JSON-RPC, one request at a time."""
 
-    def __init__(self, entry: Path, mod: Path, env: dict[str, str]):
+    def __init__(self, mod: Path, env: dict[str, str]):
+        registration = json.loads((mod / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]["hoi4_agent_tools"]
         self.process = subprocess.Popen(
-            ["node", str(entry)], cwd=mod, env=dict(env, HOI4_AGENT_TOOLS_PROFILES="all"),
+            [registration["command"], *registration["args"]], cwd=mod, env={**env, **registration["env"]},
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
         )
         self.next_id = 0
@@ -182,6 +200,18 @@ def focus_example(package: Path) -> dict:
     return example
 
 
+def render_game_window(server: Server) -> None:
+    result = server.call("hoi4.gui_render", {
+        "windowName": "manual_game_window", "states": [],
+        "resolutions": [{"width": 1280, "height": 720, "uiScale": 1}],
+        "generatedScenarios": {"enabled": False},
+    })
+    if not any(item["name"].endswith("-cropped.png") and item["size"] for item in result["artifacts"]):
+        raise Failed("the registered server did not draw the game window")
+    if any("SPRITE" in item["code"] or "TEXTURE" in item["code"] for item in result.get("diagnostics", [])):
+        raise Failed("the game window did not resolve its sprite and texture")
+
+
 def mod_task(server: Server, mod: Path, package: Path) -> None:
     listed = sorted(tool["name"] for tool in server.request("tools/list", {})["tools"])
     missing = missing_routes(listed)
@@ -189,6 +219,7 @@ def mod_task(server: Server, mod: Path, package: Path) -> None:
         raise Failed(f"tools/list lacks routes the kit relies on: {missing}")
     print(f"   tools/list: {len(listed)} tools")
     server.call("hoi4.mod_health", {})
+    render_game_window(server)
 
     example = focus_example(package)
     server.call("hoi4.focus_rewrite", example)
@@ -234,20 +265,22 @@ def main() -> int:
             if sys.platform == "darwin":
                 found = list(home.glob("Library/Application Support/**/node_modules/hoi4-agent-tools/dist/bin/stdio.js"))
                 package = found[0].parents[2] if found else package
-            register_server(mod, package / "dist/bin/stdio.js")
+            game = work / "other library" / "game"
+            game_fixture(game)
+            register_server(mod, package / "dist/bin/stdio.js", game)
             step("finish the setup as the manual setup says (check.py setup)")
             # Exit 1 or 2 here means the doctor report is missing the game, which a clean machine does not have.
             finished = run([sys.executable, "-B", ".tools/check.py", "setup"], mod, env, accept=(0, 1, 2))
             print(finished.stdout.strip()[-2500:])
-            current = run([sys.executable, "-B", ".tools/check.py", "full", "--only", "generators"], mod, env, accept=(0, 1, 2))
+            current = run([sys.executable, "-B", ".tools/check.py", "full", "--only", "generators", "tests"], mod, env, accept=(0, 1, 2))
             if current.returncode != 0:
-                raise Failed(f"generated files are out of date after the manual setup:\n{current.stdout[-2000:]}")
+                raise Failed(f"generator or tool checks failed in the manual install:\n{current.stdout[-3000:]}\n{current.stderr[-500:]}")
             step("Claude Code hooks")
             run_hooks(mod, env)
             step("learning: store in one session, start the next with it")
             learning_task(mod, env)
-            step("a focus tree, an event and their text through the MCP server")
-            server = Server(package / "dist/bin/stdio.js", mod, env)
+            step("a game window, a focus tree and an event through the registered MCP server")
+            server = Server(mod, env)
             try:
                 mod_task(server, mod, package)
             finally:

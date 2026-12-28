@@ -30,6 +30,8 @@ The source archive's raw MCP examples use `hoi4-agent-tools.cmd`, and the app ad
 
 For manual setup, use the same two absolute paths in the shapes from [the Linux guide](linux.md#manual-client-registration), replacing `/usr/bin/node` with `<prefix>/node/bin/node`. The path contains a space (`Application Support`), so keep it as a single JSON or TOML string and never split it. No shell wrapper or PATH change is needed.
 
+If you keep the game in another Steam library, set `HOI4_GAME_ROOT` to the absolute game folder in the server’s `env` alongside `HOI4_AGENT_TOOLS_PROFILES`. The folder saved by `check.py setup --save-game-dir` applies only to the kit’s checks. Restart the server after changing the registration so it can find the game’s commands, sprites and fonts.
+
 Claude Code asks once before it starts a project server, and Gemini CLI starts project servers only in a trusted folder.
 
 ## HOI4 Live Tools
