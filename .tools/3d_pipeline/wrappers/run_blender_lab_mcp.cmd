@@ -9,10 +9,22 @@ set "PROJECT_RECORD=%PIPELINE_ROOT%\config\blender_mcp_project.txt"
 set "UV_RECORD=%PIPELINE_ROOT%\config\uv_executable.txt"
 set "BRIDGE_HOST_RECORD=%PIPELINE_ROOT%\config\blender_mcp_host.txt"
 set "BRIDGE_PORT_RECORD=%PIPELINE_ROOT%\config\blender_mcp_port.txt"
-set "UV_PROJECT_ENVIRONMENT=%PIPELINE_ROOT%\vendor\blender_mcp_venv"
+set "UV_PROJECT_ENVIRONMENT="
+for %%V in (3.13 3.12 3.11) do (
+    py -%%V -V >nul 2>nul
+    if not errorlevel 1 (
+        set "PYTHON_EXE=py -%%V"
+        goto bootstrap
+    )
+)
+python -c "import sys; sys.exit(not (3, 11) <= sys.version_info[:2] <= (3, 13))" >nul 2>nul
+if errorlevel 1 (
+    echo Blender Lab MCP needs Python 3.11 through 3.13. 1>&2
+    exit /b 2
+)
 set "PYTHON_EXE=python"
-where python >nul 2>nul
-if errorlevel 1 set "PYTHON_EXE=py -3"
+
+:bootstrap
 %PYTHON_EXE% "%BOOTSTRAP%" --quiet --with-blender-lab --without-meshy --without-motion-library
 if errorlevel 1 exit /b %errorlevel%
 
@@ -49,6 +61,7 @@ if not exist "%BLENDER_MCP_PROJECT%\pyproject.toml" (
   exit /b 4
 )
 
+set "UV_PROJECT_ENVIRONMENT=%PIPELINE_ROOT%\vendor\blender_mcp_venv"
 "%UV_EXE%" --directory "%BLENDER_MCP_PROJECT%" run blender-mcp
 exit /b %errorlevel%
 

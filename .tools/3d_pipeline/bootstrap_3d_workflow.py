@@ -33,8 +33,8 @@ MESHY_PACKAGE = "@meshy-ai/meshy-mcp-server"
 MESHY_VERSION = "0.6.9"
 MESHY_INTEGRITY = "sha512-iw9gPAtvxkSx39emL0AN7q9Hqgjjq457s7fDeuFf6GTXd5lLh71LzuayvWfC9+28i18/F5zbGXCiY8qdFX6daw=="
 MESHY_RUNTIME_PACKAGE_SHA256 = "a0ee85127d357b8399ee7112f532b851f5df28f1b31e28d668e347b10bb33ca9"
-MESHY_RUNTIME_LOCK_SHA256 = "3b828796bf810e4bd5ca2ad424359dfd2f6edbeb385c7c453265988edd28f927"
-MESHY_RUNTIME_TREE_SHA256 = "25ee1fcbe68f931c1786725a252dff4b5e06a0f464c6ac13ffb0e31bb88506cd"
+MESHY_RUNTIME_LOCK_SHA256 = "570a50c18d32af09e8e2f51a71cdda33d53d1a823c133339cf46f761482cbc20"
+MESHY_RUNTIME_TREE_SHA256 = "6843d822b296546cf2ba8f49771975122122a7abec5c8a3d1ccf5215feeb5c0e"
 MESHY_RUNTIME_FILE_COUNT = 3950
 BLENDER_MCP_REPOSITORY = "https://projects.blender.org/lab/blender_mcp.git"
 BLENDER_MCP_REVISION = "2cea8d566dde07fbac28a61d698909d69724e853"
@@ -1145,7 +1145,6 @@ def configure_blender_extension(
         "    prefs = addon.preferences\n"
         f"    prefs.host = {host_literal}\n"
         f"    prefs.port = {port}\n"
-        "    prefs.use_autostart = True\n"
         "    bpy.ops.wm.save_userpref()\n"
         "    print('CODEX_EXTENSION_CONFIGURED=1')\n"
     )
@@ -1227,7 +1226,7 @@ def bridge_reachable(host: str, port: int) -> bool:
         return False
 
 
-def ensure_blender_bridge(blender_executable: Path, bridge: dict) -> dict:
+def ensure_blender_bridge(blender_executable: Path, bridge: dict, addon: dict) -> dict:
     probe_host = "127.0.0.1"
     port = int(bridge["port"])
     started_by_bootstrap = False
@@ -1237,6 +1236,8 @@ def ensure_blender_bridge(blender_executable: Path, bridge: dict) -> dict:
             str(blender_executable),
             "--background",
             "--online-mode",
+            "--addons",
+            f"bl_ext.{addon['extension_repo']}.{addon['addon_id']}",
             "--command",
             "blender_mcp",
             "--host",
@@ -2059,7 +2060,7 @@ def main() -> int:
                     blender_tools,
                     bridge,
                 )
-                blender_bridge = ensure_blender_bridge(blender_executable, bridge)
+                blender_bridge = ensure_blender_bridge(blender_executable, bridge, blender_mcp_addon)
             else:
                 blender_mcp_addon = dict(LAB_SKIPPED)
                 blender_bridge = dict(LAB_SKIPPED)
