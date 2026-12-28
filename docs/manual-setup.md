@@ -21,6 +21,8 @@
 
 On native Linux, follow the [Linux setup guide](linux.md) for the Node.js and Python prerequisites, the current-user install prefix and every client's MCP registration. On macOS, follow the [macOS guide](macos.md): the shipped `.mcp.json` starts the Windows command, so register the server as that guide shows.
 
+If `doctor` finds the game but the agent reports missing game sprites or commands, check the [server registration example](linux.md#manual-client-registration). The kit stores `--save-game-dir` for its own checks. The server reads `HOI4_GAME_ROOT` from its environment when it starts. Set both to the same absolute folder, then restart the server. If `doctor` reports a missing Python package such as Pillow, run `python -B .tools/check.py setup` again and check the package result.
+
 ## Other coding clients
 
 Claude Code's files are the canonical ones. Every other client reads instructions, skills and agents generated from them.
