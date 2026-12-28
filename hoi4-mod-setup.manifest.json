@@ -1,7 +1,7 @@
 {
   "schema_version": "7.0.0",
   "manifest_id": "agentic-hoi4-modding",
-  "generated_for_revision": "43ef0701c01ce7429bce6e58b967ff78b2ecf089",
+  "generated_for_revision": "31e8928faebdbfc61f23e64d26729471e53930a8",
   "repository": {
     "provider": "github",
     "owner": "hoopsmc",
@@ -58,8 +58,8 @@
       "expected_files": [
         {
           "path": "AGENTS_template.md",
-          "sha256": "b15a5efc008b0441f476ba94a573cedb9b14a68b94ae8d7636e5fbc6946341a2",
-          "size": 15876
+          "sha256": "21a3148821a81be945cb06d3d21fdc5b51981f42c0cd8562c2cfb7d955e33b51",
+          "size": 15899
         }
       ]
     },
@@ -108,8 +108,8 @@
       "expected_files": [
         {
           "path": "CLAUDE_template.md",
-          "sha256": "4ea4efc098bd86b4e375552107888954943e266eb2cbd493c58eff291bf18c3e",
-          "size": 15876
+          "sha256": "5eaaea5c64699d3dfa185a555460beb561dc419969ad2a3e0f90d5456d5c0f52",
+          "size": 15899
         }
       ]
     },
@@ -203,18 +203,18 @@
       "expected_files": [
         {
           "path": ".tools/README.md",
-          "sha256": "f51c5755871445e2ace5bfa6741ac4df3edf2e8727fc142027c2bdcf13ae8b9b",
-          "size": 35707
+          "sha256": "f7d7cf87a7eef894672788ccf0df094dc6f1f211df1829c91727f3fc84e6a01c",
+          "size": 36309
         },
         {
           "path": ".tools/audits/audit_asset_wiring_static.py",
-          "sha256": "7c4443ff9067ac49b7f686814fe9e068efa6fd47b57f43bf8ee3f8e21890118b",
-          "size": 57273
+          "sha256": "afdd05de6105c339da008b778b6b4f050867cc495d18506ed38ac692e8050c36",
+          "size": 62987
         },
         {
           "path": ".tools/audits/audit_compat_rules.py",
-          "sha256": "1fe4b036c5c1e72a9759e57ef4bb4b78ecc55bfee89af378e3b88ce332df36e5",
-          "size": 20895
+          "sha256": "695a8d9bd69c52ec3df92aade72a78727d8aab32e5ef0365477015cd90d0fce8",
+          "size": 21703
         },
         {
           "path": ".tools/audits/audit_gui_rules.py",
@@ -223,13 +223,13 @@
         },
         {
           "path": ".tools/audits/audit_load_rules.py",
-          "sha256": "cdddd53359e6175dcae27b115d38051eb5d9c91d89fdc59f9e17cee74bfe93a6",
-          "size": 17449
+          "sha256": "3d540530d6925d90f1355bf3d33947a3824acf5fd059098a8c323b70b6188c52",
+          "size": 18347
         },
         {
           "path": ".tools/audits/audit_localisation_static.py",
-          "sha256": "7e7f64e86bb8008428e096178c40ba8b29d9936613fb9411234e497b8da02815",
-          "size": 72378
+          "sha256": "d965409af52b034349aac17dff720d47c60a0e75b38c5a1254292dabbd79193c",
+          "size": 77973
         },
         {
           "path": ".tools/audits/audit_script_rules.py",
@@ -248,8 +248,8 @@
         },
         {
           "path": ".tools/audits/country_rules.py",
-          "sha256": "4834cacab0cc1e5fdde9436969ee90d770f9d8d7fc106075ea800c6918875a38",
-          "size": 20238
+          "sha256": "6ebae8cc48e83597d87f57bd6d9f9ad7cdd4393d1b61728a4db30b3d1b36f0e4",
+          "size": 20366
         },
         {
           "path": ".tools/audits/disk_search.py",
@@ -323,13 +323,13 @@
         },
         {
           "path": ".tools/audits/wiring_rules.py",
-          "sha256": "8d42201401f68e3e0d4b661ba6c734783ef4c88115b46b62e2879388dca75917",
-          "size": 6974
+          "sha256": "234535cf2bb643defd7f215e7fbf1bb69f6216683c93296aebd31e43e3dc581d",
+          "size": 8139
         },
         {
           "path": ".tools/check.py",
-          "sha256": "c54260051c095fe1469821c8dd9905e1fa88271e4ba43b2a6b121ce4951bc6f7",
-          "size": 33059
+          "sha256": "e0c85f889e04960646c2475085b768a5ce9a72241de78b7a9e4a9db27e352a13",
+          "size": 37655
         },
         {
           "path": ".tools/gfx/README.md",
@@ -382,6 +382,11 @@
           "size": 68
         },
         {
+          "path": ".tools/lib/checkrun.py",
+          "sha256": "bbfa575e44541e67b4a885ed531fa5f2a3ce9bd863a46ddb14e8c8e15ab735d7",
+          "size": 5666
+        },
+        {
           "path": ".tools/lib/clausewitz.py",
           "sha256": "8acc33ee392e7bcb31f9df0f517aa7b5d9da4b8f16c333a9692b0e67e214b8e1",
           "size": 3475
@@ -415,6 +420,11 @@
           "path": ".tools/lib/mcp_session.py",
           "sha256": "bd20e9eb2e0024d021fb246eee92e5ce4b2f31e0855965a6ce98151bd0030dff",
           "size": 5127
+        },
+        {
+          "path": ".tools/lib/modindex.py",
+          "sha256": "707f3196b78513731d2166e0d3eebe09d9d3c3ae46b2ad8981caa41526fb14b6",
+          "size": 13604
         },
         {
           "path": ".tools/lib/report.py",
@@ -800,6 +810,11 @@
           "path": ".tools/tests/test_audits.py",
           "sha256": "361af8abc036c8312574c61751c44708c61311e5421eca670b5149f11258d6d7",
           "size": 19894
+        },
+        {
+          "path": ".tools/tests/test_check_fast.py",
+          "sha256": "ee72f8af9c3bcafcd9661d5b93f4bea5b7db09703b9c8eaab21dd37ec976d668",
+          "size": 17273
         },
         {
           "path": ".tools/tests/test_check_not_run.py",
