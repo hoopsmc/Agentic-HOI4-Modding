@@ -327,6 +327,9 @@ class Skin:
 			self.dirty = True
 		try:
 			from PIL import Image
+		except ImportError:
+			return None
+		try:
 			data = target.read_bytes()
 			with Image.open(io.BytesIO(data)) as image:
 				return data, image.size

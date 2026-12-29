@@ -385,4 +385,8 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 
 if __name__ == "__main__":
+	if "build" in sys.argv[1:]:
+		sys.path.insert(0, str(HERE.parent))
+		from lib.interpreter import restart
+		restart(__file__)
 	sys.exit(main())
