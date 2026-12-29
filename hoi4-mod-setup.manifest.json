@@ -1,7 +1,7 @@
 {
   "schema_version": "7.0.0",
   "manifest_id": "agentic-hoi4-modding",
-  "generated_for_revision": "5ba62026378440aee8cc36eaf1599c8ce9cf3456",
+  "generated_for_revision": "1bd2227b921e760f7b7f98b6a569592eb7c3278b",
   "repository": {
     "provider": "github",
     "owner": "hoopsmc",
@@ -15724,7 +15724,7 @@
       "expected_files": [
         {
           "path": ".tools/3d_pipeline/README.md",
-          "sha256": "ff6b3bd06ea5961a3ca30e112a3b8859869ff402d05c9669fcb190ad2ac1e4a1",
+          "sha256": "ccdcf4312185dea9b97768cee757df8bea7caad851a4489caf72f0dc18f2bd33",
           "size": 19586
         },
         {
@@ -16164,7 +16164,7 @@
         },
         {
           "path": ".tools/3d_pipeline/config/dependencies.lock.json",
-          "sha256": "3ae1c0b3e493d01000e50af37ec5c7478763aabb7ff9a51e042e0d46e397b09d",
+          "sha256": "0863eab7c6d7d5b2f05eea7b229e83ced892feae924e77ee25ada551060c862a",
           "size": 3459
         },
         {
@@ -17499,8 +17499,8 @@
         },
         {
           "path": ".tools/3d_pipeline/tests/test_blender_tools.py",
-          "sha256": "804c66fdc3e64012c9a73e97f850fcbffe961ad4422c3e4ef63e0df0ca34c579",
-          "size": 10908
+          "sha256": "1949619a62d2e6dcd924da67abd63a5ed371f413567836fe33bc1396282f6e45",
+          "size": 11005
         },
         {
           "path": ".tools/3d_pipeline/tests/test_bounded_recovery_primitives.py",
