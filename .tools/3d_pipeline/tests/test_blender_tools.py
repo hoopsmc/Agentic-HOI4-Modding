@@ -35,7 +35,7 @@ print(json.dumps({"issues": [{"severity": "error", "code": "WEIGHTS", "where": "
 """
 
 
-def package(version: str = "0.1.0") -> bytes:
+def package(version: str) -> bytes:
     data = io.BytesIO()
     with zipfile.ZipFile(data, "w") as archive:
         archive.writestr("__init__.py", "")
@@ -69,8 +69,9 @@ class BlenderToolsTests(unittest.TestCase):
         return f"{bootstrap.ADDON_ENABLED_MARK}{int(self.enabled)}\n{self.refusal}"
 
     def ensure(self) -> dict:
-        data = package()
-        pin = {"url": "https://github.com/x.zip", "version": "0.1.0", "sha256": hashlib.sha256(data).hexdigest(), "size": len(data),
+        version = bootstrap.resolve_blender_tools()["version"]
+        data = package(version)
+        pin = {"url": "https://github.com/x.zip", "version": version, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data),
                "blender_minors": ["5.1", "5.2"]}
 
         with patch.dict(os.environ, {"BLENDER_USER_RESOURCES": str(self.root / "blender")}), patch.object(
@@ -84,7 +85,7 @@ class BlenderToolsTests(unittest.TestCase):
         self.assertRegex(pin["sha256"], "^[0-9a-f]{64}$")
 
     def test_it_is_installed_once_without_a_window_and_repaired_when_damaged(self) -> None:
-        self.assertEqual(self.ensure()["version"], "0.1.0")
+        self.assertEqual(self.ensure()["version"], bootstrap.resolve_blender_tools()["version"])
         self.assertIn("--background", self.starts[0])
         self.ensure()
         self.assertEqual(len(self.starts), 1)
