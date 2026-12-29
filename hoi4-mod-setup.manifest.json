@@ -1,7 +1,7 @@
 {
   "schema_version": "7.0.0",
   "manifest_id": "agentic-hoi4-modding",
-  "generated_for_revision": "12ecf845acb4266930c97df941c2c475e506fadc",
+  "generated_for_revision": "5ba62026378440aee8cc36eaf1599c8ce9cf3456",
   "repository": {
     "provider": "github",
     "owner": "hoopsmc",
@@ -468,8 +468,8 @@
         },
         {
           "path": ".tools/preview/prototype.py",
-          "sha256": "09d6397731e9908c156c9b6c1f0058e8dc77afe63d7d8dcf4239c86ad0875abd",
-          "size": 17300
+          "sha256": "3758e1865389f58feed0db20ff46e7dee9b1efcbb51a9d7437500fb4a07c110b",
+          "size": 17426
         },
         {
           "path": ".tools/preview/prototype_assets/balance_of_power.css",
@@ -603,8 +603,8 @@
         },
         {
           "path": ".tools/preview/prototype_skin.py",
-          "sha256": "04ccd706598982b5754cd93f921feda4215998be117781c0359cf48817b20199",
-          "size": 25673
+          "sha256": "561e30bdafe46b677e7661756cefde1b0313bafaf069e7ec90632966b47441b1",
+          "size": 25717
         },
         {
           "path": ".tools/preview/reference_parts.py",
@@ -983,8 +983,8 @@
         },
         {
           "path": ".tools/tests/test_prototype_skin.py",
-          "sha256": "e6573a55da5e0000434d6311fa1d6b68e0e770e425716b99c50a240ecb257b26",
-          "size": 12702
+          "sha256": "3af2928c950f4bf48723458188ab4fda11485a685aa078c95d4973302056a7d7",
+          "size": 13027
         },
         {
           "path": ".tools/tests/test_prototype_tech_tree.py",
