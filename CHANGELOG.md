@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The 3D setup installs HOI4 Blender Tools 0.1.1. You can open meshes without stored bounding boxes in Blender.
+
 - Pin HOI4 Live Tools 1.6.0 (was 1.5.2).
 - The HOI4 Live Tools setup checks the native runtime it downloads against a size and SHA-256 pinned in the kit, as it does for the release archive.
 - The checks of a large mod no longer run for minutes: `check.py` lists the mod's files once per run, keeps what it read out of each file and reads only what changed, runs once at a time per mod (a second caller waits and takes the result) and runs at low priority. `check.py changed` also reports findings in other files that name what was changed, such as a removed text key.
