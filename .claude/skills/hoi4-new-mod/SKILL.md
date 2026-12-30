@@ -9,6 +9,8 @@ This is the mod-level entry point. It turns a short request such as "Create a hi
 
 The skill works the same for any idea and any model. It never assumes a setting or a nation, and how much mod it aims at is the user's first answer, never yours: every answer comes from the user, the established material, or a suggested default recorded as one.
 
+Start the mod's illustrated guide with `hoi4-mod-wiki` alongside the brief. Map its subjects to ledger features and include page and media changes or a reason unaffected in each handoff. Run the wiki review before the release checkpoint.
+
 ## When to use it
 
 - The request names a whole mod, a total conversion, a new world, a set of new countries, or an add-on large enough to span several surfaces (map, countries, focus trees, events, decisions, characters, art).

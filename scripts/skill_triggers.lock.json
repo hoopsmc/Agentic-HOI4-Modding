@@ -1,19 +1,24 @@
 {
  "model": "deepseek-flash",
- "date": "2026-12-25",
- "passed": 32,
- "total": 42,
+ "date": "2026-12-30",
+ "passed": 29,
+ "total": 44,
  "failed": [
+  "h02",
   "h05",
-  "h08",
-  "h10",
+  "h06",
+  "h09",
   "h13",
+  "h15",
   "h16",
+  "h17",
   "t01",
+  "t03",
   "t05",
   "t08",
   "t15",
-  "t19"
+  "t18",
+  "wiki-update"
  ],
  "descriptions": {
   "hoi4-3d-model-pipeline": "44b982f0b3c700ac103cf41e358d1d7d05fa59d74f422713f5c7320f5d9177c2",
@@ -40,6 +45,7 @@
   "hoi4-localisation": "0b7b384b58b80023027718c7538435f10c3f1e31405142613033c87c74e2187b",
   "hoi4-map-states": "3b8b378fc7820518de36d55a3d56afc86ed7d2f1ce89cffeb4f3730535556c20",
   "hoi4-mod-compatibility": "a860ebe16422ede4cd51cacc5e058d21aea0708606dfff4eef56e385e50ca6dc",
+  "hoi4-mod-wiki": "f02b77575411eca456958aa9950e81c9cf85e864051836be2301cec4f5b256c5",
   "hoi4-mtth": "feb4e6bf0a7559453973dbd6fe0a53fd37f9e9ede3176b29bd14d819289b4031",
   "hoi4-native-raids": "84d330d2917fdd39fd69de5901e6593131790d12fa25e79eed2ced2c822d558b",
   "hoi4-new-mod": "0361915578ac3b2def865e0968f979420cf92d3f55e0a4898bce5082e6a7a0d4",

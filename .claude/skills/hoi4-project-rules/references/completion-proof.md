@@ -4,6 +4,8 @@ Part of the [hoi4-project-rules](../SKILL.md) skill. `CLAUDE.md` summarizes sect
 
 ## 5. Completion Proof and Simplification Reporting
 
+For each change check the `hoi4-mod-wiki` page and media updates or the specific reason no article changes. Before release compare the full source inventory, check links and stale illustrations, and inspect the public export for spoilers and private data.
+
 A goal can never be marked complete unless it is actually complete.
 
 For every goal, especially large event, mechanic, focus-tree, country-package, balance, UI, or asset goals, completion requires evidence. The agent must finish the requested implementation, update all related files, run or document the required checks, and report any blocker or simplification.
