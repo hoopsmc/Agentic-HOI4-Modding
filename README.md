@@ -95,9 +95,11 @@ Ask your agent to show the focus tree after each change. In the Harbor Republic 
 
 With [HOI4 Script Extender](https://github.com/hoopsmc/hoi4-script-extender#what-a-mod-can-do) installed separately on Windows, a mod can respond to a battle or change how a state looks.
 
-<a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-two.mp4"><img width="100%" src="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/622a5cec90b4649b18ef69fc147698c11edd7891/docs/images/banner.webp" alt="Berlin lights up red and Dresden blue in HOI4"></a>
-
 <table>
+  <tr>
+    <td width="50%" valign="top"><a href="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/e8334d11cf6cfefb37fb93758fbbdfc2459feb53/docs/images/volcanic-crater.png"><img width="100%" src="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/e8334d11cf6cfefb37fb93758fbbdfc2459feb53/docs/images/volcanic-crater.png" alt="A glowing volcanic crater with streams of lava"></a><br>Lava flows down the slopes.</td>
+    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-two.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/extender-two.gif" alt="Two coloured glows on the map"></a><br>Berlin glows red and Dresden blue.</td>
+  </tr>
   <tr>
     <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-war.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/extender-war.gif" alt="Battle effects in Ethiopia"></a><br>Battles turn states red in Ethiopia. Victory leaves ash.</td>
     <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-closed.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/extender-closed.gif" alt="Closing the front in Ethiopia"></a><br>The front turns blue as the script closes states.</td>
