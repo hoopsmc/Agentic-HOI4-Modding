@@ -49,9 +49,11 @@ The [first-run guide](docs/first-run.md) covers requirements and how to check yo
 
 ## Inside your mod
 
-<a href="https://hoi4factory.app/img/getstarted/identity.webp"><img align="right" width="36%" src="https://hoi4factory.app/img/getstarted/identity.webp" alt="Atlantis Rising project details showing the mod folder, prefix and files Setup will create"></a>
+<a href="https://hoi4factory.app/img/getstarted/identity.webp"><img align="right" width="36%" src="https://hoi4factory.app/img/getstarted/identity.webp" alt="Project details showing the mod folder, prefix and files Setup will create"></a>
 
-Setup records the mod’s name, script prefix and game folder in the project instructions. The Atlantis Rising example shows the folder, prefix and files before Setup creates them. The kit also installs [skills and specialist agents](docs/catalog.md) and a searchable copy of the HOI4 wiki in `hoi4_wiki/`.
+Setup records the mod’s name, script prefix and game folder in the project instructions. The kit includes [skills and specialist agents](docs/catalog.md) and a searchable copy of the HOI4 wiki in `hoi4_wiki/`. Its built-in checks in `.tools/` flag missing localisation keys, broken sprite references and missing textures.
+
+Desktop Setup connects the optional MCP tools you select to your coding client. **HOI4 Agent Tools** edits focus trees and events, previews maps and interfaces, and retrieves documentation and source examples. **HOI4 Imagegen** creates icons, flags and event art. **HOI4 Live Tools** lets the agent inspect the running game during playtests.
 
 The [campaign design](.claude/skills/hoi4-new-mod/references/creative-brief.md) in `docs/mod/brief.md` defines the choices a player faces. Each [feature builder](.claude/agents/hoi4-feature-builder.md) uses that brief, a feature specification and shared IDs to connect scripts, effects and localisation. The [player wiki](.claude/skills/hoi4-mod-wiki/SKILL.md) documents how to unlock each choice and what happens next.
 
@@ -72,7 +74,7 @@ Desktop Setup installs a pinned version of this kit.
 | --- | --- | --- |
 | [HOI4 Agentic Setup](https://github.com/hoopsmc/HOI4-Mod-Setup) | Creates a mod or updates an existing project. | [Desktop app](#get-started) or [browser ZIP export](#other-ways-to-install-the-kit) |
 | [Agentic HOI4 Modding](https://github.com/hoopsmc/Agentic-HOI4-Modding) | Gives a coding agent HOI4 tools, skills, specialist agents and an offline wiki. | Desktop or browser Setup |
-| [HOI4 Agent Tools](https://github.com/hoopsmc/hoi4-agent-tools) | Checks scripts and previews focus trees, maps and interfaces. | Desktop Setup |
+| [HOI4 Agent Tools](https://github.com/hoopsmc/hoi4-agent-tools) | Edits and previews mod content, checks scripts and searches references. | Desktop Setup |
 | [HOI4 Imagegen](https://github.com/hoopsmc/hoi4-imagegen-mcp) | Makes icons, flags and event art in game formats. | Desktop Setup |
 | [HOI4 Portraits for ComfyUI](https://github.com/hoopsmc/comfyui-hoi4-portraits) | Turns reference photos into painted leader portraits. | Desktop Setup with ComfyUI or RunPod |
 | [HOI4 Blender Tools](https://github.com/hoopsmc/hoi4-blender-tools) | Imports, checks and exports models and animations. | Desktop Setup’s 3D workflow or separate add-on |
@@ -152,7 +154,7 @@ The [3D workflow](docs/3d-setup.md) uses Tripo or Meshy to make the model, then 
 
 ## Other ways to install the kit
 
-Desktop Setup can update, repair or remove the kit. The [browser edition](https://hoi4factory.app/setup/) exports a ZIP and leaves tool installation to you. To install the kit yourself, download a [kit release](https://github.com/hoopsmc/Agentic-HOI4-Modding/releases/latest) and follow the [manual setup guide](docs/manual-setup.md).
+Desktop Setup can update, repair or remove the kit. The [browser edition](https://hoi4factory.app/setup/) exports a ZIP and leaves installation of optional tools to you. To install the kit yourself, download a [kit release](https://github.com/hoopsmc/Agentic-HOI4-Modding/releases/latest) and follow the [manual setup guide](docs/manual-setup.md).
 
 ## Repository layout
 
