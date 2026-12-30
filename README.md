@@ -5,7 +5,7 @@
 <h1 align="center">Agentic HOI4 Modding</h1>
 
 <p align="center">
-  Skills, specialist agents, an offline wiki and project instructions that let your coding agent build <em>Hearts of Iron IV</em> mods.
+  Tools, skills, specialist agents, an offline wiki and project instructions that let your coding agent build <em>Hearts of Iron IV</em> mods.
 </p>
 
 <p align="center">
@@ -71,7 +71,7 @@ Desktop Setup installs a pinned version of this kit.
 | Tool | What it does | How to get it |
 | --- | --- | --- |
 | [HOI4 Agentic Setup](https://github.com/hoopsmc/HOI4-Mod-Setup) | Creates a mod or updates an existing project. | [Desktop app](#get-started) or [browser ZIP export](#other-ways-to-install-the-kit) |
-| [Agentic HOI4 Modding](https://github.com/hoopsmc/Agentic-HOI4-Modding) | Gives a coding agent HOI4 skills, specialist agents and an offline wiki. | Desktop or browser Setup |
+| [Agentic HOI4 Modding](https://github.com/hoopsmc/Agentic-HOI4-Modding) | Gives a coding agent HOI4 tools, skills, specialist agents and an offline wiki. | Desktop or browser Setup |
 | [HOI4 Agent Tools](https://github.com/hoopsmc/hoi4-agent-tools) | Checks scripts and previews focus trees, maps and interfaces. | Desktop Setup |
 | [HOI4 Imagegen](https://github.com/hoopsmc/hoi4-imagegen-mcp) | Makes icons, flags and event art in game formats. | Desktop Setup |
 | [HOI4 Portraits for ComfyUI](https://github.com/hoopsmc/comfyui-hoi4-portraits) | Turns reference photos into painted leader portraits. | Desktop Setup with ComfyUI or RunPod |
