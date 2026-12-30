@@ -66,7 +66,7 @@ See how the kit [remembers project preferences](docs/learning.md), check the [kn
 
 ## HOI4 Factory tools
 
-Desktop Setup installs a pinned version of this kit. Choose companion tools during setup or download Script Extender separately.
+Desktop Setup installs a pinned version of this kit.
 
 | Tool | What it does | How to get it |
 | --- | --- | --- |
