@@ -1,7 +1,7 @@
 {
   "schema_version": "7.0.0",
   "manifest_id": "agentic-hoi4-modding",
-  "generated_for_revision": "b949f8740f32dd924604cbae29cac99bbf6fb3b9",
+  "generated_for_revision": "04df4b7154c6df8000d5001d5e0d91dee510321b",
   "repository": {
     "provider": "github",
     "owner": "hoopsmc",
@@ -27049,7 +27049,7 @@
     {
       "id": "runtime.qoder.portrait_skill",
       "display_name": "Qoder copy of the portrait production skill",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Qoder copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "qoder",
       "optional": true,
@@ -27090,7 +27090,7 @@
     {
       "id": "runtime.qoder.portrait_router_skill",
       "display_name": "Qoder copy of the portrait provider router",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Qoder copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "qoder",
       "optional": true,
@@ -27131,7 +27131,7 @@
     {
       "id": "runtime.qoder.portrait_local_skill",
       "display_name": "Qoder copy of the local ComfyUI portrait route",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Qoder copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "qoder",
       "optional": true,
@@ -27172,7 +27172,7 @@
     {
       "id": "runtime.qoder.portrait_runpod_skill",
       "display_name": "Qoder copy of the RunPod portrait route",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Qoder copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "qoder",
       "optional": true,
@@ -27213,7 +27213,7 @@
     {
       "id": "runtime.qoder.super_events_skill",
       "display_name": "Qoder copy of the Super Events skill",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Qoder copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "qoder",
       "optional": true,
@@ -27335,7 +27335,7 @@
     {
       "id": "runtime.qoder.script_extender_skill",
       "display_name": "Qoder copy of the Script Extender skill",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Qoder copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "qoder",
       "optional": true,
@@ -27397,7 +27397,7 @@
     {
       "id": "runtime.qoder.live_tools_skill",
       "display_name": "Qoder copy of the live-playtest skill",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Qoder copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "qoder",
       "optional": true,
@@ -32689,7 +32689,7 @@
     {
       "id": "runtime.grok.portrait_skill",
       "display_name": "Grok Build copy of the portrait production skill",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Grok Build copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "grok_build",
       "optional": true,
@@ -32730,7 +32730,7 @@
     {
       "id": "runtime.grok.portrait_router_skill",
       "display_name": "Grok Build copy of the portrait provider router",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Grok Build copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "grok_build",
       "optional": true,
@@ -32771,7 +32771,7 @@
     {
       "id": "runtime.grok.portrait_local_skill",
       "display_name": "Grok Build copy of the local ComfyUI portrait route",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Grok Build copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "grok_build",
       "optional": true,
@@ -32812,7 +32812,7 @@
     {
       "id": "runtime.grok.portrait_runpod_skill",
       "display_name": "Grok Build copy of the RunPod portrait route",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Grok Build copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "grok_build",
       "optional": true,
@@ -32853,7 +32853,7 @@
     {
       "id": "runtime.grok.super_events_skill",
       "display_name": "Grok Build copy of the Super Events skill",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Grok Build copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "grok_build",
       "optional": true,
@@ -32975,7 +32975,7 @@
     {
       "id": "runtime.grok.script_extender_skill",
       "display_name": "Grok Build copy of the Script Extender skill",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Grok Build copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "grok_build",
       "optional": true,
@@ -33037,7 +33037,7 @@
     {
       "id": "runtime.grok.live_tools_skill",
       "display_name": "Grok Build copy of the live-playtest skill",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Grok Build copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "grok_build",
       "optional": true,
@@ -38329,7 +38329,7 @@
     {
       "id": "runtime.kiro.portrait_skill",
       "display_name": "Kiro copy of the portrait production skill",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Kiro copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "kiro",
       "optional": true,
@@ -38370,7 +38370,7 @@
     {
       "id": "runtime.kiro.portrait_router_skill",
       "display_name": "Kiro copy of the portrait provider router",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Kiro copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "kiro",
       "optional": true,
@@ -38411,7 +38411,7 @@
     {
       "id": "runtime.kiro.portrait_local_skill",
       "display_name": "Kiro copy of the local ComfyUI portrait route",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Kiro copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "kiro",
       "optional": true,
@@ -38452,7 +38452,7 @@
     {
       "id": "runtime.kiro.portrait_runpod_skill",
       "display_name": "Kiro copy of the RunPod portrait route",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Kiro copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "kiro",
       "optional": true,
@@ -38493,7 +38493,7 @@
     {
       "id": "runtime.kiro.super_events_skill",
       "display_name": "Kiro copy of the Super Events skill",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Kiro copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "kiro",
       "optional": true,
@@ -38615,7 +38615,7 @@
     {
       "id": "runtime.kiro.script_extender_skill",
       "display_name": "Kiro copy of the Script Extender skill",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Kiro copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "kiro",
       "optional": true,
@@ -38677,7 +38677,7 @@
     {
       "id": "runtime.kiro.live_tools_skill",
       "display_name": "Kiro copy of the live-playtest skill",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Kiro copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "kiro",
       "optional": true,
@@ -43969,7 +43969,7 @@
     {
       "id": "runtime.qwen.portrait_skill",
       "display_name": "Qwen Code copy of the portrait production skill",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Qwen Code copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "qwen_code",
       "optional": true,
@@ -44010,7 +44010,7 @@
     {
       "id": "runtime.qwen.portrait_router_skill",
       "display_name": "Qwen Code copy of the portrait provider router",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Qwen Code copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "qwen_code",
       "optional": true,
@@ -44051,7 +44051,7 @@
     {
       "id": "runtime.qwen.portrait_local_skill",
       "display_name": "Qwen Code copy of the local ComfyUI portrait route",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Qwen Code copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "qwen_code",
       "optional": true,
@@ -44092,7 +44092,7 @@
     {
       "id": "runtime.qwen.portrait_runpod_skill",
       "display_name": "Qwen Code copy of the RunPod portrait route",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Qwen Code copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "qwen_code",
       "optional": true,
@@ -44133,7 +44133,7 @@
     {
       "id": "runtime.qwen.super_events_skill",
       "display_name": "Qwen Code copy of the Super Events skill",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Qwen Code copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "qwen_code",
       "optional": true,
@@ -44255,7 +44255,7 @@
     {
       "id": "runtime.qwen.script_extender_skill",
       "display_name": "Qwen Code copy of the Script Extender skill",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Qwen Code copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "qwen_code",
       "optional": true,
@@ -44317,7 +44317,7 @@
     {
       "id": "runtime.qwen.live_tools_skill",
       "display_name": "Qwen Code copy of the live-playtest skill",
-      "description": "Install the Codex copy only when the matching optional workflow is selected.",
+      "description": "Install the Qwen Code copy only when the matching optional workflow is selected.",
       "category": "environment",
       "coding_environment": "qwen_code",
       "optional": true,
