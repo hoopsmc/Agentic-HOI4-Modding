@@ -129,9 +129,10 @@ The [Factory wiki](https://hoi4factory.app/wiki/tools) explains how the tools wo
 
 ## 3D units and animation
 
-Two camera angles show how the elven archer moves with the horse in these rendered previews. The horse rears in the defensive animation and trots in the movement animation.
+Two camera angles show the mounted elven archer in these rendered previews. The first clip plays at half speed to show the arrow leaving the bow. The horse rears in the defensive animation and trots in the movement animation.
 
 <p align="center">
+  <a href="docs/images/mounted/shot.mp4"><img width="100%" src="docs/images/mounted/shot.webp" alt="An elven archer fires an arrow from horseback, shown at half speed"></a><br>
   <a href="docs/images/mounted/rear.mp4"><img width="100%" src="docs/images/mounted/rear.webp" alt="Rendered defensive animation of an elven archer on a rearing horse"></a><br>
   <a href="docs/images/mounted/ride.mp4"><img width="100%" src="docs/images/mounted/ride.webp" alt="Rendered mounted archer at a trot"></a>
 </p>
