@@ -51,18 +51,14 @@ The [first-run guide](docs/first-run.md) covers requirements and how to check yo
 
 <a href="https://hoi4factory.app/img/getstarted/identity.webp"><img align="right" width="36%" src="https://hoi4factory.app/img/getstarted/identity.webp" alt="Atlantis Rising project details showing the mod folder, prefix and files Setup will create"></a>
 
-Setup writes your mod’s name, prefix and game folder into the project instructions. Your agent can search the offline wiki in `hoi4_wiki/` and use [skills and specialist agents](docs/catalog.md) for individual tasks.
+Setup records the mod’s name, script prefix and game folder in the project instructions. The Atlantis Rising example shows the folder, prefix and files before Setup creates them. The kit also installs [skills and specialist agents](docs/catalog.md) and a searchable copy of the HOI4 wiki in `hoi4_wiki/`.
 
-> [!TIP]
-> Try this request in your coding client.
->
-> Add a national focus that builds a civilian factory in my capital. Show me where it fits in the tree and check its prerequisites.
+The [campaign design](.claude/skills/hoi4-new-mod/references/creative-brief.md) in `docs/mod/brief.md` defines the choices a player faces. Each [feature builder](.claude/agents/hoi4-feature-builder.md) uses that brief, a feature specification and shared IDs to connect scripts, effects and localisation. The [player wiki](.claude/skills/hoi4-mod-wiki/SKILL.md) documents how to unlock each choice and what happens next.
 
-- **Design a campaign.** Ask the agent to write a [game design document](.claude/skills/hoi4-new-mod/references/creative-brief.md) before building. Open `docs/mod/brief.md` to see how choices fit together. Each expansion revises that design, its feature specs and the [player wiki](.claude/skills/hoi4-mod-wiki/SKILL.md).
-- **Build a country.** Connect national spirits, characters and decisions to events, technologies and focus rewards. Check the AI’s choices and the localisation.
-- **Redraw the map.** Add land, adjust provinces and states, then preview strategic regions before loading the game.
-- **Design a window.** Lay out a scripted interface, animate its frames and prepare the icons and event pictures.
-- **Trace a bug.** Check the script and save file, look for conflicts with other mods and [reproduce the issue in HOI4](.claude/skills/hoi4-live-playtest/references/setup.md).
+- **Countries.** National spirits, characters and decisions connect to events, technologies and focus rewards. Specialist agents check AI choices and localisation.
+- **Maps.** Map previews show how new land, province boundaries and states fit into strategic regions before the game loads.
+- **Interfaces.** Scripted windows combine controls, animated frames, icons and event pictures.
+- **Debugging.** Script and save checks help trace conflicts with other mods and [reproduce issues in HOI4](.claude/skills/hoi4-live-playtest/references/setup.md).
 
 <br clear="all">
 
@@ -89,7 +85,7 @@ The [Factory wiki](https://hoi4factory.app/wiki/tools) explains how the tools wo
 
 ## Preview a mod before launching HOI4
 
-Ask your agent to show the focus tree after each change. In the Harbor Republic example, four focuses grow into eleven. The other two [Agent Tools](https://github.com/hoopsmc/hoi4-agent-tools) previews show how an island goes from sketch to map files and how to spot overlapping buttons.
+[Agent Tools](https://github.com/hoopsmc/hoi4-agent-tools) renders these previews from mod files. On the left, the Harbor Republic focus tree grows from four focuses to eleven as branches are added. On the right, a sketch becomes an island in the Atlantic. The window below shows overlapping buttons before and after a layout correction, followed by two event previews.
 
 <table>
   <tr>
