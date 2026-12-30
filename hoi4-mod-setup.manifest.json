@@ -1,7 +1,7 @@
 {
   "schema_version": "7.0.0",
   "manifest_id": "agentic-hoi4-modding",
-  "generated_for_revision": "1bd2227b921e760f7b7f98b6a569592eb7c3278b",
+  "generated_for_revision": "a9e52ee8403e21c8ec1e8c5e5b06ef9683fda25a",
   "repository": {
     "provider": "github",
     "owner": "hoopsmc",
@@ -58,8 +58,8 @@
       "expected_files": [
         {
           "path": "AGENTS_template.md",
-          "sha256": "eeb0153a9a006745f6d5c10acf68ef4649dd225f8258fefcce54d3beab4c72e3",
-          "size": 15905
+          "sha256": "982a47a1d40acce6451eed5753e986e82048ad0e624f48298f0d9f5c2793ae89",
+          "size": 15575
         }
       ]
     },
@@ -108,8 +108,8 @@
       "expected_files": [
         {
           "path": "CLAUDE_template.md",
-          "sha256": "484e6a9392f67ae3e721300acd87ae0db1bd09016a38fa610e0c8152471e53f2",
-          "size": 15905
+          "sha256": "65c0e4e56ff29e47040865bbf010116206bacce6344e1c000d25585fd0d2dfb1",
+          "size": 15575
         }
       ]
     },
@@ -1392,8 +1392,8 @@
         },
         {
           "path": ".tools/clients/.cursor/agents/hoi4-feature-completion-auditor.md",
-          "sha256": "2a087f1d327cf66c0c17a525dee6597214a912901c3e3c7c77e89a3ad6157d11",
-          "size": 7299
+          "sha256": "117ad07e31392ab2af48fff304f4abccf905a2d016bd85fdde596d9bc62f99c3",
+          "size": 7533
         },
         {
           "path": ".tools/clients/.cursor/agents/hoi4-focus-tree-auditor.md",
@@ -1564,8 +1564,8 @@
         },
         {
           "path": ".tools/clients/.qoder/agents/hoi4-feature-completion-auditor.md",
-          "sha256": "3d95396ea44a74c6b88cc8a4debe430e353bf39d76bff14ca4149356b3e41da0",
-          "size": 7342
+          "sha256": "9b1e28e95aa9df5a4fc83af4017b14486609f4eeab8b8d430ff4a8a827daa6aa",
+          "size": 7576
         },
         {
           "path": ".tools/clients/.qoder/agents/hoi4-focus-tree-auditor.md",
@@ -1736,8 +1736,8 @@
         },
         {
           "path": ".tools/clients/.opencode/agent/hoi4-feature-completion-auditor.md",
-          "sha256": "6aa3c29d6abd06525675c387fed16a91aaccdfedbad22a4fff083bcf96c32846",
-          "size": 7261
+          "sha256": "86ab353e315f73a0dd24a211019643c80d6f84a5da0f9ec5de5d4d8d6fa9ddc2",
+          "size": 7495
         },
         {
           "path": ".tools/clients/.opencode/agent/hoi4-focus-tree-auditor.md",
@@ -2494,8 +2494,8 @@
         },
         {
           "path": ".claude/skills/hoi4-decisions-missions/SKILL.md",
-          "sha256": "83480ab2dca157d57b6645a6b6563606377521ad85785123cff2934db78af559",
-          "size": 12408
+          "sha256": "8a68e1aa19208524566d5062d23dd46901d6197656c100378598f9b0b44e55b7",
+          "size": 12556
         },
         {
           "path": ".claude/skills/hoi4-decisions-missions/references/ai-lifecycle-and-localisation.md",
@@ -2704,8 +2704,8 @@
         },
         {
           "path": ".claude/skills/hoi4-events/SKILL.md",
-          "sha256": "e728c8452c269334949408c161c841a8bea54b0772edd147b0f37275b95e9214",
-          "size": 13902
+          "sha256": "f3a15b4cfe98b0b4f9843de6ce1cd671ee81e8c4fa69398cae5f38347a5b858a",
+          "size": 14083
         },
         {
           "path": ".claude/skills/hoi4-events/references/completion-checklist.md",
@@ -6864,8 +6864,8 @@
         },
         {
           "path": ".claude/skills/hoi4-feature-planning/SKILL.md",
-          "sha256": "d1a286f276921d4ba6e4cce0f6ba52d0b836b35ff6a1f5e538b00f6cfa6b79f1",
-          "size": 15058
+          "sha256": "cd38d3ca9a8734f215f2fb939d7faf7d9d415029f8202dc389ae33ca2db33cd1",
+          "size": 15352
         },
         {
           "path": ".claude/skills/hoi4-feature-planning/references/achievements-and-asset-coverage.md",
@@ -7193,6 +7193,26 @@
           "size": 1396
         },
         {
+          "path": ".claude/skills/hoi4-mod-wiki/SKILL.md",
+          "sha256": "9b0794fc0cd317481e737077fdaab7c33458e4750a3fdc1ede19416339ded11a",
+          "size": 3980
+        },
+        {
+          "path": ".claude/skills/hoi4-mod-wiki/references/articles.md",
+          "sha256": "ece2f8887ca6d55c84fce4941da79e4071e95e7d5c6163d9d860bc4c1363ff1d",
+          "size": 4127
+        },
+        {
+          "path": ".claude/skills/hoi4-mod-wiki/references/register.md",
+          "sha256": "d5ab8d400d7a1fbd2cbbdde1e698217ab38dc83f432b70ee7cc1b288d7c87ce3",
+          "size": 3807
+        },
+        {
+          "path": ".claude/skills/hoi4-mod-wiki/scripts/wiki.py",
+          "sha256": "63c5cbb6f3b1b4add94c457f3827aa566b46ceb46dd2ea651a6d8c522de19698",
+          "size": 9393
+        },
+        {
           "path": ".claude/skills/hoi4-mtth/SKILL.md",
           "sha256": "2524068692bd3ae60574703a594b9d4c39ada5000fed6c51c22fd7f5e19ef622",
           "size": 2375
@@ -7204,8 +7224,8 @@
         },
         {
           "path": ".claude/skills/hoi4-new-mod/SKILL.md",
-          "sha256": "5de5aa5a43e242c3cebc1c42b78cddef930e554de0949da9f483c287135ad7c3",
-          "size": 19443
+          "sha256": "8b3ffc0666920e5c36abc753a1d26f4f7038db0229eb970a8958928fab923a71",
+          "size": 19682
         },
         {
           "path": ".claude/skills/hoi4-new-mod/references/canon-policy.md",
@@ -7249,8 +7269,8 @@
         },
         {
           "path": ".claude/skills/hoi4-new-mod/references/side-by-side.md",
-          "sha256": "6b0498a7415997fe250487a8057d6f40e7b1de39bba9c70bba1752f17c665eeb",
-          "size": 4808
+          "sha256": "085136d1e01c1f4f671e26a02ecb979428e05791cce2b87cecfecffa050f00c2",
+          "size": 4993
         },
         {
           "path": ".claude/skills/hoi4-on-actions/SKILL.md",
@@ -7279,8 +7299,8 @@
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/completion-proof.md",
-          "sha256": "f3b2615162536da91ca6ddc39b12031e6935e9f9a929f2606d021f03d94c77a7",
-          "size": 9058
+          "sha256": "d250c2cc556aea537ddd60f1486c5ab40e58734058f99cfa82d28e1c019cccd1",
+          "size": 9315
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/content-integration.md",
@@ -7324,8 +7344,8 @@
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/skill-routing.md",
-          "sha256": "023d8bb6fec306e8c2789135defd3e197e04d16b11ba56232a1ab8507d0d8240",
-          "size": 6832
+          "sha256": "389b8a804164af6731a5d71b08111b9bd9051e2116be5a4e8a56f30dae8bf450",
+          "size": 7037
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/specs-plans-consultation.md",
@@ -7625,8 +7645,8 @@
         },
         {
           "path": ".claude/agents/hoi4-feature-completion-auditor.md",
-          "sha256": "b47a1813cecd1f25f9551c9c9e083f36ff8fbd80c07b19bd6cd85d2eb0ca1ef0",
-          "size": 7226
+          "sha256": "5cb6b4b332b8caf9b3889cd123fc35ef307846bbae593398ada0e010a08163cb",
+          "size": 7460
         },
         {
           "path": ".claude/agents/hoi4-focus-tree-auditor.md",
@@ -7830,8 +7850,8 @@
         },
         {
           "path": ".codex/agents/hoi4_feature_completion_auditor.toml",
-          "sha256": "4e3bbcd287462d7d324b56154d80937f7bec01721952b0bceec7aa5c2f34384e",
-          "size": 7465
+          "sha256": "a092ca3ee43f7faf3eed8c6a431941df79f6d5900bd91cb00361eeb2b1d045dd",
+          "size": 7699
         },
         {
           "path": ".codex/agents/hoi4_focus_tree_auditor.toml",
@@ -8064,8 +8084,8 @@
         },
         {
           "path": ".claude/skills/hoi4-decisions-missions/SKILL.md",
-          "sha256": "83480ab2dca157d57b6645a6b6563606377521ad85785123cff2934db78af559",
-          "size": 12408
+          "sha256": "8a68e1aa19208524566d5062d23dd46901d6197656c100378598f9b0b44e55b7",
+          "size": 12556
         },
         {
           "path": ".claude/skills/hoi4-decisions-missions/references/ai-lifecycle-and-localisation.md",
@@ -8274,8 +8294,8 @@
         },
         {
           "path": ".claude/skills/hoi4-events/SKILL.md",
-          "sha256": "e728c8452c269334949408c161c841a8bea54b0772edd147b0f37275b95e9214",
-          "size": 13902
+          "sha256": "f3a15b4cfe98b0b4f9843de6ce1cd671ee81e8c4fa69398cae5f38347a5b858a",
+          "size": 14083
         },
         {
           "path": ".claude/skills/hoi4-events/references/completion-checklist.md",
@@ -12434,8 +12454,8 @@
         },
         {
           "path": ".claude/skills/hoi4-feature-planning/SKILL.md",
-          "sha256": "d1a286f276921d4ba6e4cce0f6ba52d0b836b35ff6a1f5e538b00f6cfa6b79f1",
-          "size": 15058
+          "sha256": "cd38d3ca9a8734f215f2fb939d7faf7d9d415029f8202dc389ae33ca2db33cd1",
+          "size": 15352
         },
         {
           "path": ".claude/skills/hoi4-feature-planning/references/achievements-and-asset-coverage.md",
@@ -12763,6 +12783,26 @@
           "size": 1396
         },
         {
+          "path": ".claude/skills/hoi4-mod-wiki/SKILL.md",
+          "sha256": "9b0794fc0cd317481e737077fdaab7c33458e4750a3fdc1ede19416339ded11a",
+          "size": 3980
+        },
+        {
+          "path": ".claude/skills/hoi4-mod-wiki/references/articles.md",
+          "sha256": "ece2f8887ca6d55c84fce4941da79e4071e95e7d5c6163d9d860bc4c1363ff1d",
+          "size": 4127
+        },
+        {
+          "path": ".claude/skills/hoi4-mod-wiki/references/register.md",
+          "sha256": "d5ab8d400d7a1fbd2cbbdde1e698217ab38dc83f432b70ee7cc1b288d7c87ce3",
+          "size": 3807
+        },
+        {
+          "path": ".claude/skills/hoi4-mod-wiki/scripts/wiki.py",
+          "sha256": "63c5cbb6f3b1b4add94c457f3827aa566b46ceb46dd2ea651a6d8c522de19698",
+          "size": 9393
+        },
+        {
           "path": ".claude/skills/hoi4-mtth/SKILL.md",
           "sha256": "2524068692bd3ae60574703a594b9d4c39ada5000fed6c51c22fd7f5e19ef622",
           "size": 2375
@@ -12774,8 +12814,8 @@
         },
         {
           "path": ".claude/skills/hoi4-new-mod/SKILL.md",
-          "sha256": "5de5aa5a43e242c3cebc1c42b78cddef930e554de0949da9f483c287135ad7c3",
-          "size": 19443
+          "sha256": "8b3ffc0666920e5c36abc753a1d26f4f7038db0229eb970a8958928fab923a71",
+          "size": 19682
         },
         {
           "path": ".claude/skills/hoi4-new-mod/references/canon-policy.md",
@@ -12819,8 +12859,8 @@
         },
         {
           "path": ".claude/skills/hoi4-new-mod/references/side-by-side.md",
-          "sha256": "6b0498a7415997fe250487a8057d6f40e7b1de39bba9c70bba1752f17c665eeb",
-          "size": 4808
+          "sha256": "085136d1e01c1f4f671e26a02ecb979428e05791cce2b87cecfecffa050f00c2",
+          "size": 4993
         },
         {
           "path": ".claude/skills/hoi4-on-actions/SKILL.md",
@@ -12849,8 +12889,8 @@
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/completion-proof.md",
-          "sha256": "f3b2615162536da91ca6ddc39b12031e6935e9f9a929f2606d021f03d94c77a7",
-          "size": 9058
+          "sha256": "d250c2cc556aea537ddd60f1486c5ab40e58734058f99cfa82d28e1c019cccd1",
+          "size": 9315
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/content-integration.md",
@@ -12894,8 +12934,8 @@
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/skill-routing.md",
-          "sha256": "023d8bb6fec306e8c2789135defd3e197e04d16b11ba56232a1ab8507d0d8240",
-          "size": 6832
+          "sha256": "389b8a804164af6731a5d71b08111b9bd9051e2116be5a4e8a56f30dae8bf450",
+          "size": 7037
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/specs-plans-consultation.md",
@@ -13993,8 +14033,8 @@
       "expected_files": [
         {
           "path": "docs/systems/hoi4_agent_tools_mcp_integration.md",
-          "sha256": "a6495e8435acec14841e8c3db139cd713a95228169f1d849780342ef2278ae05",
-          "size": 33677
+          "sha256": "ba1522417ab69ce896eeab175df86559a56fdc8871e7e60cbda29e8376b96069",
+          "size": 33775
         }
       ]
     },
@@ -14042,8 +14082,8 @@
       "expected_files": [
         {
           "path": "README.md",
-          "sha256": "bfd63ac3d1f8aa24541b265381d833953513fc93825e51277e2b4851366e58c8",
-          "size": 9580
+          "sha256": "f91d7fa01dc7d23a2484ecc57a0e18da0c7547cd97f8361b2504795531585b74",
+          "size": 9246
         }
       ]
     },
@@ -19706,8 +19746,8 @@
         },
         {
           "path": ".tools/clients/.gemini/agents/hoi4-feature-completion-auditor.md",
-          "sha256": "6f9603b7317fa6ddc6950dd5abdcbd7850313a23f87a74240b58b4a99a7fcf84",
-          "size": 7284
+          "sha256": "c6e7c8c469a758fb9a8d43b440ea486870f8d86cbe6f44396c904e3ba56e8738",
+          "size": 7518
         },
         {
           "path": ".tools/clients/.gemini/agents/hoi4-focus-tree-auditor.md",
@@ -19981,8 +20021,8 @@
         },
         {
           "path": ".tools/clients/.agents/agents/hoi4-feature-completion-auditor.md",
-          "sha256": "6f9603b7317fa6ddc6950dd5abdcbd7850313a23f87a74240b58b4a99a7fcf84",
-          "size": 7284
+          "sha256": "c6e7c8c469a758fb9a8d43b440ea486870f8d86cbe6f44396c904e3ba56e8738",
+          "size": 7518
         },
         {
           "path": ".tools/clients/.agents/agents/hoi4-focus-tree-auditor.md",
@@ -20256,8 +20296,8 @@
         },
         {
           "path": ".tools/clients/.kilo/agents/hoi4-feature-completion-auditor.md",
-          "sha256": "6aa3c29d6abd06525675c387fed16a91aaccdfedbad22a4fff083bcf96c32846",
-          "size": 7261
+          "sha256": "86ab353e315f73a0dd24a211019643c80d6f84a5da0f9ec5de5d4d8d6fa9ddc2",
+          "size": 7495
         },
         {
           "path": ".tools/clients/.kilo/agents/hoi4-focus-tree-auditor.md",
@@ -20530,8 +20570,8 @@
         },
         {
           "path": ".tools/clients/.kiro/agents/hoi4-feature-completion-auditor.md",
-          "sha256": "6f9603b7317fa6ddc6950dd5abdcbd7850313a23f87a74240b58b4a99a7fcf84",
-          "size": 7284
+          "sha256": "c6e7c8c469a758fb9a8d43b440ea486870f8d86cbe6f44396c904e3ba56e8738",
+          "size": 7518
         },
         {
           "path": ".tools/clients/.kiro/agents/hoi4-focus-tree-auditor.md",
@@ -20804,8 +20844,8 @@
         },
         {
           "path": ".tools/clients/.qwen/agents/hoi4-feature-completion-auditor.md",
-          "sha256": "6f9603b7317fa6ddc6950dd5abdcbd7850313a23f87a74240b58b4a99a7fcf84",
-          "size": 7284
+          "sha256": "c6e7c8c469a758fb9a8d43b440ea486870f8d86cbe6f44396c904e3ba56e8738",
+          "size": 7518
         },
         {
           "path": ".tools/clients/.qwen/agents/hoi4-focus-tree-auditor.md",
@@ -21079,8 +21119,8 @@
         },
         {
           "path": ".tools/clients/.devin/agents/hoi4-feature-completion-auditor.md",
-          "sha256": "6f9603b7317fa6ddc6950dd5abdcbd7850313a23f87a74240b58b4a99a7fcf84",
-          "size": 7284
+          "sha256": "c6e7c8c469a758fb9a8d43b440ea486870f8d86cbe6f44396c904e3ba56e8738",
+          "size": 7518
         },
         {
           "path": ".tools/clients/.devin/agents/hoi4-focus-tree-auditor.md",
@@ -21354,8 +21394,8 @@
         },
         {
           "path": ".tools/clients/.augment/agents/hoi4-feature-completion-auditor.md",
-          "sha256": "6f9603b7317fa6ddc6950dd5abdcbd7850313a23f87a74240b58b4a99a7fcf84",
-          "size": 7284
+          "sha256": "c6e7c8c469a758fb9a8d43b440ea486870f8d86cbe6f44396c904e3ba56e8738",
+          "size": 7518
         },
         {
           "path": ".tools/clients/.augment/agents/hoi4-focus-tree-auditor.md",
@@ -21956,8 +21996,8 @@
         },
         {
           "path": ".claude/skills/hoi4-decisions-missions/SKILL.md",
-          "sha256": "83480ab2dca157d57b6645a6b6563606377521ad85785123cff2934db78af559",
-          "size": 12408
+          "sha256": "8a68e1aa19208524566d5062d23dd46901d6197656c100378598f9b0b44e55b7",
+          "size": 12556
         },
         {
           "path": ".claude/skills/hoi4-decisions-missions/references/ai-lifecycle-and-localisation.md",
@@ -22166,8 +22206,8 @@
         },
         {
           "path": ".claude/skills/hoi4-events/SKILL.md",
-          "sha256": "e728c8452c269334949408c161c841a8bea54b0772edd147b0f37275b95e9214",
-          "size": 13902
+          "sha256": "f3a15b4cfe98b0b4f9843de6ce1cd671ee81e8c4fa69398cae5f38347a5b858a",
+          "size": 14083
         },
         {
           "path": ".claude/skills/hoi4-events/references/completion-checklist.md",
@@ -26326,8 +26366,8 @@
         },
         {
           "path": ".claude/skills/hoi4-feature-planning/SKILL.md",
-          "sha256": "d1a286f276921d4ba6e4cce0f6ba52d0b836b35ff6a1f5e538b00f6cfa6b79f1",
-          "size": 15058
+          "sha256": "cd38d3ca9a8734f215f2fb939d7faf7d9d415029f8202dc389ae33ca2db33cd1",
+          "size": 15352
         },
         {
           "path": ".claude/skills/hoi4-feature-planning/references/achievements-and-asset-coverage.md",
@@ -26655,6 +26695,26 @@
           "size": 1396
         },
         {
+          "path": ".claude/skills/hoi4-mod-wiki/SKILL.md",
+          "sha256": "9b0794fc0cd317481e737077fdaab7c33458e4750a3fdc1ede19416339ded11a",
+          "size": 3980
+        },
+        {
+          "path": ".claude/skills/hoi4-mod-wiki/references/articles.md",
+          "sha256": "ece2f8887ca6d55c84fce4941da79e4071e95e7d5c6163d9d860bc4c1363ff1d",
+          "size": 4127
+        },
+        {
+          "path": ".claude/skills/hoi4-mod-wiki/references/register.md",
+          "sha256": "d5ab8d400d7a1fbd2cbbdde1e698217ab38dc83f432b70ee7cc1b288d7c87ce3",
+          "size": 3807
+        },
+        {
+          "path": ".claude/skills/hoi4-mod-wiki/scripts/wiki.py",
+          "sha256": "63c5cbb6f3b1b4add94c457f3827aa566b46ceb46dd2ea651a6d8c522de19698",
+          "size": 9393
+        },
+        {
           "path": ".claude/skills/hoi4-mtth/SKILL.md",
           "sha256": "2524068692bd3ae60574703a594b9d4c39ada5000fed6c51c22fd7f5e19ef622",
           "size": 2375
@@ -26666,8 +26726,8 @@
         },
         {
           "path": ".claude/skills/hoi4-new-mod/SKILL.md",
-          "sha256": "5de5aa5a43e242c3cebc1c42b78cddef930e554de0949da9f483c287135ad7c3",
-          "size": 19443
+          "sha256": "8b3ffc0666920e5c36abc753a1d26f4f7038db0229eb970a8958928fab923a71",
+          "size": 19682
         },
         {
           "path": ".claude/skills/hoi4-new-mod/references/canon-policy.md",
@@ -26711,8 +26771,8 @@
         },
         {
           "path": ".claude/skills/hoi4-new-mod/references/side-by-side.md",
-          "sha256": "6b0498a7415997fe250487a8057d6f40e7b1de39bba9c70bba1752f17c665eeb",
-          "size": 4808
+          "sha256": "085136d1e01c1f4f671e26a02ecb979428e05791cce2b87cecfecffa050f00c2",
+          "size": 4993
         },
         {
           "path": ".claude/skills/hoi4-on-actions/SKILL.md",
@@ -26741,8 +26801,8 @@
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/completion-proof.md",
-          "sha256": "f3b2615162536da91ca6ddc39b12031e6935e9f9a929f2606d021f03d94c77a7",
-          "size": 9058
+          "sha256": "d250c2cc556aea537ddd60f1486c5ab40e58734058f99cfa82d28e1c019cccd1",
+          "size": 9315
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/content-integration.md",
@@ -26786,8 +26846,8 @@
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/skill-routing.md",
-          "sha256": "023d8bb6fec306e8c2789135defd3e197e04d16b11ba56232a1ab8507d0d8240",
-          "size": 6832
+          "sha256": "389b8a804164af6731a5d71b08111b9bd9051e2116be5a4e8a56f30dae8bf450",
+          "size": 7037
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/specs-plans-consultation.md",
@@ -27576,8 +27636,8 @@
         },
         {
           "path": ".claude/skills/hoi4-decisions-missions/SKILL.md",
-          "sha256": "83480ab2dca157d57b6645a6b6563606377521ad85785123cff2934db78af559",
-          "size": 12408
+          "sha256": "8a68e1aa19208524566d5062d23dd46901d6197656c100378598f9b0b44e55b7",
+          "size": 12556
         },
         {
           "path": ".claude/skills/hoi4-decisions-missions/references/ai-lifecycle-and-localisation.md",
@@ -27786,8 +27846,8 @@
         },
         {
           "path": ".claude/skills/hoi4-events/SKILL.md",
-          "sha256": "e728c8452c269334949408c161c841a8bea54b0772edd147b0f37275b95e9214",
-          "size": 13902
+          "sha256": "f3a15b4cfe98b0b4f9843de6ce1cd671ee81e8c4fa69398cae5f38347a5b858a",
+          "size": 14083
         },
         {
           "path": ".claude/skills/hoi4-events/references/completion-checklist.md",
@@ -31946,8 +32006,8 @@
         },
         {
           "path": ".claude/skills/hoi4-feature-planning/SKILL.md",
-          "sha256": "d1a286f276921d4ba6e4cce0f6ba52d0b836b35ff6a1f5e538b00f6cfa6b79f1",
-          "size": 15058
+          "sha256": "cd38d3ca9a8734f215f2fb939d7faf7d9d415029f8202dc389ae33ca2db33cd1",
+          "size": 15352
         },
         {
           "path": ".claude/skills/hoi4-feature-planning/references/achievements-and-asset-coverage.md",
@@ -32275,6 +32335,26 @@
           "size": 1396
         },
         {
+          "path": ".claude/skills/hoi4-mod-wiki/SKILL.md",
+          "sha256": "9b0794fc0cd317481e737077fdaab7c33458e4750a3fdc1ede19416339ded11a",
+          "size": 3980
+        },
+        {
+          "path": ".claude/skills/hoi4-mod-wiki/references/articles.md",
+          "sha256": "ece2f8887ca6d55c84fce4941da79e4071e95e7d5c6163d9d860bc4c1363ff1d",
+          "size": 4127
+        },
+        {
+          "path": ".claude/skills/hoi4-mod-wiki/references/register.md",
+          "sha256": "d5ab8d400d7a1fbd2cbbdde1e698217ab38dc83f432b70ee7cc1b288d7c87ce3",
+          "size": 3807
+        },
+        {
+          "path": ".claude/skills/hoi4-mod-wiki/scripts/wiki.py",
+          "sha256": "63c5cbb6f3b1b4add94c457f3827aa566b46ceb46dd2ea651a6d8c522de19698",
+          "size": 9393
+        },
+        {
           "path": ".claude/skills/hoi4-mtth/SKILL.md",
           "sha256": "2524068692bd3ae60574703a594b9d4c39ada5000fed6c51c22fd7f5e19ef622",
           "size": 2375
@@ -32286,8 +32366,8 @@
         },
         {
           "path": ".claude/skills/hoi4-new-mod/SKILL.md",
-          "sha256": "5de5aa5a43e242c3cebc1c42b78cddef930e554de0949da9f483c287135ad7c3",
-          "size": 19443
+          "sha256": "8b3ffc0666920e5c36abc753a1d26f4f7038db0229eb970a8958928fab923a71",
+          "size": 19682
         },
         {
           "path": ".claude/skills/hoi4-new-mod/references/canon-policy.md",
@@ -32331,8 +32411,8 @@
         },
         {
           "path": ".claude/skills/hoi4-new-mod/references/side-by-side.md",
-          "sha256": "6b0498a7415997fe250487a8057d6f40e7b1de39bba9c70bba1752f17c665eeb",
-          "size": 4808
+          "sha256": "085136d1e01c1f4f671e26a02ecb979428e05791cce2b87cecfecffa050f00c2",
+          "size": 4993
         },
         {
           "path": ".claude/skills/hoi4-on-actions/SKILL.md",
@@ -32361,8 +32441,8 @@
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/completion-proof.md",
-          "sha256": "f3b2615162536da91ca6ddc39b12031e6935e9f9a929f2606d021f03d94c77a7",
-          "size": 9058
+          "sha256": "d250c2cc556aea537ddd60f1486c5ab40e58734058f99cfa82d28e1c019cccd1",
+          "size": 9315
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/content-integration.md",
@@ -32406,8 +32486,8 @@
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/skill-routing.md",
-          "sha256": "023d8bb6fec306e8c2789135defd3e197e04d16b11ba56232a1ab8507d0d8240",
-          "size": 6832
+          "sha256": "389b8a804164af6731a5d71b08111b9bd9051e2116be5a4e8a56f30dae8bf450",
+          "size": 7037
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/specs-plans-consultation.md",
@@ -33196,8 +33276,8 @@
         },
         {
           "path": ".claude/skills/hoi4-decisions-missions/SKILL.md",
-          "sha256": "83480ab2dca157d57b6645a6b6563606377521ad85785123cff2934db78af559",
-          "size": 12408
+          "sha256": "8a68e1aa19208524566d5062d23dd46901d6197656c100378598f9b0b44e55b7",
+          "size": 12556
         },
         {
           "path": ".claude/skills/hoi4-decisions-missions/references/ai-lifecycle-and-localisation.md",
@@ -33406,8 +33486,8 @@
         },
         {
           "path": ".claude/skills/hoi4-events/SKILL.md",
-          "sha256": "e728c8452c269334949408c161c841a8bea54b0772edd147b0f37275b95e9214",
-          "size": 13902
+          "sha256": "f3a15b4cfe98b0b4f9843de6ce1cd671ee81e8c4fa69398cae5f38347a5b858a",
+          "size": 14083
         },
         {
           "path": ".claude/skills/hoi4-events/references/completion-checklist.md",
@@ -37566,8 +37646,8 @@
         },
         {
           "path": ".claude/skills/hoi4-feature-planning/SKILL.md",
-          "sha256": "d1a286f276921d4ba6e4cce0f6ba52d0b836b35ff6a1f5e538b00f6cfa6b79f1",
-          "size": 15058
+          "sha256": "cd38d3ca9a8734f215f2fb939d7faf7d9d415029f8202dc389ae33ca2db33cd1",
+          "size": 15352
         },
         {
           "path": ".claude/skills/hoi4-feature-planning/references/achievements-and-asset-coverage.md",
@@ -37895,6 +37975,26 @@
           "size": 1396
         },
         {
+          "path": ".claude/skills/hoi4-mod-wiki/SKILL.md",
+          "sha256": "9b0794fc0cd317481e737077fdaab7c33458e4750a3fdc1ede19416339ded11a",
+          "size": 3980
+        },
+        {
+          "path": ".claude/skills/hoi4-mod-wiki/references/articles.md",
+          "sha256": "ece2f8887ca6d55c84fce4941da79e4071e95e7d5c6163d9d860bc4c1363ff1d",
+          "size": 4127
+        },
+        {
+          "path": ".claude/skills/hoi4-mod-wiki/references/register.md",
+          "sha256": "d5ab8d400d7a1fbd2cbbdde1e698217ab38dc83f432b70ee7cc1b288d7c87ce3",
+          "size": 3807
+        },
+        {
+          "path": ".claude/skills/hoi4-mod-wiki/scripts/wiki.py",
+          "sha256": "63c5cbb6f3b1b4add94c457f3827aa566b46ceb46dd2ea651a6d8c522de19698",
+          "size": 9393
+        },
+        {
           "path": ".claude/skills/hoi4-mtth/SKILL.md",
           "sha256": "2524068692bd3ae60574703a594b9d4c39ada5000fed6c51c22fd7f5e19ef622",
           "size": 2375
@@ -37906,8 +38006,8 @@
         },
         {
           "path": ".claude/skills/hoi4-new-mod/SKILL.md",
-          "sha256": "5de5aa5a43e242c3cebc1c42b78cddef930e554de0949da9f483c287135ad7c3",
-          "size": 19443
+          "sha256": "8b3ffc0666920e5c36abc753a1d26f4f7038db0229eb970a8958928fab923a71",
+          "size": 19682
         },
         {
           "path": ".claude/skills/hoi4-new-mod/references/canon-policy.md",
@@ -37951,8 +38051,8 @@
         },
         {
           "path": ".claude/skills/hoi4-new-mod/references/side-by-side.md",
-          "sha256": "6b0498a7415997fe250487a8057d6f40e7b1de39bba9c70bba1752f17c665eeb",
-          "size": 4808
+          "sha256": "085136d1e01c1f4f671e26a02ecb979428e05791cce2b87cecfecffa050f00c2",
+          "size": 4993
         },
         {
           "path": ".claude/skills/hoi4-on-actions/SKILL.md",
@@ -37981,8 +38081,8 @@
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/completion-proof.md",
-          "sha256": "f3b2615162536da91ca6ddc39b12031e6935e9f9a929f2606d021f03d94c77a7",
-          "size": 9058
+          "sha256": "d250c2cc556aea537ddd60f1486c5ab40e58734058f99cfa82d28e1c019cccd1",
+          "size": 9315
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/content-integration.md",
@@ -38026,8 +38126,8 @@
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/skill-routing.md",
-          "sha256": "023d8bb6fec306e8c2789135defd3e197e04d16b11ba56232a1ab8507d0d8240",
-          "size": 6832
+          "sha256": "389b8a804164af6731a5d71b08111b9bd9051e2116be5a4e8a56f30dae8bf450",
+          "size": 7037
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/specs-plans-consultation.md",
