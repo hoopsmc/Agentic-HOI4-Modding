@@ -35,7 +35,7 @@
 
 ## Get started
 
-**We recommend HOI4 Agentic Setup.** The desktop app puts the kit in your mod folder and connects the tools you choose to your coding client.
+**HOI4 Agentic Setup is the recommended way to install the kit.** The desktop app puts the kit in your mod folder and connects the tools you choose to your coding client.
 
 <p align="center">
   <a href="https://hoi4factory.app/downloads"><img width="49%" src="https://hoi4factory.app/img/getstarted/start.webp" alt="Create a mod or import an existing one in HOI4 Agentic Setup"> <img width="49%" src="https://hoi4factory.app/img/getstarted/ready.webp" alt="Setup complete, with Atlantis Rising ready to open in Codex"></a>
