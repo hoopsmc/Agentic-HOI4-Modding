@@ -5,6 +5,8 @@ description: Use when expanding a Hearts of Iron IV mod feature idea into a deep
 
 # HOI4 Feature Planning
 
+Add the reader question, affected wiki IDs or reason unaffected, governing sources, disclosure and illustration needs to the feature acceptance criteria (`hoi4-mod-wiki`). For new mechanics pair the page with an interactive lesson covering purpose, prerequisite, action, success and recovery.
+
 Use this skill to design or expand features for a Hearts of Iron IV mod.
 
 This skill creates feature specifications. It does not implement code. Implementation belongs to the owning implementation skill for the surface being designed, such as `hoi4-events` for event content, `hoi4-focus-trees` for focus trees, `hoi4-decisions-missions` for decisions and missions, and repository-specific implementation rules for other systems. Visual asset generation and processing belongs to `hoi4-feature-assets`. Animated sprite planning, frame-sheet requirements, animated portrait packages, and animation handoff details belong to `hoi4-frame-animation` when motion is needed. Quote, remark, and audio research belongs to `hoi4-text-audio-research`.

@@ -21,6 +21,7 @@ Pictures can start as soon as the style is agreed: one process makes them beside
 
 Give each builder a brief that stands alone:
 
+- the affected `hoi4-mod-wiki` articles, sources and illustrations to edit or a reason for no impact. Give one builder each shared page and merge dependencies before the release review
 - the ledger row with its acceptance lines, and the path of `common-base.md`, the brief, the canon and the feature's spec
 - for gameplay, the player's cue, choice, reason to take part and visible result, with the prototype or example to try
 - the files it owns (`owns` in the row). Nobody else writes them, and it writes nothing else

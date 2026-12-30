@@ -5,7 +5,11 @@
 <h1 align="center">Agentic HOI4 Modding</h1>
 
 <p align="center">
-  Skills, specialist agents, an offline wiki and HOI4 tools that let your coding agent build <em>Hearts of Iron IV</em> mods.
+  Skills, specialist agents, an offline wiki and project instructions that let your coding agent build <em>Hearts of Iron IV</em> mods.
+</p>
+
+<p align="center">
+  <a href="https://hoi4factory.app"><img src="https://hoi4factory.app/img/workshop/cards/website.gif" width="100%" alt="HOI4 Factory website · Tools, downloads and tutorials"></a>
 </p>
 
 <p align="center">
@@ -21,95 +25,76 @@
   <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/catalog.md">Skills and agents</a> ·
   <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/manual-setup.md">Manual setup</a> ·
   <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/runtimes.md">Coding clients</a> ·
-  <a href="https://hoopsmc.github.io/Agentic-HOI4-Modding/">Guide</a> ·
-  <a href="https://hoi4factory.app">Website</a>
+  <a href="https://hoi4factory.app/wiki/tools/modding-kit">Kit wiki</a>
 </p>
 
-Make focus trees, events, decisions, maps, characters, ideas, technologies and whole countries, fix broken script, balance the AI, make the art and test the mod in the running game. Works with Claude Code, Codex, Cursor, GitHub Copilot and [many more coding clients](https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/runtimes.md).
+<p align="center">
+  <a href="https://hoi4factory.app/blog/hoi4-agent-tools/loop-tree.mp4"><img width="48%" src="https://hoi4factory.app/img/workshop/focus-tree.gif" alt="HOI4 Agent Tools preview of a national focus tree"></a>
+</p>
 
-**Website:** [hoi4factory.app](https://hoi4factory.app): downloads, docs and the HOI4 Agentic Setup web edition.
-
-## What your agent can do
-
-- **Content:** focus trees, events and event chains, decisions and missions, ideas and national spirits, characters and leaders, ideologies, technologies and doctrines, equipment and divisions, diplomacy and wars, on-actions, scripted triggers and effects, and localisation.
-- **Maps:** states, provinces, strategic regions and new land, built and previewed with HOI4 Agent Tools.
-- **Interfaces:** scripted GUIs, super events and frame animations, previewed as the game draws them.
-- **Art:** focus icons, event pictures, portraits, flags and the rest at the game's sizes with hoi4-imagegen, plus ComfyUI portrait workflows.
-- **Fixing and checking:** finds and fixes broken script, checks compatibility with other mods, audits AI behaviour, focus trees, decisions and localisation, and inspects save games.
-- **Live testing:** plays and checks the mod in the running game through HOI4 Live Tools (optional).
-- **3D units:** from one picture to a unit on the map (optional, [below](#3d-units-from-one-picture)).
-- **Learns your preferences,** so you correct it once.
-
-Every skill and specialist agent is in the [catalog](https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/catalog.md).
+*Focus tree preview from HOI4 Agent Tools.* The kit helps your agent write the branches, connect prerequisites, assign icons and check that each focus has a name and a description in the game.
 
 ## Get started
 
-1. Download **[HOI4 Agentic Setup](https://hoi4factory.app)** from the website and create a mod or import an existing one. This is the way to install the kit.
-2. Pick your coding client and the workflows you want. The app installs the kit, the HOI4 tools and the MCP registrations, and can update, repair or remove them later.
-3. Open the mod in your coding client and describe what you want to build or fix.
+1. [Download HOI4 Agentic Setup](https://hoi4factory.app/downloads) and create a mod or import an existing one.
+2. Select your coding client and the workflows you need. Desktop Setup installs the kit and registers the selected tools with your client.
+3. Open the mod in Claude Code, Codex, Cursor, GitHub Copilot or [another supported client](docs/runtimes.md). Try asking it to add a focus that builds a civilian factory in your capital and show you where it fits in the tree.
 
-New to this? The [first-run guide](https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/first-run.md) lists what you need first (Hearts of Iron IV, Git and a coding client, then Python and Node.js for your system) and how to check that your agent works.
+The [first-run guide](docs/first-run.md) covers requirements and how to check your installation. If Windows or macOS warns about the publisher, see the [first launch guide](https://github.com/hoopsmc/HOI4-Mod-Setup/blob/main/docs/RUN_ANYWAY.md).
 
 > [!NOTE]
-> HOI4 Agentic Setup installs a pinned kit version. The Download badge and the [releases](https://github.com/hoopsmc/Agentic-HOI4-Modding/releases/latest) are kit packages for a manual install.
+> Desktop Setup installs a pinned kit version and can update, repair or remove it. The [browser edition](https://hoi4factory.app/setup/) exports a ZIP and leaves tool installation to you. The Download badge links to [kit releases](https://github.com/hoopsmc/Agentic-HOI4-Modding/releases/latest) for [manual setup](docs/manual-setup.md).
 
-Windows or macOS warns about an unknown publisher the first time? That is expected for the free builds. Follow the [Run anyway and Open Anyway guide](https://github.com/hoopsmc/HOI4-Mod-Setup/blob/main/docs/RUN_ANYWAY.md).
+## Inside your mod
 
-Prefer to do it by hand? Follow the [manual setup](https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/manual-setup.md).
+Setup writes your mod’s name, prefix and game folder into the project instructions. Your agent can search the offline wiki in `hoi4_wiki/` and use [skills and specialist agents](docs/catalog.md) for individual tasks.
 
-Something missing or untested? See the [known limits](docs/known-limits.md). The agent also [learns your preferences](docs/learning.md), so you correct it once.
+- **Build a country.** Connect national spirits, characters and decisions to events, technologies and focus rewards. Check the AI’s choices and the localisation.
+- **Redraw the map.** Add land, adjust provinces and states, then preview strategic regions before loading the game.
+- **Design a window.** Lay out a scripted interface, animate its frames and prepare the icons and event pictures.
+- **Trace a bug.** Check the script and save file, look for conflicts with other mods and [reproduce the issue in HOI4](.claude/skills/hoi4-live-playtest/references/setup.md).
 
-For how the setup app, the kit, the tools and ChaosX Bot fit together, see [How the agentic workflow works](https://docs.hoi4factory.app/agentic-workflow/).
-
-## What you get
-
-- **Project instructions** (`CLAUDE.md`, or `AGENTS.md` for other clients) with your mod name, prefix and game folder.
-- **Skills and specialist agents** for focus trees, events, decisions, country content, interfaces and assets. See the [catalog](https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/catalog.md).
-- **An offline HOI4 wiki** (`hoi4_wiki/`) the agent can read and search.
-- **HOI4 tools** that build, preview and check the mod (below).
-
-## Tools
-
-- **[HOI4 Agent Tools](https://github.com/hoopsmc/hoi4-agent-tools)** builds focus trees, events, decisions and maps, previews them, finds modding rules and fixes script.
-- **[hoi4-imagegen](https://github.com/hoopsmc/hoi4-imagegen-mcp)** makes focus icons, event pictures, portraits, flags and the rest at the game's sizes. Sign in with ChatGPT or use an API key.
-- **Live testing** (optional, Windows and macOS) drives the running game through HOI4 Live Tools. See the [live-testing setup](https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/.claude/skills/hoi4-live-playtest/references/setup.md).
-- **3D models** (optional; Windows, Apple silicon Macs and Linux from HOI4 Agentic Setup 1.0.0 on, not Intel Macs; see [3D setup](docs/3d-setup.md)) made with the Tripo Studio MCP (first choice) or in Tripo's website in your own browser (the cheaper route) or with Meshy, then Blender and HOI4 Blender Tools. See [3D units](docs/3d-units.md), or [3D resources](docs/3d-resources.md) for every 3D page, tool and link in one list.
+See how the kit [remembers project preferences](docs/learning.md) and where it has [known limits](docs/known-limits.md).
 
 ## 3D units from one picture
 
+The dragon in this fantasy total conversion started as a single reference image. The same model takes two different skins.
+
 <table>
   <tr>
-    <td width="50%"><img src="https://raw.githubusercontent.com/hoopsmc/Agentic-HOI4-Modding/main/docs/media/3d/k08-tank-picture.webp" alt="The reference picture of a bronze and blue light tank, made with hoi4-imagegen"></td>
-    <td width="50%"><img src="https://raw.githubusercontent.com/hoopsmc/Agentic-HOI4-Modding/main/docs/media/3d/k09-tank-model.webp" alt="The 3D model Tripo built from that picture, rendered in Blender"></td>
-  </tr>
-  <tr>
-    <td>The reference picture, made with hoi4-imagegen</td>
-    <td>The model Tripo built from it, before the kit turns it into game files</td>
+    <td width="50%"><img src="https://hoi4factory.app/img/modding/wings.webp" alt="Reference painting of the dragon with its wings spread"></td>
+    <td width="50%"><img src="https://hoi4factory.app/img/modding/ochre.webp" alt="The dragon model with an ochre skin"><br><img src="https://hoi4factory.app/img/modding/ember.webp" alt="The same model with a black and ember-red skin"></td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/hoopsmc/Agentic-HOI4-Modding/main/docs/media/3d/k11-war-brood.webp" width="100%" alt="A large armoured creature unit stands among the armies on the map in the game">
+  <a href="https://hoi4factory.app/img/modding/flight.mp4"><img width="100%" src="https://hoi4factory.app/img/modding/dragon-flight.gif" alt="The dragon banks above the mountain wall in Hearts of Iron IV"></a>
 </p>
 
-In the game: the War-Brood of the Chaos Redux mod, made with the kit's 3D workflow, among the armies on the map. See [3D units](docs/3d-units.md) for the route and what is proven.
+[Watch the flight over the mountain wall in HOI4](https://hoi4factory.app/img/modding/flight.mp4) · [See the wall from ridge level](https://hoi4factory.app/img/modding/ridge.mp4)
 
-## More HOI4 Factory tools
+The [3D workflow](docs/3d-setup.md) uses Tripo or Meshy to make the model, then Blender to prepare the [unit for the game](docs/3d-units.md). Desktop Setup offers it on Windows, Apple silicon Macs and Linux. See the [3D reference](docs/3d-resources.md) for tools and examples.
 
-<table>
-  <tr>
-    <td>
-      <b><a href="https://github.com/hoopsmc/hoi4-script-extender">HOI4 Script Extender</a></b><br>
-      Lets mods react to battles, close borders and change the ground with ordinary script. Windows, open beta 1.20.3.
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <b><a href="https://github.com/hoopsmc/hoi4-blender-tools">HOI4 Blender Tools</a></b><br>
-      Open, edit, check and export the game's models and animations in Blender.
-    </td>
-  </tr>
-</table>
+## HOI4 Factory tools
+
+| Tool | What it does | How to get it |
+| --- | --- | --- |
+| [HOI4 Agentic Setup](https://github.com/hoopsmc/HOI4-Mod-Setup) | Creates a mod or updates an existing project. | [Desktop app](https://hoi4factory.app/downloads) or [browser ZIP export](https://hoi4factory.app/setup/) |
+| [Agentic HOI4 Modding](https://github.com/hoopsmc/Agentic-HOI4-Modding) | Gives a coding agent HOI4 skills, specialist agents and an offline wiki. | Desktop or browser Setup |
+| [HOI4 Agent Tools](https://github.com/hoopsmc/hoi4-agent-tools) | Checks scripts and previews focus trees, maps and interfaces. | Desktop Setup |
+| [HOI4 Imagegen](https://github.com/hoopsmc/hoi4-imagegen-mcp) | Makes icons, flags and event art in game formats. | Desktop Setup |
+| [HOI4 Portraits for ComfyUI](https://github.com/hoopsmc/comfyui-hoi4-portraits) | Turns reference photos into painted leader portraits. | Desktop Setup with ComfyUI or RunPod |
+| [HOI4 Blender Tools](https://github.com/hoopsmc/hoi4-blender-tools) | Imports, checks and exports models and animations. | Desktop Setup’s 3D workflow or separate add-on |
+| [HOI4 Live Tools](https://github.com/hoopsmc/HOI4-Live-Tools) | Lets an agent playtest a mod in the running game. | Desktop Setup on Windows and macOS. Separate Linux reader |
+| [HOI4 Script Extender](https://github.com/hoopsmc/hoi4-script-extender) | Lets scripts react to battles and change terrain. | Separate Windows install |
+| [HOI4 Engine Accelerator](https://github.com/hoopsmc/hoi4-engine-accelerator) | Explores faster simulation for playtests. | Experimental, no release yet |
+| [ChaosX Bot](https://github.com/hoopsmc/chaosx-discord-bot) | Answers questions about Chaos Redux and Factory tools in Discord. | Separate Discord bot |
+
+The [Factory wiki](https://hoi4factory.app/wiki/tools) explains how the tools work together. On Intel Macs, Desktop Setup omits Agent Tools and the 3D workflow.
+
+<p align="center">
+  <a href="https://docs.hoi4factory.app/agentic-hoi4-modding-kit/"><img src="https://hoi4factory.app/img/workshop/cards/docs.gif" width="100%" alt="Documentation for Agentic HOI4 Modding"></a>
+</p>
 
 ## Repository layout
 

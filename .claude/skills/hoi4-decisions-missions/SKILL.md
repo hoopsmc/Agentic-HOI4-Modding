@@ -5,6 +5,8 @@ description: Use when designing, implementing, auditing, or fixing HOI4 decision
 
 # HOI4 Decisions and Missions
 
+When a price or condition changes, use `hoi4-mod-wiki` to recheck the player's guide, worked examples, alternative paths and illustrated tooltips.
+
 Use this skill when a task touches decisions, missions, timed objectives, decision categories, mission UI, costs, trigger tooltips, scripted localisation, AI decision behavior, or balance around decision-driven systems.
 
 This skill is for implementation and cleanup. For broader event wiring, use `hoi4-events`. For focus trees, use `hoi4-focus-trees`. For visual assets, use `hoi4-feature-assets`. For scripted GUI composition, layout, and visual evidence, use [hoi4-scripted-gui](../hoi4-scripted-gui/SKILL.md).

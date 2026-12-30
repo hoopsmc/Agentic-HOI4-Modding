@@ -1,13 +1,12 @@
 # Project Instructions
 
-This file describes how to read, edit and extend the `[MOD_NAME]` codebase.
+For `[MOD_NAME]`.
 
 <!-- HOI4_MOD_SETUP:COMPONENT:docs.linux:START -->
 Native Linux setup: `docs/linux.md`.
 <!-- HOI4_MOD_SETUP:COMPONENT:docs.linux:END -->
 
-Each section is a summary and never replaces its full rule, which is in `.claude/skills/hoi4-project-rules/references/`, one file per topic.
-Read the file a section names before the work it governs.
+Read applicable rules before work under `.claude/skills/hoi4-project-rules/references/`.
 
 ## Placeholder Guide
 
@@ -15,12 +14,12 @@ Setup fills these values and removes this section.
 
 Install this template as `CLAUDE.md`.
 
-Replace these everywhere outside examples:
+Replace outside examples:
 
-- `[MOD_NAME]`: full mod name used in prose.
-- `[MOD_PREFIX]`: short script prefix, namespace or internal identifier prefix.
-- `[HOI4_GAME_DIR]`: the installed Hearts of Iron IV folder, for example `C:/Program Files (x86)/Steam/steamapps/common/Hearts of Iron IV`.
-- `[STEAM_WORKSHOP_DIR]`: the Workshop content folder, for example `C:/Program Files (x86)/Steam/steamapps/workshop/content/394360`.
+- `[MOD_NAME]`: full mod name.
+- `[MOD_PREFIX]`: script prefix or namespace.
+- `[HOI4_GAME_DIR]`: installed Hearts of Iron IV folder.
+- `[STEAM_WORKSHOP_DIR]`: Workshop content folder for 394360.
 
 Blocks wrapped in `<!-- HOI4_MOD_SETUP:COMPONENT:<component>:START -->` and the matching `END` comment belong to optional components: keep one when its component is installed, otherwise delete it with its markers. The paths `docs/`, `.claude/skills/` and `.claude/agents/` stay as they are.
 
@@ -38,9 +37,10 @@ Blocks wrapped in `<!-- HOI4_MOD_SETUP:COMPONENT:<component>:START -->` and the 
 
 ### Repo Skills
 
-Repo skills are required implementation guidance. Open the matching one before the work it names:
+Open matching skills before work:
 
-- Plan and verify: `hoi4-new-mod` (a whole mod from a short idea, or any big request), `hoi4-feature-planning`, `hoi4-improvement-loop`, `hoi4-investigate` (any bug or "done" report), `hoi4-save-inspection`, `hoi4-subagents`.
+- Open `hoi4-mod-wiki` for player guides, examples and screenshots. From setup to release update them with each change or explain why unaffected.
+- Plan and verify: `hoi4-new-mod` (whole mod or big request), `hoi4-feature-planning`, `hoi4-improvement-loop`, `hoi4-investigate` (any bug or "done" report), `hoi4-save-inspection`, `hoi4-subagents`.
 - Content: `hoi4-events`, `hoi4-focus-trees`, `hoi4-decisions-missions`, `hoi4-native-raids`, `hoi4-super-events`, `hoi4-scripted-gui`, `hoi4-mtth`.
 - Systems: `hoi4-equipment`, `hoi4-technology-doctrines`, `hoi4-units-divisions`, `hoi4-characters-leaders`, `hoi4-ideas-modifiers`, `hoi4-map-states`, `hoi4-diplomacy-war`, `hoi4-ai-strategies`, `hoi4-localisation`, `hoi4-on-actions`, `hoi4-ideologies`, `hoi4-scripted-triggers-effects`.
 - Assets: `hoi4-imagegen` (any 2D asset), `hoi4-feature-assets`, `hoi4-frame-animation`, `hoi4-3d-model-pipeline`, `hoi4-text-audio-research`, `xlsx`.

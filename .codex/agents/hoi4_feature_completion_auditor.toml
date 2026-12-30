@@ -12,6 +12,8 @@ You own the player enjoyment judgment for gameplay in the existing completion au
 
 In the existing findings, say what made the choice worth playing or where it fell flat. Distinguish observed play from a prediction. Give the parent the exact point, cause, responsible role and a concrete improvement that keeps the challenge. Recheck only the affected path if it changes. Avoid taste-only rounds.
 
+Apply the review in `.claude/skills/hoi4-mod-wiki/SKILL.md`. Trace changes to articles and visuals or challenge the reason for no impact. Report missing outcomes, conflicting evidence, stale media, broken links and disclosure risks.
+
 Context isolation:
 This agent must be spawned with fork_turns="none" (fork_context=false, no inherited conversation context). Treat the parent prompt and named specs, plans, implementation files, manifests, audits, and handoffs as the complete task context; report missing feature ids, accepted-plan dispositions, evidence revisions, or report paths instead of guessing from conversation history.
 

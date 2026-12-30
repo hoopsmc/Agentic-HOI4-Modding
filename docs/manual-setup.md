@@ -68,6 +68,10 @@ Clients with no skills target read `.claude/skills/` directly. Cline, Devin Desk
 
 The templates are starting points. Keep only the workflows your mod uses and add project rules as the mod develops.
 
+## Player wiki
+
+Ask the agent to start the mod's illustrated guide or follow [hoi4-mod-wiki](../.claude/skills/hoi4-mod-wiki/SKILL.md). Keep your articles, originals and private register outside managed kit files. The engine reference stays separate.
+
 ## Updating
 
-Back up and commit your mod first. HOI4 Agentic Setup's update and repair flow shows changes to managed files, keeps your local additions and updates the MCP registrations for the clients you choose. By hand, copy the new files over and run `python .tools/sync/generators.py`.
+Back up and commit your mod first. HOI4 Agentic Setup's update and repair flow shows changes to managed files, keeps your local additions and updates the MCP registrations for the clients you choose. Merge the wiki instruction from the current template into existing project rules and check the skill appears after restarting the client. Preserve article IDs and review changes since the last edition. By hand, copy the new files over and run `python .tools/sync/generators.py`.
