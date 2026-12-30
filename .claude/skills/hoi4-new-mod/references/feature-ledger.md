@@ -98,7 +98,7 @@ Difficulty, length, an unfinished design, a failing check or a missing asset are
 
 ## Building the feature list
 
-Cover every surface the build plan names. The core phase takes a first feature of each row the core needs (at least the style round, map presence, the main country, its focus tree, its first events, its characters and their art), and each expansion takes further features of the same rows, such as a rival's country package or a second event chain. Inside a phase, build in this order. Drop a row only when the user excluded the surface, and split a row when it is large.
+Derive rows from the [game design document](creative-brief.md). Reference the relevant section in the spec and carry the player choice, expected result and guide impact into acceptance. Cover every surface the build plan names. The core phase takes a first feature of each row the core needs (at least the style round, map presence, the main country, its focus tree, its first events, its characters and their art), and each expansion takes further features of the same rows, such as a rival's country package or a second event chain. Inside a phase, build in this order. Drop a row only when the user excluded the surface, and split a row when it is large.
 
 | Order | Feature | Owning skills | Typical acceptance and checks |
 | --- | --- | --- | --- |

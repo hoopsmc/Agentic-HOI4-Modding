@@ -41,12 +41,29 @@ class LiveTestingContractTests(unittest.TestCase):
         # and the setup sync step then deletes it.
         manifest=json.loads((ROOT/"hoi4-mod-setup.manifest.json").read_text(encoding="utf-8"))
         components={c["id"]:c for c in manifest["components"]}
-        skills=[c for c in manifest["components"] if c["id"].endswith(".live_tools_skill")]
-        self.assertEqual(len(skills),4)
-        for skill in skills:
-            self.assertIn("workflow.live_tools",skill["dependencies"],skill["id"])
-            self.assertNotIn("workflow.live_testing",skill["dependencies"],skill["id"])
-            self.assertEqual(skill["platforms"],components["workflow.live_tools"]["platforms"],skill["id"])
+        clients = {
+            "codex": ("codex", ".agents/skills/"),
+            "qoder": ("qoder", ".qoder/skills/"),
+            "grok": ("grok_build", ".grok/skills/"),
+            "kiro": ("kiro", ".kiro/skills/"),
+            "qwen": ("qwen_code", ".qwen/skills/"),
+        }
+        self.assertCountEqual(
+            [c["id"] for c in manifest["components"] if c["id"].endswith(".live_tools_skill")],
+            [f"runtime.{prefix}.live_tools_skill" for prefix in clients],
+        )
+        for prefix, (environment, destination) in clients.items():
+            with self.subTest(client=environment):
+                skill = components[f"runtime.{prefix}.live_tools_skill"]
+                library = components[f"runtime.{prefix}.skills"]
+                self.assertEqual(skill["coding_environment"], environment)
+                self.assertEqual(library["coding_environment"], environment)
+                self.assertEqual(skill["destination"]["path"], destination)
+                self.assertEqual(library["destination"]["path"], destination)
+                self.assertCountEqual(skill["dependencies"], [library["id"], "workflow.live_tools"])
+                self.assertEqual(skill["platforms"], components["workflow.live_tools"]["platforms"])
+                self.assertIn(".claude/skills/hoi4-live-playtest/references/hoi4-live-tools.md",
+                              [file["path"] for file in skill["expected_files"]])
 
     def test_guidance_is_plain_text_without_provider_markers(self):
         # HOI4 Agentic Setup fills a provider marker block from the manifest's provider table. With no table it would
