@@ -14,9 +14,8 @@
 
 <p align="center">
   <a href="https://hoi4factory.app/downloads"><img alt="Download HOI4 Agentic Setup" src="https://img.shields.io/badge/Download-HOI4%20Setup-2ea44f"></a>
-  <a href="https://discord.gg/rAXesGcT2t"><img alt="Discord" src="https://img.shields.io/badge/Discord-Join-7289da?logo=discord&logoColor=white"></a>
-  <a href="https://www.youtube.com/@ChaosRedux"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-Chaos%20Redux-ff0000?logo=youtube&logoColor=white"></a>
-  <a href="https://ko-fi.com/hoopsmccann"><img alt="Ko-fi" src="https://img.shields.io/badge/Ko--fi-Support-ff5e5b?logo=kofi&logoColor=white"></a>
+  <a href="https://www.youtube.com/@ChaosRedux"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-ff0000?logo=youtube&logoColor=white"></a>
+  <a href="https://ko-fi.com/hoopsmccann"><img alt="Ko-fi" src="https://img.shields.io/badge/Ko--fi-ff5e5b?logo=kofi&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -29,11 +28,10 @@
 
 ## Get started
 
-**[Download HOI4 Agentic Setup](https://hoi4factory.app/downloads)** (recommended). The desktop app puts the kit in your mod folder and connects the tools you choose to your coding client.
+**We recommend HOI4 Agentic Setup.** The desktop app puts the kit in your mod folder and connects the tools you choose to your coding client.
 
 <p align="center">
-  <a href="https://hoi4factory.app/downloads"><img width="49%" src="https://hoi4factory.app/img/getstarted/start.webp" alt="Create a mod or import an existing one in HOI4 Agentic Setup"></a>
-  <a href="https://hoi4factory.app/downloads"><img width="49%" src="https://hoi4factory.app/img/getstarted/ready.webp" alt="Setup complete, with Atlantis Rising ready to open in Codex"></a>
+  <a href="https://hoi4factory.app/downloads"><img width="49%" src="https://hoi4factory.app/img/getstarted/start.webp" alt="Create a mod or import an existing one in HOI4 Agentic Setup"> <img width="49%" src="https://hoi4factory.app/img/getstarted/ready.webp" alt="Setup complete, with Atlantis Rising ready to open in Codex"></a>
 </p>
 
 1. Choose **Create new mod** and describe your idea, or **Import existing mod** and pick its folder.
@@ -44,7 +42,7 @@ The [first-run guide](docs/first-run.md) covers requirements and how to check yo
 
 ## Inside your mod
 
-<a href="https://hoi4factory.app/downloads"><img align="right" width="36%" src="https://hoi4factory.app/img/getstarted/identity.webp" alt="Atlantis Rising project details showing the mod folder, prefix and files Setup will create"></a>
+<a href="https://hoi4factory.app/img/getstarted/identity.webp"><img align="right" width="36%" src="https://hoi4factory.app/img/getstarted/identity.webp" alt="Atlantis Rising project details showing the mod folder, prefix and files Setup will create"></a>
 
 Setup writes your mod’s name, prefix and game folder into the project instructions. Your agent can search the offline wiki in `hoi4_wiki/` and use [skills and specialist agents](docs/catalog.md) for individual tasks.
 
@@ -69,7 +67,7 @@ Desktop Setup installs a pinned version of this kit. Choose companion tools duri
 
 | Tool | What it does | How to get it |
 | --- | --- | --- |
-| [HOI4 Agentic Setup](https://github.com/hoopsmc/HOI4-Mod-Setup) | Creates a mod or updates an existing project. | [Desktop app](https://hoi4factory.app/downloads) or [browser ZIP export](https://hoi4factory.app/setup/) |
+| [HOI4 Agentic Setup](https://github.com/hoopsmc/HOI4-Mod-Setup) | Creates a mod or updates an existing project. | [Desktop app](#get-started) or [browser ZIP export](#other-ways-to-install-the-kit) |
 | [Agentic HOI4 Modding](https://github.com/hoopsmc/Agentic-HOI4-Modding) | Gives a coding agent HOI4 skills, specialist agents and an offline wiki. | Desktop or browser Setup |
 | [HOI4 Agent Tools](https://github.com/hoopsmc/hoi4-agent-tools) | Checks scripts and previews focus trees, maps and interfaces. | Desktop Setup |
 | [HOI4 Imagegen](https://github.com/hoopsmc/hoi4-imagegen-mcp) | Makes icons, flags and event art in game formats. | Desktop Setup |
@@ -88,35 +86,35 @@ Ask your agent to show the focus tree after each change. In the Harbor Republic 
 
 <table>
   <tr>
-    <td width="56%"><a href="https://hoi4factory.app/blog/hoi4-agent-tools/loop-tree.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/focus-tree.gif" alt="Watch the Harbor Republic focus tree grow branch by branch"></a></td>
-    <td width="44%"><a href="https://hoi4factory.app/blog/hoi4-agent-tools/loop-map.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/map.gif" alt="Watch a new island take shape in the Atlantic"></a><br><a href="https://hoi4factory.app/blog/hoi4-agent-tools/loop-windows.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/windows.gif" alt="Watch the buttons move apart and preview two events"></a></td>
+    <td width="56%"><a href="https://hoi4factory.app/blog/hoi4-agent-tools/loop-tree.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/focus-tree.gif" alt="The Harbor Republic focus tree grows branch by branch"></a></td>
+    <td width="44%"><a href="https://hoi4factory.app/blog/hoi4-agent-tools/loop-map.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/map.gif" alt="A new island takes shape in the Atlantic"></a><br><a href="https://hoi4factory.app/blog/hoi4-agent-tools/loop-windows.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/windows.gif" alt="Buttons move apart in a window, followed by two event previews"></a></td>
   </tr>
 </table>
 
 ## Scripted effects in the game
 
-With [HOI4 Script Extender](https://github.com/hoopsmc/hoi4-script-extender#what-a-mod-can-do) installed separately on Windows, a mod can respond to a battle or change how a state looks. Open any picture to watch the recording.
+With [HOI4 Script Extender](https://github.com/hoopsmc/hoi4-script-extender#what-a-mod-can-do) installed separately on Windows, a mod can respond to a battle or change how a state looks.
 
 <a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-two.mp4"><img width="100%" src="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/622a5cec90b4649b18ef69fc147698c11edd7891/docs/images/banner.webp" alt="Berlin lights up red and Dresden blue in HOI4"></a>
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-war.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/extender-war.gif" alt="Watch the war example in HOI4"></a><br>Battles turn states red in Ethiopia. Victory leaves ash.</td>
-    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-closed.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/extender-closed.gif" alt="Watch the closed example in HOI4"></a><br>The front turns blue as the script closes states.</td>
+    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-war.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/extender-war.gif" alt="Battle effects in Ethiopia"></a><br>Battles turn states red in Ethiopia. Victory leaves ash.</td>
+    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-closed.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/extender-closed.gif" alt="Closing the front in Ethiopia"></a><br>The front turns blue as the script closes states.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-frost.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/extender-frost.gif" alt="Watch the frost example in HOI4"></a><br>Frost spreads south from the Alps.</td>
-    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-burned.mp4"><img width="100%" src="https://hoi4factory.app/blog/hoi4-script-extender/loop-burned.jpg" alt="Watch the burned example in HOI4"></a><br>Burned ground spreads across Spain.</td>
+    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-frost.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/extender-frost.gif" alt="Winter advances through Italy"></a><br>Frost spreads south from the Alps.</td>
+    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-burned.mp4"><img width="100%" src="https://hoi4factory.app/blog/hoi4-script-extender/loop-burned.jpg" alt="Ash spreads over Spain"></a><br>Burned ground spreads across Spain.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-london.mp4"><img width="100%" src="https://hoi4factory.app/blog/hoi4-script-extender/loop-london.jpg" alt="Watch the london example in HOI4"></a><br>Darkness moves west from London.</td>
-    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-ultimatum.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/extender-ultimatum.gif" alt="Watch the ultimatum example in HOI4"></a><br>The banks of the Rhine light up before an ultimatum.</td>
+    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-london.mp4"><img width="100%" src="https://hoi4factory.app/blog/hoi4-script-extender/loop-london.jpg" alt="A blackout in Britain"></a><br>Darkness moves west from London.</td>
+    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-ultimatum.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/extender-ultimatum.gif" alt="Red and blue light on opposite banks of the Rhine"></a><br>The banks of the Rhine light up before an ultimatum.</td>
   </tr>
 </table>
 
 ## 3D units from one picture
 
-The dragon in this fantasy total conversion started as a single reference image. The same model takes two different skins.
+The dragon in this fantasy total conversion started as a single reference image. The same model takes two different skins. The dragon flies over the mountain wall shown in [this ridge-level view](https://hoi4factory.app/img/modding/ridge.mp4).
 
 <table>
   <tr>
@@ -129,12 +127,14 @@ The dragon in this fantasy total conversion started as a single reference image.
   <a href="https://hoi4factory.app/img/modding/flight.mp4"><img width="100%" src="https://hoi4factory.app/img/modding/dragon-flight.gif" alt="The dragon banks above the mountain wall in Hearts of Iron IV"></a>
 </p>
 
-[Watch the flight over the mountain wall in HOI4](https://hoi4factory.app/img/modding/flight.mp4) · [See the wall from ridge level](https://hoi4factory.app/img/modding/ridge.mp4)
-
 The [3D workflow](docs/3d-setup.md) uses Tripo or Meshy to make the model, then Blender to prepare the [unit for the game](docs/3d-units.md). Desktop Setup offers it on Windows, Apple silicon Macs and Linux. See the [3D reference](docs/3d-resources.md) for tools and examples.
 
 <p align="center">
   <a href="https://docs.hoi4factory.app/agentic-hoi4-modding-kit/"><img src="https://hoi4factory.app/img/workshop/cards/docs.gif" width="100%" alt="Documentation for Agentic HOI4 Modding"></a>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/rAXesGcT2t"><img width="100%" src="https://hoi4factory.app/img/workshop/cards/discord.gif" alt="Join the HOI4 Factory Discord"></a>
 </p>
 
 ## Other ways to install the kit
