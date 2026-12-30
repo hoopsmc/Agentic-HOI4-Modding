@@ -92,6 +92,20 @@ class Settings(unittest.TestCase):
 
 
 class Encoder(unittest.TestCase):
+    def test_frame_count_requires_a_successful_final_progress_report(self):
+        with mock.patch.object(video_encode.subprocess, "run") as run:
+            result = run.return_value
+            result.stderr = "size=N/A time=00:00:00.40"
+            result.returncode = 0
+            result.stdout = "frame=3\nprogress=continue\n"
+            with self.assertRaises(RuntimeError):
+                video_encode.frame_count(Path("clip.mp4"), "ffmpeg")
+            result.stdout += "frame=12\nprogress=end\n"
+            self.assertEqual(video_encode.frame_count(Path("clip.mp4"), "ffmpeg"), 12)
+            result.returncode = 1
+            with self.assertRaises(RuntimeError):
+                video_encode.frame_count(Path("clip.mp4"), "ffmpeg")
+
     def test_a_missing_ffmpeg_says_how_to_install_it(self):
         with mock.patch.dict("os.environ", {video_encode.ENV: ""}), mock.patch("shutil.which", return_value=None), \
                 mock.patch("glob.glob", return_value=[]):
