@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import runpy
 import subprocess
 import sys
 import unittest
@@ -94,6 +95,10 @@ class CodingEnvironmentTableTests(unittest.TestCase):
         components = {component["id"]: component for component in manifest["components"]}
         canonical = components["runtime.codex.skills"]
         self.assertEqual(canonical["shared_coding_environments"], data.SHARED_SKILLS_CLIENTS)
+        targets = runpy.run_path(str(ROOT / ".tools/sync/sync_skills.py"))["TARGETS"]
+        copies = {prefix: path.rstrip("/") for _, prefix, path, _ in data.SKILL_COPIES}
+        copies["agents"] = canonical["destination"]["path"].rstrip("/")
+        self.assertEqual(copies, targets, "Setup must install every skill mirror required by the synchronizer")
         for environment, prefix, destination, _label in data.SKILL_COPIES:
             copy = components[f"runtime.{prefix}.skills"]
             self.assertEqual(copy["coding_environment"], environment)

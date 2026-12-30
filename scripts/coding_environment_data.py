@@ -41,7 +41,7 @@ ENVIRONMENTS = [
     ("claude_code", "Claude Code", "Canonical CLAUDE.md, skills, and agents in .claude, shared settings, and project MCP registration", "claude", "project", ("runtime.claude.mcp", ".mcp.json", "json_mcp_servers"), None),
     ("codex", "Codex", "AGENTS.md, the .agents/skills copy, generated .codex agents, and Codex MCP configuration", "codex", "project", ("codex.config", ".codex/config.toml", "toml_mcp_servers"), None),
     ("cursor", "Cursor", "Generated .cursor agents, project settings, map, and MCP", None, "project", ("runtime.cursor.mcp", ".cursor/mcp.json", "json_mcp_servers"), None),
-    ("qoder", "Qoder", "Generated .qoder agents, project settings, map, and MCP", None, "project", ("runtime.qoder.mcp", ".qoder/mcp.json", "json_mcp_servers"), None),
+    ("qoder", "Qoder", "Generated .qoder agents, a .qoder skills copy, project settings, map, and MCP", None, "project", ("runtime.qoder.mcp", ".qoder/mcp.json", "json_mcp_servers"), None),
     ("opencode", "OpenCode", "Generated .opencode agents, map, and opencode.json with instructions and MCP", None, "project", ("runtime.opencode.config", "opencode.json", "local_command_array"), "https://opencode.ai/docs/mcp-servers/"),
     ("github_copilot", "GitHub Copilot (VS Code)", "A Copilot instructions file, the canonical .claude agents and skills, and VS Code project MCP", None, "project", ("runtime.copilot.mcp", ".vscode/mcp.json", "vscode_servers"), "https://code.visualstudio.com/docs/copilot/customization/mcp-servers"),
     ("gemini_cli", "Gemini CLI", "GEMINI.md that imports AGENTS.md, generated .gemini agents, the shared .agents skills copy, and project MCP", "gemini", "project", ("runtime.gemini.mcp", ".gemini/settings.json", "json_mcp_servers"), "https://geminicli.com/docs/tools/mcp-server/"),
@@ -73,6 +73,7 @@ AGENT_PROJECTIONS = [
 
 # Clients that read skills only from their own folder get a re-rooted copy.
 SKILL_COPIES = [
+    ("qoder", "qoder", ".qoder/skills/", "Qoder"),
     ("grok_build", "grok", ".grok/skills/", "Grok Build"),
     ("kiro", "kiro", ".kiro/skills/", "Kiro"),
     ("qwen_code", "qwen", ".qwen/skills/", "Qwen Code"),
