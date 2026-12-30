@@ -131,9 +131,14 @@ def frame_count(video: Path, ffmpeg: Optional[str] = None) -> int:
     """The number of frames of an MP4, counted by decoding it (ffprobe is not needed)."""
 
     ffmpeg = ffmpeg or find_ffmpeg()
-    result = subprocess.run([ffmpeg, "-i", str(video), "-map", "0:v:0", "-c", "copy", "-f", "null", "-"], capture_output=True, text=True,
-                            encoding="utf-8", errors="replace")
-    counted = [line for line in result.stderr.replace("\r", "\n").splitlines() if line.startswith("frame=")]
-    if not counted:
-        raise RuntimeError(f"ffmpeg gave no frame count for {video}: {result.stderr[-400:]}")
-    return int(counted[-1].split("frame=")[1].split()[0])
+    # FFmpeg 6 omits frame counts even in machine-readable progress when copying streams.
+    result = subprocess.run([ffmpeg, "-loglevel", "error", "-xerror", "-nostats", "-progress", "pipe:1", "-i", str(video),
+                             "-map", "0:v:0", "-fps_mode", "passthrough", "-f", "null", "-"],
+                            capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if result.returncode:
+        raise RuntimeError(f"ffmpeg stopped with {result.returncode} counting frames in {video}: {result.stderr[-400:]}")
+    final = result.stdout.rsplit("progress=continue", 1)[-1].strip()
+    count = next((line[6:].strip() for line in final.splitlines() if line.startswith("frame=")), "")
+    if not final.endswith("progress=end") or not count.isdecimal():
+        raise RuntimeError(f"ffmpeg gave no final frame count for {video}: {result.stderr[-400:]}")
+    return int(count)

@@ -5,7 +5,7 @@
 <h1 align="center">Agentic HOI4 Modding</h1>
 
 <p align="center">
-  Give your coding agent the skills, project instructions and offline wiki to build <em>Hearts of Iron IV</em> mods.
+  Skills, specialist agents, an offline wiki and project instructions that let your coding agent build <em>Hearts of Iron IV</em> mods.
 </p>
 
 <p align="center">
@@ -13,22 +13,29 @@
 </p>
 
 <p align="center">
-  <a href="https://hoi4factory.app/downloads"><img alt="Download HOI4 Agentic Setup" src="https://img.shields.io/badge/Download-HOI4%20Setup-2ea44f"></a>
-  <a href="https://www.youtube.com/@ChaosRedux"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-ff0000?logo=youtube&logoColor=white"></a>
-  <a href="https://ko-fi.com/hoopsmccann"><img alt="Ko-fi" src="https://img.shields.io/badge/Ko--fi-ff5e5b?logo=kofi&logoColor=white"></a>
+  <a href="https://hoi4factory.app/downloads"><img alt="Download HOI4 Agentic Setup" src="https://img.shields.io/badge/Download-HOI4%20Agentic%20Setup-2ea44f"></a>
+  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/releases/latest"><img alt="Kit release" src="https://img.shields.io/github/v/release/hoopsmc/Agentic-HOI4-Modding?label=Kit%20release&logo=github&color=1f6feb"></a>
+  <br>
+  <a href="https://discord.gg/rAXesGcT2t"><img alt="Discord" src="https://img.shields.io/badge/Discord-Join%20Community-7289da?logo=discord&logoColor=white"></a>
+  <a href="https://www.youtube.com/@ChaosRedux"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-Chaos%20Redux-ff0000?logo=youtube&logoColor=white"></a>
+  <a href="https://ko-fi.com/hoopsmccann"><img alt="Ko-fi" src="https://img.shields.io/badge/Ko--fi-Support%20the%20Project-ff5e5b?logo=kofi&logoColor=white"></a>
+  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/issues"><img alt="Issues" src="https://img.shields.io/badge/Bugs%20%26%20Ideas-Issues-24292f?logo=github&logoColor=white"></a>
 </p>
 
 <p align="center">
   <a href="#get-started">Get started</a> ·
-  <a href="#inside-your-mod">Your mod</a> ·
-  <a href="#hoi4-factory-tools">Tools</a> ·
-  <a href="#preview-a-mod-before-launching-hoi4">Gallery</a> ·
-  <a href="https://hoi4factory.app/wiki/tools/modding-kit">Wiki</a>
+  <a href="#inside-your-mod">Inside your mod</a> ·
+  <a href="#hoi4-factory-tools">HOI4 Factory tools</a> ·
+  <a href="#preview-a-mod-before-launching-hoi4">Gallery</a><br>
+  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/catalog.md">Skills and agents</a> ·
+  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/manual-setup.md">Manual setup</a> ·
+  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/runtimes.md">Coding clients</a> ·
+  <a href="https://hoi4factory.app/wiki/tools/modding-kit">Kit wiki</a>
 </p>
 
 ## Get started
 
-**We recommend HOI4 Agentic Setup.** The desktop app puts the kit in your mod folder and connects the tools you choose to your coding client.
+**HOI4 Agentic Setup is the recommended way to install the kit.** The desktop app puts the kit in your mod folder and connects the tools you choose to your coding client.
 
 <p align="center">
   <a href="https://hoi4factory.app/downloads"><img width="49%" src="https://hoi4factory.app/img/getstarted/start.webp" alt="Create a mod or import an existing one in HOI4 Agentic Setup"> <img width="49%" src="https://hoi4factory.app/img/getstarted/ready.webp" alt="Setup complete, with Atlantis Rising ready to open in Codex"></a>
@@ -44,18 +51,14 @@ The [first-run guide](docs/first-run.md) covers requirements and how to check yo
 
 <a href="https://hoi4factory.app/img/getstarted/identity.webp"><img align="right" width="36%" src="https://hoi4factory.app/img/getstarted/identity.webp" alt="Atlantis Rising project details showing the mod folder, prefix and files Setup will create"></a>
 
-Setup writes your mod’s name, prefix and game folder into the project instructions. Your agent can search the offline wiki in `hoi4_wiki/` and use [skills and specialist agents](docs/catalog.md) for individual tasks.
+Setup records the mod’s name, script prefix and game folder in the project instructions. The Atlantis Rising example shows the folder, prefix and files before Setup creates them. The kit also installs [skills and specialist agents](docs/catalog.md) and a searchable copy of the HOI4 wiki in `hoi4_wiki/`.
 
-> [!TIP]
-> Try this request in your coding client.
->
-> Add a national focus that builds a civilian factory in my capital. Show me where it fits in the tree and check its prerequisites.
+The [campaign design](.claude/skills/hoi4-new-mod/references/creative-brief.md) in `docs/mod/brief.md` defines the choices a player faces. Each [feature builder](.claude/agents/hoi4-feature-builder.md) uses that brief, a feature specification and shared IDs to connect scripts, effects and localisation. The [player wiki](.claude/skills/hoi4-mod-wiki/SKILL.md) documents how to unlock each choice and what happens next.
 
-- **Design a campaign.** Ask the agent to write a [game design document](.claude/skills/hoi4-new-mod/references/creative-brief.md) before building. Open `docs/mod/brief.md` to see how choices fit together. Each expansion revises that design, its feature specs and the [player wiki](.claude/skills/hoi4-mod-wiki/SKILL.md).
-- **Build a country.** Connect national spirits, characters and decisions to events, technologies and focus rewards. Check the AI’s choices and the localisation.
-- **Redraw the map.** Add land, adjust provinces and states, then preview strategic regions before loading the game.
-- **Design a window.** Lay out a scripted interface, animate its frames and prepare the icons and event pictures.
-- **Trace a bug.** Check the script and save file, look for conflicts with other mods and [reproduce the issue in HOI4](.claude/skills/hoi4-live-playtest/references/setup.md).
+- **Countries.** National spirits, characters and decisions connect to events, technologies and focus rewards. Specialist agents check AI choices and localisation.
+- **Maps.** Map previews show how new land, province boundaries and states fit into strategic regions before the game loads.
+- **Interfaces.** Scripted windows combine controls, animated frames, icons and event pictures.
+- **Debugging.** Script and save checks help trace conflicts with other mods and [reproduce issues in HOI4](.claude/skills/hoi4-live-playtest/references/setup.md).
 
 <br clear="all">
 
@@ -63,7 +66,7 @@ See how the kit [remembers project preferences](docs/learning.md), check the [kn
 
 ## HOI4 Factory tools
 
-Desktop Setup installs a pinned version of this kit. Choose companion tools during setup or download Script Extender separately.
+Desktop Setup installs a pinned version of this kit.
 
 | Tool | What it does | How to get it |
 | --- | --- | --- |
@@ -74,7 +77,7 @@ Desktop Setup installs a pinned version of this kit. Choose companion tools duri
 | [HOI4 Portraits for ComfyUI](https://github.com/hoopsmc/comfyui-hoi4-portraits) | Turns reference photos into painted leader portraits. | Desktop Setup with ComfyUI or RunPod |
 | [HOI4 Blender Tools](https://github.com/hoopsmc/hoi4-blender-tools) | Imports, checks and exports models and animations. | Desktop Setup’s 3D workflow or separate add-on |
 | [HOI4 Live Tools](https://github.com/hoopsmc/HOI4-Live-Tools) | Lets an agent playtest a mod in the running game. | Desktop Setup on Windows and macOS. Separate Linux reader |
-| [HOI4 Script Extender](https://github.com/hoopsmc/hoi4-script-extender) | Lets scripts react to battles and change terrain. | [Windows download](https://github.com/hoopsmc/hoi4-script-extender/releases/latest) |
+| [HOI4 Script Extender](https://github.com/hoopsmc/hoi4-script-extender) | Lets scripts react to battles and change terrain. | [Downloads and supported platforms](https://github.com/hoopsmc/hoi4-script-extender/releases/latest) |
 | [HOI4 Engine Accelerator](https://github.com/hoopsmc/hoi4-engine-accelerator) | Explores faster simulation for playtests. | Experimental, no release yet |
 | [ChaosX Bot](https://github.com/hoopsmc/chaosx-discord-bot) | Answers questions about Chaos Redux and Factory tools in Discord. | Separate Discord bot |
 
@@ -82,7 +85,7 @@ The [Factory wiki](https://hoi4factory.app/wiki/tools) explains how the tools wo
 
 ## Preview a mod before launching HOI4
 
-Ask your agent to show the focus tree after each change. In the Harbor Republic example, four focuses grow into eleven. The other two [Agent Tools](https://github.com/hoopsmc/hoi4-agent-tools) previews show how an island goes from sketch to map files and how to spot overlapping buttons.
+[Agent Tools](https://github.com/hoopsmc/hoi4-agent-tools) renders these previews from mod files. On the left, the Harbor Republic focus tree grows from four focuses to eleven as branches are added. On the right, a sketch becomes an island in the Atlantic. The window below shows overlapping buttons before and after a layout correction, followed by two event previews.
 
 <table>
   <tr>
@@ -93,43 +96,51 @@ Ask your agent to show the focus tree after each change. In the Harbor Republic 
 
 ## Scripted effects in the game
 
-With [HOI4 Script Extender](https://github.com/hoopsmc/hoi4-script-extender#what-a-mod-can-do) installed separately on Windows, a mod can respond to a battle or change how a state looks.
+[HOI4 Script Extender](https://github.com/hoopsmc/hoi4-script-extender#what-a-mod-can-do) is a separate installation. Its [script reference](https://github.com/hoopsmc/hoi4-script-extender/blob/main/docs/ABILITIES.md) lists the battle events, state flags and global flags behind these recordings.
 
 <table>
+  <tr><th colspan="2">Battles and closed fronts</th></tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/e8334d11cf6cfefb37fb93758fbbdfc2459feb53/docs/images/volcanic-crater.png"><img width="100%" src="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/e8334d11cf6cfefb37fb93758fbbdfc2459feb53/docs/images/volcanic-crater.png" alt="A glowing volcanic crater with streams of lava"></a><br>Lava flows down the slopes.</td>
-    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-two.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/extender-two.gif" alt="Two coloured glows on the map"></a><br>Berlin glows red and Dresden blue.</td>
+    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-war.mp4"><img width="100%" src="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/312ba999ac0f6e7058765f5b121562bc5c2c81d4/docs/images/war.webp" alt="Battle markers in Ethiopia"></a><br>A battle in Ethiopia turns a state red. Victory leaves ash.</td>
+    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-closed.mp4"><img width="100%" src="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/312ba999ac0f6e7058765f5b121562bc5c2c81d4/docs/images/closed.webp" alt="Frontline states change colour"></a><br>The script closes states along the front with <code>hse_closed</code> and marks them blue.</td>
+  </tr>
+  <tr><th colspan="2">Terrain and weather effects</th></tr>
+  <tr>
+    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-frost.mp4"><img width="100%" src="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/312ba999ac0f6e7058765f5b121562bc5c2c81d4/docs/images/frost.webp" alt="Winter in Italy"></a><br>Winter spreads south through Italy as the script sets <code>hse_ground_frost</code> in each state.</td>
+    <td width="50%" valign="top"><a href="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/312ba999ac0f6e7058765f5b121562bc5c2c81d4/docs/images/rome.webp"><img width="100%" src="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/312ba999ac0f6e7058765f5b121562bc5c2c81d4/docs/images/rome.webp" alt="Frost near Rome"></a><br>At city scale, frost covers the fields around Rome.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-war.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/extender-war.gif" alt="Battle effects in Ethiopia"></a><br>Battles turn states red in Ethiopia. Victory leaves ash.</td>
-    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-closed.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/extender-closed.gif" alt="Closing the front in Ethiopia"></a><br>The front turns blue as the script closes states.</td>
+    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-burned.mp4"><img width="100%" src="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/312ba999ac0f6e7058765f5b121562bc5c2c81d4/docs/images/burned.webp" alt="Ash across Spain"></a><br>Burned ground spreads north across Spain, following hills and roads.</td>
+    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-london.mp4"><img width="100%" src="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/312ba999ac0f6e7058765f5b121562bc5c2c81d4/docs/images/london.webp" alt="Blackout in Britain"></a><br>A blackout spreads from London towards Wales as each state receives <code>hse_ground_dark</code>.</td>
   </tr>
+  <tr><th colspan="2">State lighting and ultimatums</th></tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-frost.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/extender-frost.gif" alt="Winter advances through Italy"></a><br>Frost spreads south from the Alps.</td>
-    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-burned.mp4"><img width="100%" src="https://hoi4factory.app/blog/hoi4-script-extender/loop-burned.jpg" alt="Ash spreads over Spain"></a><br>Burned ground spreads across Spain.</td>
+    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-two.mp4"><img width="100%" src="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/312ba999ac0f6e7058765f5b121562bc5c2c81d4/docs/images/two.webp" alt="Overlapping state lights"></a><br>Red light around Berlin meets blue light around Dresden.</td>
+    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-ultimatum.mp4"><img width="100%" src="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/312ba999ac0f6e7058765f5b121562bc5c2c81d4/docs/images/ultimatum.webp" alt="A crisis on the Rhine"></a><br>The two banks of the Rhine light up in opposing colours before an ultimatum arrives.</td>
   </tr>
+  <tr><th colspan="2">Date display and game speed</th></tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-london.mp4"><img width="100%" src="https://hoi4factory.app/blog/hoi4-script-extender/loop-london.jpg" alt="A blackout in Britain"></a><br>Darkness moves west from London.</td>
-    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/hoi4-script-extender/loop-ultimatum.mp4"><img width="100%" src="https://hoi4factory.app/img/workshop/extender-ultimatum.gif" alt="Red and blue light on opposite banks of the Rhine"></a><br>The banks of the Rhine light up before an ultimatum.</td>
+    <td width="50%" valign="top"><a href="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/312ba999ac0f6e7058765f5b121562bc5c2c81d4/docs/images/date.webp"><img width="100%" src="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/312ba999ac0f6e7058765f5b121562bc5c2c81d4/docs/images/date.webp" alt="Siege day counter"></a><br>A siege counter replaces the calendar date in the top bar, advancing from day 1 to day 2.</td>
+    <td width="50%" valign="top"><a href="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/312ba999ac0f6e7058765f5b121562bc5c2c81d4/docs/images/speed.webp"><img width="100%" src="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/312ba999ac0f6e7058765f5b121562bc5c2c81d4/docs/images/speed.webp" alt="Game speed controls"></a><br>The script sets <code>hse_speed</code> to 2. The speed stays at 2 when the player presses the button.</td>
   </tr>
 </table>
 
-## 3D units from one picture
+## 3D units and animation
 
-The dragon in this fantasy total conversion started as a single reference image. The same model takes two different skins. The dragon flies over the mountain wall shown in [this ridge-level view](https://hoi4factory.app/img/modding/ridge.mp4).
+Two camera angles show how the elven archer moves with the horse in these rendered previews. The horse rears in the defensive animation and trots in the movement animation.
 
-<table>
-  <tr>
-    <td width="50%"><img src="https://hoi4factory.app/img/modding/wings.webp" alt="Reference painting of the dragon with its wings spread"></td>
-    <td width="50%"><img src="https://hoi4factory.app/img/modding/ochre.webp" alt="The dragon model with an ochre skin"><br><img src="https://hoi4factory.app/img/modding/ember.webp" alt="The same model with a black and ember-red skin"></td>
-  </tr>
-</table>
+<p align="center">
+  <a href="docs/images/mounted/rear.mp4"><img width="100%" src="docs/images/mounted/rear.webp" alt="Rendered defensive animation of an elven archer on a rearing horse"></a><br>
+  <a href="docs/images/mounted/ride.mp4"><img width="100%" src="docs/images/mounted/ride.webp" alt="Rendered mounted archer at a trot"></a>
+</p>
+
+The game footage below shows a dragon banking above a mountain wall in a fantasy total conversion. A [second camera pass](https://hoi4factory.app/img/modding/ridge.mp4) follows the same wall at ridge level.
 
 <p align="center">
   <a href="https://hoi4factory.app/img/modding/flight.mp4"><img width="100%" src="https://hoi4factory.app/img/modding/dragon-flight.gif" alt="The dragon banks above the mountain wall in Hearts of Iron IV"></a>
 </p>
 
-The [3D workflow](docs/3d-setup.md) uses Tripo or Meshy to make the model, then Blender to prepare the [unit for the game](docs/3d-units.md). Desktop Setup offers it on Windows, Apple silicon Macs and Linux. See the [3D reference](docs/3d-resources.md) for tools and examples.
+The [3D workflow](docs/3d-setup.md) uses Tripo or Meshy to make the model, then Blender to prepare the [unit for the game](docs/3d-units.md). Desktop Setup offers it on Windows, Apple silicon Macs and Linux. The [3D reference](docs/3d-resources.md) covers the tools and examples.
 
 <p align="center">
   <a href="https://docs.hoi4factory.app/agentic-hoi4-modding-kit/"><img src="https://hoi4factory.app/img/workshop/cards/docs.gif" width="100%" alt="Documentation for Agentic HOI4 Modding"></a>

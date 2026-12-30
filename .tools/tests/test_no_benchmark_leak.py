@@ -28,7 +28,9 @@ def tracked_files():
 		path = ROOT / entry
 		if path.is_file():
 			found.append(path)
-		for base, _, files in os.walk(path):
+		for base, dirs, files in os.walk(path):
+			if Path(base) == ROOT / ".tools" and ".venv" in dirs:
+				dirs.remove(".venv")
 			found.extend(Path(base) / f for f in files)
 	return found
 
