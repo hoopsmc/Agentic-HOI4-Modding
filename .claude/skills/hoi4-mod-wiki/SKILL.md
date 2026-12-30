@@ -9,7 +9,7 @@ For engine syntax use the kit's separate `hoi4_wiki` reference through MCP. For 
 
 ## Start with the mod
 
-Find the existing wiki, canon, disclosure policy, release and source of each fact. Keep unpublished work outside public repositories, Workshop uploads and package roots. Use the existing editorial system or the [local register and checker](references/register.md). Give the mod a stable key and keep each edition distinct.
+Find the existing wiki, canon, disclosure policy, release and source of each fact. Read the current game design document via `docs/mod/brief.md` or the project's own instructions. Use its campaign loop and system links to plan coverage. Trace each expansion through affected pages, tutorial and home diagram. Verify claims against the target edition before publication. Keep future plans private. Keep unpublished work outside public repositories, Workshop uploads and package roots. Use the existing editorial system or the [local register and checker](references/register.md). Give the mod a stable key and keep each edition distinct.
 
 - Write **home** for someone who knows no names. Explain the premise, who acts, what repeats, what runs short, how choices interact, how the game ends and why a second run differs. Illustrate the loop and link an optional worked example.
 - Inventory actual subjects from scripts, data, text, designs and assets by family and ID. Include hidden branches privately. Compare with the last edition and the page list in both directions. Assign missing stories, rules and pictures to their features. Count uncovered, drafted, checked, withheld and published subjects separately.

@@ -68,10 +68,14 @@ Clients with no skills target read `.claude/skills/` directly. Cline, Devin Desk
 
 The templates are starting points. Keep only the workflows your mod uses and add project rules as the mod develops.
 
+## Design and expand a mod
+
+After setup, ask `hoi4-new-mod` to turn your pitch into a game design document and build from it. Follow the [campaign and expansion example](../.claude/skills/hoi4-new-mod/references/creative-brief.md). Keep `docs/mod/brief.md` in your mod, outside managed kit files. If you have a design elsewhere, link to it there and keep editing the original. For an expansion, describe the new player choice. The agent checks existing answers, updates the affected design sections and follows the change through play checks and the guide.
+
 ## Player wiki
 
 Ask the agent to start the mod's illustrated guide or follow [hoi4-mod-wiki](../.claude/skills/hoi4-mod-wiki/SKILL.md). Keep your articles, originals and private register outside managed kit files. The engine reference stays separate.
 
 ## Updating
 
-Back up and commit your mod first. HOI4 Agentic Setup's update and repair flow shows changes to managed files, keeps your local additions and updates the MCP registrations for the clients you choose. Merge the wiki instruction from the current template into existing project rules and check the skill appears after restarting the client. Preserve article IDs and review changes since the last edition. By hand, copy the new files over and run `python .tools/sync/generators.py`.
+Back up and commit your mod first. HOI4 Agentic Setup's update and repair flow shows changes to managed files, keeps your local additions and updates the MCP registrations for the clients you choose. Keep your design, decisions, canon, ledger and evidence. Merge the design and wiki instructions from the current template into existing project rules and check the skill appears after restarting the client. Preserve article IDs and review changes since the last edition. By hand, copy the new files over and run `python .tools/sync/generators.py`.

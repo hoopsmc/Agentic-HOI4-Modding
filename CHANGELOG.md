@@ -2,6 +2,7 @@
 
 ## package-2026-12-30
 
+- `hoi4-new-mod` writes a living game design document before building a campaign. Expansions update the same design and connect each feature to play checks and the player wiki.
 - Start an illustrated player wiki with `hoi4-mod-wiki`. Its local checker flags changed rules and images, broken links and missing pages. The public index includes only the articles you clear for readers.
 - Feature plans and reviews now follow a player's choice from the first cue to its payoff. A new mechanic gets an interactive lesson and a matching guide, including how to recover from a mistake.
 - Playable prototypes can find the mod's Python environment when the default Python lacks the required packages.

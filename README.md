@@ -49,6 +49,7 @@ The [first-run guide](docs/first-run.md) covers requirements and how to check yo
 
 Setup writes your mod’s name, prefix and game folder into the project instructions. Your agent can search the offline wiki in `hoi4_wiki/` and use [skills and specialist agents](docs/catalog.md) for individual tasks.
 
+- **Design a campaign.** Ask the agent to write a [game design document](.claude/skills/hoi4-new-mod/references/creative-brief.md) before building. Open `docs/mod/brief.md` to see how choices fit together. Each expansion revises that design, its feature specs and the [player wiki](.claude/skills/hoi4-mod-wiki/SKILL.md).
 - **Build a country.** Connect national spirits, characters and decisions to events, technologies and focus rewards. Check the AI’s choices and the localisation.
 - **Redraw the map.** Add land, adjust provinces and states, then preview strategic regions before loading the game.
 - **Design a window.** Lay out a scripted interface, animate its frames and prepare the icons and event pictures.

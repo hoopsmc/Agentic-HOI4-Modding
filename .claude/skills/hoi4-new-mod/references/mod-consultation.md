@@ -43,7 +43,7 @@ Write every answer and default into `docs/mod/decisions.md`, in the format of `c
 | M-03 | Art route | Vanilla art now, their own pictures later (only when Setup installed no image route) | user | 2026-01-01 | Consultation answer |
 | M-02 | Start date | 1936.1.1 | agent default | 2026-01-01 | User said "use your suggestions" |
 
-Then update `brief.md` so it says the same, and mark it agreed.
+Apply the answers to the design reached through `brief.md`. Link to decision IDs for origins and mark the design agreed when the chosen autonomy level allows.
 
 ## When the user does not answer
 
