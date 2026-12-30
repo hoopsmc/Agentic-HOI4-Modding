@@ -74,7 +74,7 @@ After setup, ask `hoi4-new-mod` to turn your pitch into a game design document a
 
 ## Player wiki
 
-Ask the agent to start the mod's illustrated guide or follow [hoi4-mod-wiki](../.claude/skills/hoi4-mod-wiki/SKILL.md). Keep your articles, originals and private register outside managed kit files. The engine reference stays separate.
+Ask the agent to start the mod's illustrated guide or follow [hoi4-mod-wiki](../.claude/skills/hoi4-mod-wiki/SKILL.md). Use neutral reference articles for subjects and rules. Keep walkthroughs and interactive lessons separate from their descriptions. Keep your articles, originals and private register outside managed kit files. The engine reference stays separate.
 
 ## Updating
 

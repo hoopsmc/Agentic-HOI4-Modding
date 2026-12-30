@@ -5,7 +5,7 @@ description: Use when expanding a Hearts of Iron IV mod feature idea into a deep
 
 # HOI4 Feature Planning
 
-Add the reader question, affected wiki IDs or reason unaffected, governing sources, disclosure and illustration needs to the feature acceptance criteria (`hoi4-mod-wiki`). For new mechanics pair the page with an interactive lesson covering purpose, prerequisite, action, success and recovery.
+Record the reader need, affected wiki IDs or reason unaffected, governing sources, disclosure and illustration needs in acceptance (`hoi4-mod-wiki`). For new mechanics require a neutral reference article, a linked description of the tutorial and a separate interactive lesson covering purpose, prerequisite, action, success and recovery.
 
 Use this skill to design or expand features for a Hearts of Iron IV mod.
 
