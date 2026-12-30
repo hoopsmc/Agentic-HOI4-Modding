@@ -5,7 +5,7 @@
 <h1 align="center">Agentic HOI4 Modding</h1>
 
 <p align="center">
-  Give your coding agent the skills, project instructions and offline wiki to build <em>Hearts of Iron IV</em> mods.
+  Skills, specialist agents, an offline wiki and project instructions that let your coding agent build <em>Hearts of Iron IV</em> mods.
 </p>
 
 <p align="center">
@@ -13,17 +13,24 @@
 </p>
 
 <p align="center">
-  <a href="https://hoi4factory.app/downloads"><img alt="Download HOI4 Agentic Setup" src="https://img.shields.io/badge/Download-HOI4%20Setup-2ea44f"></a>
-  <a href="https://www.youtube.com/@ChaosRedux"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-ff0000?logo=youtube&logoColor=white"></a>
-  <a href="https://ko-fi.com/hoopsmccann"><img alt="Ko-fi" src="https://img.shields.io/badge/Ko--fi-ff5e5b?logo=kofi&logoColor=white"></a>
+  <a href="https://hoi4factory.app/downloads"><img alt="Download HOI4 Agentic Setup" src="https://img.shields.io/badge/Download-HOI4%20Agentic%20Setup-2ea44f"></a>
+  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/releases/latest"><img alt="Kit release" src="https://img.shields.io/github/v/release/hoopsmc/Agentic-HOI4-Modding?label=Kit%20release&logo=github&color=1f6feb"></a>
+  <br>
+  <a href="https://discord.gg/rAXesGcT2t"><img alt="Discord" src="https://img.shields.io/badge/Discord-Join%20Community-7289da?logo=discord&logoColor=white"></a>
+  <a href="https://www.youtube.com/@ChaosRedux"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-Chaos%20Redux-ff0000?logo=youtube&logoColor=white"></a>
+  <a href="https://ko-fi.com/hoopsmccann"><img alt="Ko-fi" src="https://img.shields.io/badge/Ko--fi-Support%20the%20Project-ff5e5b?logo=kofi&logoColor=white"></a>
+  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/issues"><img alt="Issues" src="https://img.shields.io/badge/Bugs%20%26%20Ideas-Issues-24292f?logo=github&logoColor=white"></a>
 </p>
 
 <p align="center">
   <a href="#get-started">Get started</a> ·
-  <a href="#inside-your-mod">Your mod</a> ·
-  <a href="#hoi4-factory-tools">Tools</a> ·
-  <a href="#preview-a-mod-before-launching-hoi4">Gallery</a> ·
-  <a href="https://hoi4factory.app/wiki/tools/modding-kit">Wiki</a>
+  <a href="#inside-your-mod">Inside your mod</a> ·
+  <a href="#hoi4-factory-tools">HOI4 Factory tools</a> ·
+  <a href="#preview-a-mod-before-launching-hoi4">Gallery</a><br>
+  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/catalog.md">Skills and agents</a> ·
+  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/manual-setup.md">Manual setup</a> ·
+  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/runtimes.md">Coding clients</a> ·
+  <a href="https://hoi4factory.app/wiki/tools/modding-kit">Kit wiki</a>
 </p>
 
 ## Get started
