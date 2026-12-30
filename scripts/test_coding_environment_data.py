@@ -99,7 +99,7 @@ class CodingEnvironmentTableTests(unittest.TestCase):
         copies = {prefix: path.rstrip("/") for _, prefix, path, _ in data.SKILL_COPIES}
         copies["agents"] = canonical["destination"]["path"].rstrip("/")
         self.assertEqual(copies, targets, "Setup must install every skill mirror required by the synchronizer")
-        for environment, prefix, destination, _label in data.SKILL_COPIES:
+        for environment, prefix, destination, label in data.SKILL_COPIES:
             copy = components[f"runtime.{prefix}.skills"]
             self.assertEqual(copy["coding_environment"], environment)
             self.assertEqual(copy["source"], canonical["source"])
@@ -108,6 +108,7 @@ class CodingEnvironmentTableTests(unittest.TestCase):
             for suffix in ("portrait_skill", "super_events_skill", "live_tools_skill"):
                 optional = components[f"runtime.{prefix}.{suffix}"]
                 self.assertTrue(optional["optional"])
+                self.assertIn(f"{label} copy", optional["description"], optional["id"])
                 self.assertTrue(optional["destination"]["path"].startswith(destination))
                 self.assertIn(f"runtime.{prefix}.skills", optional["dependencies"])
 

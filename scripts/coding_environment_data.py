@@ -223,6 +223,7 @@ def build_coding_environment_components(components: List[dict]) -> List[dict]:
             item.update({
                 "id": f"runtime.{prefix}.{suffix}",
                 "display_name": workflow["display_name"].replace("Codex copy", f"{label} copy").replace("Shared .agents/skills copy", f"{label} copy"),
+                "description": workflow["description"].replace("Codex copy", f"{label} copy"),
                 "coding_environment": environment,
                 "dependencies": [f"runtime.{prefix}.skills" if dependency == "runtime.codex.skills" else dependency for dependency in workflow["dependencies"]],
                 "conflicts": [conflict.replace("codex copy", f"{label} copy") for conflict in workflow.get("conflicts", [])],
