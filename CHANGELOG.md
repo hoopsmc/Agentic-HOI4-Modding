@@ -4,6 +4,9 @@
 
 - The image skill and the art helpers follow hoi4-imagegen 1.1.0: every generation names its maker in `made_by`, and the tool compares it with the reviewer, so nobody approves their own picture.
 - The art guidance now says the same as hoi4-imagegen about each kind of picture: focus icons and spirits are emblems, a company's icon is its logo, and report and news events are period photographs.
+- The localisation check no longer lists a decision's, category's or idea's `_desc` text as unused. The game looks those up by itself, and a chat could have deleted working texts.
+- The feature builder also takes a small request without a ledger, and hands back the hand-edit lines it may not write itself. The project rules say where to find the game folder.
+- The event skill says how an event about a country's situation should fire: from a moment, for known countries, or by a timer for any country.
 - A mod that keeps its own `CLAUDE.md` now gets the kit's rules in Claude Code too. They arrive in `.claude/rules/hoi4-kit.md`, which loads beside any `CLAUDE.md`. Before, choosing to keep your own file left the chat and its helpers without them.
 - On a computer without Python the hooks no longer put an error beside every command. One line at session start says what to install.
 - A finished piece can become a skill of your own mod, so the next boss, event chain or window starts from what worked. The kit says when, where and what goes in, and an update never touches it.

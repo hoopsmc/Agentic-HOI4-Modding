@@ -1887,6 +1887,9 @@ def main() -> int:
 		extractor(REPO_ROOT, sink)
 	findings.implicit_missing, findings.implicit_totals = summarise_expected(sink, known)
 	findings.implicit_dynamic = resolve_dynamic(sink, known)
+	# A key the engine builds from an id (`<decision>_desc`) is used although no script names it.
+	looked_up = {key for row in sink.expected for key in (row[2], *row[6])}
+	findings.dead_keys = [row for row in findings.dead_keys if row[0] not in looked_up]
 
 	paths = requested_paths(arguments)
 	selected = select(normalised_findings(findings), paths)

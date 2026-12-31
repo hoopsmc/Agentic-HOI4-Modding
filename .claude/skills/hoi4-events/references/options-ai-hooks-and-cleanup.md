@@ -70,6 +70,12 @@ An `on_actions` block holds only `effect` and `random_events`. [vanilla-confirme
 
 Do not use whole-world daily or weekly scans unless the repository rules allow that and the feature truly needs it. Prefer narrower hooks, targeted pulses, country flags, scripted triggers, and cleanup events.
 
+For an event about a country's situation ("at war with low stability"), take the first that fits:
+
+1. A moment starts it (a war, a focus, a decision, another event): `is_triggered_only = yes`, called from that hook or effect, with a delay where it should come later. Almost all vanilla country events work this way (6,077 of 6,424). [vanilla-confirmed 1.20.3]
+2. It concerns known countries: their `on_monthly_TAG` hook, or a timer whose `trigger` starts with `tag`.
+3. Any country can get into the situation, with no moment to hook: no `is_triggered_only`, a `trigger` with the cheapest and rarest test first, and `mean_time_to_happen`. The game checks this trigger itself every 20 days, so it is not an on_action scan and needs no permission. `days` is a median and not a delay. Add a timed country flag, or the event returns as soon as it can.
+
 When using `on_actions`, document:
 
 - hook name
