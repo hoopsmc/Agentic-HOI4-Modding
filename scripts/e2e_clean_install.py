@@ -32,7 +32,7 @@ from refresh_mcp_package_pin import missing_routes  # noqa: E402
 
 MOD_DESCRIPTOR = 'name="E2E Mod"\nversion="1.0"\nsupported_version="1.*"\n'
 # docs/manual-setup.md, "Claude Code", steps 3 and 4.
-COPIES = (".claude/skills", ".claude/agents", ".claude/settings.json", ".mcp.json", ".tools", "hoi4_wiki")
+COPIES = (".claude/skills", ".claude/agents", ".claude/rules", ".claude/settings.json", ".mcp.json", ".tools", "hoi4_wiki")
 
 
 class Failed(Exception):
