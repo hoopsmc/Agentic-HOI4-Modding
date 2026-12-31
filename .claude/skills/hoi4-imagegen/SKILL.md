@@ -1,6 +1,6 @@
 ---
 name: hoi4-imagegen
-description: Use when making or replacing Hearts of Iron IV mod art (focus, idea and decision icons, event pictures, portraits, flags, counters, interface textures, simple animated sprites) with the hoi4-imagegen MCP, from plan and generate to process, validate, preview, review and install.
+description: Use when making or replacing Hearts of Iron IV mod art (icons, event pictures, portraits, flags, interface art) with the hoi4-imagegen MCP, from plan to install.
 ---
 
 # hoi4-imagegen
