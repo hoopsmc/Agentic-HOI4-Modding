@@ -1,7 +1,7 @@
 {
   "schema_version": "7.0.0",
   "manifest_id": "agentic-hoi4-modding",
-  "generated_for_revision": "15088ea13855763577090badf862e12bd4fc51a6",
+  "generated_for_revision": "1d3130dfc503ba71f5c349c3fb69652416cebe4b",
   "repository": {
     "provider": "github",
     "owner": "hoopsmc",
@@ -1347,8 +1347,8 @@
         },
         {
           "path": ".tools/clients/.cursor/agents/hoi4-3d-model-pipeline.md",
-          "sha256": "fe81b985bd1a7d8998b2e5d54c715340021eee4e505c6a00d3986429f6c45c0b",
-          "size": 14336
+          "sha256": "233d568fba4f28c95ae38edba8af695d3a24e857771d5f0a08d80ac94f4f5fe8",
+          "size": 14333
         },
         {
           "path": ".tools/clients/.cursor/agents/hoi4-ai-probability-auditor.md",
@@ -1519,8 +1519,8 @@
         },
         {
           "path": ".tools/clients/.qoder/agents/hoi4-3d-model-pipeline.md",
-          "sha256": "cf65bf4a2b7166bb77068b06c741b873871c632c6241baaac0c7b8b45fa60ac7",
-          "size": 14392
+          "sha256": "77732bca576974b81281805861a84425824d884b8a8707bfc5e14b69351ed23c",
+          "size": 14389
         },
         {
           "path": ".tools/clients/.qoder/agents/hoi4-ai-probability-auditor.md",
@@ -1691,8 +1691,8 @@
         },
         {
           "path": ".tools/clients/.opencode/agent/hoi4-3d-model-pipeline.md",
-          "sha256": "94f6a943856e1dc4cfc1cfcf2a61fb61b3bdb8c583870749dee556e6dce5e881",
-          "size": 14307
+          "sha256": "abf2f3af80b7a9cdd6dff3225061909b71b7e4a9838a5efcc9dab8cd9a4a146f",
+          "size": 14304
         },
         {
           "path": ".tools/clients/.opencode/agent/hoi4-ai-probability-auditor.md",
@@ -7344,8 +7344,8 @@
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/skill-routing.md",
-          "sha256": "41b13548ae389a1dee7f56b6ad9de33350ab83dbdf74a16d4dab27589a8d0f9f",
-          "size": 7498
+          "sha256": "7150ca694c111bb674330745f9b277c10a05e8803c8cfaec0642c813853af318",
+          "size": 7495
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/specs-plans-consultation.md",
@@ -7600,8 +7600,8 @@
       "expected_files": [
         {
           "path": ".claude/agents/hoi4-3d-model-pipeline.md",
-          "sha256": "246e46a43c50b4dfb1db1b2a7ac8d159bd744efbc827cfd474a4e24b9cf7ad9c",
-          "size": 14229
+          "sha256": "fd55807e5bbb4bc47a6f949e6eb9d241f3efb59bfec81f687ebeddde02b04cfc",
+          "size": 14226
         },
         {
           "path": ".claude/agents/hoi4-ai-probability-auditor.md",
@@ -7805,8 +7805,8 @@
       "expected_files": [
         {
           "path": ".codex/agents/hoi4_3d_model_pipeline.toml",
-          "sha256": "07c3ab26b5924d3e0b1e3d9c5f78591921b8f052219556545ddaedfaf6d81a85",
-          "size": 14523
+          "sha256": "a80d5710bd1f6e1344ae8a0e44c4acfad2d4207c7f8a40f8e6c352d6b8f93020",
+          "size": 14520
         },
         {
           "path": ".codex/agents/hoi4_ai_probability_auditor.toml",
@@ -12934,8 +12934,8 @@
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/skill-routing.md",
-          "sha256": "41b13548ae389a1dee7f56b6ad9de33350ab83dbdf74a16d4dab27589a8d0f9f",
-          "size": 7498
+          "sha256": "7150ca694c111bb674330745f9b277c10a05e8803c8cfaec0642c813853af318",
+          "size": 7495
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/specs-plans-consultation.md",
@@ -14279,73 +14279,73 @@
         },
         {
           "path": "hoi4_wiki/achievement_modding.md",
-          "sha256": "68d90f53d0b5c199f73c62cf079915d732433d028799d6392bc19955043a148d",
-          "size": 12262
+          "sha256": "fb85c376b89a6ba2d89d6228a56bb37ce2250c0bbbb5fa6b94f54f436e0961e5",
+          "size": 12291
         },
         {
           "path": "hoi4_wiki/ai_focuses.md",
-          "sha256": "43ba060db0942295e7181ada0e8ea5bb725a366553174dcda518e6579758bbe8",
-          "size": 8484
+          "sha256": "f61dcd1781f5d53e32a9a74eb6f0c1f18ff88e0e3b68b8737a979f9cf33965a1",
+          "size": 8587
         },
         {
           "path": "hoi4_wiki/ai_modding.md",
-          "sha256": "43896f50f66569e0c0f74f79da334624b7be98ab4c11f61d2c482d5a9bc45c15",
-          "size": 107701
+          "sha256": "b23319bbbdd6ae91cc4abaa62cb9b74a67a1b18a9a942acd01f238798c11f1d2",
+          "size": 107628
         },
         {
           "path": "hoi4_wiki/autonomy_state_modding.md",
-          "sha256": "971aa27714204bf4c25520822592ab787caf982ffb6bc4882b0a3bdfb0b4f802",
-          "size": 25683
+          "sha256": "c9319db5d7ad24d746b71a16e2bf41ff51ad9a495bda598e18168bccd36252ad",
+          "size": 25976
         },
         {
           "path": "hoi4_wiki/balance_of_power_modding.md",
-          "sha256": "64feaed300fe3e418012979e473b4f1a313c8d8c2f6baea7dbc569ffe0fa6f26",
-          "size": 28601
+          "sha256": "aab1f6cd42747c109afbe01df79ea2c261864a8352973ec7f58ad73332ac65b0",
+          "size": 28654
         },
         {
           "path": "hoi4_wiki/bookmark_modding.md",
-          "sha256": "b80e0172d6814656e897217243c92d967b64573457b383786030d7c27f3955e2",
-          "size": 31958
+          "sha256": "be2ff4e5a23d156564e77c7461939a06f13ca73e9be76a790bd5c027d95c451b",
+          "size": 31980
         },
         {
           "path": "hoi4_wiki/building_modding.md",
-          "sha256": "617336f99037330f8fff5982bdeecffd6985f3fdeffd74db03de371bab443d1d",
-          "size": 41994
+          "sha256": "29c6924caf314d4b59d863a69b1c6fd971d441875663e2701d5e30267af0e702",
+          "size": 42477
         },
         {
           "path": "hoi4_wiki/character_modding.md",
-          "sha256": "b3da410bdd6a6267a50391143aac11829fa6c797418079d88c8d0aee3c249272",
-          "size": 84847
+          "sha256": "3204407aea05fab248710a61c64e8c69b58b87207b4aaf1ecacbbbd8a96561be",
+          "size": 84911
         },
         {
           "path": "hoi4_wiki/collection_modding.md",
-          "sha256": "abbfbb59b4c54228851ff3f85fcba1c625bdc2f243cd95a9b4c94d08068e6866",
-          "size": 25933
+          "sha256": "f4d3197f1e1bdd35a540519a0c2d2acc22945b6c031c2ebcce4e28223c72f961",
+          "size": 26212
         },
         {
           "path": "hoi4_wiki/console_commands.md",
-          "sha256": "318ee3c3ceac841127e5ea8f8aae3a624035d89713e42998378a3c2f11713264",
-          "size": 72460
+          "sha256": "920436f9a4975bac34cf668715a5219bf501ed5cd0eb06ce110abf99ab4f2fc8",
+          "size": 73528
         },
         {
           "path": "hoi4_wiki/cosmetic_tag_modding.md",
-          "sha256": "695d1f0bc642af2cf4965af4f24c4bb0d0d099402f69d5d8278014056a99a87f",
-          "size": 14657
+          "sha256": "17cc10b245acb264777a88dd2d47347765b4b445f0c39d5fba4cf7775935f3e3",
+          "size": 14701
         },
         {
           "path": "hoi4_wiki/country_creation.md",
-          "sha256": "641b9d6e385a13d0a56cf53ddfc5b530a690c212aefaec192074af5f559ea00c",
-          "size": 67934
+          "sha256": "1bae9e507481bce176fa63e933198d6e4b132cb46e596ee16933f62d4a83d86b",
+          "size": 68207
         },
         {
           "path": "hoi4_wiki/data_structures.md",
-          "sha256": "4aba022459430e43b52a171a2003f663eab2aac4cccb74f522bb8a125b1cef8e",
-          "size": 170312
+          "sha256": "83030f7f0781cd84e78e7baa5ea352bd53fe5da5075579260b3e7420fb5bb8f0",
+          "size": 170631
         },
         {
           "path": "hoi4_wiki/decision_modding.md",
-          "sha256": "7467befc292260b7ac9651cd7fac992f2e1a93213f57ff57f72c56a3b0f4b0f0",
-          "size": 48092
+          "sha256": "30151aeffec6f8e384f2163ae76152f07aa933b983853a06f4d7b15a7d2e2c28",
+          "size": 48064
         },
         {
           "path": "hoi4_wiki/defines.md",
@@ -14354,93 +14354,93 @@
         },
         {
           "path": "hoi4_wiki/division_modding.md",
-          "sha256": "8921d1234159c098fd40946b5eefbcdf1ea0dcbaac599f67c58823da288110d1",
-          "size": 35549
+          "sha256": "61054f2ad25a90a88e3dd63d6f820d9b6764e92a836c90d9afbc2d48b8fd574c",
+          "size": 35558
         },
         {
           "path": "hoi4_wiki/doctrine_modding.md",
-          "sha256": "48e885cb63518905dab9a9f5a39958e19c8e1b14b83b7bab796b53e3fac67aba",
-          "size": 31669
+          "sha256": "4287f3113f0626d12ae06ffa670047dae5b793aac663fd17cafb25d798a98fec",
+          "size": 32295
         },
         {
           "path": "hoi4_wiki/effects.md",
-          "sha256": "b4873df3645fea1cdd51f5568746bf5aa510562c69146f4e3fbc35d264d6021c",
-          "size": 324265
+          "sha256": "bf6a1f6c196896a883f207bf88009b3e4dc8accd427c10f3a4a713e64f453b48",
+          "size": 324891
         },
         {
           "path": "hoi4_wiki/entity_modding.md",
-          "sha256": "621a72f5aa49ce0349f70e6f5c56b50557d458de3d576738810c4960eba65f6f",
-          "size": 13160
+          "sha256": "561a9a884a3bbd050d8325500b5fdb14e3bfec8adf3d8cba7eeca67dabe11a40",
+          "size": 13184
         },
         {
           "path": "hoi4_wiki/equipment_modding.md",
-          "sha256": "893c440282d93f03b07803105aa614352bfd3e3a75dec2a516d518bc2706ebdd",
-          "size": 31677
+          "sha256": "b59c104c2e290c6956f26101551f8ebf02938e4563286c2a35667e662f90c54b",
+          "size": 32491
         },
         {
           "path": "hoi4_wiki/event_modding.md",
-          "sha256": "22c91d5b6a517672fa4afad1150047a3b06c99269b0b042c70f7cf2b42855baf",
-          "size": 57635
+          "sha256": "00a823d8dc6e9ac32f3a662c155691ebd76de2cc6f0ab2f96d76e3c16e53fb77",
+          "size": 57628
         },
         {
           "path": "hoi4_wiki/faction_modding.md",
-          "sha256": "1b65e5eba3ccde6b7c01cdd6af0e94ca70c6899d28d62b4c0d4e98ec9fb39aeb",
-          "size": 48236
+          "sha256": "d92eabee051dee91efeae9392af979737772dcf2a08690b46d5cc18a611384e4",
+          "size": 48361
         },
         {
           "path": "hoi4_wiki/font_modding.md",
-          "sha256": "0b9a848d6da78248ce042d2141df2c6d89b2884aa015f685e9eab3f5178d3504",
-          "size": 15737
+          "sha256": "7d81b70d047a0cc82f0e7ab2fa6b4e8f50372187d13a44dfd6886c939c249c0b",
+          "size": 14903
         },
         {
           "path": "hoi4_wiki/game_rule_modding.md",
-          "sha256": "b45788ee3f832ccf51c767f726feb6bfae50035560e3650d151a20aa93460906",
-          "size": 12035
+          "sha256": "a233863a2a63d8df80db16f5a50c887e9018bbb0b1e9363d9f7560cb6e0aa191",
+          "size": 12047
         },
         {
           "path": "hoi4_wiki/graphical_asset_modding.md",
-          "sha256": "130c39f5899e87583df1c22fd8a66ea0790d0bedae7c2f4c21e78b37ef776ec9",
-          "size": 24599
+          "sha256": "4d0c205d9663e2cf221b76b141b866dcd993acbff1bcf77b409711a40fc209d2",
+          "size": 25827
         },
         {
           "path": "hoi4_wiki/idea_modding.md",
-          "sha256": "0e59af57b62e6d4deb01c677751ef3dd4a1eb6161ab6543d6376d8a172ed0841",
-          "size": 45082
+          "sha256": "0bf3e28471559e659c638df2bbef06c702f405de57c941f3d5ca8b9f07fea4a5",
+          "size": 45019
         },
         {
           "path": "hoi4_wiki/ideology_modding.md",
-          "sha256": "cf1221ed9408dfba595fca6cd10a91b10834624361a0fc08bfa328b0369f1fc1",
-          "size": 25332
+          "sha256": "2b63f9ad268d3d3f9a8ec6c4d76253719947285489b2f666377e0a5c3dd7ac0f",
+          "size": 25418
         },
         {
           "path": "hoi4_wiki/intelligence_agency_modding.md",
-          "sha256": "51cf170f9fc2234ba58a389b6d0f0b5356b17c2b6b8deb8b03c0c213a1e6e241",
-          "size": 18007
+          "sha256": "c7b6f3bfed387106f7feff432225cb10eb4118e7ccb92e7297c6df84a7c08479",
+          "size": 17987
         },
         {
           "path": "hoi4_wiki/intelligence_operation_modding.md",
-          "sha256": "3e374e42f5880c4d77838d7e06de631f30b2d4dbda2cb44e0cbb15c9fc7c5e7c",
-          "size": 28875
+          "sha256": "7e5c98ff3d6bfd1fc88e27ed68a7785fdbd9dd551fa169bf92c211e2377c58c3",
+          "size": 28870
         },
         {
           "path": "hoi4_wiki/interface_modding.md",
-          "sha256": "0985d0a21be7d77ec62708f287ec26a41759e91a16653d2e29e87c29f1aaf0c5",
-          "size": 41626
+          "sha256": "c97f425b01d030a4ae3762d6cf6e1e038fd1e5b65b8cefd1f087b5249cc153ea",
+          "size": 42149
         },
         {
           "path": "hoi4_wiki/localisation.md",
-          "sha256": "8919387e5e82ec2f03fd337ec48a950575d8b247cc6c4b258427f5534144ff53",
-          "size": 78245
+          "sha256": "fe845c5f8a29ce5d35f1b45001df7265831f0bb103f7e953d840cc6ace2ac43d",
+          "size": 78406
         },
         {
           "path": "hoi4_wiki/map_modding.md",
-          "sha256": "8bf48bcbf21800323f3c41e36f8026dbbb6a9752d63c9cf2844571271c30d95e",
-          "size": 94866
+          "sha256": "ef834ed8b3100a50e3e08e114aee5c74eee2832113f7a387a9f2256d94e982a6",
+          "size": 94862
         },
         {
           "path": "hoi4_wiki/map_mode_modding.md",
-          "sha256": "73b0e045833bc38a08bc58a26ed3de763a5d8b8ede93e7f1e7611e4e58a0c441",
-          "size": 10496
+          "sha256": "eacb1fb77177230e0376b9cff34e10ead9936689ee48a772866c8a774c644a30",
+          "size": 10672
         },
         {
           "path": "hoi4_wiki/media/ai_modding_04cfcba22e__img12.png",
@@ -15114,43 +15114,43 @@
         },
         {
           "path": "hoi4_wiki/military_industrial_organization_modding.md",
-          "sha256": "ab39f894aca8727bdbd89b6c5b17d49363cb3522c7d68ebf483598f3fdfc071e",
-          "size": 54276
+          "sha256": "eb08ee3841b251268d2da6ff95f7c7556457d7b3772727b87338fd90384183bb",
+          "size": 54501
         },
         {
           "path": "hoi4_wiki/mod_structure.md",
-          "sha256": "c753d2ce3cef4782121c525eed56748a203502dd07f3c59d689ddfe699592b6d",
-          "size": 26953
+          "sha256": "99b381a3350d1f0f65c33c0cc08b175fe3ba474b0a962f63a6b5296b96043305",
+          "size": 27019
         },
         {
           "path": "hoi4_wiki/modding.md",
-          "sha256": "8336b5cefc7266047847430aa3e322dbea5bd287cec5c5d6c04bb64cd5fc32da",
-          "size": 86853
+          "sha256": "d4fc2fddb7afbce098b7530d5174fe86f97795dec26e3b4c573cd0602027621d",
+          "size": 87009
         },
         {
           "path": "hoi4_wiki/modifiers.md",
-          "sha256": "f62e6e1c436c71a19a570678415d8e95404957449e8af4ed46cf0ced5ffa2ede",
-          "size": 174818
+          "sha256": "123e09998c5f6c45670719df52a38dcd4c970ff744f498db09a23dd39697cb6a",
+          "size": 174783
         },
         {
           "path": "hoi4_wiki/music_modding.md",
-          "sha256": "6fd0f6cc16eb1521cb59af2bc62f3f436455a1a48c2bc87fb11c1e9db55dee2e",
-          "size": 9785
+          "sha256": "6b33d75f616778388f0d9e57fba43c0ff503a15da52dfb6547f205c4696b75ad",
+          "size": 9906
         },
         {
           "path": "hoi4_wiki/namelist_modding.md",
-          "sha256": "8f053d08185d08d59d86e937653a68400a9a8a6495b7be9e9d4aac72454fa3b6",
-          "size": 12191
+          "sha256": "590e77be3191f5f73fb6de95f9a1bf5ad36c8289d44733343b41dbd11ce7018b",
+          "size": 12193
         },
         {
           "path": "hoi4_wiki/national_focus_modding.md",
-          "sha256": "196264a13b00eaf229a7a6fada641146bdbe5a5f0d372557ae4ef61f5aae9543",
-          "size": 99638
+          "sha256": "74f2a5224a09d93991367c21a06c78c4af65ec6d9d3fb418cc110003dee68bb9",
+          "size": 99828
         },
         {
           "path": "hoi4_wiki/nudger.md",
-          "sha256": "449149b6dc661c1c6a2ec467936a4ba7371d344f1ce6894aeeff25d8204695f4",
-          "size": 32335
+          "sha256": "29e144359726f87f1dedb305d6b5fdf33389c9cec27c44884e9599713e498633",
+          "size": 32346
         },
         {
           "path": "hoi4_wiki/occupation_and_resistance_modding.md",
@@ -15159,98 +15159,98 @@
         },
         {
           "path": "hoi4_wiki/on_actions.md",
-          "sha256": "8a7021ccd9a973cfaf28e33563ff8537fbe8d29b8611f64320ac7bc18d50981b",
-          "size": 46410
+          "sha256": "f17dec96a1ed6c251b6c4a3fd782975750348f1b15a4446c2c53f7f3b7d9bf62",
+          "size": 46692
         },
         {
           "path": "hoi4_wiki/particle_modding.md",
-          "sha256": "4e308e246530dd5ae07fb5d7849a80a160b5881a30dfe04a7e94357e697c4114",
-          "size": 11094
+          "sha256": "40f420c83a358c0f853f3b662575acb64f4271a7ac46dab8ebec48cdec8693c1",
+          "size": 11107
         },
         {
           "path": "hoi4_wiki/peace_conference_modding.md",
-          "sha256": "934b5df0920487bb0d0c7b7aa624a5aefa218a630db3c563270b402716a71915",
-          "size": 36648
+          "sha256": "23ebd49ebd80a26bba86bc3248d70f05ab15dbbc34f9289c2ce532ca734504b1",
+          "size": 36448
         },
         {
           "path": "hoi4_wiki/portrait_modding.md",
-          "sha256": "e7993be4f18416af37385247bf4c08e8817e3855df0dc89a1d61251a4544a1a7",
-          "size": 7185
+          "sha256": "fc3b6904432cb4d410428ebb8d021a76ac0999ec5847cac34aea0df8945bc707",
+          "size": 7201
         },
         {
           "path": "hoi4_wiki/posteffect_modding.md",
-          "sha256": "e428e96290403fd2e9776eca9e86071da07af44d0040b4d31c70a6f577f8c3a1",
-          "size": 8414
+          "sha256": "9f9c60f246de7961b51925a2dfa4b71b3ac1bbd167c831ef9e41a14a6d588218",
+          "size": 8241
         },
         {
           "path": "hoi4_wiki/raid_modding.md",
-          "sha256": "b0c43ab373c13b9ce23cab8d87aa2654ea33ffce24df1892840267c6978476d5",
-          "size": 42437
+          "sha256": "d8b6eb1c9823480535deb35f46395e9f3494bf87bfd3d76a317297d6a9ef8b9a",
+          "size": 42243
         },
         {
           "path": "hoi4_wiki/resources_modding.md",
-          "sha256": "8a7bb4676e6ef7c453ebb7e368bf839beb7b359ab41ca0bed9d98ce34614fbba",
-          "size": 9028
+          "sha256": "246a67b3b8d933f09dea0b40e1adae2ecd84d5629c3223db46659e7d3afceda4",
+          "size": 9063
         },
         {
           "path": "hoi4_wiki/scopes.md",
-          "sha256": "6fb5c23ae3ea2d6ef2b273d9fa74b6fc91d56126dc1423c371b4ca11b6556903",
-          "size": 80243
+          "sha256": "1ebe6c20793b5962ad1d7a5514ea015030290cc005609f8919f85eacd5d51696",
+          "size": 80719
         },
         {
           "path": "hoi4_wiki/script_constant_modding.md",
-          "sha256": "cafa1532f431db65ac690e1e6e4f321430f7a49dfc800d412668a9fdbf0b6dee",
+          "sha256": "23f209e54d6911b8b51b35b7a55823aa7bc0a5275908f79b9b8b51267e7d624a",
           "size": 16308
         },
         {
           "path": "hoi4_wiki/scripted_gui_modding.md",
-          "sha256": "856c86be1e0ab3b0bd34a93edabd6e11dca9525e455e7c76ee3f374eeada9ab5",
-          "size": 38038
+          "sha256": "0d20215bd3e6ed6361602eafb6ea6e343b3cfd28ed93fe7c538d59f67e1ac05f",
+          "size": 38342
         },
         {
           "path": "hoi4_wiki/sound_modding.md",
-          "sha256": "b284342c474eeb343feffc97bd046ee21fac6d754fbe4125c4c5919ec32b7747",
-          "size": 11179
+          "sha256": "f588ae9fdb4cf9bf7b5518932e53b02bc3a462893887fa16bf55a434d64cc9d6",
+          "size": 11251
         },
         {
           "path": "hoi4_wiki/special_project_modding.md",
-          "sha256": "bd7b452478996e58ccb5a0c7daffa2e867d3ac33699447db069bd93407de2b88",
-          "size": 52334
+          "sha256": "6a4bf2ef65f85cbca96522964ee8d18eceeb08766a2dda33823360253aa6598c",
+          "size": 52129
         },
         {
           "path": "hoi4_wiki/state_modding.md",
-          "sha256": "38bf8af7600716e94d8cf723cff5b2b059e7d179e29b4f90df453258b0e755ce",
-          "size": 35530
+          "sha256": "e6daceb045afe19fdc1a202493bc68f7ef7a6bbbcecad0e9ade1a428f2bd815f",
+          "size": 35563
         },
         {
           "path": "hoi4_wiki/strategic_region_modding.md",
-          "sha256": "7bb15767557046f110d976be3d14d4f01861ec58d2d7031d68bab9a09e8d8d2b",
-          "size": 8771
+          "sha256": "c422eeb9472d2dce313cff7eca39d57b21d8a7f341bc08bfc66dff6f16e889a8",
+          "size": 9089
         },
         {
           "path": "hoi4_wiki/supply_areas_modding.md",
-          "sha256": "74375d9208fa47983dc7ee183aaab3b418a07f942daa1e76cd9a7e8fe9f1e3bd",
-          "size": 5169
+          "sha256": "2bd31f592100e6e9a1f2da09a5c1b3e4dffca3c32127a924d51d2d64faf9613d",
+          "size": 5294
         },
         {
           "path": "hoi4_wiki/technology_modding.md",
-          "sha256": "da0719dbe76a15c87a514633f8c80fe39041f0a317ae5cfc9a0cdf0c0d7bbf74",
-          "size": 66668
+          "sha256": "96d776bc752db2e50244442f972590fedb3ee8cee689ad9ce6f1ee60b0f1c0d1",
+          "size": 66713
         },
         {
           "path": "hoi4_wiki/triggers.md",
-          "sha256": "744844fca7ae1e1ffda076123ef74d10a52d606434364d142e8cd19ef404447e",
-          "size": 222566
+          "sha256": "065561a9d0375434b27f88c8c4720a0a4f644ae4828aef5d113d3fc50389d00d",
+          "size": 223073
         },
         {
           "path": "hoi4_wiki/troubleshooting.md",
-          "sha256": "65615ab07d88dc9763c61dc6368049745dec2cb0bb04fae606b4d839ce72ca87",
-          "size": 40167
+          "sha256": "6428747a67e55c47dc7ca81b7f1e2fda822b8a81ff48600eb5d576dedf2abdee",
+          "size": 40141
         },
         {
           "path": "hoi4_wiki/unit_modding.md",
-          "sha256": "197eb9adc03cd0b360fda4dd82161450381f2f4e6cc28d092b1c34076fc2e039",
-          "size": 29091
+          "sha256": "693a6774173d1298669ed3b1b9f033c5e723bd843012ae56d4c2223e6c8bf9ab",
+          "size": 29954
         }
       ]
     },
@@ -19686,8 +19686,8 @@
         },
         {
           "path": ".tools/clients/.gemini/agents/hoi4-3d-model-pipeline.md",
-          "sha256": "0eb136f7df55e69fcb65e2f1bc68a2a3ebe5cbb68fddb8dea4db615433b8707d",
-          "size": 14321
+          "sha256": "a52832272b2d997ae91b2306d17c0a366dc02f335d6ab80fbd728aa8482e6b5d",
+          "size": 14318
         },
         {
           "path": ".tools/clients/.gemini/agents/hoi4-ai-probability-auditor.md",
@@ -19961,8 +19961,8 @@
         },
         {
           "path": ".tools/clients/.agents/agents/hoi4-3d-model-pipeline.md",
-          "sha256": "0eb136f7df55e69fcb65e2f1bc68a2a3ebe5cbb68fddb8dea4db615433b8707d",
-          "size": 14321
+          "sha256": "a52832272b2d997ae91b2306d17c0a366dc02f335d6ab80fbd728aa8482e6b5d",
+          "size": 14318
         },
         {
           "path": ".tools/clients/.agents/agents/hoi4-ai-probability-auditor.md",
@@ -20236,8 +20236,8 @@
         },
         {
           "path": ".tools/clients/.kilo/agents/hoi4-3d-model-pipeline.md",
-          "sha256": "94f6a943856e1dc4cfc1cfcf2a61fb61b3bdb8c583870749dee556e6dce5e881",
-          "size": 14307
+          "sha256": "abf2f3af80b7a9cdd6dff3225061909b71b7e4a9838a5efcc9dab8cd9a4a146f",
+          "size": 14304
         },
         {
           "path": ".tools/clients/.kilo/agents/hoi4-ai-probability-auditor.md",
@@ -20510,8 +20510,8 @@
         },
         {
           "path": ".tools/clients/.kiro/agents/hoi4-3d-model-pipeline.md",
-          "sha256": "0eb136f7df55e69fcb65e2f1bc68a2a3ebe5cbb68fddb8dea4db615433b8707d",
-          "size": 14321
+          "sha256": "a52832272b2d997ae91b2306d17c0a366dc02f335d6ab80fbd728aa8482e6b5d",
+          "size": 14318
         },
         {
           "path": ".tools/clients/.kiro/agents/hoi4-ai-probability-auditor.md",
@@ -20784,8 +20784,8 @@
         },
         {
           "path": ".tools/clients/.qwen/agents/hoi4-3d-model-pipeline.md",
-          "sha256": "0eb136f7df55e69fcb65e2f1bc68a2a3ebe5cbb68fddb8dea4db615433b8707d",
-          "size": 14321
+          "sha256": "a52832272b2d997ae91b2306d17c0a366dc02f335d6ab80fbd728aa8482e6b5d",
+          "size": 14318
         },
         {
           "path": ".tools/clients/.qwen/agents/hoi4-ai-probability-auditor.md",
@@ -21059,8 +21059,8 @@
         },
         {
           "path": ".tools/clients/.devin/agents/hoi4-3d-model-pipeline.md",
-          "sha256": "0eb136f7df55e69fcb65e2f1bc68a2a3ebe5cbb68fddb8dea4db615433b8707d",
-          "size": 14321
+          "sha256": "a52832272b2d997ae91b2306d17c0a366dc02f335d6ab80fbd728aa8482e6b5d",
+          "size": 14318
         },
         {
           "path": ".tools/clients/.devin/agents/hoi4-ai-probability-auditor.md",
@@ -21334,8 +21334,8 @@
         },
         {
           "path": ".tools/clients/.augment/agents/hoi4-3d-model-pipeline.md",
-          "sha256": "0eb136f7df55e69fcb65e2f1bc68a2a3ebe5cbb68fddb8dea4db615433b8707d",
-          "size": 14321
+          "sha256": "a52832272b2d997ae91b2306d17c0a366dc02f335d6ab80fbd728aa8482e6b5d",
+          "size": 14318
         },
         {
           "path": ".tools/clients/.augment/agents/hoi4-ai-probability-auditor.md",
@@ -26831,8 +26831,8 @@
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/skill-routing.md",
-          "sha256": "41b13548ae389a1dee7f56b6ad9de33350ab83dbdf74a16d4dab27589a8d0f9f",
-          "size": 7498
+          "sha256": "7150ca694c111bb674330745f9b277c10a05e8803c8cfaec0642c813853af318",
+          "size": 7495
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/specs-plans-consultation.md",
@@ -32471,8 +32471,8 @@
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/skill-routing.md",
-          "sha256": "41b13548ae389a1dee7f56b6ad9de33350ab83dbdf74a16d4dab27589a8d0f9f",
-          "size": 7498
+          "sha256": "7150ca694c111bb674330745f9b277c10a05e8803c8cfaec0642c813853af318",
+          "size": 7495
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/specs-plans-consultation.md",
@@ -38111,8 +38111,8 @@
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/skill-routing.md",
-          "sha256": "41b13548ae389a1dee7f56b6ad9de33350ab83dbdf74a16d4dab27589a8d0f9f",
-          "size": 7498
+          "sha256": "7150ca694c111bb674330745f9b277c10a05e8803c8cfaec0642c813853af318",
+          "size": 7495
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/specs-plans-consultation.md",
@@ -43751,8 +43751,8 @@
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/skill-routing.md",
-          "sha256": "41b13548ae389a1dee7f56b6ad9de33350ab83dbdf74a16d4dab27589a8d0f9f",
-          "size": 7498
+          "sha256": "7150ca694c111bb674330745f9b277c10a05e8803c8cfaec0642c813853af318",
+          "size": 7495
         },
         {
           "path": ".claude/skills/hoi4-project-rules/references/specs-plans-consultation.md",
