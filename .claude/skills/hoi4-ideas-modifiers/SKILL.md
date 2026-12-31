@@ -68,17 +68,17 @@ Source: `WIKI/modifiers.md`, intro and section Applying a modifier.
 7. Localisation exists for the idea (and `_desc`), every `custom_modifier_tooltip` key, and each dynamic modifier name; sprite and `.gfx` entries exist for each `picture` and `icon`.
 8. A dynamic modifier added in a state has its variables set in that state's scope; the first value is set before or in the same effect as the add, and `force_update_dynamic_modifier` is used if the value must apply immediately.
 9. Use `hoi4_script_validate` on `on_add`, `on_remove`, and effect bodies under their explicit scope when exposed; it checks only its listed `checksPerformed`.
-10. Live behaviour (daily refresh timing, tooltip rendering, civil-war survival) is a game-side check; do not report it as verified from source reading.
+10. `hoi4.idea_inspect` with an `id`, or `audit: true`, checks category, picture, modifiers and names in every language.
+11. Live behaviour (daily refresh timing, tooltip rendering, civil-war survival) is a game-side check; do not report it as verified from source reading.
 
 ## Repository conventions
 
-- Tabs for indentation, lowercase snake_case, no `<=` or `>=` (use `check_variable` with `compare = ...` or `<`, `>`), localisation UTF-8 with BOM, localisation keys written without `:0`.
-- No magic numbers: put tuning in `common/script_constants/` and read it as `constant:category.key` where the field supports it. Idea `modifier` blocks accept literal numbers only (not variables), so a tunable value either uses a dynamic modifier fed by a variable set from a constant, or repeats a literal that is documented once in the idea file header. Timed `days =` fields may need a variable assigned from a constant first.
-- Declare `fixed_point` in a script constant group that holds non-integers, since vanilla's `propaganda_campaigns.txt` declares `int` yet stores 1.35. [vanilla-confirmed 1.19.3]
+Coding style, constants, the dynamic effects library, localisation, documentation and on-action permission follow `CLAUDE.md` sections 1, 2 and 4.
+
+- Idea `modifier` blocks accept literal numbers only, so a tunable value either uses a dynamic modifier fed by a variable set from a constant, or repeats a literal documented once in the idea file header.
+- Declare `fixed_point` in a script constant group that holds non-integers, since vanilla's `propaganda_campaigns.txt` declares `int` yet stores 1.35. [vanilla-confirmed 1.20.3]
 - Reloading only the constant database leaves stale values, because the database that consumes the constant must reload too. [docs]
-- Reuse the project's dynamic scripted effects library (`common/scripted_effects/<prefix>_dynamic_effects.txt`, named in `CLAUDE.md`) before writing new helpers; document new dynamic effects in its documentation file as `CLAUDE.md` requires.
-- On-action fan-out (`on_daily`, `on_weekly`, `on_monthly`) over all countries to refresh ideas or dynamic modifiers needs explicit permission; refresh from the effect that changes the underlying variable instead.
-- Player-facing idea text describes the world and the player's options, not tuning history or "newly added" wording.
+- Refresh ideas and dynamic modifiers from the effect that changes the underlying variable, not from periodic hooks.
 - Use `hoi4-mtth` for MTTH-fed variables and `hoi4-decisions-missions` when a decision grants or swaps the idea.
 
 ## Common mistakes and silent failures

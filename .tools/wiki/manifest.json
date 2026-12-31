@@ -164,6 +164,10 @@
     "ai-docs-surface-1193": [
      1708,
      1738
+    ],
+    "ai-types-1-20-3": [
+     1740,
+     1751
     ]
    }
   },
@@ -554,6 +558,10 @@
     "cc-tweakables": [
      669,
      681
+    ],
+    "console-1-20-3": [
+     691,
+     693
     ]
    }
   },
@@ -870,60 +878,6 @@
   },
   "defines.md": {
    "title": "Defines",
-   "source": "wiki",
-   "wiki_page": "Defines",
-   "revision": 104682,
-   "captured": "2026-10-31",
-   "base_sha256": "0692eaafb3e45fcd2b121ad7fc321af50a4c08fde040c97580bb37a3350a8c2b",
-   "anchors": {
-    "Overrides": "overrides",
-    "NGame": "ngame",
-    "NGeography": "ngeography",
-    "NDiplomacy": "ndiplomacy",
-    "NCountry": "ncountry",
-    "NResistance": "nresistance",
-    "NProduction": "nproduction",
-    "NMarket": "nmarket",
-    "NTechnology": "ntechnology",
-    "NPolitics": "npolitics",
-    "NBuildings": "nbuildings",
-    "NDeployment": "ndeployment",
-    "NMilitary": "nmilitary",
-    "NAir": "nair",
-    "NNavy": "nnavy",
-    "NRailwayGun": "nrailwaygun",
-    "NTrade": "ntrade",
-    "NAI": "nai",
-    "NFocus": "nfocus",
-    "NOperatives": "noperatives",
-    "NIntel": "nintel",
-    "NCharacter": "ncharacter",
-    "NSupply": "nsupply",
-    "NAITheatre": "naitheatre",
-    "NIndustrialOrganisation": "nindustrialorganisation",
-    "NProject": "nproject",
-    "NRaids": "nraids",
-    "NWiki": "nwiki",
-    "NMapMode": "nmapmode",
-    "NMapIcons": "nmapicons",
-    "NAirGfx": "nairgfx",
-    "NGraphics": "ngraphics",
-    "NInterface": "ninterface",
-    "NFrontend": "nfrontend",
-    "NSound": "nsound",
-    "NFriendGUI": "nfriendgui",
-    "NCareerProfile": "ncareerprofile",
-    "NCareerProfileGUI": "ncareerprofilegui"
-   },
-   "blocks": {
-    "defines-outdated-tables": [
-     3,
-     7
-    ]
-   }
-  },
-  "defines_additions.md": {
-   "title": "Defines additions",
    "source": "kit"
   },
   "division_modding.md": {
@@ -1300,6 +1254,10 @@
     "scripted-effect-corrections": [
      5000,
      5006
+    ],
+    "effects-1-20-3": [
+     5008,
+     5010
     ]
    }
   },
@@ -1975,55 +1933,6 @@
     ]
    }
   },
-  "list_of_modifiers.md": {
-   "title": "List of modifiers",
-   "source": "wiki",
-   "wiki_page": "List of modifiers",
-   "revision": 87096,
-   "captured": "2026-10-31",
-   "base_sha256": "bb846d26f50a093ee847f06ac419d5b307845a845f088b5f15bb95c787998b86",
-   "anchors": {
-    "kit-missing-from-table": "documented-modifiers-missing-from-the-table",
-    "kit-missing-gen": "general-country-modifiers-8",
-    "kit-missing-pol": "politics-9",
-    "kit-missing-dip": "diplomacy-11",
-    "kit-missing-aut": "autonomy-3",
-    "kit-missing-exi": "governments-in-exile-1",
-    "kit-missing-eqp": "equipment-4",
-    "kit-missing-fuel": "fuel-and-supply-7",
-    "kit-missing-bld": "buildings-10",
-    "kit-missing-int": "intelligence-7",
-    "kit-missing-ops": "operatives-15",
-    "kit-missing-mil": "military-outside-of-combat-10",
-    "kit-missing-mio": "mios-9",
-    "kit-missing-ldr": "unit-leaders-10",
-    "kit-missing-land": "land-combat-27",
-    "kit-missing-ninv": "invasions-9",
-    "kit-missing-naval": "naval-combat-15",
-    "kit-missing-carr": "carriers-and-their-planes-3",
-    "kit-missing-air": "air-combat-8",
-    "kit-missing-targ": "targeted-modifiers-12",
-    "kit-missing-state": "state-scope-13",
-    "kit-missing-ulead": "unit-leader-scope-3",
-    "kit-missing-sci": "scientists-scope-4",
-    "kit-missing-sub-units": "sub-unit-modifiers-54",
-    "kit-template-families": "template-modifier-families"
-   },
-   "blocks": {
-    "list-corrections": [
-     3,
-     10
-    ],
-    "missing-from-table": [
-     504,
-     848
-    ],
-    "template-families": [
-     850,
-     889
-    ]
-   }
-  },
   "localisation.md": {
    "title": "Localisation",
    "source": "wiki",
@@ -2114,6 +2023,10 @@
     "loc-checks": [
      913,
      919
+    ],
+    "formatter-1-20-3": [
+     921,
+     923
     ]
    }
   },
@@ -2366,7 +2279,7 @@
    "wiki_page": "Modding",
    "revision": 105601,
    "captured": "2026-10-31",
-   "base_sha256": "db369befbdfbea02c05834103712cd318428cf945fd2c0b46cff2462193341e3",
+   "base_sha256": "be5747eb62928f757d53acea54f72d5ef3b3f4a6463fe98c0b60e28aa5a074c7",
    "anchors": {
     "Official_video_guides": "official-video-guides",
     "Guidelines": "guidelines",
@@ -2593,59 +2506,39 @@
     ],
     "add-ldr": [
      1149,
-     1154
+     1156
     ],
     "fix-sub-unit-modifiers": [
-     1232,
-     1253
+     1234,
+     1255
     ],
     "add-land": [
-     1255,
-     1283
+     1257,
+     1285
     ],
     "add-ninv": [
-     1299,
-     1310
+     1301,
+     1312
     ],
     "add-naval": [
-     1386,
-     1394
+     1388,
+     1396
     ],
     "add-air": [
-     1462,
-     1469
+     1464,
+     1471
     ],
     "add-targ": [
-     1501,
-     1521
+     1503,
+     1523
     ],
     "add-state": [
-     1582,
-     1586
+     1584,
+     1588
     ],
     "weather-statics": [
-     1645,
-     1645
-    ]
-   }
-  },
-  "mods.md": {
-   "title": "Mods",
-   "source": "wiki",
-   "wiki_page": "Mods",
-   "revision": 105602,
-   "captured": "2026-10-31",
-   "base_sha256": "2efacdc53a33e21d4255c0c25d247a4b2b444b11de73dda999af6ee563bd4dc4",
-   "anchors": {
-    "Good_practice": "good-practice",
-    "Installation": "installation",
-    "Mod_lists": "mod-lists",
-    "Mods_with_Wiki_pages": "mods-with-wiki-pages"
-   },
-   "blocks": {
-    "mods-mod-lists": [
-     27,
-     31
+     1647,
+     1647
     ]
    }
   },
@@ -3711,6 +3604,10 @@
     "useful-scripted-triggers-check": [
      2736,
      2736
+    ],
+    "triggers-1-20-3": [
+     2747,
+     2757
     ]
    }
   },

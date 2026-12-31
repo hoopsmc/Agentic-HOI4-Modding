@@ -1,11 +1,11 @@
 ---
 name: hoi4-imagegen
-description: Use when making or replacing Hearts of Iron IV mod art in any of the 40 families with the hoi4-imagegen MCP, from plan and generate to process, validate, preview, review and install.
+description: Use when making or replacing Hearts of Iron IV mod art (icons, event pictures, portraits, flags, interface art) with the hoi4-imagegen MCP, from plan to install.
 ---
 
 # hoi4-imagegen
 
-Use the `hoi4_imagegen` MCP (tools `hoi4.image_*`). It owns canvas sizes, alpha, margins, DDS or TGA export, naming, versions and provenance, and it runs the processing of every family itself: the report card with its fixed shadow, the achievement triplet, the advisor card from the kit template, the portrait crop with the bundled YuNet detector, the flag ladder, the focus `_shine` sprite, frame strips, and a flat opaque picture for the opaque families. Do not build a second image pipeline, do not run the kit's Python tools by hand for an asset the tool makes, and do not write DDS files or sprite names by hand. HOI4 Agentic Setup installs the binary and the project MCP entry. `hoi4-feature-assets` keeps the source rules, naming and handoff rules this loop follows.
+Use the `hoi4_imagegen` MCP (tools `hoi4.image_*`). It owns canvas sizes, alpha, margins, DDS or TGA export, naming, versions and provenance, and it runs the processing of every family itself: the report card with its fixed shadow, the achievement triplet, the advisor card from the kit template, the portrait crop with the bundled YuNet detector, the flag ladder, the focus `_shine` sprite, frame strips, and a flat opaque picture for the opaque families. Do not build a second image pipeline, do not run the kit's Python tools by hand for an asset the tool makes, and do not write DDS files or sprite names by hand. HOI4 Agentic Setup installs the binary and the project MCP entry; the command-line `hoi4-imagegen` is in `.tools/image_generation/hoi4-imagegen/<release folder>/`, not on `PATH`. The facts here are those of release v1.0.3; `hoi4.image_families` is the live list. `hoi4-feature-assets` keeps the source rules, naming and handoff rules this loop follows.
 
 ## Previews
 
@@ -13,23 +13,25 @@ Record each candidate you show as a `generated` preview (a concept as `concept`)
 
 ## Tools
 * `hoi4.image_status`, `hoi4.image_families` (the catalogue: every family's measured spec, the mod's override, its style sources), `hoi4.image_references`.
-* Six generation tools, one per group, each with a **required** `family` that the schema checks: `hoi4.image_icon`, `hoi4.image_picture`, `hoi4.image_portrait`, `hoi4.image_flag`, `hoi4.image_unit`, `hoi4.image_interface`. Without `approve` they return a free plan. With `approve: true` and an `idempotency_key` they generate.
+* Seven generation tools, one per group, each with a **required** `family` that the schema checks: `hoi4.image_icon`, `hoi4.image_picture`, `hoi4.image_portrait`, `hoi4.image_flag`, `hoi4.image_unit`, `hoi4.image_interface`, `hoi4.image_animation`. Without `approve` they return a free plan. With `approve: true` and an `idempotency_key` they generate.
 * `hoi4.image_generate`, `hoi4.image_edit`, `hoi4.image_process`, `hoi4.image_validate`, `hoi4.image_preview`, `hoi4.image_review`, `hoi4.image_install`, `hoi4.image_ledger`, `hoi4.image_cancel`.
 * `hoi4.image_audit`: the cross-family reuse audit of the whole mod. Run it before the handoff.
+* `hoi4.image_set` plans every icon of one focus tree file as one set (`focus_tree`): make and approve one icon first and pass it as the `style_anchor`. `hoi4.image_reskin` does the same for the base game's window skin (`interface_skin` pieces installed over vanilla's texture paths).
 
-## The 40 families
-* Icon group (`hoi4.image_icon`): `focus`, `idea_spirit`, `idea_concern`, `officer_corps_spirit`, `decision` (also missions), `decision_category_icon`, `state_modifier` (also dynamic modifiers), `special_project_icon`, `raid`, `mio_department`, `mio_trait`, `mio_policy`, `bop_side`, `medal`, `agency_upgrade`, `operation_icon`, `commander_trait`, `personal_trait`, `doctrine`.
-* Picture group (`hoi4.image_picture`): `report_event`, `news_event`, `decision_category_picture`, `operation_picture`, `technology`, `achievement`.
-* Portrait group (`hoi4.image_portrait`): `leader_portrait`, `commander_portrait`, `operative_portrait`, `scientist_portrait`, `advisor_card`.
+## The 57 families
+* Icon group (`hoi4.image_icon`): `focus`, `idea_spirit`, `idea_concern`, `officer_corps_spirit`, `decision` (also missions), `decision_category_icon`, `state_modifier` (also dynamic modifiers), `special_project_icon`, `raid`, `mio_department`, `mio_trait`, `mio_policy`, `bop_side`, `medal`, `agency_upgrade`, `operation_icon`, `commander_trait`, `personal_trait`, `doctrine`, `game_rule_icon`, `ideology_icon`, `texticon`, `equipment_module_icon`.
+* Picture group (`hoi4.image_picture`): `report_event`, `news_event`, `decision_category_picture`, `operation_picture`, `technology`, `achievement`, `loading_screen`, `equipment_archetype`, `tank_blueprint`, `airframe_blueprint`, `ship_hull_topview`, `ship_module_piece`.
+* Portrait group (`hoi4.image_portrait`): `leader_portrait`, `commander_portrait`, `operative_portrait`, `scientist_portrait`, `advisor_card`, `ace_portrait`.
 * Flag (`hoi4.image_flag`): `flag`.
 * Unit group (`hoi4.image_unit`): `counter_large`, `counter_small`, `division_emblem`, `building`, `faction_logo`, `agency_logo`.
-* Interface group (`hoi4.image_interface`): `modifier_stat_icon`, `gui_texture`, `super_event`.
+* Interface group (`hoi4.image_interface`): `modifier_stat_icon`, `gui_texture`, `interface_skin`, `super_event`, and `model_reference` (an image-to-3D input picture, not game art: install refuses it).
+* Animation group (`hoi4.image_animation`): `anim_blend_glow`, `anim_blend_keyframes`, `anim_scroll`, `anim_spin`. They derive the frames from one base frame, so use them only for that vanilla glow, scroll or spin effect. Motion with real states belongs to `hoi4-frame-animation`.
 
 ## When not to use it
-* Animation beyond a frame strip: `hoi4-frame-animation`. 3D models, rigs and exports: `hoi4-3d-model-pipeline`. Bring a finished frame strip under the ledger with `hoi4.image_process` and `import`.
-* Sourced and user-provided art of one of the 40 families is not generated, but it is imported with `hoi4.image_process` (a required `family`) so its crop, validation, review and install run under the same ledger. An image of another family's size, or the pixels of an installed asset of another family, is refused.
-* Real people. `hoi4-feature-assets` section 21 decides first: a grounded real identity uses an attributed source, imported through `hoi4.image_process`, never a generated likeness. Only wholly fictional identities are generated. Providers may refuse or treat differently images of real people, and the project may forbid a category outright.
-* Art that is not an asset family has no route here. The 3D-ready picture of a Tripo model is made in Tripo's own Image tool, as step 1 of `docs/3d-units.md` says, never with this skill.
+* Animation beyond the four `anim_*` families: `hoi4-frame-animation`. 3D models, rigs and exports: `hoi4-3d-model-pipeline`. Bring a finished frame strip under the ledger with `hoi4.image_process` and `import`.
+* Sourced and user-provided art of one of these families is not generated, but it is imported with `hoi4.image_process` (a required `family`) so its crop, validation, review and install run under the same ledger. An image of another family's size, or the pixels of an installed asset of another family, is refused.
+* Real people. The portrait rules of `hoi4-feature-assets` (`references/portraits.md`) decide first: a grounded real identity uses an attributed source, imported through `hoi4.image_process`, never a generated likeness. Only wholly fictional identities are generated. Providers may refuse or treat differently images of real people, and the project may forbid a category outright.
+* Art that is not an asset family has no route here. The 3D-ready picture of a Tripo model is made in Tripo's own Image tool, as step 1 of `docs/3d-units.md` says, not with this skill (`model_reference` is for other image-to-3D tools or when the user asks for it).
 * A concept picture of a whole surface is a design target (`hoi4-feature-assets`, generated source art and review). Generate it with the group tool of the nearest family (for a window, `hoi4.image_interface` with `gui_texture`) and the capture of the current state as a `geometry_anchor` reference, name it as a concept, and stop at the raw candidate: never process, review or install it.
 
 ## Providers
@@ -42,7 +44,7 @@ Record each candidate you show as a `generated` preview (a concept as `concept`)
 3. References first. Style references come from the mod first (its copy of the asset skill's `assets/` folder and its existing assets of that family) and from the vanilla shelf second, and the tool reports which it used and why. Vanilla references may always be sent to a provider when they help, so no flag is needed. Add approved images with `hoi4.image_references` (role and rights note) and save a style with `style_save`. Roles: `style_anchor`, `subject_anchor`, `geometry_anchor`. Never invent a source: ask the user for references when style matters.
 4. The group tool with a `family`. Without `approve` it is the free plan. Read the estimate, its basis, the warnings and `approvals`, and tell the user the cost before generating. A plan with the same inputs gives the same id. The family is fixed from here on: an idea icon is never a focus or decision icon, and the tool refuses to treat it as one.
 5. Call the group tool again with `approve: true` and an `idempotency_key` (or `hoi4.image_generate { plan_id, idempotency_key }`). One asset per call. Reuse the key when retrying: it replays instead of paying again. After an error with retry class `reconcile_first`, use `hoi4.image_cancel` with `reconcile` and never retry blindly.
-6. `hoi4.image_process { candidate_id }`. The deterministic fit for the family. If it says `no_transparency_in_source`, the provider returned an opaque picture: regenerate with a model that has native alpha, or use a matte workflow only when the background is one flat colour.
+6. `hoi4.image_process { candidate_id }`. The deterministic fit for the family. If it says `no_transparency_in_source`, the provider returned an opaque picture: regenerate with a model that has native alpha, or use a matte workflow only when the background is one flat colour. Counters and division emblems differ: the model draws a black silhouette on white and processing renders the game's look; pass `counter_symbol` when the sub-unit key does not say which symbol it needs.
 7. `hoi4.image_validate { targets: [artifact] }`. The artifact's own family and its full check set always apply. Fix errors, then validate again. A pass is geometry only.
 8. `hoi4.image_preview`. Look at the native-size panels first, then compare with the reference panels.
 9. `hoi4.image_review`. Answer every rubric question honestly. Approve only if all are true, otherwise `changes_requested`, then `hoi4.image_edit` with a precise instruction and go back to step 6.
@@ -50,7 +52,7 @@ Record each candidate you show as a `generated` preview (a concept as `concept`)
 11. When the feature is done, `hoi4.image_audit`, and list what it found in the handoff.
 
 Review discipline for the loop:
-* The worker that generated a picture never approves it. A fresh reviewer or the user picks.
+* The worker that generated a picture never approves it (pass `made_by` when you generate). A fresh reviewer or the user picks.
 * Do not send an identical request again while the first is still running (generations take two to four minutes). Before a repeat, review the first result and name the candidate the repeat replaces.
 * Edit an approved picture two or three times at most. After that, generate again from the source with the lessons in the brief. Never pass a flawed earlier picture as a reference, because its flaws carry over.
 
@@ -63,7 +65,7 @@ Review discipline for the loop:
 * Fake transparency: an opaque result, or a drawn grey and white checkerboard.
 
 ## Reviewing a batch
-After `hoi4.image_batch` makes a batch, run `python -B .tools/preview/imagegen_page.py --batch <name>` from the mod root. Who picks follows the user's level. When the user gave you the direction or the autonomy, pick each asset yourself with `hoi4.image_pick` (`picker: "agent"`, the reason in `note`) and list the picks at the next checkpoint or in the report. Show the user `.hoi4-agent/previews/imagegen.html` (the Image batches tab of the preview gallery) for a choice only at the interactive level or when the user asked to choose pictures. There the user picks or asks for a regeneration with a reason there and saves the page's picks file as `.hoi4-imagegen/batches/<name>.picks.json`. Then call `hoi4.image_batch {batch, apply_picks: true}`. Never edit the picks file by hand.
+A batch is made by giving every generation call of the round the same `batch` name. Then run `python -B .tools/preview/imagegen_page.py --batch <name>` from the mod root. Who picks follows the user's level. When the user gave you the direction or the autonomy, pick each asset yourself with `hoi4.image_pick` (`picker: "agent"`, the reason in `note`) and list the picks at the next checkpoint or in the report. Show the user `.hoi4-agent/previews/imagegen.html` (the Image batches tab of the preview gallery) for a choice only at the interactive level or when the user asked to choose pictures. There the user picks or asks for a regeneration with a reason there and saves the page's picks file as `.hoi4-imagegen/batches/<name>.picks.json`. Then call `hoi4.image_batch {batch, apply_picks: true}`. Never edit the picks file by hand.
 
 ## Where things land
 `docs/assets/<feature>/source_png|processed_png|prompts|contact_sheets`, finals in the kit's feature-scoped folders (for example `gfx/interface/goals/<feature>/focus_<asset>.dds`), state in `.hoi4-imagegen/` (config, styles, plans, `ledger.jsonl`, records). Names are lowercase snake_case, and flags use the country tag.

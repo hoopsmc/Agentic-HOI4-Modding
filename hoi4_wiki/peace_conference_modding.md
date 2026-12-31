@@ -20,7 +20,7 @@ Each is described in its own section below.
 
 Vanilla size: 18 cost modifier files with 109 entries, 16 AI files with 167 entries, and 1 category file with 11 categories.
 
-Related wiki pages: [Faction modding](faction_modding.md#rules), [AI modding](ai_modding.md#ai-peace), [On actions](on_actions.md#politics), [Triggers](triggers.md#peace-conferences), [Effects](effects.md#war), [Autonomy state modding](autonomy_state_modding.md) and [Defines](defines.md#ndiplomacy) (its 1.19.3 additions are in [Defines additions](defines_additions.md#ndiplomacy)).
+Related wiki pages: [Faction modding](faction_modding.md#rules), [AI modding](ai_modding.md#ai-peace), [On actions](on_actions.md#politics), [Triggers](triggers.md#peace-conferences), [Effects](effects.md#war), [Autonomy state modding](autonomy_state_modding.md) and [Defines](defines.md).
 
 ## Scope chain
 
@@ -332,7 +332,7 @@ on_actions = {
 
 ## Defines
 
-All values below are in `common/defines/00_defines.lua`. Meanings follow the file comments. See also the wiki [Defines](defines.md#ndiplomacy) page and [Defines additions](defines_additions.md#ndiplomacy).
+All values below are in `common/defines/00_defines.lua`. Meanings follow the file comments. See also [Defines](defines.md).
 
 Base costs and cost factors, namespace `NDiplomacy`:
 

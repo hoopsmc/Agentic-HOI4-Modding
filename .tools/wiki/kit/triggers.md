@@ -7,6 +7,7 @@
 - Example keys the inventory flagged: `achievement`, `mod`, `ai_area`, `check_mio_parent_completed`, `goal`, `not_tooltip` and `var_list` are in the documentation; `medal` and `ribbon` are unused in vanilla script (their example ids are real); `EQUIPMENT_ARCHETYPE` is a meta trigger placeholder; `state_is_in_area` is an example name vanilla does not define; `should_initiate_resistance_123_321` follows the vanilla naming pattern.
 - Gaps left: parameters were compared only where the documentation or vanilla script states them. The "must use > or <" operator notes, the Dual scopes table (covered on Scopes) were not re-checked. The "Version Added" column was checked on 2026-11-01 as far as the installed files allow (see the note under Trigger scopes). Engine behaviour was not run, so inclusive comparisons beyond `collection_size` stay unverified.
 **1.19.4.1 re-check (2026-11-01).** 43 statements depended on vanilla scans or files that the update changed, and all 43 were re-measured on the installed files. Numbers moved: `any_other_country_with_original_tag_of` is used in 17 files (was 1), `any_collection_element` in 180 blocks (was 45), `owner = {` 1086 times (was 1001), `custom_trigger_tooltip` 1818 times (was 1782), `controls_or_subject_of` 436 times (was 76), `has_navy_size` 226 blocks (was 221), `any_province_building_level` 141 blocks (was 140), and vanilla defines 24 of the 43 listed diplomacy enable triggers (was 23). Vanilla now has two `meta_trigger` blocks, and the MIO trait note is corrected because vanilla does use `has_mio_trait` and `is_mio_trait_completed` with a bare token. Every other statement cites files that are byte-identical in 1.19.4.1 (Steam depot manifest diff).
+**Added for 1.20.3 (2026-12-31).** The triggers the 1.20.3 documentation added are listed at the end of the page. The rest of the page was not re-checked against 1.20.3.
 <!-- kit:end id="review" -->
 
 <!-- kit:begin id="coverage" at="top" -->
@@ -328,3 +329,17 @@ The example above tests the wrong scope, and the file defines more than the one 
 <!-- kit:begin id="useful-scripted-triggers-check" at="section:useful-scripted-triggers" -->
 All eight rows were compared with their vanilla definitions and match. They are defined in `common/scripted_triggers/00_scripted_triggers.txt`, except `is_enemy_ideology`, which is in `common/scripted_triggers/ideology_scripted_triggers.txt`. `has_same_ideology` accepts the groups democratic, fascism, communism and neutrality, and `is_free_or_subject_of_root` is true for any country with `is_subject = no` and for subjects of ROOT. Vanilla uses `is_controlled_by_ROOT_or_ally` 508 times, `controls_or_subject_of` 436, `has_same_ideology` 37 and `is_enemy_ideology` 24. [vanilla-confirmed 1.19.4.1]
 <!-- kit:end id="useful-scripted-triggers-check" -->
+
+<!-- kit:begin id="triggers-1-20-3" at="bottom" -->
+### Triggers new in 1.20.3
+
+| Trigger | Scope | Form and meaning |
+| --- | --- | --- |
+| any_war_participation | country | `any_war_participation > 0.5`, the country's share of its side's war effort in any of its wars, from 0 to 1. Operators `>`, `<`, `=`. Vanilla uses it in `common/decisions/ROM.txt`. [docs] `documentation/triggers_documentation.md` |
+| has_volunteers | country | `has_volunteers = FROM`, the country has volunteers in the target. The vanilla script form for a count is `has_volunteers_amount_from`. [docs] `documentation/triggers_documentation.md` |
+| is_deployed | character | `is_deployed = yes`, the general's headquarters is on the map. The dynamic variables `province_deployed` and `state_deployed` give its place. [docs] `documentation/triggers_documentation.md`, `documentation/dynamic_variables_documentation.md` |
+| is_fighting_in_strategic_region | combatant | `is_fighting_in_strategic_region = 50`, the battle takes place in that strategic region. [docs] `documentation/triggers_documentation.md` |
+| equipment_cost | country | Documented only as "check cost of equipment production line", with no syntax and no vanilla use, so its form is unverified. [docs] `documentation/triggers_documentation.md` |
+
+`any_war_score` compares warscore points. For a share of the war effort use `any_war_participation`. [docs] `documentation/triggers_documentation.md`
+<!-- kit:end id="triggers-1-20-3" -->

@@ -2743,3 +2743,15 @@ All eight rows were compared with their vanilla definitions and match. They are 
    Tutorial to write achievements files in your mod
 2. forum:1356228/#post-26361808
 3. HOI4 Dev Diary - Modding and Traits
+
+### Triggers new in 1.20.3
+
+| Trigger | Scope | Form and meaning |
+| --- | --- | --- |
+| any_war_participation | country | `any_war_participation > 0.5`, the country's share of its side's war effort in any of its wars, from 0 to 1. Operators `>`, `<`, `=`. Vanilla uses it in `common/decisions/ROM.txt`. |
+| has_volunteers | country | `has_volunteers = FROM`, the country has volunteers in the target. The vanilla script form for a count is `has_volunteers_amount_from`. |
+| is_deployed | character | `is_deployed = yes`, the general's headquarters is on the map. The dynamic variables `province_deployed` and `state_deployed` give its place. |
+| is_fighting_in_strategic_region | combatant | `is_fighting_in_strategic_region = 50`, the battle takes place in that strategic region. |
+| equipment_cost | country | Documented only as "check cost of equipment production line", with no syntax and no vanilla use, so its form is unverified. |
+
+`any_war_score` compares warscore points. For a share of the war effort use `any_war_participation`.

@@ -27,7 +27,7 @@ All rows: [vanilla-confirmed 1.19.4.1] file lists and block counts of the three 
 
 ## Numbers behind the system
 
-The block `NResistance` of `common/defines/00_defines.lua` holds most values. The full list is in [Defines](defines.md#nresistance). All rows: [vanilla-confirmed 1.19.4.1] `common/defines/00_defines.lua`.
+The block `NResistance` of `common/defines/00_defines.lua` holds most values. The full list is in [Defines](defines.md). All rows: [vanilla-confirmed 1.19.4.1] `common/defines/00_defines.lua`.
 
 | Define | Value | Use |
 | --- | --- | --- |

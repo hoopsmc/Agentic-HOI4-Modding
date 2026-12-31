@@ -1136,7 +1136,10 @@ def prune_media(directory):
 
 # Wiki modding pages that belong in the snapshot but have no file yet. Add a
 # title here when the live wiki gains a modding page.
-NEW_PAGES = ["Mods", "Mod structure", "Nudger", "List of modifiers"]
+NEW_PAGES = ["Mod structure", "Nudger"]
+# Wiki pages the kit leaves out: "Mods" describes no modding, "List of modifiers" repeats Modifiers, and the
+# kit writes "Defines" itself because the installed define files are the only current list of values.
+REMOVED_PAGES = ["Mods", "List of modifiers", "Defines"]
 
 
 def sync_page(title, source, context, report):
@@ -1211,11 +1214,11 @@ def check_scope(wiki_pages, kit_pages):
     """Report new wiki modding pages, and kit pages the wiki now also has."""
     snapshot = set(wiki_pages)
     new = [t for t in modding_category()
-           if FILENAME_OVERRIDES.get(t, t) not in snapshot and t not in kit_pages]
+           if FILENAME_OVERRIDES.get(t, t) not in snapshot and t not in kit_pages and t not in REMOVED_PAGES]
     if new:
         sys.stderr.write("the wiki has modding pages the snapshot lacks; add them to "
                          "NEW_PAGES: " + ", ".join(new) + "\n")
-    for title in sorted(existing_titles(list(kit_pages))):
+    for title in sorted(set(existing_titles(list(kit_pages))) - set(REMOVED_PAGES)):
         sys.stderr.write(f"the wiki now has a page named like kit page {title!r}; "
                          "move the kit text into kit blocks on the wiki page\n")
 

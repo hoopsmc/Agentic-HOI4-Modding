@@ -47,9 +47,9 @@ technology_folders = {
 | `<Technology>_cost_factor` | Dynamic modifier by category (documented types are the `cat_*` categories) |
 | `research_bonus = { <category> = 0.1 }` | Idea or leader trait block; negative values slow research |
 
-The installed `GAME/common/on_actions/_documentation.md` lists no on action for a country completing a technology; the only research-related ones are the military industrial organization actions such as `on_mio_tech_reseach_completed`.
+The installed `GAME/common/on_actions/_documentation.md` lists no on action for a country completing a technology; the only research-related ones are the military industrial organization actions such as `on_mio_tech_research_completed`.
 Use `on_research_complete` on the tech itself.
-The MIO tech hooks are really spelled `on_mio_tech_reseach_*`, so copy that spelling exactly. [docs] [vanilla-confirmed 1.19.3]
+The MIO tech hooks are spelled `on_mio_tech_research_*` in vanilla script and the executable; `_documentation.md` misspells them `reseach`. [vanilla-confirmed 1.20.3]
 
 Limited bonuses are consumed by the research that uses them; the interface text keys `RESEARCH_BONUS_USED` and `RESEARCH_BONUS` in `core_l_english.yml` describe the behaviour.
 `NDefines.NTechnology.USE_BONUS_REGRET_TIMER` gives three days to reverse a use.

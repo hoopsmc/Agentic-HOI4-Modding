@@ -46,5 +46,7 @@ Use `hoi4_ai_probability_auditor` for read-only audits of AI weights, MTTH, even
 
 Use `hoi4_spreadsheet_doc_worker` only for mod-maintained spreadsheets, CSV exports, or workbooks when the repository actually has them or the parent explicitly requests them. It uses the spreadsheet skill and preserves the named file structure without assuming the mod has that kind of external record.
 
+Use `hoi4_skill_maintainer` for non-trivial skill creation, cleanup, routing updates and multi-skill consistency work.
+
 Do not route new work to obsolete planner aliases. Use `hoi4_improvement_loop_planner` and the `hoi4-improvement-loop` skill.
 

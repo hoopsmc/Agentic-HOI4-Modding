@@ -18,7 +18,7 @@ Rules that always apply (full text in the references named):
 - New land that is not on the base map (an island, an invented country) is built from a public-domain or openly licensed map picture whose source and licence you record, and goes through `add_landmass`. See [A new island from a map picture](references/island-from-a-picture.md).
 - Building effects need the containing state in scope, and `rail_way` is built only with `build_railway`. See [Runtime state effects](references/runtime-state-effects.md).
 - `for_loop_effect` over state ids stops at 1,000 iterations, so sweep with a scope iterator. See [State triggers and iteration](references/state-triggers-and-iteration.md).
-- Source reading does not prove runtime behaviour. The user performs in-game checks of what an agent cannot see (behaviour over time, sound, performance); do not launch the game.
+- Source reading does not prove runtime behaviour. The user performs in-game checks of what an agent cannot see (behaviour over time, sound, performance) unless the recorded in-game testing answer lets the agent (`hoi4-live-playtest`).
 
 The file-by-file formats for `map/` (provinces, `definition.csv`, strategic regions, adjacencies, supply nodes, railways, bitmaps) are in the existing [map-geometry.md](references/map-geometry.md). Read it before touching any file under `map/`.
 
@@ -45,7 +45,7 @@ Derive terrain, trees and colours from continuous fields, not from province bord
 2. Change ownership or control during play: `transfer_state_to` (state scope) or `transfer_state` (country scope) moves owner and controller together. Use `set_state_owner_to` or `set_state_controller_to` only when the two must differ. Use `set_province_controller` for a single province.
 3. Give or remove buildings during play: `add_building_construction` (queues construction, `instant_build = yes` skips it), `set_building_level` (sets an exact level), `remove_building`, `damage_building`. Railways and supply hubs use `build_railway` and its own checks, never these (see Buildings).
 4. Make a building type that does not exist: `common/buildings`, plus an icon frame, localisation, and (for model-bearing buildings) an entity and `map/buildings.txt` rows.
-5. Change the map geometry (new province, state split, new strategic region): use the Agent Nudger MCP routes (`hoi4_map_inspect`, `hoi4_map_inspect` with render arguments (`layer`, `overlays`, `scale`, `tile`, or `area`), `hoi4_map_rewrite`) rather than hand-editing BMPs and CSVs. See MCP map tools. When the geometry follows a hand-drawn reference, work from the original at full detail and follow it for placement and shapes (realm positions, coasts, lakes, ranges, which realms are landlocked). Fill what it simplifies or omits (coast detail, rivers, small lakes, terrain transitions, borders along real features) by judgment checked against the lore, never copy its flaws (sheet edges, flat colour patches, scan seams, lettering), record each inference, and compare renders beside the drawing.
+5. Change the map geometry (new province, state split, new strategic region): use the Agent Nudger MCP routes (`hoi4_map_inspect`, with `layer`, `overlays`, `scale`, `tile` or `area` for a picture, and `hoi4_map_rewrite`) rather than hand-editing BMPs and CSVs. See MCP map tools. When the geometry follows a hand-drawn reference, work from the original at full detail and follow it for placement and shapes (realm positions, coasts, lakes, ranges, which realms are landlocked). Fill what it simplifies or omits (coast detail, rivers, small lakes, terrain transitions, borders along real features) by judgment checked against the lore, never copy its flaws (sheet edges, flat colour patches, scan seams, lettering), record each inference, and compare renders beside the drawing.
 6. Apply a lasting effect to a state without editing its file: a state dynamic modifier (`add_dynamic_modifier` in state scope; see `hoi4-ideas-modifiers`), a state category change (`set_state_category`), or `add_extra_state_shared_building_slots`. Ideas are country-only and cannot carry a state modifier.
 7. Track per-state progress or memory: state flags for presence and small integers, state variables for numbers (see Flags, variables).
 8. Visualise per-state data on the map: a scripted map mode (see Map modes).
@@ -64,12 +64,9 @@ Derive terrain, trees and colours from continuous fields, not from province bord
 
 ## Repository conventions
 
-- Tabs for indentation, lowercase snake_case, no `<=` or `>=`, UTF-8 with BOM for localisation.
-- No magic numbers: put shared tuning (caps, batch sizes, building levels) in `common/script_constants/` and read them with `constant:category.key` where the field supports it; fields that reject constants take a variable or an `@` constant. Duration fields such as `days =` in timed flags may need a variable assigned from the constant first.
-- Reuse and extend the project's dynamic scripted effects library (`common/scripted_effects/<prefix>_dynamic_effects.txt`, named in `CLAUDE.md`) before writing new state helpers, such as the existing state building damage and random-state helpers.
-- The 1,000-iteration cap and the whole-world iteration permission rule above come from `CLAUDE.md` sections 1 and 4.
-- A hidden-idea carrier is a modifier-free idea whose id is a token for a package-owned setup effect (item 11 of `hoi4-project-rules/references/mechanic-checklist.md`, summarized in `CLAUDE.md` section 4); it is unrelated to states.
-- Do not write player-facing text about tuning history; state names and VP names describe the world only.
+Coding style, constants, the dynamic effects library, localisation, documentation and on-action permission follow `CLAUDE.md` sections 1, 2 and 4.
+
+- State names and victory point names describe the world only.
 
 ## Common mistakes and silent failures
 
@@ -102,8 +99,7 @@ Derive terrain, trees and colours from continuous fields, not from province bord
 - `region` versus `area` state triggers: identical installed descriptions; the distinction is not documented.
 - `impassable_ignored_links` and `force_link_ownership_to` semantics beyond the vanilla comments.
 - Whether scope iterators such as `every_state` are subject to `MAX_EFFECT_ITERATION`; the defines comment names loop effects only.
-- `need_detection` meaning: the wiki says "?"; the state-building crash is a live-game observation recorded in this repository, not a documented rule.
-- The `hoi4_map_rewrite` operation schema was not readable; no write operation was attempted.
+- `need_detection` meaning: the wiki says "?"; the state-building crash is a live-game observation, not a documented rule.
 - The wiki claims `add_building_construction` crashes on railways; this was not tested.
 - Whether `every_owned_state` or `every_core_state` re-evaluates membership after a `transfer_state_to` inside the loop; the installed documentation only shows `transfer_state_to` inside `every_core_state` and does not describe the iteration order.
 - Whether dated history blocks execute in file order or date order.

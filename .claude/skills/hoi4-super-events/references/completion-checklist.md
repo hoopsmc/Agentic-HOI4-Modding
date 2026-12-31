@@ -27,7 +27,7 @@ Before closing a super-event task, confirm:
 1. The super-event role is clear.
 2. The slot is chosen intentionally.
 3. Title, description, button text, and quote exist.
-4. The repository web research workflow from `AGENTS.md` was used to find and verify real quote candidates.
+4. Real quote candidates were found and verified by web research.
 5. The quote is sourced and not invented.
 6. Quote attribution is documented.
 7. Button text cultural references are sourced when applicable.
@@ -35,7 +35,7 @@ Before closing a super-event task, confirm:
 9. The image direction has been handed to `hoi4-feature-assets`.
 10. The super-event image is sourced or generated according to the asset rules.
 11. An approved existing track was checked first.
-12. If no approved track existed, the repository web research workflow from `AGENTS.md` was used.
+12. If no approved track existed, web research was used.
 13. Audio candidates were researched against the event tone, role, and pacing.
 14. Composition rights and recording rights were considered separately.
 15. Tracks with unclear licensing were rejected.

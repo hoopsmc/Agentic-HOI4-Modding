@@ -46,7 +46,7 @@ The installed `documentation/` has no page on scripted effects or triggers and n
 18. Keep call chains short and never recurse, because vanilla's deepest chains are 5 effects (from `SOV_check_for_a_new_purge_effect`) and 3 triggers, with no self-call or cycle. [vanilla-confirmed 1.19.4.2]
 19. Bound loops, because loop effects stop after `MAX_EFFECT_ITERATION` = 1000 iterations (`hoi4-project-rules` coding-style 15). [vanilla-confirmed 1.19.4.2]
 20. Look a new name up in vanilla and the mod before defining it, with `hoi4.source_lookup` for exact definitions and override status (`CLAUDE.md` section 0).
-21. Expect the later-evaluated definition of a duplicate trigger name to win (ASCII order), a mod file at a vanilla path to replace that whole file, and `replace_path` on `common/scripted_triggers` to drop the hook triggers. [docs] Vanilla ships `has_soviet_tribute` twice (identical) and an empty `on_daily` effect twice, so no pair shows a winner. [vanilla-confirmed 1.19.4.2]
+21. Expect the later-evaluated definition of a duplicate trigger name to win (ASCII order), a mod file at a vanilla path to replace that whole file, and `replace_path` on `common/scripted_triggers` to drop the hook triggers. [docs] Between two files of one mod the file later in ASCII order was seen to win (`hoi4-mod-compatibility` engine fact 8). Vanilla ships `has_soviet_tribute` twice (identical) and an empty `on_daily` effect twice, so no pair shows a winner. [vanilla-confirmed 1.19.4.2]
 22. Never name a scripted trigger like a native trigger, because `hoi4.exe` holds the error "Scripted trigger uses same name as coded trigger". [vanilla-confirmed 1.19.4.2]
 23. Hide a body's effects with `hidden_effect` and describe them with `custom_effect_tooltip`, as `instantiate_collaboration_government` does (285 vanilla effects use the first, 398 the second). `effect_tooltip` shows effects without running them and `custom_override_tooltip` runs them under one custom tooltip. [vanilla-confirmed 1.19.4.2] [docs]
 24. Wrap implementation-only checks in `hidden_trigger` (32 vanilla triggers) and give one readable line with `custom_trigger_tooltip` (215), as vanilla's diplomacy header advises. The docs call it an alias of `custom_override_tooltip`. [vanilla-confirmed 1.19.4.2] [docs]
@@ -69,6 +69,7 @@ Example: set_temp_variable = { x = 5 } name_of_effect = yes
 - An unset input, or one set in a different scope, reads 0 and the body runs on zero (rules 8, 9). A temp variable made in the body may be gone after the call (rule 6).
 - A trigger made of `if` blocks is true when no limit matches (rule 17).
 - An undefined or misspelled name logs `Unknown effect-type` or `Unknown trigger-type` in `error.log`. [docs]
+- A call of a scripted trigger nobody defines is dropped, and the `limit` holding it then counts as true, so the guarded effect runs (`hoi4-mod-compatibility` engine fact 17). [game-tested 1.20.1]
 - A duplicate name or a same-path file replaces the older definition (rule 21).
 - `<=`, `>=` and `= -variable` break or do nothing (`hoi4-project-rules` coding-style 2, 11).
 - A loop stops at 1000 iterations (rule 19).

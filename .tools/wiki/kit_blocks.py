@@ -367,9 +367,14 @@ SOURCES_NOTICE = (
     "written by its editors and licensed under CC BY-SA 3.0. The Agentic HOI4 Modding Kit "
     "converted them to Markdown, removed site navigation and added its own corrections and "
     "notes in the text. Kit pages were written by the kit's contributors. Everything the kit "
-    "wrote here is licensed under CC BY-SA 3.0 as well. Images in media/ keep their own terms. "
+    "wrote here is licensed under CC BY-SA 3.0 as well, except a page whose entry names another "
+    "license. Images in media/ keep their own terms. "
     "See LICENSE.txt."
 )
+
+
+# Pages the kit wrote new, under the package's own license. Older kit text keeps CC BY-SA.
+OWN_LICENSE = {"defines.md": "Apache-2.0"}
 
 
 def sources_document(manifest: Dict[str, object]) -> Dict[str, object]:
@@ -388,6 +393,8 @@ def sources_document(manifest: Dict[str, object]) -> Dict[str, object]:
                 "revision_url": f"{WIKI_SITE}/index.php?oldid={entry.get('revision')}",
                 "captured": entry.get("captured"),
             })
+        if name in OWN_LICENSE:
+            item["license"] = OWN_LICENSE[name]
         pages.append(item)
     return {
         "license": "CC BY-SA 3.0",

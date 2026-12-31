@@ -13,6 +13,8 @@ Choose the narrowest mechanism with the decision procedure below, then open only
 
 `GAME` means the installed Hearts of Iron IV folder named in `CLAUDE.md`. `WIKI` means the offline snapshot in `hoi4_wiki/` at the mod root. Installed documentation is more authoritative than the wiki. Use the hoi4 MCP reference routes (`hoi4_reference_context` with surface `ai`, `hoi4_reference_search`, `hoi4_reference_read`, `hoi4_source_lookup`) to cite exact line spans, and read the local file directly if a route fails twice.
 
+Write `common/ai_strategy` and `common/ai_strategy_plans` blocks with `hoi4.common_write` (`kind: ai_strategy` or `ai_strategy_plan`), which returns the diff until `apply: true`.
+
 Rules that always apply (full text in the references named):
 
 - A strategy `value` is not a probability, and two `ai_will_do` values are not a ratio of chances. Each strategy type defines its own meaning, so read its token entry before choosing a number ([weight semantics](references/weight-semantics.md)).
@@ -78,7 +80,7 @@ Console commands (GAME/documentation/console_commands_documentation.md; the play
 
 Repository verification without launching the game:
 
-1. Read the actual block and compute representative cases by hand. For `ai_will_do`, `ai_chance`, strategy plans and MTTH-backed weights prefer `hoi4_probability_inspect` (adapters: `event_option_ai_chance`, `decision_ai_will_do`, `mission_ai_will_do`, `national_focus_ai_will_do`, `technology_ai_will_do`, `doctrine_ai_will_do`, `ai_strategy_factor`, `random_list`, `direct_random`, `custom_weighted_pool`, `event_mean_time_to_happen`), then `hoi4_probability_inspect` or `hoi4_probability_analyze` with `analysis: "compare"` with explicit named scenarios (country, date, flags, government, factory counts).
+1. Read the actual block and compute representative cases by hand. For `ai_will_do`, `ai_chance`, strategy plans and MTTH-backed weights prefer `hoi4_probability_inspect` (adapters: `event_option_ai_chance`, `decision_ai_will_do`, `mission_ai_will_do`, `national_focus_ai_will_do`, `technology_ai_will_do`, `doctrine_ai_will_do`, `ai_strategy_factor`, `random_list`, `direct_random`, `custom_weighted_pool`, `event_mean_time_to_happen`), and `hoi4_probability_analyze` with `analysis: "compare"` for before and after, both with explicit named scenarios (country, date, flags, government, factory counts).
 2. Report assumptions, and state whether a number is a score, a share of a proportional pool, or a random-draw win chance.
 3. Use `hoi4_script_validate` for trigger and effect bodies in the right scope.
 4. Use `hoi4_source_lookup` for every other active definition of the same strategy type and target, so stacking is visible.
@@ -87,15 +89,11 @@ Repository verification without launching the game:
 
 ## Repository conventions
 
-These follow the project rules in `CLAUDE.md`, which remain the authority.
+Coding style, constants, the dynamic effects library, localisation, documentation and on-action permission follow `CLAUDE.md` sections 1, 2 and 4.
 
-- Tabs for indentation, lowercase snake_case, no `<=` or `>=` (use `check_variable` with `compare = ...` where a comparison is needed and the short `<` and `>` elsewhere).
-- No magic numbers: put shared tuning values in `common/script_constants/` and read them with `constant:category.key` where the field supports it. `base = constant:` in `ai_will_do` and `common/mtth/` becomes a random number without an error, so write the number or an `@` file constant there. Several AI strategy fields may not parse `constant:` either; then use an `@` file constant or compute a variable first. Verify per field.
-- Reuse the project's dynamic scripted effects library (`common/scripted_effects/<prefix>_dynamic_effects.txt`, named in `CLAUDE.md`); document any new dynamic effect in its documentation file as `CLAUDE.md` requires in the same change.
-- Use `hoi4-mtth` for MTTH variables and to keep `ai_will_do` readable.
-- `on_daily`, `on_weekly`, and `on_monthly` iterate over every country; do not add them to implement AI behaviour without explicit permission. Gate behaviour in `common/ai_strategy` `enable` blocks instead, which the engine already evaluates.
+- `base = constant:` in `ai_will_do` and `common/mtth/` becomes a random number without an error, so write the number or an `@` file constant there. Several AI strategy fields may not parse `constant:` either; verify per field.
+- Gate AI behaviour in `common/ai_strategy` `enable` blocks, which the engine already evaluates, not in periodic hooks.
 - A flag trigger inside a player-visible requirement block shows its raw identifier unless localised; AI-only gating belongs in `ai_will_do` or `enable`, which are not player-visible.
-- Do not write player-facing text describing AI tuning history.
 
 ## Common mistakes
 

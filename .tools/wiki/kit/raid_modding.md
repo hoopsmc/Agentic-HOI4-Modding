@@ -348,7 +348,7 @@ Categories add their own gates (see [Raid categories](#raid-categories)): `air_r
 
 ## Defines
 
-Wiki: [Defines](defines.md#nraids). Values [vanilla-confirmed 1.19.4.1] `common/defines/00_defines.lua`:
+See [Defines](defines.md). Values [vanilla-confirmed 1.19.4.1] `common/defines/00_defines.lua`:
 
 | Define | Value | Use |
 | --- | --- | --- |
@@ -525,4 +525,4 @@ The `hoi4-native-raids` skill follows the same rules.
 ## See also
 
 - [Special project modding](special_project_modding.md): facilities, projects and the `facility_strike` link.
-- [Effects](effects.md#raid-scope), [Defines](defines.md#nraids), [AI modding](ai_modding.md), [Localisation](localisation.md), [Interface modding](interface_modding.md).
+- [Effects](effects.md#raid-scope), [Defines](defines.md), [AI modding](ai_modding.md), [Localisation](localisation.md), [Interface modding](interface_modding.md).

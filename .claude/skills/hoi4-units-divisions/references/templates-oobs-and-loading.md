@@ -116,7 +116,7 @@ DLC splits: By Blood Alone (air) and Man the Guns (navy) are incompatible with t
 `load_oob` caveats:
 
 - Wiki: not recommended in history files because it loads immediately; loading before the needed technologies exist, or a file that contains divisions, can fail or crash.
-- Observed in this repository's live testing: `load_oob` on a country that owns no state does nothing silently. Load after the first state has been transferred, or register with `set_oob` in the country's history. Vanilla precedent: `common/decisions/GER.txt` transfers states and gives the new country manpower and technology first, then runs `load_oob = "RK_OOB"`.
+- Observed in live testing: `load_oob` on a country that owns no state does nothing silently. Load after the first state has been transferred, or register with `set_oob` in the country's history. Vanilla precedent: `common/decisions/GER.txt` transfers states and gives the new country manpower and technology first, then runs `load_oob = "RK_OOB"`.
 - It adds to what the country already has. Reloading the same file duplicates divisions, and templates with the same name collide. Guard with a flag or `has_template`, or use unique template names.
 - It also runs the file's `instant_effect` block. Do not put one-time economy effects in an OOB that will be loaded more than once.
 - A country with no OOB at game start has broken buildings (wiki: Order of battle). Every playable or scripted-in country needs at least a minimal OOB.

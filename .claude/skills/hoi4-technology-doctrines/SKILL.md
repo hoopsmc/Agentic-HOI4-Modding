@@ -79,12 +79,10 @@ Doctrine authoring skeletons, loc keys, and GUI notes are in `references/doctrin
 
 ## Repository conventions that apply
 
-- Indent with tabs, never use `<=` or `>=`, put tuning values in `common/script_constants/`, and reuse the project's dynamic scripted effects library (`common/scripted_effects/<prefix>_dynamic_effects.txt`, named in `CLAUDE.md`) before adding new ones.
-- Localisation is UTF-8 with BOM and keys carry no `:0`; player-facing text describes the current world state.
+Coding style, constants, the dynamic effects library, localisation, documentation and on-action permission follow `CLAUDE.md` sections 1, 2 and 4.
+
 - Keep technology folders and categories that the mod adds in their own file under `common/technology_tags/` (for example `<prefix>_tech_tags.txt`), a separate file of the same two top-level blocks the vanilla `00_technology.txt` uses.
-- The repository holds a full copy of `interface/countrytechtreeview.gui` and `.gfx`; GUI additions for new folders go into that copy, and a game update needs a re-merge of the vanilla changes.
-- A new concrete equipment type, sub-unit, special project, doctrine, or general system must be registered with the test-country setup effect described in `CLAUDE.md`.
-- Document each new mechanic in `docs/` with the icons it needs, the `.gfx` file that references them, and the names used in code and localisation.
+- A new folder needs additions to `interface/countrytechtreeview.gui`; the mod's copy replaces the vanilla file, so re-merge vanilla changes after a game update.
 
 ## Tools
 

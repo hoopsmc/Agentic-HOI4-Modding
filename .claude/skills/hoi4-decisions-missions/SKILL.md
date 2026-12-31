@@ -1,6 +1,6 @@
 ---
 name: hoi4-decisions-missions
-description: Use when designing, implementing, auditing, or fixing HOI4 decisions, missions, timed objectives, decision categories, costs, cost and mission localisation, AI weights and balance.
+description: Use when designing, implementing, auditing, or fixing HOI4 decisions, missions, timed objectives, decision categories, formable nations, costs, mission localisation, AI weights and balance.
 ---
 
 # HOI4 Decisions and Missions

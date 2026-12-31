@@ -121,14 +121,14 @@ For every asset package:
 15. Save the original generated, sourced, or provided image as a source PNG.
 16. Crop and resize the image to the target size.
 17. Save a processed PNG preview.
-18. Convert the processed PNG to DDS 32 bit unsigned BGRB 8.8.8.8.
+18. Convert the processed PNG to DDS 32 bit unsigned BGRA 8.8.8.8 (flags: TGA).
 19. Move the DDS into the correct mod folder.
 20. Create or update the asset manifest.
 21. Create or update `gfx_handoff.md` for any asset that needs a sprite definition.
 22. Update feature docs or asset docs when the parent prompt grants that documentation scope.
 23. Report all created files, proposed sprite names, final paths, blocked assets, and any handoff uncertainty.
 
-For a generated asset, `hoi4.image_process` and `hoi4.image_install` do steps 15 to 19 and the handoff of step 21. Sourced and user-provided art of one of the 40 families is imported through `hoi4.image_process` with its `family`. Run `hoi4.image_audit` before the handoff.
+For a generated asset, `hoi4.image_process` and `hoi4.image_install` do steps 15 to 19 and the handoff of step 21. Sourced and user-provided art of a `hoi4-imagegen` family is imported through `hoi4.image_process` with its `family`. Run `hoi4.image_audit` before the handoff.
 
 Do not mark assets complete until the DDS files exist, the manifest is written, and the main agent has enough handoff information to wire every sprite without guessing.
 

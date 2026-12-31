@@ -1,6 +1,6 @@
 ---
 name: hoi4-live-playtest
-description: Use for in-game Hearts of Iron IV tests through the selected live-testing provider when the recorded in-game testing answer or the user asks for them, or for the manual test recipe.
+description: Use for in-game Hearts of Iron IV tests through the selected live-testing provider or a manual recipe, when the recorded in-game testing answer or the user asks.
 ---
 
 # HOI4 live playtest

@@ -11,4 +11,4 @@ Provider selection is explicit and recorded in the portrait handoff. Do not infe
 
 On RunPod the agent runs the list itself after the user agreed to an amount (`hoi4-comfyui-runpod`). For the Local route, agents still use only the configured endpoint and credentials boundary named by the parent; they do not discover arbitrary installations, expose credentials, or substitute another workflow. If authorization, endpoint, models, custom nodes, hardware, or user-supplied output is missing, leave the portrait pending and report the exact blocker.
 
-Fictional or impossible portraits use the image generator, unless the user asks for RunPod: then they are text items of its list. It also does not own generic non-portrait art, final gameplay wiring, or live in-game validation.
+Fictional or impossible portraits use the image generator, unless the user asks for RunPod: then they are text items of its list. This router does not own generic non-portrait art, final gameplay wiring, or live in-game validation.

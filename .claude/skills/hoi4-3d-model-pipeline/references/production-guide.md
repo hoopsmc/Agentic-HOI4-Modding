@@ -200,7 +200,7 @@ It exits 0 only when every check is true. `run_pilot.py` refuses a job whose pre
 
 ## Provider generation and lineage
 
-**Tripo route.** The sequence is the card's: the reference picture in Tripo's free image tool, the model, the rig (a humanoid), the candidate presets, the export, `tripo/tripo_intake.py`, clip picking by measurement, `run_pilot.py` and `tripo/tripo_checks.py` (steps 1 to 10 of `docs/3d-units.md`). Download the export into the job's inbox immediately, retain it unchanged as the provider archive, and record the settings used, the credit price read from each button, the balance before and after and the file checksums in the job's ledger. Treat the export as a candidate and review it as the paragraph on geometry review below says. The remaining text of this section, up to the geometry review paragraph, describes a Meshy job.
+**Tripo route.** The sequence is the card's: the reference picture in Tripo's free image tool, the model, the rig (a humanoid), the candidate presets, the export, `tripo_intake.py`, clip picking by measurement, `run_pilot.py` and `tripo/tripo_checks.py` (steps 1 to 10 of `docs/3d-units.md`). Download the export into the job's inbox immediately, retain it unchanged as the provider archive, and record the settings used, the credit price read from each button, the balance before and after and the file checksums in the job's ledger. Treat the export as a candidate and review it as the paragraph on geometry review below says. The remaining text of this section, up to the geometry review paragraph, describes a Meshy job.
 
 For a new non-firearm model of a Meshy job, the normal provider sequence is:
 

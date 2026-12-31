@@ -33,7 +33,7 @@ Before looking outside the repository, check whether an approved suitable track 
 
 Use an existing track only when its source, license, duration, and intended use are already documented well enough to trust, and when its tone fits the specific super-event role and pacing.
 
-If no approved suitable track exists, search the internet using the repository web research workflow from `AGENTS.md`. Do not use unapproved web browsing tools for this repo.
+If no approved suitable track exists, search the internet with the web search and fetch tools of the session.
 
 Find audio that fits the exact super-event tone, role, and pacing. Prefer tracks between 1 and 2 minutes long. If a better track falls outside that range, document the exception before use and trim the final in-game file to 2 minutes or less unless the user explicitly approves a longer final track.
 

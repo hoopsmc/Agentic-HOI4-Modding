@@ -1,13 +1,13 @@
 ---
 name: hoi4-diplomacy-war
-description: Use when scripting Hearts of Iron IV diplomacy, factions, subjects, autonomy, wargoals, war and peace, guarantees, military access, opinion modifiers, annexation, release or state transfers.
+description: Use when scripting Hearts of Iron IV diplomacy, factions, subjects, wargoals, war, peace conferences, guarantees, access, opinions, annexation, intelligence operations or state transfers.
 ---
 
 # HOI4 Diplomacy and War
 
 Generic guidance for scripting relations between countries: factions, subjects, wargoals, war, peace, and territory transfer.
 Use it to choose the right mechanism, write it with verified syntax and scopes, and avoid the silent failures.
-Use `hoi4-ai-strategies` for steering how the AI uses these systems (`conquer`, `befriend`, `diplo_action_*`, peace desires), `hoi4-decisions-missions` for decision and mission structure, and `hoi4-events` for event wiring when working in this repository.
+Use `hoi4-ai-strategies` for steering how the AI uses these systems (`conquer`, `befriend`, `diplo_action_*`, peace desires), `hoi4-decisions-missions` for decision and mission structure, and `hoi4-events` for event wiring.
 
 This file is a router. It keeps the mechanism table, scope rules, validation list, repository conventions and mistake list that apply to every task. Open the reference for your mechanism from the map below before you write exact syntax.
 
@@ -18,7 +18,7 @@ Rules that always apply (full text in the references named):
 - Every decision, mission or event that ends in war needs `war_with_on_*` so the AI prepares, and `declare_war_on` needs a defined wargoal type. See [Wargoals, war and peace](references/wargoals-war-and-peace.md).
 - Guard targets with `country_exists`, and copy on-action names exactly, because a misspelled hook fails silently. See [Relations, hooks and localisation](references/relations-hooks-and-localisation.md).
 - Faction rules need a rule group and the vanilla plural `type` names. See [Factions](references/factions.md).
-- The user performs in-game checks; do not launch the game.
+- Launch the game only as the recorded in-game testing answer allows (`hoi4-live-playtest`).
 
 Existing references: [syntax-reference.md](references/syntax-reference.md) holds the exact effect and trigger parameters, the autonomy game rules, faction rule types, the vanilla file index, faction goals and manifests detail, the on-action scope table and the scripted diplomatic action skeleton. Read it for exact parameters and before relying on ROOT or FROM in an on action. [intelligence-operations.md](references/intelligence-operations.md) covers intelligence agencies, operations and agency upgrades.
 
@@ -83,13 +83,10 @@ Existing references: [syntax-reference.md](references/syntax-reference.md) holds
 
 ## Repository conventions
 
-These follow the project rules in `CLAUDE.md`, which remain the authority.
+Coding style, constants, the dynamic effects library, localisation, documentation and on-action permission follow `CLAUDE.md` sections 1, 2 and 4.
 
-- Tabs, lowercase snake_case, no `<=` or `>=`, no magic numbers (use `common/script_constants` via `constant:category.key` where the field parses it, else variables or `@` constants).
-- Reuse the project's dynamic scripted effects library (`common/scripted_effects/<prefix>_dynamic_effects.txt`, named in `CLAUDE.md`) and document any new dynamic effect in its documentation file as `CLAUDE.md` requires.
-- Never use `on_daily`, `on_weekly`, or `on_monthly` world-iterating hooks without explicit permission; prefer the event-style on actions above or `on_daily_TAG` for a named country.
-- Do not write markers about update history in localisation or player text.
-- Keep event-, route-, or country-specific content out of reusable skill files.
+- Prefer the event-style on actions above, or `on_daily_TAG` for a named country.
+- Keep event-, route- or country-specific content out of reusable skill files.
 
 ## Common mistakes
 

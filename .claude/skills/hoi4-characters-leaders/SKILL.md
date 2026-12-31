@@ -63,13 +63,9 @@ Two deeper references already exist:
 
 ## Repository conventions
 
-These follow the project rules in `CLAUDE.md`, which remain the authority:
+Coding style, constants, the dynamic effects library, localisation, documentation and on-action permission follow `CLAUDE.md` sections 1, 2 and 4.
 
-- Tabs, lowercase snake_case, no `<=` or `>=` (use `check_variable` with `compare`), no magic numbers: costs, skill levels used in formulas, thresholds and durations go in `common/script_constants/` (`constant:category.key`); copy to a variable where a field rejects constants.
-- Reuse the project's dynamic scripted effects library (`common/scripted_effects/<prefix>_dynamic_effects.txt`, named in `CLAUDE.md`) before writing bespoke logic and document new dynamic effects in its documentation file as `CLAUDE.md` requires in the same change. Use `meta_effect` for fields that reject variables.
-- Do not add world-wide `on_daily`, `on_weekly` or `on_monthly` hooks for characters without explicit permission; scope iterations to one country.
-- Document each new script file with an overview comment at the top, keep a docs file for the mechanic, and list icons, `.gfx` files and portrait sprite names in it.
-- Use the portrait route above for every character portrait; placeholders stay documented as pending until the final art exists.
+- Use the portrait route above for every character portrait; placeholders stay documented as pending until the final art exists, and the docs file lists portrait sprite names.
 - Launch the game to test only as the recorded in-game testing answer allows (`hoi4-live-playtest`); otherwise the user validates live.
 
 ## Common mistakes and silent failures
@@ -101,5 +97,5 @@ These follow the project rules in `CLAUDE.md`, which remain the authority:
 3. For country leaders: ideology type valid, `expire` after the start date, recruited before `set_politics`, party leader resolves as expected for the start date.
 4. For runtime scripts: right scope (country versus character), guards (`has_character`, `is_*` role triggers, flags) to keep effects idempotent, hidden effects with visible tooltips, no unbounded all-country iteration.
 5. For traits: sprite frame exists, modifiers exist for the scope, `ai_will_do` and `new_commander_weight` reviewed (see `hoi4-ai-strategies`), localisation present.
-6. Use `hoi4.script_validate` for effect and trigger bodies under their explicit scope when exposed; its true result covers only the listed checks.
+6. `hoi4.idea_inspect` with `kind: character` and an `id`, or `audit: true`, checks roles, traits and portraits. Use `hoi4.script_validate` for effect and trigger bodies under their explicit scope when exposed; its true result covers only the listed checks.
 7. In the report, separate what is source-verified from what is wiki-only or untested in game.

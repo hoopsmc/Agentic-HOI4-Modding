@@ -78,7 +78,7 @@ For generated Second World War-era report, news, or custom feature images:
 - record the source mode as generated and explain why generation fit better than sourcing
 - never use generated images for real leader portraits or to fabricate a real person's likeness
 
-Follow the repository web research rules from `AGENTS.md` when searching for source images.
+Search for source images with the web search and fetch tools of the session.
 
 For internet-sourced event photo assets that are meant to represent the Second World War era, search for period-matching source imagery from roughly 1936 to 1945 unless the feature spec gives a narrower date range. Prefer contemporary photographs, war correspondents' photographs, press agency images, propaganda posters, maps, newspapers, official records, government or military archive images, museum scans, library scans, and period illustrations. Do not use modern photographs, reenactment images, film stills, AI-looking reconstructions, postwar uniforms, streets, weapons, vehicles, buildings, colorized tourist photos, reenactments, or modern props when they do not fit the era. If no suitable period source can be found, either generate a period-authentic fictional/documentary image when the asset does not require a real source, or mark the asset as blocked or `needs_user_review`.
 

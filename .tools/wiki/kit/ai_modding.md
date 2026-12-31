@@ -6,6 +6,7 @@
 - Errors found: `take_navy` is not a peace action type and the pre-1.12 `common/ai_peace/` folder is gone; the "outdated" pointer to `documentation.info` leads nowhere (`_documentation.md` is the real list); `FORCE_CONCENTRATION_UNIT_RATIO_BASE` is `NAI.AIFC_UNIT_RATIO_BASE`; the plan example trait `fascist_demagouge` is `fascist_demagogue`; the AI areas example lacks the `areas = { }` wrapper; `allowed_types` is in neither the docs nor vanilla.
 - Gaps left: meaning of `template_prio`, `save_equipment`, `ai_wanted_divisions_factor` and the other tokens the documentation lists without a description is unverified; peace `ai_desire` scale is covered on the Peace conference page.
 **1.19.4.1 re-check (2026-11-01).** 65 statements (counting each bullet and table row) depended on files the update changed, and all of them were re-measured on the 1.19.4.1 files and added a `stockpile_fuel` row. Changed: documented tokens 104 to 105 (32 missing from the tables, 6 vanilla-only instead of 9), strategy blocks 925 to 968 in 50 files, AI areas 56 to 57, AI peace files 15 to 16, plan files testing `is_historical_focus_on = yes` 72 to 70, several "Used" counts, and a few wording fixes where the files disagreed with older text (`convoy_raiding_target`, `naval_dominance`, `template_prio` and `front_role_override` values, `ai_front_id`). Every other statement cites files that are byte-identical in 1.19.4.1 (Steam depot manifest diff).
+**Added for 1.20.3 (2026-12-31).** The strategy type `building_level_target` is listed at the end of the page. The rest of the page was not re-checked against 1.20.3.
 <!-- kit:end id="review" -->
 
 <!-- kit:begin id="ai-strategy-file-keys" at="section:arguments" -->
@@ -258,3 +259,18 @@ Console commands for AI work. All rows: [docs] `documentation/console_commands_d
 | `emulate_ai_operative_assignment` | Log what the operative AI would do this tick |
 | `imgui show ai_templates`, `imgui show ai_division_production`, `imgui show ai_navy` | Debug views for templates, wanted divisions and naval goals. [docs] the AI template and AI navy documentation files |
 <!-- kit:end id="ai-docs-surface-1193" -->
+
+<!-- kit:begin id="ai-types-1-20-3" at="bottom" -->
+### Strategy types new in 1.20.3
+
+`building_level_target` makes the AI build a building in one place until it reaches a level. `id` is the building, `target` the state ID, or the province ID for a province building, and `value` the level. All missing levels are queued at once, ahead of other construction, and values of several active strategies for the same building and target are added. [docs] `common/ai_strategy/_documentation.md`
+
+```
+ai_strategy = {
+	type = building_level_target
+	id = infrastructure
+	target = 64
+	value = 5
+}
+```
+<!-- kit:end id="ai-types-1-20-3" -->

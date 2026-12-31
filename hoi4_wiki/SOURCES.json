@@ -2,7 +2,7 @@
  "license": "CC BY-SA 3.0",
  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
  "license_file": "LICENSE.txt",
- "notice": "Wiki pages in this folder are adapted from the Hearts of Iron IV Wiki (https://hoi4.paradoxwikis.com), written by its editors and licensed under CC BY-SA 3.0. The Agentic HOI4 Modding Kit converted them to Markdown, removed site navigation and added its own corrections and notes in the text. Kit pages were written by the kit's contributors. Everything the kit wrote here is licensed under CC BY-SA 3.0 as well. Images in media/ keep their own terms. See LICENSE.txt.",
+ "notice": "Wiki pages in this folder are adapted from the Hearts of Iron IV Wiki (https://hoi4.paradoxwikis.com), written by its editors and licensed under CC BY-SA 3.0. The Agentic HOI4 Modding Kit converted them to Markdown, removed site navigation and added its own corrections and notes in the text. Kit pages were written by the kit's contributors. Everything the kit wrote here is licensed under CC BY-SA 3.0 as well, except a page whose entry names another license. Images in media/ keep their own terms. See LICENSE.txt.",
  "pages": [
   {
    "file": "achievement_modding.md",
@@ -142,17 +142,8 @@
   {
    "file": "defines.md",
    "title": "Defines",
-   "source": "wiki",
-   "wiki_page": "Defines",
-   "url": "https://hoi4.paradoxwikis.com/Defines",
-   "revision": 104682,
-   "revision_url": "https://hoi4.paradoxwikis.com/index.php?oldid=104682",
-   "captured": "2026-10-31"
-  },
-  {
-   "file": "defines_additions.md",
-   "title": "Defines additions",
-   "source": "kit"
+   "source": "kit",
+   "license": "Apache-2.0"
   },
   {
    "file": "division_modding.md",
@@ -295,16 +286,6 @@
    "captured": "2026-10-31"
   },
   {
-   "file": "list_of_modifiers.md",
-   "title": "List of modifiers",
-   "source": "wiki",
-   "wiki_page": "List of modifiers",
-   "url": "https://hoi4.paradoxwikis.com/List_of_modifiers",
-   "revision": 87096,
-   "revision_url": "https://hoi4.paradoxwikis.com/index.php?oldid=87096",
-   "captured": "2026-10-31"
-  },
-  {
    "file": "localisation.md",
    "title": "Localisation",
    "source": "wiki",
@@ -367,16 +348,6 @@
    "url": "https://hoi4.paradoxwikis.com/Modifiers",
    "revision": 102188,
    "revision_url": "https://hoi4.paradoxwikis.com/index.php?oldid=102188",
-   "captured": "2026-10-31"
-  },
-  {
-   "file": "mods.md",
-   "title": "Mods",
-   "source": "wiki",
-   "wiki_page": "Mods",
-   "url": "https://hoi4.paradoxwikis.com/Mods",
-   "revision": 105602,
-   "revision_url": "https://hoi4.paradoxwikis.com/index.php?oldid=105602",
    "captured": "2026-10-31"
   },
   {

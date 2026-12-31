@@ -110,7 +110,7 @@ Possible sources include:
 
 Examples of the kind of source that may be considered include Steely Dan lyrics, a line from *The Lord of the Rings*, a film line, or a book line, but only if the reference genuinely fits the event.
 
-Use the repository web research workflow from `AGENTS.md` to verify the exact wording and source of any referenced line.
+Verify the exact wording and source of any referenced line with the web search and fetch tools of the session.
 
 For modern copyrighted songs, films, books, or games, keep the line very short. Prefer a short fragment, a title-like reference, or a paraphrased allusion when a direct quote would be too long.
 

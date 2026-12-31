@@ -63,6 +63,8 @@ Primary sources: `GAME/documentation/effects_documentation.md`, `GAME/documentat
 - Scope iterators for this domain: `any_/every_/random_subject_country`, `any_/every_allied_country`, `any_/every_enemy_country`, `any_/every_faction_member`, `all_subject_countries`, `all_enemy_country`.
 - `has_war_with_wargoal_against` means a war started with a wargoal, not that a wargoal exists.
 
+- `has_volunteers = TAG` (country scope) tests volunteers sent to that country, and `any_war_participation > 0.5` tests the share of its side's war effort in any of its wars (`1` is all of it). [docs] new in 1.20
+
 ## Autonomy game rules
 
 Valid names in an autonomous state `rule = { ... }` block (wiki table, which also lists their localised names): `can_access_market`, `can_be_spymaster`, `can_boost_other_ideologies`, `can_boost_own_ideology`, `can_create_collaboration_government`, `can_create_factions`, `can_declare_war_on_same_ideology`, `can_declare_war_without_wargoal_when_in_war`, `can_decline_call_to_war`, `can_force_government`, `can_generate_female_aces`, `can_generate_female_country_leaders`, `can_generate_female_unit_leaders`, `can_guarantee_other_ideologies`, `can_join_factions`, `can_join_factions_not_allowed_diplomacy`, `can_join_opposite_factions`, `can_lower_tension`, `can_not_build_buildings` (the wiki says it does not seem to work), `can_not_declare_war` (prevents generating wargoals but not using existing ones), `can_occupy_non_war`, `can_only_justify_war_on_threat_country`, `can_puppet`, `can_send_volunteers`, `can_use_kamikaze_pilots`, `contributes_operatives` (subjects only), `units_deployed_to_overlord` (subjects only).

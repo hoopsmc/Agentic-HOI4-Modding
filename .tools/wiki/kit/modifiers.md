@@ -362,6 +362,8 @@ Documented modifiers this section does not list (5). Format and meaning columns 
 <!-- kit:end id="add-mil" -->
 
 <!-- kit:begin id="add-ldr" at="section:unit-leaders" -->
+`max_commander_army_group_size` is missing from the modifier documentation and works: an idea with the value 1 loaded without an error and the tooltip read "General Max Army Group Size". [game-tested 1.19.4.1] HOI4 Live Tools run, error.log and game.log read
+
 Documented modifiers this section does not list (2). Format and meaning columns are explained under [How the added tables read](#how-the-added-tables-read). [docs] `documentation/modifiers_documentation.md`
 
 | Modifier | Categories | Format | Meaning |

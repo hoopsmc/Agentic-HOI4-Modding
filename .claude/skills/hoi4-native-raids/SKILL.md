@@ -19,6 +19,7 @@ Inspect the installed vanilla `common/raids/_documentation.md`, relevant vanilla
 ## Scope and dispatch
 
 - In raid preflight (`allowed`, `visible`, `show_target`, `available`, `launchable`, and AI selection), the evaluated scope is the actor country; `FROM` refers to the target country when applicable.
+- In `launchable_from` the scope is the country that controls the starting point, which `_documentation.md` does not call the actor; `FROM` is the target country.
 - Keep physical `target_type` state and province filters actor-neutral unless an explicit actor binding is documented.
   A native `target_type = { state = { ... } }` filter can evaluate with the state as `ROOT` (observed engine behavior); do not assume `ROOT` is the actor there, and do not infer the province filter's root from this state result.
   Put actor and victim diplomacy and policy checks in known country preflight (`show_target`, `available`, `launchable`, and `ai_will_do`), using the documented `FROM` target-country binding and explicitly scoped country helpers.

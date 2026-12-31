@@ -42,7 +42,7 @@ Open matching skills before work:
 - Update player guides, examples and images with each change (`hoi4-mod-wiki`) or explain why unaffected.
 - Plan and verify: `hoi4-new-mod` (write or revise the game design document before a mod or big addition), `hoi4-feature-planning`, `hoi4-improvement-loop`, `hoi4-investigate` (any bug or "done" report), `hoi4-save-inspection`, `hoi4-subagents`.
 - Content: `hoi4-events`, `hoi4-focus-trees`, `hoi4-decisions-missions`, `hoi4-native-raids`, `hoi4-super-events`, `hoi4-scripted-gui`, `hoi4-mtth`.
-- Systems: `hoi4-equipment`, `hoi4-technology-doctrines`, `hoi4-units-divisions`, `hoi4-characters-leaders`, `hoi4-ideas-modifiers`, `hoi4-map-states`, `hoi4-diplomacy-war`, `hoi4-ai-strategies`, `hoi4-localisation`, `hoi4-on-actions`, `hoi4-ideologies`, `hoi4-scripted-triggers-effects`.
+- Systems: `hoi4-equipment`, `hoi4-technology-doctrines`, `hoi4-units-divisions`, `hoi4-characters-leaders`, `hoi4-ideas-modifiers`, `hoi4-map-states`, `hoi4-diplomacy-war`, `hoi4-ai-strategies`, `hoi4-localisation`, `hoi4-on-actions`, `hoi4-ideologies`, `hoi4-scripted-triggers-effects`, `hoi4-mod-compatibility`.
 - Assets: `hoi4-imagegen` (any 2D asset), `hoi4-feature-assets`, `hoi4-frame-animation`, `hoi4-3d-model-pipeline`, `hoi4-text-audio-research`, `xlsx`.
 - `hoi4-debug-playtest`: only when the user names it or authorizes autonomous desktop playtesting.
 - What each skill covers: `skill-routing.md`.
@@ -64,7 +64,7 @@ Provider: HOI4 Live Tools when HOI4 Agentic Setup installed it (Windows and macO
 ### Character portraits
 
 - Use `hoi4-portrait-production` and `hoi4_portrait_creator` for every character portrait.
-- The portrait worker researches and archives grounded sources, creates and wires explicit source placeholders, and validates the user-supplied final from the configured local ComfyUI or RunPod route.
+- The portrait worker researches and archives grounded sources, creates and wires explicit source placeholders, and validates the final from the configured local ComfyUI or RunPod route.
 - The user runs the Local route. The agent runs RunPod, up to an amount the user agreed to.
 - For fictional or impossible portraits, the worker uses the selected image-generation route, processes PNG and DDS variants, installs portrait-specific wiring, and writes manifests and handoffs.
 <!-- HOI4_MOD_SETUP:COMPONENT:workflow.portraits.core:END -->

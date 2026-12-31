@@ -388,7 +388,7 @@ The `<...>_speed_factor` family: the documentation lists project ids, the 13 tag
 
 ### Defines
 
-`NProject` holds the numbers quoted above (`DEFAULT_COMPLEXITY`, `PROTOTYPE_PHASE_MAX_PROGRESS`, `SCIENTIST_SKILL_LEVEL_THRESHOLDS`, `SCIENTIST_SKILL_LEVEL_SPEED_MODIFIER`, supply and capture factors) [vanilla-confirmed 1.19.3] `common/defines/00_defines.lua`. Wiki: [Defines](defines.md#nproject); the defines its table lacks are in [Defines additions](defines_additions.md#nproject). `FACTION_ASSIGN_SCIENTIST_COST`, `AMOUNT_OF_SUPPORTIVE_SCIENTISTS` and `ASSIGN_FACILITY_TO_FACTION_INITIATIVE_COST` are in `NProject` and `NFactions`.
+`NProject` holds the numbers quoted above (`DEFAULT_COMPLEXITY`, `PROTOTYPE_PHASE_MAX_PROGRESS`, `SCIENTIST_SKILL_LEVEL_THRESHOLDS`, `SCIENTIST_SKILL_LEVEL_SPEED_MODIFIER`, supply and capture factors) [vanilla-confirmed 1.19.3] `common/defines/00_defines.lua`. See [Defines](defines.md). `FACTION_ASSIGN_SCIENTIST_COST`, `AMOUNT_OF_SUPPORTIVE_SCIENTISTS` and `ASSIGN_FACILITY_TO_FACTION_INITIATIVE_COST` are in `NProject` and `NFactions`.
 
 ## AI
 

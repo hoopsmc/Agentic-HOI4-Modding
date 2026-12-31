@@ -687,3 +687,7 @@ The page already covers `Agency.AutoComplete`, `Agency.InstantSlotUnlock`, `Agen
 ## References
 
 1. A comment of podcat about the command been found https://www.reddit.com/r/hoi4/comments/6cb8vh/the_secrets_of_hoi4/dhtdr4x/
+
+### Changes in 1.20.3
+
+The 1.20.3 console command documentation no longer lists `hdr_debug` and `IP`, so do not rely on them. It adds further debug commands that this page does not list: look a command up in the game's `documentation/console_commands_documentation.md`.

@@ -5004,3 +5004,7 @@ Notes on the scripted effects above. They are defined in `common/scripted_effect
 - `add_potential_special_forces_tree` raises the variable `sf_trees` (it starts at 2 when unset); `remove_potential_special_forces_tree` lowers it.
 - `remove_any_country_role_from_character` removes the advisor roles in the slots it lists: `air_chief`, `army_chief`, `navy_chief`, `high_command`, `theorist` and `political_advisor`.
 - `add_ruling_to_fas`, `add_ruling_to_com` and `add_ruling_to_neu` exist next to `add_ruling_to_dem`.
+
+### Effects new in 1.20.3
+
+- `store_ref` is listed in the 1.20.3 effects documentation for any scope with no description and no example, and vanilla script does not use it. What it does is unverified, so do not use it.

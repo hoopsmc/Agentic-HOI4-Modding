@@ -16,7 +16,7 @@ When a country holds states that belong to someone else, each state tracks resis
 
 ## Numbers behind the system
 
-The block `NResistance` of `common/defines/00_defines.lua` holds most values. The full list is in [Defines](defines.md#nresistance).
+The block `NResistance` of `common/defines/00_defines.lua` holds most values. The full list is in [Defines](defines.md).
 
 | Define | Value | Use |
 | --- | --- | --- |

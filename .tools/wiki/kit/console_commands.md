@@ -5,6 +5,7 @@
 Kit blocks added: an intro and a glossary, three correction blocks (rows that differ from the documentation, commands that are gone or undocumented, and the "no longer exists" and "unknown what" notes), a table of the commands that matter most for modding (`loc_check` family, `debug_checkportraitssanity`, reload commands, `event`, `effect`, `eval_effect`, `trigger`, `error`, `list_*`), eight tables for the 180 documented commands the page never named, and the 33 tweakable variables it never named.
 Gaps left: the documentation gives one line per command, so what `loc_check` counts as a bad key is [unverified]. Commands were not run in the game before 2026-11-02. Since then only the statements tagged `[game-tested 1.19.4.1]` have been run.
 **1.19.4.1 re-check (2026-11-01).** The documentation index diff shows one change: `debug_types` is gone, so the file now lists 385 commands (70 of them not in release builds) and the same 44 tweakable variables, and `hoi4.exe` 1.19.4.1 no longer contains the string. The correction block at the end of the page now lists it as removed, and the build named in the [docs] blocks is 1.19.4.1. The two other statements that cite changed files were re-measured: the debug launch arguments in `launcher-settings.json` and the `FUNDS_FOR_SIZE_UP` default of 700. Every other statement cites files that are byte-identical in 1.19.4.1 (Steam depot manifest diff).
+**Added for 1.20.3 (2026-12-31).** The commands the 1.20.3 documentation dropped are named at the end of the page. The rest of the page was not re-checked against 1.20.3.
 <!-- kit:end id="review" -->
 
 <!-- kit:begin id="cc-intro" at="section:list-of-commands" -->
@@ -407,3 +408,9 @@ Labelled "Not available in release build":
 
 The page already covers `Agency.AutoComplete`, `Agency.InstantSlotUnlock`, `Agency.KeepExcessOperatives`, `Decision.FastRemove`, `Decision.NoChecks`, `Focus.AutoComplete`, `Focus.IgnorePrerequisites`, `Focus.NoChecks`, `Operation.Instant`, `fa` and `ShowTechBonus`.  The documentation gives each of them only a type and a release-build flag, with no description. [docs] The variable names suggest draw toggles (`Draw.*`), audio and debug lines, but what they do is untested. [unverified] Typing `Draw.Water`, `Draw.Rivers`, `Draw.Terrain` or `Audio.Debug` printed "Command available only for developers.", so the console refused those four. [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, console reply.
 <!-- kit:end id="cc-tweakables" -->
+
+<!-- kit:begin id="console-1-20-3" at="bottom" -->
+### Changes in 1.20.3
+
+The 1.20.3 console command documentation no longer lists `hdr_debug` and `IP`, so do not rely on them. It adds further debug commands that this page does not list: look a command up in the game's `documentation/console_commands_documentation.md`. [docs] `documentation/console_commands_documentation.md`
+<!-- kit:end id="console-1-20-3" -->

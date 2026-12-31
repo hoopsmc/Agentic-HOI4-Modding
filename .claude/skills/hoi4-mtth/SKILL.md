@@ -33,10 +33,11 @@ example_mtth_value = {
 Notes:
 - `base` is the starting value.
 - `modifier` blocks use `factor` or `add` and standard triggers.
+- `base` may also be a variable, and `factor` and `add` work beside it. `@name = 10` at the top of the file is a constant for that file.
 
 ## Using an MTTH entry
 
-Vanilla example pattern:
+Pattern (vanilla documents it in `common/mtth/mtth_variables.txt` and defines no entry of its own; see `hoi4_wiki/data_structures.md`):
 
 ```
 set_variable = { my_value = mtth:example_mtth_value }

@@ -1,13 +1,15 @@
 ---
 name: hoi4-on-actions
-description: Use when adding or reviewing HOI4 on_actions, meaning common/on_actions hooks such as on_startup, on_daily_TAG, on_weekly, on_monthly, random_events and on_declare_war.
+description: Use when script must run on a game event (start, war, capitulation, peace, daily pulse) through HOI4 common/on_actions hooks such as on_startup, on_weekly, on_daily_TAG and on_declare_war.
 ---
 
 # HOI4 On Actions
 
 This skill covers hooking script to engine events through `common/on_actions/`: file layout, block shape, scopes, the iterating hooks, per-tag hooks and validation. `hoi4-events` owns the events a hook fires, `hoi4-scripted-triggers-effects` owns the helper effects and triggers a hook calls, and `hoi4-decisions-missions` owns decisions and missions (no hook exists for them, see rule 25).
 
-`GAME` is the installed game folder named in `CLAUDE.md` (build 1.19.4.2). `[vanilla-confirmed 1.19.4.2]` means read in the installed script. `[docs]` means only a document says it (the game's `documentation/` and `_documentation.md`, or the wiki snapshot written for 1.19.4.1). `[unverified]` means not confirmed. Installed files beat the wiki.
+`GAME` is the installed game folder named in `CLAUDE.md` (1.20.3 build 9926). `[vanilla-confirmed 1.19.4.2]` means read in the installed script. `[docs]` means only a document says it (the game's `documentation/` and `_documentation.md`, or the wiki snapshot written for 1.19.4.1). `[unverified]` means not confirmed. Installed files beat the wiki.
+
+Write first with `hoi4.common_write` (`kind: on_action`), which changes only one block under `common/on_actions/` and returns the diff until `apply: true`.
 
 ## Source map
 
@@ -21,10 +23,10 @@ This skill covers hooking script to engine events through `common/on_actions/`: 
 
 ## Checklist
 
-1. Put hooks in `common/on_actions/<name>.txt`, one root `on_actions = { }` block per file. [vanilla-confirmed 1.19.4.2] (17 vanilla files)
+1. Put hooks in `common/on_actions/<name>.txt`, one root `on_actions = { }` block per file. [vanilla-confirmed 1.20.3] (18 vanilla files)
 2. Give the mod file a new name, because the same file name as a vanilla file overwrites that whole vanilla file and its hooks. [docs] mod_structure general rules
-3. Hooks of the same name in different files add up: vanilla defines `on_startup` in 14 files and `on_state_control_changed` in 15, each adding its own work. [vanilla-confirmed 1.19.4.2] A wiki test ran `on_startup` from three mod files. [docs] (wiki: game-tested 1.19.4.1)
-4. A hook block holds only `effect = { }` and `random_events = { }`, never bare effects. All 346 vanilla hook blocks do this, often with several `effect` blocks (119 blocks) or both keys (`on_nuke_drop`). [vanilla-confirmed 1.19.4.2]
+3. Hooks of the same name in different files add up: vanilla defines `on_startup` in 15 files and `on_state_control_changed` in 15, each adding its own work. [vanilla-confirmed 1.20.3] A wiki test ran `on_startup` from three mod files. [docs] (wiki: game-tested 1.19.4.1)
+4. A hook block holds only `effect = { }` and `random_events = { }`, never bare effects. All 357 vanilla hook blocks do this, often with several `effect` blocks (120 blocks) or both keys (`on_nuke_drop`). [vanilla-confirmed 1.20.3]
 5. Put conditions inside `effect` as `if = { limit = { } }`, because no vanilla hook uses a hook-level `trigger`, `limit`, `fire_only_once` or `random_on_action`. [vanilla-confirmed 1.19.4.2]
 6. `random_events` lines are `weight = event_id`, and `weight = 0` fires nothing. `on_justifying_wargoal_pulse` ends with `17000 = 0` under the comment "triggered daily, so make sure there is a sink somewhere not firing events". [vanilla-confirmed 1.19.4.2]
 7. Each `random_events` block picks one entry in proportion to its weight, and an event whose own `trigger` is false cannot be picked. [docs] Several blocks in one hook are normal (`on_new_term_election` has three in `00_on_actions.txt`). [vanilla-confirmed 1.19.4.2]
@@ -36,11 +38,8 @@ This skill covers hooking script to engine events through `common/on_actions/`: 
 13. `on_startup` has no default scope (vanilla: "Not run on a specific country"), so scope into a country, a state or `every_country` first. `country_event` is COUNTRY scope only. [vanilla-confirmed 1.19.4.2] [docs]
 14. `on_startup` fires at the start of a new game only, never on loading a save, and hooks do not fire for effects run in history files. [docs] Vanilla adds a weekly hook that "backfills saves made before the list existed". [vanilla-confirmed 1.19.4.2] `04_mtg_on_actions.txt`
 15. Generic `on_daily`, `on_weekly` and `on_monthly` run once per country with ROOT as that country. Vanilla's `on_daily` comment: "Only signatories are checked, so this is a handful of countries a day rather than every tag in the game". [vanilla-confirmed 1.19.4.2] An effect such as `GER = { add_political_power = 1 }` inside one runs about 100 times a day. [docs]
-16. House rule, repeated exactly from rule 8 of `hoi4-project-rules/references/coding-style.md` (summarized in `CLAUDE.md` section 1), and it requires explicit user permission:
-    > `on_weekly`, `on_daily`, `on_monthly` and similar on actions iterate over all countries by default unless a narrower scope is explicitly required. `on_daily_TAG` are allowed.
-    > - Only use these types of on actions (which iterate through every country by default) when the user explicitly asks for it.
-    > - If you believe a whole world iteration is required, stop and ask for permission. Do not implement it until permission is granted.
-17. Per-tag hooks write a real tag into the name (`on_daily_GER`, `on_weekly_GER`, `on_monthly_GER`) and run in that country's scope: `on_daily_GER` reads `surrender_progress` directly in its `limit`. Vanilla has 6 daily, 9 weekly and 21 monthly tags. [vanilla-confirmed 1.19.4.2] They run only while the country exists. [docs]
+16. Generic `on_daily`, `on_weekly`, `on_monthly` and other whole-world iteration need the user's explicit permission (`CLAUDE.md` section 1, rule 6). Ask and wait before you implement. `on_..._TAG` hooks need none.
+17. Per-tag hooks write a real tag into the name (`on_daily_GER`, `on_weekly_GER`, `on_monthly_GER`) and run in that country's scope: `on_daily_GER` reads `surrender_progress` directly in its `limit`. Vanilla has 7 daily, 9 weekly and 22 monthly tags. [vanilla-confirmed 1.20.3] They run only while the country exists. [docs]
 18. A wrong tag is reported as "ZZZ is not a valid tag of on_daily" and the hook never fires. [docs] (wiki: game-tested 1.19.4.1) The daily, weekly and monthly messages are strings in `hoi4.exe`. [vanilla-confirmed 1.19.4.2]
 19. There is no yearly hook. `_documentation.md` and vanilla define none, and `00_on_actions.txt` holds only the commented-out `#on_bi_yearly_pulse` and `#on_five_year_pulse`, so count months in a variable from a per-tag hook. [vanilla-confirmed 1.19.4.2]
 20. `on_army_leader_daily` fires each day per army leader [docs] and `on_justifying_wargoal_pulse` daily while a wargoal is justified. [vanilla-confirmed 1.19.4.2] Ask the user first for work that grows with leaders or wargoals.

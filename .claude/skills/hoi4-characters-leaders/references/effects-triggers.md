@@ -64,6 +64,8 @@ Ideology: `has_ideology = type`, `has_ideology_group = group`.
 Unit leader state: `attack_skill_level`, `defense_skill_level`, `planning_skill_level`, `logistics_skill_level`, `average_stats`, `has_trait = x`, `can_select_trait`, `has_ability`, `num_units`, `is_assigned`, `is_leading_army`, `is_leading_army_group`, `is_leading_army_in_province`, `is_promoted_from_unit`, `is_general_captured`, `can_be_captured`, `is_exiled_leader`, `is_exiled_leader_from = TAG`, `has_dynamic_modifier`, `is_female`, `is_in_state`, `has_id` (legacy), `has_nationality` (operatives only).
 Ledgers: `has_air_ledger`, `has_army_ledger`, `has_navy_ledger`.
 
+`is_deployed = yes` tests whether the general's headquarters (HQ) is on the map (new in 1.20).
+
 ## Country-scope character triggers
 
 `has_character = ID`, `can_be_country_leader = ID`, `has_country_leader = { character = ID ruling_only = no }` (`name` and `id` are alternatives), `has_country_leader_ideology = type`, `has_country_leader_with_trait = trait`, `is_leader_visible`, `has_idea_with_trait`, `has_allowed_idea_with_traits` and `has_available_idea_with_traits` (`{ idea = trait_or_list limit = 1 characters = yes ignore = id }`), `has_unit_leader = ID` (legacy), `any_character`, `all_character`, `any_unit_leader`, `all_unit_leader`, `any_army_leader`, `all_army_leader`, `any_navy_leader`, `all_navy_leader`, `any_operative_leader`.

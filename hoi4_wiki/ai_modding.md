@@ -1736,3 +1736,16 @@ Console commands for AI work. Several are marked "Not available in release build
 | `enable_ai`, `disable_ai`, `human_ai` | Switch the AI on or off, or give human countries AI control |
 | `emulate_ai_operative_assignment` | Log what the operative AI would do this tick |
 | `imgui show ai_templates`, `imgui show ai_division_production`, `imgui show ai_navy` | Debug views for templates, wanted divisions and naval goals. |
+
+### Strategy types new in 1.20.3
+
+`building_level_target` makes the AI build a building in one place until it reaches a level. `id` is the building, `target` the state ID, or the province ID for a province building, and `value` the level. All missing levels are queued at once, ahead of other construction, and values of several active strategies for the same building and target are added.
+
+```
+ai_strategy = {
+	type = building_level_target
+	id = infrastructure
+	target = 64
+	value = 5
+}
+```

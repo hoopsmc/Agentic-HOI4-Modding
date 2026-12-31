@@ -7,6 +7,7 @@
 - Documentation conflicts found (operator filter key, comparison inclusivity, two misprinted examples) are listed under Confirmed traps.
 - Gaps left: scope behaviour inside `every_collection_element` and `all_collection_elements` is only partly documented. Nothing was run in the game before 2026-11-02, and only the statements tagged `[game-tested 1.19.4.1]` have been run since.
 **1.19.4.1 re-check (2026-11-01).** 22 statements depended on files the update changed (vanilla scans of `common/`, `events/` and `history/`, the English collection and trigger localisation, and the two script-constant files) and all 22 were re-measured. The update adds an undocumented collection input, `game:all_majors`, used inline in 40 files, so `any_collection_element` went from 45 uses in 1 file to 180 in 42, vanilla consumers now include 7 decision, 20 focus and 18 event files, and the `operators` block count went from 345 to 348 (`faction_members` 186 to 189, `collection_size` 120 in 5 files to 122 in 6, `every_collection_element` 25 uses to 26). Every other statement cites files that are byte-identical in 1.19.4.1 (Steam depot manifest diff).
+**Added for 1.20.3 (2026-12-31).** `game:all_majors` and the operators `is_core_of` and `is_not_core_of` are now in the collection documentation, and the statements that called `game:all_majors` undocumented are corrected. The rest of the page was not re-checked against 1.20.3.
 <!-- kit:end id="review" -->
 
 A collection is a group of scopable game objects of one type, such as countries or states, built from live game data where it is used. It lets one trigger count, test or iterate over things like "every state owned by any faction member". [docs] `common/collections/_documentation.md`, `documentation/script_concept_documentation.md`.
@@ -67,16 +68,16 @@ Use it with the `collection:` prefix: `input = collection:mymod_owned_coastal_st
 | `collection:NAME` | any | A named collection | input reference | 10 |
 | `constant:NAME` | any | A script constant that holds a list, for example `constant:country_groups.islamic_world` | input reference | 11 |
 | `game:all_countries` | any | All existing countries, including governments in exile | input reference | 13 |
-| `game:all_majors` | any | A list of countries, named "Major Powers" in tooltips (not documented) | not documented | none |
+| `game:all_majors` | any | All existing major powers, named "Major Powers" in tooltips | input reference | 1.20.3 |
 | `game:all_possible_countries` | any | All countries, including those that do not exist | input reference | none |
 | `game:all_states` | any | All existing states | input reference | 24 |
 | `game:scope` | the scope object | The current scope object | input reference | 16 |
 | `game:empty` | any | An empty collection | collections documentation only | none |
 | `country:faction_members` | COUNTRY | All members of the country's faction, empty without a faction | collections documentation only | none |
 
-All rows except `game:all_majors`: [docs] `documentation/script_collection_input.md` and `common/collections/_documentation.md` (the last two rows); the last column is [vanilla-confirmed 1.19.4.1] `common/collections/`, and a count of `none` also holds for all other vanilla script, except that `game:all_majors` is used inline in other script.
+All rows: [docs] `documentation/script_collection_input.md` and `common/collections/_documentation.md` (the last two rows); the last column is [vanilla-confirmed 1.19.4.1] `common/collections/`, and a count of `none` also holds for all other vanilla script, except that `game:all_majors` is used inline in other script.
 
-- `game:all_majors` appears in no documentation file. Vanilla script writes it 132 times in 40 files, always inline (131 times as `collection = game:all_majors` in `any_collection_element`, once as an `input`). The only other trace is the built-in tooltip name `COLLECTION_ALL_MAJORS`, "Major Powers". [vanilla-confirmed 1.19.4.1] `common/national_focus/chile.txt`, `common/decisions/CHL.txt`, `localisation/english/collections_l_english.yml`. It holds exactly the seven major powers of the 1936 start. `every_collection_element` with `input = game:all_majors`, written directly and as a block, logged GER, ENG, SOV, FRA, ITA, JAP and USA in that order, the same tags as an `is_major = yes` scan. `collection_size` over it was above 6 and not above 7. [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, effect log scan at the 1936.1.1 start. The set may change if a country's major status changes.
+- The input reference documents `game:all_majors` since 1.20.3. [docs] `documentation/script_collection_input.md`. Vanilla script writes it 132 times in 40 files, always inline (131 times as `collection = game:all_majors` in `any_collection_element`, once as an `input`). The only other trace is the built-in tooltip name `COLLECTION_ALL_MAJORS`, "Major Powers". [vanilla-confirmed 1.19.4.1] `common/national_focus/chile.txt`, `common/decisions/CHL.txt`, `localisation/english/collections_l_english.yml`. It holds exactly the seven major powers of the 1936 start. `every_collection_element` with `input = game:all_majors`, written directly and as a block, logged GER, ENG, SOV, FRA, ITA, JAP and USA in that order, the same tags as an `is_major = yes` scan. `collection_size` over it was above 6 and not above 7. [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, effect log scan at the 1936.1.1 start. The set may change if a country's major status changes.
 
 - `game:scope` is the object the trigger or effect runs on. Operators such as `faction_members` need that object to be a country. [docs] `common/collections/_documentation.md` ("Some collections require a scope"). In a wrong scope type the operator fails at run time and matches nothing: with `game:scope` inside a state scope, `faction_members` logged "Collection operator faction_members doesn't support GetSize for objects of type state" at every evaluation (1082 lines) and the check read false, while the country-scope controls read true. [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, effect run from the console, game.log and error.log read in the nested input form.
 - Type rule: the input sets the item type (countries or states), and an operator must fit that type. [unverified] inferred from the operator documentation.
@@ -91,6 +92,8 @@ All rows except `game:all_majors`: [docs] `documentation/script_collection_input
 | `faction_members` | country | All faction members including the country; empty if there are none | Used for the tooltip name when first |
 | `limit = { ... }` | any item | Keeps the items for which the trigger is true | Heading in the operator document is `limit = PAYLOAD` |
 | `owned_states` | country | All states the country owns | Used for the tooltip name when first |
+| `is_core_of = <country>` | state | Keeps the states that are a core of the country, such as `is_core_of = ROOT` | New in 1.20.3 |
+| `is_not_core_of = <country>` | state | Keeps the states that are not a core of the country | New in 1.20.3 |
 
 All rows: [docs] `documentation/script_collection_operator.md`.
 
@@ -321,7 +324,7 @@ Collections and [arrays with loops](data_structures.md#arrays) solve overlapping
 | Keep a list between triggers | Not possible; rebuild it each time | Arrays live in variables and can be changed |
 | Tooltip | Built in, titled by `name` | Supply `tooltip` yourself |
 
-- Collections only describe sets that the game already knows (countries, states) through the listed inputs and operators. Anything else, such as a custom list of states built by an event, belongs in an array or a script constant. [docs] `documentation/script_collection_input.md` lists the inputs. The list is not complete, because vanilla also uses the undocumented `game:all_majors` (see Inputs). [vanilla-confirmed 1.19.4.1] `common/national_focus/chile.txt`
+- Collections only describe sets that the game already knows (countries, states) through the listed inputs and operators. Anything else, such as a custom list of states built by an event, belongs in an array or a script constant. [docs] `documentation/script_collection_input.md` lists the inputs. The list is not complete. [vanilla-confirmed 1.19.4.1] `common/national_focus/chile.txt`
 - Scope iterators such as `any_owned_state` or `every_neighbor_state` remain the shortest choice for a single hop. [unverified]
 
 ## Confirmed traps
