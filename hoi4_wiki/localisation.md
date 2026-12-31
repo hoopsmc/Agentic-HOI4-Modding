@@ -917,3 +917,7 @@ Console commands that find missing localisation, and the file that silences them
 - `loc_check` checks for missing localization; `loc_check_characters`, `loc_check_decisions`, `loc_check_events`, `loc_check_focuses`, `loc_check_modifiers` and `loc_check_national_spirits` do the same for one kind of entry.
 - `update_loc <localization tag>` updates the localization tag file. `dump_equipment_loc` writes equipment names, or descriptions with `desc`, to `logs/equipment_loc.csv` by default, with `path=<filepath>` to change the file.
 - `localisation/ignored_loc_keys.txt` begins "Add loc keys to this file to have them ignored by the loc_check* console commands" and lists test keys such as `test.1.a`.
+
+### Formatter new in 1.20.3
+
+`equipment_directories_that_can_use_module` lists the equipment directories, such as tank, ship or plane, that can use a module: `custom_effect_tooltip = equipment_directories_that_can_use_module|tank_gas_turbine_engine`.

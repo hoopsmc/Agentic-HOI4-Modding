@@ -6,6 +6,7 @@ Kit blocks added: vanilla file facts, colour codes with real use and the dynamic
 Errors found in the wiki text: the language setting file name (`pdx_settings.txt` versus `pdx_settings.json`), `GetCallsign` listed for operatives (the documentation puts it on aces), pronoun functions listed for characters only, and the formatter list lacks `country_leader_desc`.
 Gaps left: the stub markers "to be added" and "incomplete" are false positives (an `INDENT` description and the page's own caveat that its list of places where `[...]` works may be incomplete, which was not extended). `DATA`, `NAME`, `USRNAME` and `temp_display_B`, `_M`, `_T` are placeholder names in examples. The `0xC0000005` crash, the `replace` folder priority and the meaning of the `U` format letter cannot be shown from files and stay [unverified].
 **1.19.4.1 re-check (2026-11-01).** 27 statements depended on files the update changed (the localisation folder, `interface/core.gfx`, `interface/texticons.gfx`, `hoi4.exe`, `launcher-settings.json`, `common/scripted_localisation/` and the console command documentation) and all 27 were re-measured. Numbers that moved: 2,093 `.yml` files (the 10 new ones are `keybinds_l_<language>.yml`), 1,336,123 key lines, 346 English lines with a trailing comment, the colour letter and format letter counts, 473 text icon sprite blocks, the `£` style counts and 1,546 `defined_text` entries in 41 files (the removed `debug_types` console command is not mentioned on this page). Every other statement cites files that are byte-identical in 1.19.4.1 (Steam depot manifest diff).
+**Added for 1.20.3 (2026-12-31).** The formatter the 1.20.3 documentation added is listed at the end of the page. The rest of the page was not re-checked against 1.20.3.
 <!-- kit:end id="review" -->
 
 <!-- kit:begin id="loc-vanilla-file-facts" at="section:quick-checklist" -->
@@ -167,3 +168,9 @@ Console commands that find missing localisation, and the file that silences them
 - `update_loc <localization tag>` updates the localization tag file. `dump_equipment_loc` writes equipment names, or descriptions with `desc`, to `logs/equipment_loc.csv` by default, with `path=<filepath>` to change the file. [docs] `documentation/console_commands_documentation.md`.
 - `localisation/ignored_loc_keys.txt` begins "Add loc keys to this file to have them ignored by the loc_check* console commands" and lists test keys such as `test.1.a`. [vanilla-confirmed 1.19.3] `localisation/ignored_loc_keys.txt`.
 <!-- kit:end id="loc-checks" -->
+
+<!-- kit:begin id="formatter-1-20-3" at="bottom" -->
+### Formatter new in 1.20.3
+
+`equipment_directories_that_can_use_module` lists the equipment directories, such as tank, ship or plane, that can use a module: `custom_effect_tooltip = equipment_directories_that_can_use_module|tank_gas_turbine_engine`. [docs] `documentation/loc_formatter_documentation.md`
+<!-- kit:end id="formatter-1-20-3" -->

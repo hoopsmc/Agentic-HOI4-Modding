@@ -58,14 +58,14 @@ Use it with the `collection:` prefix: `input = collection:mymod_owned_coastal_st
 | `collection:NAME` | any | A named collection | input reference | 10 |
 | `constant:NAME` | any | A script constant that holds a list, for example `constant:country_groups.islamic_world` | input reference | 11 |
 | `game:all_countries` | any | All existing countries, including governments in exile | input reference | 13 |
-| `game:all_majors` | any | A list of countries, named "Major Powers" in tooltips (not documented) | not documented | none |
+| `game:all_majors` | any | All existing major powers, named "Major Powers" in tooltips | input reference | 1.20.3 |
 | `game:all_possible_countries` | any | All countries, including those that do not exist | input reference | none |
 | `game:all_states` | any | All existing states | input reference | 24 |
 | `game:scope` | the scope object | The current scope object | input reference | 16 |
 | `game:empty` | any | An empty collection | collections documentation only | none |
 | `country:faction_members` | COUNTRY | All members of the country's faction, empty without a faction | collections documentation only | none |
 
-- `game:all_majors` appears in no documentation file. Vanilla script writes it 132 times in 40 files, always inline (131 times as `collection = game:all_majors` in `any_collection_element`, once as an `input`). The only other trace is the built-in tooltip name `COLLECTION_ALL_MAJORS`, "Major Powers". It holds exactly the seven major powers of the 1936 start. `every_collection_element` with `input = game:all_majors`, written directly and as a block, logged GER, ENG, SOV, FRA, ITA, JAP and USA in that order, the same tags as an `is_major = yes` scan. `collection_size` over it was above 6 and not above 7. The set may change if a country's major status changes.
+- The input reference documents `game:all_majors` since 1.20.3. Vanilla script writes it 132 times in 40 files, always inline (131 times as `collection = game:all_majors` in `any_collection_element`, once as an `input`). The only other trace is the built-in tooltip name `COLLECTION_ALL_MAJORS`, "Major Powers". It holds exactly the seven major powers of the 1936 start. `every_collection_element` with `input = game:all_majors`, written directly and as a block, logged GER, ENG, SOV, FRA, ITA, JAP and USA in that order, the same tags as an `is_major = yes` scan. `collection_size` over it was above 6 and not above 7. The set may change if a country's major status changes.
 
 - `game:scope` is the object the trigger or effect runs on. Operators such as `faction_members` need that object to be a country. In a wrong scope type the operator fails at run time and matches nothing: with `game:scope` inside a state scope, `faction_members` logged "Collection operator faction_members doesn't support GetSize for objects of type state" at every evaluation (1082 lines) and the check read false, while the country-scope controls read true.
 - Type rule: the input sets the item type (countries or states), and an operator must fit that type. (unverified) inferred from the operator documentation.
@@ -80,6 +80,8 @@ Use it with the `collection:` prefix: `input = collection:mymod_owned_coastal_st
 | `faction_members` | country | All faction members including the country; empty if there are none | Used for the tooltip name when first |
 | `limit = { ... }` | any item | Keeps the items for which the trigger is true | Heading in the operator document is `limit = PAYLOAD` |
 | `owned_states` | country | All states the country owns | Used for the tooltip name when first |
+| `is_core_of = <country>` | state | Keeps the states that are a core of the country, such as `is_core_of = ROOT` | New in 1.20.3 |
+| `is_not_core_of = <country>` | state | Keeps the states that are not a core of the country | New in 1.20.3 |
 
 - The filter key is `limit`. The operator document's own example writes `trigger = { has_government = democratic }`, but vanilla uses `limit` in all 194 filters and `trigger` never. Use `limit`.
 - Vanilla operator use across 348 blocks: `faction_members` 189, `controlled_states` 56, `country_and_all_subjects` 2, `owned_states` 1, `limit` 194. The common chains are `faction_members` alone (108), `faction_members controlled_states` (45) and `limit` alone (157).
@@ -300,7 +302,7 @@ Collections and [arrays with loops](data_structures.md#arrays) solve overlapping
 | Keep a list between triggers | Not possible; rebuild it each time | Arrays live in variables and can be changed |
 | Tooltip | Built in, titled by `name` | Supply `tooltip` yourself |
 
-- Collections only describe sets that the game already knows (countries, states) through the listed inputs and operators. Anything else, such as a custom list of states built by an event, belongs in an array or a script constant. The list is not complete, because vanilla also uses the undocumented `game:all_majors` (see Inputs).
+- Collections only describe sets that the game already knows (countries, states) through the listed inputs and operators. Anything else, such as a custom list of states built by an event, belongs in an array or a script constant. The list is not complete.
 - Scope iterators such as `any_owned_state` or `every_neighbor_state` remain the shortest choice for a single hop. (unverified)
 
 ## Confirmed traps

@@ -12,7 +12,7 @@ An intelligence operation is a timed covert mission that a country starts agains
 
 - Operation ids, phase ids and token ids are separate namespaces. A phase can be shared by many operations: 29 of the 39 vanilla operations use `infiltration_border`, and `SIA_operations.txt` builds a DLC operation only from phases that already existed.
 - Operatives (the people who run operations) are not defined in these folders. See Operatives below and [Character modding](character_modding.md#unit-leader-traits) for operative traits.
-- Effects, triggers and modifiers of the system are in [Effects](effects.md#operatives), [Triggers](triggers.md#operatives), [Modifiers](modifiers.md#operatives) and the `NOperatives` section of [Defines](defines.md#noperatives) (its 1.19.3 additions are in [Defines additions](defines_additions.md#noperatives)).
+- Effects, triggers and modifiers of the system are in [Effects](effects.md#operatives), [Triggers](triggers.md#operatives), [Modifiers](modifiers.md#operatives) and the `NOperatives` section of [Defines](defines.md).
 
 ## Scopes and life cycle
 

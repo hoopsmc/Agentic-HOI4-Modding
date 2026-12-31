@@ -17,7 +17,9 @@ creativecommons.org/licenses/by-sa/3.0/). The wiki's site information reports th
 same license. The license covers articles as a whole; images and other pieces may
 be held by someone else under different terms.
 
-This snapshot, including everything the kit added to it, is distributed under
+A page whose entry in SOURCES.json names another license is under that license:
+the kit wrote it new, and it holds no wiki text. Everything else in this
+snapshot, including everything the kit added to it, is distributed under
 CC BY-SA 3.0. Reuse it with attribution to the Hearts of Iron 4 Wiki and its
 editors and to the Agentic HOI4 Modding Kit contributors, and share adaptations
 under the same license.
@@ -34,8 +36,8 @@ Changes made to the wiki text
   (github.com/hoopsmc/Agentic-HOI4-Modding) records exactly which passages
   the kit wrote, in .tools/wiki/kit/.
 * Pages that SOURCES.json marks as kit pages were written in full by the kit
-  contributors. Most cover systems the wiki has no page for; "Defines additions"
-  supplements the wiki's Defines page, whose text it leaves unchanged.
+  contributors. Most cover systems the wiki has no page for. "Defines" replaces
+  the wiki's page of that name with new text under Apache 2.0.
 
 Images
 ------

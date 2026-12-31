@@ -1,6 +1,6 @@
 # Modding
 
-**Modding**, or creating [mods](mods.md), is the act of modifying the behavior of the base game (often referred to as *vanilla*), either for personal use, or to release publicly for other players, for instance - via the Steam Workshop.
+**Modding**, or creating mods, is the act of modifying the behavior of the base game (often referred to as *vanilla*), either for personal use, or to release publicly for other players, for instance - via the Steam Workshop.
 
 As for all Paradox games, Hearts of Iron IV is moddable to a great extent. Motivations of modders may vary widely: a better translation to their native language, more events or decisions, better maps, a major overhaul, etc.
 
@@ -606,7 +606,6 @@ editor_postfix=":$:1"
 
 ## See also
 
-- [Mods](mods.md)
 - Getting started with modding forum: 995985
 - How to create a new ship unit in Man the Guns forum: 1157324
 - How to add a new unit - Checklist forum: 947435

@@ -13,7 +13,9 @@ Creative Commons Attribution-ShareAlike 3.0 license (CC BY-SA 3.0), as the wiki'
 own copyright policy states: https://central.paradoxwikis.com/Central:Copyrights.
 The snapshot, including the additions this package makes to it, is distributed
 under CC BY-SA 3.0 and not under Apache-2.0. The license covers the article text;
-images and game material in the snapshot keep their own terms. The source, the
+images and game material in the snapshot keep their own terms. A page that
+hoi4_wiki/SOURCES.json marks with another license was written new by this package
+and is under that license. The source, the
 license and the changes are recorded in hoi4_wiki/LICENSE.txt, and the license
 evidence is recorded in hoi4-mod-setup.manifest.json.
 

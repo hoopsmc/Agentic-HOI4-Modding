@@ -7,6 +7,7 @@
 - Deprecated or obsolete notes: `create_faction` and the three unit leader flag effects match the documentation; "extremely buggy" for `replace_unit_leader_trait` is unverified. Example keys flagged as unknown are documented (`controller_priority`, `mapmode`, `copy_completed_from`, `base_bonus`, `scores`, `set_root`, `ignore_death_chance`, and `prototyp_reward_option` in the documentation's own spelling) or are placeholders (`EQ_TYPE`, `EQ_LEVEL`, `eq_amount`, `NESTEDLOC`, `specialization_token`, `d_transfer_states`).
 - Gaps left: values and defaults were compared only where the documentation states them; effects with a one-line documentation stub (`boost_planning`, `ai_message`, `set_leader_name`, `add_scaled_political_power`) stay `[unverified]` beyond the load and run results tagged `[game-tested 1.19.4.1]`. The "Version Added" column was checked on 2026-11-01 as far as the installed files allow (see the note under Effect scopes).
 **1.19.4.1 re-check (2026-11-01).** 51 statements depended on vanilla scans or files that the update changed, and all 51 were re-measured on the installed files. Numbers moved: `while_loop_effect` in 21 files (was 20), `random_hours` in 92 (91), `leader_score` in 7 (8), `destroy_unit` 10 uses (8), `activate_targeted_decision` 63 distinct decisions (62), `add_to_war` with `single_target_only` in 3 files (2), `create_field_marshal` 4 blocks (5), 23 of the 27 `set_rule` names occur in vanilla (24), and vanilla now passes `version_name` to `create_production_license` in 3 blocks, while four older notes (the ribbons use of `career_profile_set_temp_variable`, `legacy_id`, the 13 character files with `navy`, and the `seed` and `log` counts) were corrected against the installed files. Every other statement cites files that are byte-identical in 1.19.4.1 (Steam depot manifest diff).
+**Added for 1.20.3 (2026-12-31).** The effect the 1.20.3 documentation added is listed at the end of the page. The rest of the page was not re-checked against 1.20.3.
 <!-- kit:end id="review" -->
 
 <!-- kit:begin id="coverage" at="top" -->
@@ -426,3 +427,9 @@ Notes on the scripted effects above. They are defined in `common/scripted_effect
 - `remove_any_country_role_from_character` removes the advisor roles in the slots it lists: `air_chief`, `army_chief`, `navy_chief`, `high_command`, `theorist` and `political_advisor`. [vanilla-confirmed 1.19.4.1]
 - `add_ruling_to_fas`, `add_ruling_to_com` and `add_ruling_to_neu` exist next to `add_ruling_to_dem`. [vanilla-confirmed 1.19.4.1]
 <!-- kit:end id="scripted-effect-corrections" -->
+
+<!-- kit:begin id="effects-1-20-3" at="bottom" -->
+### Effects new in 1.20.3
+
+- `store_ref` is listed in the 1.20.3 effects documentation for any scope with no description and no example, and vanilla script does not use it. What it does is unverified, so do not use it. [docs] `documentation/effects_documentation.md`
+<!-- kit:end id="effects-1-20-3" -->

@@ -53,7 +53,7 @@ Names of the nine AI focuses as the game files spell them. ... [vanilla-confirme
 <!-- kit:end id="ai-focus-ids-1193" -->
 ```
 
-A kit page's sidecar has `<!-- kit:page -->` under its title, then its review block, then its whole text. The sync never fetches a kit page. If the wiki later gains a page with the same title, the sync says so; move the kit text into kit blocks of the wiki page then. `Defines additions` is a kit page that holds the kit's define tables, so the wiki's Defines page stays an unchanged snapshot.
+A kit page's sidecar has `<!-- kit:page -->` under its title, then its review block, then its whole text. `Defines` is one: it names no values, because the installed define files are the only current list. The sync never fetches a kit page. If the wiki later gains a page with the same title, the sync says so; move the kit text into kit blocks of the wiki page then.
 
 After editing a sidecar, run `python -B .tools/wiki/render_wiki.py` and commit the sidecar, the page, `manifest.json` and `SOURCES.json` together.
 
@@ -130,7 +130,7 @@ python -B .tools/wiki/wiki_status.py
 
 1. Run `python -B .tools/wiki/wiki_status.py`. It prints the entries added, removed or changed in each documentation file since the recorded build, and the pages to re-check: pages whose review names a changed file in `sources`, and pages (wiki text or kit text) that mention a removed or changed effect, trigger, modifier or other entry.
    The index also records the Steam depot manifest ids of its build (`depots`). When the old manifests are still in Steam's `depotcache/` folder, the tool also counts the game files added, removed or changed by folder and flags every page whose `sources` cover a changed script, define or interface file. Most of an update is in those files, not in the documentation: 1.19.4.1 changed two documentation files but 1,511 game files, including both define files. Steam keeps an old manifest only for a while, so run the status soon after an update; a depot without both manifests is reported as not compared.
-2. Re-check those pages as above, adding new effects, triggers and modifiers to the pages that list them, and record each review with `--mark-reviewed`. For each tagged statement in the sidecar, find the game files it depends on (the files its citation names, or for a count every folder it scans). A statement whose files did not change keeps its tag; re-measure the others on the new build and retag them `[vanilla-confirmed <new build>]`. Re-check skills' tagged statements the same way. For defines, rebuild the old define set from the Defines page tables plus the `defines_additions.md` tables and compare it with the new files name by name and value by value.
+2. Re-check those pages as above, adding new effects, triggers and modifiers to the pages that list them, and record each review with `--mark-reviewed`. For each tagged statement in the sidecar, find the game files it depends on (the files its citation names, or for a count every folder it scans). A statement whose files did not change keeps its tag; re-measure the others on the new build and retag them `[vanilla-confirmed <new build>]`. Re-check skills' tagged statements the same way. For defines, check the category list and counts of `kit/defines.md` against the new files.
 3. `python -B .tools/wiki/wiki_status.py --carry-forward` moves every page that was current on the previous build, and that the diff did not flag, to the new build with `via="docs-diff"`. That records a mechanical check, not a re-read; a later full review removes `via`.
 4. `python -B .tools/wiki/wiki_status.py --record` stores the new build's index. Commit it with the sidecars.
 
@@ -216,7 +216,7 @@ The other tools use only the standard library. The status tool reads `steamapps/
 
 ## License
 
-The wiki's text is CC BY-SA 3.0 (see `hoi4_wiki/LICENSE.txt`), and the kit's additions to it are distributed under the same license. `hoi4_wiki/SOURCES.json` lists the source page, revision and capture date of every page. The package's Apache-2.0 license does not apply to the snapshot.
+The wiki's text is CC BY-SA 3.0 (see `hoi4_wiki/LICENSE.txt`), and the kit's additions to it are distributed under the same license. `hoi4_wiki/SOURCES.json` lists the source page, revision and capture date of every page. The package's Apache-2.0 license does not apply to the snapshot, except to a page the kit wrote new without wiki or earlier CC BY-SA text, listed in `OWN_LICENSE` of `kit_blocks.py` and marked in `SOURCES.json`.
 
 ## Copies in other repositories
 
