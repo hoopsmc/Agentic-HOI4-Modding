@@ -14,28 +14,18 @@
 </p>
 
 <p align="center">
-  <a href="https://hoi4factory.app/downloads"><img alt="Download HOI4 Agentic Setup" src="https://img.shields.io/badge/Download-HOI4%20Agentic%20Setup-2ea44f"></a>
-  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/releases/latest"><img alt="Kit release" src="https://img.shields.io/github/v/release/hoopsmc/Agentic-HOI4-Modding?label=Kit%20release&logo=github&color=1f6feb"></a>
-  <br>
-  <a href="https://discord.gg/rAXesGcT2t"><img alt="Discord" src="https://img.shields.io/badge/Discord-Join%20Community-7289da?logo=discord&logoColor=white"></a>
-  <a href="https://www.youtube.com/@ChaosRedux"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-Chaos%20Redux-ff0000?logo=youtube&logoColor=white"></a>
-  <a href="https://ko-fi.com/hoopsmccann"><img alt="Ko-fi" src="https://img.shields.io/badge/Ko--fi-Support%20the%20Project-ff5e5b?logo=kofi&logoColor=white"></a>
-  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/issues"><img alt="Issues" src="https://img.shields.io/badge/Bugs%20%26%20Ideas-Issues-24292f?logo=github&logoColor=white"></a>
+  <a href="https://hoi4factory.app"><img src="https://hoi4factory.app/img/workshop/cards/website.gif" width="100%" alt="HOI4 Factory website"></a>
+  <a href="https://docs.hoi4factory.app/agentic-hoi4-modding-kit/"><img src="https://hoi4factory.app/img/workshop/cards/docs.gif" width="100%" alt="Documentation"></a>
+  <a href="https://discord.gg/rAXesGcT2t"><img src="https://hoi4factory.app/img/workshop/cards/discord.gif" width="100%" alt="HOI4 Factory Discord"></a>
+  <a href="https://www.youtube.com/@ChaosRedux"><img src="https://hoi4factory.app/img/workshop/cards/youtube.gif" width="100%" alt="Chaos Redux on YouTube"></a>
 </p>
 
 <p align="center">
-  <a href="#how-an-agent-knows-that-a-mod-works">How it works</a> ·
-  <a href="#who-uses-it">Who uses it</a> ·
-  <a href="#built-with-these-tools">Built with these tools</a> ·
-  <a href="#3d-units-and-animation">3D gallery</a> ·
-  <a href="#get-started">Get started</a> ·
-  <a href="#inside-your-mod">Inside your mod</a> ·
-  <a href="#hoi4-factory-tools">HOI4 Factory tools</a> ·
-  <a href="#preview-a-mod-before-launching-hoi4">Previews</a><br>
-  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/catalog.md">Skills and agents</a> ·
-  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/manual-setup.md">Manual setup</a> ·
-  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/runtimes.md">Coding clients</a> ·
-  <a href="https://hoi4factory.app/wiki/tools/modding-kit">Kit wiki</a>
+  <a href="https://hoi4factory.app/downloads"><img alt="Download HOI4 Agentic Setup" src="https://img.shields.io/badge/Download-HOI4%20Agentic%20Setup-2ea44f"></a>
+  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/releases/latest"><img alt="Kit release" src="https://img.shields.io/github/v/release/hoopsmc/Agentic-HOI4-Modding?label=Kit%20release&logo=github&color=1f6feb"></a>
+  <br>
+  <a href="https://ko-fi.com/hoopsmccann"><img alt="Ko-fi" src="https://img.shields.io/badge/Ko--fi-Support%20the%20Project-ff5e5b?logo=kofi&logoColor=white"></a>
+  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/issues"><img alt="Issues" src="https://img.shields.io/badge/Bugs%20%26%20Ideas-Issues-24292f?logo=github&logoColor=white"></a>
 </p>
 
 ## How an agent knows that a mod works
@@ -187,6 +177,8 @@ See how the kit [remembers project preferences](docs/learning.md), check the [kn
 
 ## HOI4 Factory tools
 
+The wiki has a guide to [this tool](https://hoi4factory.app/wiki/tools/modding-kit) and to [all the others](https://hoi4factory.app/wiki/tools).
+
 [Desktop Setup](https://hoi4factory.app/downloads) installs a pinned version of this kit.
 
 | Tool | What it does and how to get it |
@@ -245,18 +237,6 @@ The [Factory wiki](https://hoi4factory.app/wiki/tools) explains how the tools wo
     <td width="50%" valign="top"><a href="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/312ba999ac0f6e7058765f5b121562bc5c2c81d4/docs/images/speed.webp"><img width="100%" src="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/312ba999ac0f6e7058765f5b121562bc5c2c81d4/docs/images/speed.webp" alt="Game speed controls"></a><br>The script sets <code>hse_speed</code> to 2. The speed stays at 2 when the player presses the button.</td>
   </tr>
 </table>
-
-<p align="center">
-  <a href="https://hoi4factory.app"><img src="https://hoi4factory.app/img/workshop/cards/website.gif" width="100%" alt="HOI4 Factory website · Tools, downloads and tutorials"></a>
-</p>
-
-<p align="center">
-  <a href="https://docs.hoi4factory.app/agentic-hoi4-modding-kit/"><img src="https://hoi4factory.app/img/workshop/cards/docs.gif" width="100%" alt="Documentation for Agentic HOI4 Modding"></a>
-</p>
-
-<p align="center">
-  <a href="https://discord.gg/rAXesGcT2t"><img width="100%" src="https://hoi4factory.app/img/workshop/cards/discord.gif" alt="Join the HOI4 Factory Discord"></a>
-</p>
 
 ## Other ways to install the kit
 
