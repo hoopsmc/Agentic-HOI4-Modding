@@ -54,7 +54,7 @@ import numpy as np
 PIPELINE_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PIPELINE_ROOT))
 
-from lib import pdx_binary, pdx_deform, pdx_motion
+from lib import pdx_deform, pdx_motion
 from tripo.clip_check import InsideTest
 
 SEAT_SAMPLES = 48
