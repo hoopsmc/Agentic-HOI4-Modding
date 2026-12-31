@@ -120,7 +120,7 @@ prerequisite = { focus = b }
 Use vanilla examples before changing complex prerequisite and mutual-exclusion structures.
 
 - Declare `mutually_exclusive` on both focuses, since every vanilla declaration is symmetric. [vanilla-confirmed 1.20.3]
-- Focus ids are unique across the project, as the 11,146 vanilla focus nodes carry 11,146 distinct ids. [vanilla-confirmed 1.20.3]
+- Focus ids are unique across the project, as the more than 11,000 vanilla focus nodes carry distinct ids. [vanilla-confirmed 1.20.3]
 - `allow_branch` hides a branch of the tree (561 vanilla uses). [vanilla-confirmed 1.20.3]
 - Continuous focuses live in the palette files under `common/continuous_focus/`, and no vanilla focus node declares itself continuous. [vanilla-confirmed 1.19.4.1]
 

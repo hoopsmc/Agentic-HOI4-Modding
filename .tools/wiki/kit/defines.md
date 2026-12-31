@@ -50,6 +50,7 @@ NDefines.NGame.END_DATE = "1960.1.1.1"
 ```
 
 - Never ship a copy of a vanilla define file. A file with the same name replaces the vanilla one, so every define the copy lacks is missing, and each update adds defines. [game-tested 1.19.4.1] a shortened copy of `01_career_profile.lua` logged a define error naming the missing define
+- Assign single values. A mod file that rebuilds the table, such as `NDefines = { NCountry = { STARTING_COMMAND_POWER = 10 } }`, replaces every other define, and the game reported them all missing and crashed at load. [game-tested 1.19.4.1] a mod file in table form, read from error.log
 - Name the file so that it sorts after `01_career_profile.lua`, for example `zz_my_mod_defines.lua`. A file that sorts before `00_defines.lua` runs before `NDefines` exists and fails to load. [game-tested 1.19.4.1] a `00_a.lua` override logged "attempt to index global 'NDefines'"
 - The console command `reload defines` reloads them without a restart. [game-tested 1.19.4.1] the console replied "defines reloaded!"
 - A value can be a number, an expression such as `7 * 24`, a string, `true` or `false`, or an array such as `{ 0.1, 0.2 }`. Replace a whole array, with the same number of entries unless the comment allows another. [vanilla-confirmed 1.20.3] `common/defines/00_defines.lua`

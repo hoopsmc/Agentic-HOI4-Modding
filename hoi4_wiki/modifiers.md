@@ -1146,6 +1146,8 @@ Unit leader-related country-scoped modifiers:
 | field_officer_promotion_penalty | Changes the experience penalty applied to the divisions when a commander is promoted to a field marshal. | `field_officer_promotion_penalty = 0.2` | Percentual. |  | 1.12 |
 | female_divisional_commander_chance | Changes the chance to get a female divisional commander. | `female_divisional_commander_chance = 0.2` | Flat. | If no generic female portraits are defined within `/Hearts of Iron IV/portraits/*.txt` files, there will be a silhouette. | 1.12 |
 
+`max_commander_army_group_size` is missing from the modifier documentation and works: an idea with the value 1 loaded without an error and the tooltip read "General Max Army Group Size".
+
 Documented modifiers this section does not list (2). Format and meaning columns are explained under [How the added tables read](#how-the-added-tables-read).
 
 | Modifier | Categories | Format | Meaning |
