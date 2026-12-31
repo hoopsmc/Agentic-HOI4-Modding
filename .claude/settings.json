@@ -45,7 +45,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PROJECT_DIR}/.tools/py.sh\" -B \"${CLAUDE_PROJECT_DIR}/.tools/check.py\" model-ceiling --hook pre-tool",
+            "command": "sh -c 'IFS=; set -f; d=${CLAUDE_PROJECT_DIR:-.}; test -f $d/.tools/py.sh || exit 0; exec sh $d/.tools/py.sh -B $d/.tools/check.py model-ceiling --hook pre-tool'",
             "timeout": 30
           }
         ]
@@ -55,7 +55,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PROJECT_DIR}/.tools/py.sh\" -B \"${CLAUDE_PROJECT_DIR}/.tools/check.py\" picture-guard --hook pre-tool",
+            "command": "sh -c 'IFS=; set -f; d=${CLAUDE_PROJECT_DIR:-.}; test -f $d/.tools/py.sh || exit 0; exec sh $d/.tools/py.sh -B $d/.tools/check.py picture-guard --hook pre-tool'",
             "timeout": 30
           }
         ]
@@ -65,7 +65,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PROJECT_DIR}/.tools/py.sh\" -B \"${CLAUDE_PROJECT_DIR}/.tools/check.py\" map-guard --hook pre-tool",
+            "command": "sh -c 'IFS=; set -f; d=${CLAUDE_PROJECT_DIR:-.}; test -f $d/.tools/py.sh || exit 0; exec sh $d/.tools/py.sh -B $d/.tools/check.py map-guard --hook pre-tool'",
             "timeout": 30
           }
         ]
@@ -75,7 +75,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PROJECT_DIR}/.tools/learn/hook.sh\" pre-tool \"${CLAUDE_PROJECT_DIR}\"",
+            "command": "sh -c 'IFS=; set -f; d=${CLAUDE_PROJECT_DIR:-.}; test -f $d/.tools/py.sh || exit 0; exec sh $d/.tools/learn/hook.sh pre-tool $d'",
             "timeout": 10
           }
         ]
@@ -85,7 +85,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PROJECT_DIR}/.tools/py.sh\" -B \"${CLAUDE_PROJECT_DIR}/.tools/check.py\" checkpoint-guard --hook pre-tool",
+            "command": "sh -c 'IFS=; set -f; d=${CLAUDE_PROJECT_DIR:-.}; test -f $d/.tools/py.sh || exit 0; exec sh $d/.tools/py.sh -B $d/.tools/check.py checkpoint-guard --hook pre-tool'",
             "timeout": 30
           }
         ]
@@ -97,7 +97,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PROJECT_DIR}/.tools/py.sh\" -B \"${CLAUDE_PROJECT_DIR}/.tools/check.py\" tool-writes --hook post-tool",
+            "command": "sh -c 'IFS=; set -f; d=${CLAUDE_PROJECT_DIR:-.}; test -f $d/.tools/py.sh || exit 0; exec sh $d/.tools/py.sh -B $d/.tools/check.py tool-writes --hook post-tool'",
             "timeout": 30
           }
         ]
@@ -107,7 +107,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PROJECT_DIR}/.tools/py.sh\" -B \"${CLAUDE_PROJECT_DIR}/.tools/sync/generators.py\" --hook",
+            "command": "sh -c 'IFS=; set -f; d=${CLAUDE_PROJECT_DIR:-.}; test -f $d/.tools/py.sh || exit 0; exec sh $d/.tools/py.sh -B $d/.tools/sync/generators.py --hook'",
             "timeout": 120
           }
         ]
@@ -118,12 +118,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PROJECT_DIR}/.tools/py.sh\" -B \"${CLAUDE_PROJECT_DIR}/.tools/check.py\" gate --hook session-start",
+            "command": "sh -c 'IFS=; set -f; d=${CLAUDE_PROJECT_DIR:-.}; test -f $d/.tools/py.sh || exec echo HOI4 kit: the .tools/ folder is not in this copy of the mod, so the kit hooks are off. Tell the user to open this folder in HOI4 Agentic Setup to install it: https://hoi4factory.app/downloads; exec sh $d/.tools/py.sh -B $d/.tools/check.py gate --hook session-start'",
             "timeout": 60
           },
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PROJECT_DIR}/.tools/py.sh\" -B \"${CLAUDE_PROJECT_DIR}/.tools/check.py\" model-ceiling --hook session-start",
+            "command": "sh -c 'IFS=; set -f; d=${CLAUDE_PROJECT_DIR:-.}; test -f $d/.tools/py.sh || exit 0; exec sh $d/.tools/py.sh -B $d/.tools/check.py model-ceiling --hook session-start'",
             "timeout": 30
           }
         ]
@@ -134,12 +134,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PROJECT_DIR}/.tools/py.sh\" -B \"${CLAUDE_PROJECT_DIR}/.tools/check.py\" gate --hook prompt",
+            "command": "sh -c 'IFS=; set -f; d=${CLAUDE_PROJECT_DIR:-.}; test -f $d/.tools/py.sh || exit 0; exec sh $d/.tools/py.sh -B $d/.tools/check.py gate --hook prompt'",
             "timeout": 30
           },
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PROJECT_DIR}/.tools/learn/hook.sh\" prompt \"${CLAUDE_PROJECT_DIR}\"",
+            "command": "sh -c 'IFS=; set -f; d=${CLAUDE_PROJECT_DIR:-.}; test -f $d/.tools/py.sh || exit 0; exec sh $d/.tools/learn/hook.sh prompt $d'",
             "timeout": 30
           }
         ]
@@ -150,17 +150,17 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PROJECT_DIR}/.tools/learn/hook.sh\" stop \"${CLAUDE_PROJECT_DIR}\"",
+            "command": "sh -c 'IFS=; set -f; d=${CLAUDE_PROJECT_DIR:-.}; test -f $d/.tools/py.sh || exit 0; exec sh $d/.tools/learn/hook.sh stop $d'",
             "timeout": 120
           },
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PROJECT_DIR}/.tools/py.sh\" -B \"${CLAUDE_PROJECT_DIR}/.tools/check.py\" gate --hook stop",
+            "command": "sh -c 'IFS=; set -f; d=${CLAUDE_PROJECT_DIR:-.}; test -f $d/.tools/py.sh || exit 0; exec sh $d/.tools/py.sh -B $d/.tools/check.py gate --hook stop'",
             "timeout": 1800
           },
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PROJECT_DIR}/.tools/py.sh\" -B \"${CLAUDE_PROJECT_DIR}/.tools/preview/preview.py\" --root \"${CLAUDE_PROJECT_DIR}\" gate --hook stop",
+            "command": "sh -c 'IFS=; set -f; d=${CLAUDE_PROJECT_DIR:-.}; test -f $d/.tools/py.sh || exit 0; exec sh $d/.tools/py.sh -B $d/.tools/preview/preview.py --root $d gate --hook stop'",
             "timeout": 120
           }
         ]
