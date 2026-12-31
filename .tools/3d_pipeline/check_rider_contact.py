@@ -4,10 +4,13 @@ Usage (from the repository root):
 
     py -3.13 -B .tools/3d_pipeline/check_rider_contact.py <mount folder>/<mount>.mesh <rider folder>/<rider>.mesh --rider-scale 0.8
 
+Only a seated rider is supported: a standing figure, such as a crew on a deck, has nothing under its hips and fails here.
+
 Give the two `.mesh` files. The clips are the `<mesh stem>_<role>.anim` files beside each. The rider is drawn on the
 mount's `Saddle_Node` at `--rider-scale` (the rider entity's scale, which multiplies the mount's), as the game attaches
-it. A mount clip plays against the rider clip of the same role, or the rider's idle. Both are sampled by time, `--steps`
-times per key, interpolating each bone's local rotation and translation before the pose is composed, because a pose that
+it. A mount clip plays against the rider clip of the same role, or the rider's idle, which the rider must have. Both are sampled
+by time to the end of the longer one: after its end a fall holds its last pose and any other clip repeats, as the kit registers
+its units (attack restarts itself). `--steps` times per key, interpolating each bone's local rotation and translation before the pose is composed, because a pose that
 is fine on every key can still cut the floor or leave the saddle between two.
 
 The first sample of the idle clip is the intended seat: what the legs overlap there and the gap under the seat there are
@@ -17,13 +20,24 @@ height:
 
 - RIDER-SEAT-GAP: in the intended seat the rider floats: the gap under the seat is over the tolerance.
 - RIDER-SEAT-SUNK: in the intended seat the rider's seat depth is over 20% of its height. Over 10% is a WARNING.
+- RIDER-SEAT-OFF-NODE: in the intended seat the hips are more than 10% of the rider's height ahead of, behind or beside the node.
+- RIDER-SEAT-TILTED: in the intended seat the torso (hips to the middle of what is above them) is over 60 degrees from upright.
 - RIDER-OFF-SADDLE: the seat (the lowest vertices of the seat bone) is farther from the mount than in the intended seat.
   Not applied to a fall unless `--fall-seated`.
+- RIDER-SLID: the hips move more than 10% of the rider's height along or across the back from the intended seat.
+- RIDER-TILTED: the torso tips over 60 degrees from upright. Like the two above it, not applied to a fall unless `--fall-seated`.
 - RIDER-THROUGH-MOUNT: a rider vertex is deeper inside the mount than in the intended seat.
 - RIDER-BELOW-GROUND: a rider vertex is below the mount's resting ground.
 - RIDER-NOT-LANDED: a fall ends with the rider touching neither the ground nor the mount.
 
-One line per finding: clip, first time it fails, the rider, the worst depth and when. Exit 1 on any error.
+One line per finding: clip, first time it fails, the rider, the worst depth and when. Exit 1 on any error, 2 when the files
+cannot be checked.
+
+Not caught: a wrong rider size (the scale is `--rider-scale`, not read from the `.asset`), a rider that faces backwards or is
+mirrored, a missing second rider (one run checks one). Where the mount's shells overlap (tack over the body) a point can read
+as outside. Penetration tests 1200 sampled rider vertices, so a thin weapon can be missed. The seat gap is taken from the
+closest seat vertex, so a seat that hangs low into the saddle can lift before it counts (one real unit passed at 14% of its
+height).
 """
 
 from __future__ import annotations
@@ -47,6 +61,8 @@ SEAT_SAMPLES = 48
 BODY_SAMPLES = 1200
 NEAREST = 64  # triangles measured exactly around each point that is deep inside the mount
 SEAT_WARNING, SEAT_ERROR = 0.1, 0.2  # seat depth of the intended seat, as a share of the rider's height
+SLIDE = 0.1  # how far the hips may sit or move beside, ahead of or behind the node, as a share of the rider's height
+TILT = 60.0  # degrees the torso may lean from upright while seated
 
 
 @dataclass
@@ -56,12 +72,16 @@ class Finding:
     object: str
     first: float  # seconds
     depth: float  # worst, in the mount's mesh units
-    share: float  # the same as a share of the rider's height
+    share: Optional[float]  # the same as a share of the rider's height; None for a tilt, whose `depth` is in degrees
     worst: float  # seconds
 
     def line(self) -> str:
-        return (f"ERROR {self.rule} clip={self.clip} time={self.first:.3f}s object={self.object} "
-                f"depth={self.depth:.4f} ({100 * self.share:.1f}% of rider height) worst at {self.worst:.3f}s")
+        value = f"angle={self.depth:.0f}deg" if self.share is None else f"depth={self.depth:.4f} ({100 * self.share:.1f}% of rider height)"
+        return f"ERROR {self.rule} clip={self.clip} time={self.first:.3f}s object={self.object} {value} worst at {self.worst:.3f}s"
+
+
+class CannotCheck(Exception):
+    """The files do not hold what the check needs."""
 
 
 def between(anim: pdx_deform.Animation, steps: int) -> pdx_deform.Animation:
@@ -94,12 +114,12 @@ def _clips(mesh_path: Path) -> dict:
 def _seat_bone(rider: pdx_deform.SkinnedMesh, dominant: np.ndarray, name: Optional[str]) -> int:
     if name:
         if name not in rider.bones:
-            raise SystemExit(f"--seat-bone {name} is not a bone of the rider: {', '.join(rider.bones)}")
+            raise CannotCheck(f"--seat-bone {name} is not a bone of the rider: {', '.join(rider.bones)}")
         return rider.bones.index(name)
     for index, bone in enumerate(rider.bones):
         if re.search(r"hips|pelvis", bone, re.IGNORECASE) and (dominant == index).any():
             return index
-    raise SystemExit("No hips or pelvis bone with skinned vertices; name the seat bone with --seat-bone")
+    raise CannotCheck("no hips or pelvis bone with skinned vertices; name the seat bone with --seat-bone")
 
 
 def _spread(indices: np.ndarray, count: int) -> np.ndarray:
@@ -125,16 +145,24 @@ class _Pair:
             index = self.mount.bones.index(node)
             self.node, self.bind = index, np.linalg.inv(self.mount.inverse_bind[index])
         else:
-            raise SystemExit(f"{mount_path.name} has no bone {node}")
+            raise CannotCheck(f"{mount_path.name} has no bone {node}")
         self.scale = scale
         self.surface = self.mount.triangles[~self.mount.collision[self.mount.triangles[:, 0]]]
         solid = np.unique(self.rider.triangles[~self.rider.collision[self.rider.triangles[:, 0]]])
         self.body = _spread(solid, BODY_SAMPLES)
         self.solid = solid
+        if not len(self.surface) or not len(solid):
+            raise CannotCheck(f"{(rider_path if len(self.surface) else mount_path).name} has no visible triangles")
         dominant = pdx_deform.dominant_bones(self.rider)
-        mine = solid[dominant[solid] == _seat_bone(self.rider, dominant, seat_bone)]
+        self.hips = _seat_bone(self.rider, dominant, seat_bone)
+        mine = solid[dominant[solid] == self.hips]
         if not len(mine):
-            raise SystemExit("The seat bone carries no rider vertices")
+            raise CannotCheck("the seat bone carries no rider vertices")
+        self.joint = np.linalg.inv(self.rider.inverse_bind[self.hips])
+        self.upper = solid[self.rider.positions[solid, 1] > self.joint[1, 3]]
+        if not len(self.upper):
+            raise CannotCheck("the rider has nothing above its seat bone")
+        self.turn = self.bind[:3, :3] / np.linalg.norm(self.bind[:3, :3], axis=0)  # the node's own axes to the mount's
         low = mine[np.argsort(self.rider.positions[mine, 1], kind="stable")]
         self.seat = _spread(low[: max(len(low) // 4, 1)], SEAT_SAMPLES)
         self.ground = float(self.mount.positions[np.unique(self.surface), 1].min())
@@ -146,6 +174,14 @@ class _Pair:
         socket = mount_pose[self.node] @ self.bind
         local = pdx_deform.skin(self.rider, rider_pose) * self.scale
         return horse, local @ socket[:3, :3].T + socket[:3, 3]
+
+    def posture(self, rider_pose: np.ndarray) -> Tuple[np.ndarray, float]:
+        """Where the hips are from the node (x and z along the ground at rest, y up) and the torso's degrees from upright."""
+
+        hips = (rider_pose[self.hips] @ self.joint)[:3, 3] * self.scale
+        torso = self.turn @ (pdx_deform.skin(self.rider, rider_pose)[self.upper].mean(axis=0) * self.scale - hips)
+        tilt = np.degrees(np.arccos(np.clip(torso[1] / max(float(np.linalg.norm(torso)), 1e-9), -1.0, 1.0)))
+        return self.turn @ hips, float(tilt)
 
     def _inside(self, horse: np.ndarray, points: np.ndarray) -> np.ndarray:
         if self._tested[0] is not horse:  # one ray test per pose of the mount
@@ -212,22 +248,91 @@ class _Pair:
         return min(max(above, 0.0), _distance(rider[self.body], horse[self.surface]))
 
 
-def _intended_seat(pair: _Pair, horse: np.ndarray, rider: np.ndarray, seated_depth: np.ndarray, clip: str, name: str,
-                   allowed: float) -> List[Finding]:
-    """The findings on the pose every clip is measured against; prints its numbers, and the warning for a low seat."""
+def _intended_seat(pair: _Pair, horse: np.ndarray, rider: np.ndarray, pose: np.ndarray, seated_depth: np.ndarray, clip: str,
+                   name: str, allowed: float) -> Tuple[List[Finding], np.ndarray]:
+    """The findings on the pose every clip is measured against, and where its hips are; prints its numbers."""
 
     gap, sunk = pair.seat_gap(horse, rider), pair.seat_depth(horse, rider)
+    hips, tilt = pair.posture(pose)
+    aside = float(np.hypot(hips[0], hips[2]))
     print(f"NOTE intended seat, first pose of {clip}: gap {100 * gap / pair.height:.1f}%, seat depth "
-          f"{100 * sunk / pair.height:.1f}%, deepest overlap {100 * float(seated_depth.max()) / pair.height:.1f}% of rider height")
+          f"{100 * sunk / pair.height:.1f}%, deepest overlap {100 * float(seated_depth.max()) / pair.height:.1f}%, hips "
+          f"{100 * aside / pair.height:.1f}% beside the node (shares of rider height), torso {tilt:.0f} degrees from upright")
     findings = []
-    if gap > allowed:
-        findings.append(Finding("RIDER-SEAT-GAP", clip, name, 0.0, gap, gap / pair.height, 0.0))
-    if sunk > SEAT_ERROR * pair.height:
-        findings.append(Finding("RIDER-SEAT-SUNK", clip, name, 0.0, sunk, sunk / pair.height, 0.0))
-    elif sunk > SEAT_WARNING * pair.height:
+    for rule, value, limit in (("RIDER-SEAT-GAP", gap, allowed), ("RIDER-SEAT-SUNK", sunk, SEAT_ERROR * pair.height),
+                               ("RIDER-SEAT-OFF-NODE", aside, SLIDE * pair.height)):
+        if value > limit:
+            findings.append(Finding(rule, clip, name, 0.0, value, value / pair.height, 0.0))
+    if tilt > TILT:
+        findings.append(Finding("RIDER-SEAT-TILTED", clip, name, 0.0, tilt, None, 0.0))
+    if SEAT_WARNING * pair.height < sunk <= SEAT_ERROR * pair.height:
         print(f"WARNING RIDER-SEAT-SUNK clip={clip} object={name} depth={sunk:.4f} "
               f"({100 * sunk / pair.height:.1f}% of rider height): look at the seat, every clip is measured against it")
-    return findings
+    return findings, hips
+
+
+def _frame(anim: pdx_deform.Animation, seconds: float, hold: bool) -> int:
+    """The sample of `anim` shown `seconds` after it starts: after its end a fall holds its last pose, any other clip repeats."""
+
+    length = (anim.frames - 1) / anim.fps if anim.fps else 0.0
+    if not length:
+        return 0
+    if seconds > length + 1e-9:
+        seconds = length if hold else seconds % length
+    return min(int(round(seconds * anim.fps)), anim.frames - 1)
+
+
+def _clip_findings(pair: _Pair, mounts: pdx_deform.Animation, riders: pdx_deform.Animation, *, falling: bool, holds: bool,
+                   seated: bool, hips: np.ndarray, seated_gap: float, seated_depth: np.ndarray, allowed: float) -> dict:
+    """{rule: (first seconds, worst value, worst seconds)} of one pair of clips, sampled to the end of the longer one."""
+
+    mount_matrices = pdx_deform.skinning_matrices(pair.mount, mounts)
+    rider_matrices = pdx_deform.skinning_matrices(pair.rider, riders)
+    rate = max(mounts.fps, riders.fps)
+    length = max((clip.frames - 1) / clip.fps if clip.fps else 0.0 for clip in (mounts, riders))
+    over: dict = {}
+
+    def note(rule: str, seconds: float, value: float, limit: float = allowed) -> None:
+        if value > limit:
+            first, worst, when = over.get(rule, (seconds, 0.0, seconds))
+            over[rule] = (first, max(worst, value), seconds if value > worst else when)
+
+    horse = rider = None
+    seconds = 0.0
+    for index in range(int(np.ceil(length * rate - 1e-6)) + 1):
+        seconds = min(index / rate, length) if rate else 0.0
+        pose = rider_matrices[_frame(riders, seconds, holds)]
+        horse, rider = pair.at(mount_matrices[_frame(mounts, seconds, falling)], pose)
+        note("RIDER-BELOW-GROUND", seconds, pair.ground - float(rider[pair.solid, 1].min()))
+        if seated:
+            now, tilt = pair.posture(pose)
+            note("RIDER-OFF-SADDLE", seconds, pair.seat_gap(horse, rider) - seated_gap)
+            note("RIDER-SLID", seconds, float(np.hypot(now[0] - hips[0], now[2] - hips[2])), SLIDE * pair.height)
+            note("RIDER-TILTED", seconds, tilt, TILT)
+        note("RIDER-THROUGH-MOUNT", seconds, float((pair.inside_depth(horse, rider, seated_depth) - seated_depth).max()))
+    if falling:
+        note("RIDER-NOT-LANDED", seconds, pair.resting_gap(horse, rider))
+    return over
+
+
+def _fallbacks(mount_clips: dict, rider_clips: dict, falls: Sequence[str]) -> str:
+    """The role whose first pose is the intended seat; prints a NOTE for everything that stands in or is left out."""
+
+    if not mount_clips or not rider_clips:
+        raise CannotCheck("both meshes need <mesh stem>_<role>.anim files beside them")
+    if "idle" not in rider_clips:
+        raise CannotCheck("the rider has no idle clip, so there is no intended seat")
+    seat_role = "idle" if "idle" in mount_clips else sorted(set(mount_clips) - set(falls) or mount_clips)[0]
+    if seat_role != "idle":
+        print(f"NOTE the mount has no idle clip; the intended seat is taken on the first pose of its {seat_role}")
+    missing = [role for role in falls if role not in mount_clips]
+    if missing:
+        print(f"NOTE no fall clip {', '.join(missing)} on the mount; the fall was not checked (name it with --fall)")
+    for role in sorted(set(mount_clips) - set(rider_clips)):
+        print(f"NOTE the rider has no {role} clip; its idle is used")
+    for role in sorted(set(rider_clips) - set(mount_clips)):
+        print(f"NOTE the mount has no {role} clip; the rider's {role} is not checked")
+    return seat_role
 
 
 def check(mount_path: Path, rider_path: Path, *, node: str = "Saddle_Node", rider_scale: float = 1.0, seat_bone: Optional[str] = None,
@@ -236,57 +341,31 @@ def check(mount_path: Path, rider_path: Path, *, node: str = "Saddle_Node", ride
 
     pair = _Pair(Path(mount_path), Path(rider_path), node, rider_scale, seat_bone)
     mount_clips, rider_clips = _clips(Path(mount_path)), _clips(Path(rider_path))
-    if not mount_clips or not rider_clips:
-        raise SystemExit("Both meshes need <mesh stem>_<role>.anim files beside them")
-    missing = [role for role in falls if role not in mount_clips]
-    if missing:
-        print(f"NOTE no fall clip {', '.join(missing)} on the mount; the fall was not checked (name it with --fall)")
+    seat_role = _fallbacks(mount_clips, rider_clips, falls)
 
     def poses(path):
         return between(pdx_deform.load_anim(path), steps)
 
-    seat_role = "idle" if "idle" in mount_clips else sorted(set(mount_clips) - set(falls) or mount_clips)[0]
-    seat_clip = rider_clips.get(seat_role) or rider_clips.get("idle") or next(iter(rider_clips.values()))
-    horse, rider = pair.at(pdx_deform.skinning_matrices(pair.mount, poses(mount_clips[seat_role]))[0],
-                           pdx_deform.skinning_matrices(pair.rider, poses(seat_clip))[0])
+    pose = pdx_deform.skinning_matrices(pair.rider, poses(rider_clips["idle"]))[0]
+    horse, rider = pair.at(pdx_deform.skinning_matrices(pair.mount, poses(mount_clips[seat_role]))[0], pose)
     seated_gap, seated_depth = pair.seat_gap(horse, rider), pair.inside_depth(horse, rider)
     allowed = tolerance * pair.height
-    seat_name = mount_clips[seat_role].stem
-    findings = _intended_seat(pair, horse, rider, seated_depth, seat_name, Path(rider_path).stem, allowed)
+    name = Path(rider_path).stem
+    findings, hips = _intended_seat(pair, horse, rider, pose, seated_depth, mount_clips[seat_role].stem, name, allowed)
     landing = False
     for role, mount_anim in mount_clips.items():
-        rider_anim = rider_clips.get(role) or rider_clips.get("idle")
-        if rider_anim is None:
-            print(f"NOTE clip {mount_anim.stem}: the rider has neither {role} nor idle; skipped")
-            continue
         falling = role in falls
-        mounts, riders = poses(mount_anim), poses(rider_anim)
-        mount_matrices = pdx_deform.skinning_matrices(pair.mount, mounts)
-        rider_matrices = pdx_deform.skinning_matrices(pair.rider, riders)
-        length = (riders.frames - 1) / riders.fps if riders.fps else 0.0
-        over = {}  # rule -> (first seconds, worst depth, worst seconds)
-
-        def note(rule: str, seconds: float, depth: float, over: dict = over) -> None:
-            if depth > allowed:
-                first, worst, when = over.get(rule, (seconds, 0.0, seconds))
-                over[rule] = (first, max(worst, depth), seconds if depth > worst else when)
-
-        horse = rider = None
-        seconds = 0.0
-        for index in range(mounts.frames):
-            seconds = index / mounts.fps if mounts.fps else 0.0
-            # A looping rider clip wraps; a fall holds its last pose.
-            mine = min(seconds, length) if falling or not length else seconds % (length + 1e-9)
-            horse, rider = pair.at(mount_matrices[index], rider_matrices[min(int(round(mine * riders.fps)), riders.frames - 1)])
-            note("RIDER-BELOW-GROUND", seconds, pair.ground - float(rider[pair.solid, 1].min()))
-            if not falling or fall_seated:
-                note("RIDER-OFF-SADDLE", seconds, pair.seat_gap(horse, rider) - seated_gap)
-            note("RIDER-THROUGH-MOUNT", seconds, float((pair.inside_depth(horse, rider, seated_depth) - seated_depth).max()))
-        if falling:
-            landing = True
-            note("RIDER-NOT-LANDED", seconds, pair.resting_gap(horse, rider))
-        findings.extend(Finding(rule, mount_anim.stem, Path(rider_path).stem,
-                                first, worst, worst / pair.height, when) for rule, (first, worst, when) in over.items())
+        landing = landing or falling
+        mounts, riders = poses(mount_anim), poses(rider_clips.get(role) or rider_clips["idle"])
+        lengths = [(clip.frames - 1) / clip.fps if clip.fps else 0.0 for clip in (mounts, riders)]
+        if abs(lengths[0] - lengths[1]) > 1 / 30:
+            print(f"NOTE clip {mount_anim.stem}: mount {lengths[0]:.2f}s, rider {lengths[1]:.2f}s; checked to the longer one, the "
+                  f"shorter {'holds its last pose' if falling else 'repeats'}, as the kit registers its units (only a fall holds)")
+        over = _clip_findings(pair, mounts, riders, falling=falling, holds=falling and role in rider_clips,
+                              seated=not falling or fall_seated, hips=hips, seated_gap=seated_gap, seated_depth=seated_depth,
+                              allowed=allowed)
+        findings.extend(Finding(rule, mount_anim.stem, name, first, worst, None if rule == "RIDER-TILTED" else worst / pair.height,
+                                when) for rule, (first, worst, when) in over.items())
     return findings, landing
 
 
@@ -307,8 +386,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     try:
         findings, landing = check(args.mount, args.rider, node=args.node, rider_scale=args.rider_scale, seat_bone=args.seat_bone,
                          falls=args.fall or ("death",), fall_seated=args.fall_seated, tolerance=args.tolerance, steps=args.steps)
-    except (OSError, pdx_binary.PdxFormatError) as error:
-        print(f"ERROR cannot read: {error}")
+    except (CannotCheck, OSError, ValueError, KeyError, IndexError) as error:  # a PdxFormatError is a ValueError
+        print(f"ERROR cannot check: {error}")
         return 2
     for finding in findings:
         print(finding.line())

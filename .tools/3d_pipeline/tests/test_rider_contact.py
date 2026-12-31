@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 PIPELINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PIPELINE))
@@ -133,6 +134,47 @@ class RiderContactTests(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertIn("WARNING RIDER-SEAT-SUNK clip=horse_idle", output)
         self.assertIn("OK rider on horse: seat, penetration and ground within", output)
+
+    def test_a_rider_upside_down_or_lying_in_every_clip_fails(self):
+        for degrees in (90, 180):
+            keys = [{"Hips": ((0, 0, 0), degrees)}] * 3
+            code, output = self.run_check({"idle": STILL}, {"idle": keys})
+            self.assertEqual(code, 1, output)
+            self.assertIn(f"ERROR RIDER-SEAT-TILTED clip=horse_idle time=0.000s object=rider angle={degrees}deg", output)
+
+    def test_a_rider_beside_its_seat_fails(self):
+        clips = {"idle": STILL, "attack": STILL}
+        code, output = self.run_check(clips, {"idle": STILL, "attack": seat(a=(-1.7, 0, 0), b=(0, 0, 0))})
+        self.assertEqual((code, self.rules(output)), (1, {"RIDER-SLID"}), output)
+        keys = [{"Hips": ((0, 0, 0.5), 0)}] * 3
+        code, output = self.run_check(clips, {"idle": keys, "attack": keys})
+        self.assertEqual((code, self.rules(output)), (1, {"RIDER-SEAT-OFF-NODE"}), output)
+
+    def test_the_longer_clip_is_checked_to_its_end(self):
+        dip = [{}] * 5 + [{"Hips": ((0, -0.8, 0), 0)}, {}]
+        code, output = self.run_check({"idle": STILL, "attack": STILL}, {"idle": STILL, "attack": dip})
+        self.assertEqual((code, self.rules(output)), (1, {"RIDER-THROUGH-MOUNT"}), output)
+        fall = [{}, {"Hips": ((0, 0.2, 1.2), 0)}, {"Hips": ((0, 0.2, 1.2), 0)}, {"Hips": ((0, -2.0, 1.2), 0)}]
+        code, output = self.run_check({"idle": STILL, "death": [{}, {}]}, {"idle": STILL, "death": fall})
+        self.assertEqual(code, 0, output)
+        self.assertIn("NOTE clip horse_death", output)
+
+    def test_a_rider_without_an_idle_is_not_checked_and_a_missing_clip_is_named(self):
+        for role in ("death", "attack"):
+            code, output = self.run_check({"idle": STILL, "attack": STILL}, {role: STILL})
+            self.assertEqual(code, 2, output)
+            self.assertIn("ERROR cannot check: the rider has no idle clip", output)
+        code, output = self.run_check({"idle": STILL, "attack": STILL}, {"idle": STILL})
+        self.assertEqual(code, 0, output)
+        self.assertIn("NOTE the rider has no attack clip; its idle is used", output)
+
+    def test_files_that_cannot_be_checked_exit_2(self):
+        for horse_boxes, horse_clips, reason in (([], {"idle": STILL}, "no visible triangles"), (HORSE_BOXES, {}, "anim files")):
+            with patch(f"{__name__}.HORSE_BOXES", horse_boxes):
+                code, output = self.run_check(horse_clips, {"idle": STILL})
+            self.assertEqual(code, 2, output)
+            self.assertIn("ERROR cannot check:", output)
+            self.assertIn(reason, output)
 
     def test_a_fall_that_ends_in_the_air_or_in_the_ground_fails(self):
         for height, rule in ((-1.0, "RIDER-NOT-LANDED"), (-2.5, "RIDER-BELOW-GROUND")):

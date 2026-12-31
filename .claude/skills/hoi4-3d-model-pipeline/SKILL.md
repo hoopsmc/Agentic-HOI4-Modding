@@ -101,9 +101,9 @@ Each gate is defined once in the guide:
 - **Checks**: gates fail closed and every role needs anatomical multi-phase
   motion with exported-byte reimport proof. Sapient armed fighters (soldiers, riders, armed undead warriors, giants and other tool-using peoples) hold their weapon in hand, bound to a hand or forearm bone, and their attack clip swings it; a rigging fix moves the weapon into the hand, never removes it. Ents, mindless undead and animals attack with their own bodies. No two units of a mod share a clip in any state (idle, move, attack, defend, retreat, death), riders and mounts included, unless one is a reskin of the other (`reskin_of`, decision 3D-6): `plan_clips.py` plans distinct clips before any is paid for and UNIT-ANIM-SHARED checks the exports; the Meshy library (old Meshy jobs) is humanoid only, so mounts and other quadrupeds need their own authored gaits, distinct per mount ([Geometry, materials, rigging, and actions](references/production-guide.md#geometry-materials-rigging-and-actions)).
 - **Mounted contact**: before a mounted unit's review, run `check_rider_contact.py <mount>.mesh <rider>.mesh --rider-scale <rider entity scale>`.
-  It samples between keys and names the clip, time and depth where the rider leaves the saddle, enters the mount or the
-  ground, or ends a fall in the air.
-  It also fails an idle seat that floats or is sunk, since every clip is measured against it; read a `WARNING` by looking at the seat.
+  It is for seated riders only. It names the clip, time and value where the rider leaves the saddle, slides, tips over, enters
+  the mount or the ground, or ends a fall in the air, and fails an idle seat that is wrong in itself; read a `WARNING` by
+  looking at the seat. Wrong size, facing and a missing rider are not checked, so the review still looks for them.
 - **Independent visual review**: a unit is finished only after `review_unit.py`
   renders every clip and a reviewer with a fresh context, given only the
   sheets and `config/visual_review_prompt.md`, finds no defect. Never pass the
