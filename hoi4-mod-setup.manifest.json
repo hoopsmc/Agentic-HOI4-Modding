@@ -1,7 +1,7 @@
 {
   "schema_version": "7.0.0",
   "manifest_id": "agentic-hoi4-modding",
-  "generated_for_revision": "a0cf3a7211413db02a5e877c7cf43f29a1fdb5c4",
+  "generated_for_revision": "a85035f0f19fff722cb11d35d352bc5c4a529bef",
   "repository": {
     "provider": "github",
     "owner": "hoopsmc",
@@ -6954,8 +6954,8 @@
         },
         {
           "path": ".claude/skills/hoi4-focus-trees/SKILL.md",
-          "sha256": "221edd32a5dde15ee92b6ea437be39ba734ab56f792e822142eff1bbeee31b10",
-          "size": 15758
+          "sha256": "f83386977f7fc01252c8d7b69b059bc6385d92e6cbab12ebba9a8c14f21c9015",
+          "size": 15761
         },
         {
           "path": ".claude/skills/hoi4-focus-trees/references/audit-documentation-and-handoff.md",
@@ -12544,8 +12544,8 @@
         },
         {
           "path": ".claude/skills/hoi4-focus-trees/SKILL.md",
-          "sha256": "221edd32a5dde15ee92b6ea437be39ba734ab56f792e822142eff1bbeee31b10",
-          "size": 15758
+          "sha256": "f83386977f7fc01252c8d7b69b059bc6385d92e6cbab12ebba9a8c14f21c9015",
+          "size": 15761
         },
         {
           "path": ".claude/skills/hoi4-focus-trees/references/audit-documentation-and-handoff.md",
@@ -14082,8 +14082,8 @@
       "expected_files": [
         {
           "path": "README.md",
-          "sha256": "d1fb916ba119345930a016948b7487de1d9475b3814315de39ca015956f58c8f",
-          "size": 17110
+          "sha256": "1d4d64ce67dfd68ce3db341dcdc7ae4ee37e4461cc9acd8ce72ed7e589c140a8",
+          "size": 25535
         }
       ]
     },
@@ -14149,8 +14149,8 @@
         },
         {
           "path": "docs/3d-resources.md",
-          "sha256": "df52ba36a2a2592acad5e7b3979f69f467fc329cfb35cb8c99d79f9c277a0f2e",
-          "size": 4708
+          "sha256": "067a2bbfc7554b3612b971bd9641b65d27cc57790b31b097a375dcda9818d5d6",
+          "size": 5028
         },
         {
           "path": "docs/3d-setup.md",
@@ -14349,8 +14349,8 @@
         },
         {
           "path": "hoi4_wiki/defines.md",
-          "sha256": "e560ae4db982e0ee0cb41f64627597b60a21d2f422aad6448650090c61e55b9e",
-          "size": 2828
+          "sha256": "58bf1fb88c6e2d435ac4c41ed66116b0a5a12749744af17829106c4765d58238",
+          "size": 3046
         },
         {
           "path": "hoi4_wiki/division_modding.md",
@@ -15129,8 +15129,8 @@
         },
         {
           "path": "hoi4_wiki/modifiers.md",
-          "sha256": "72d88d203368f97b929ec4538e3dc892685b315e82e1b0afe6f4be2db44d5593",
-          "size": 174630
+          "sha256": "f62e6e1c436c71a19a570678415d8e95404957449e8af4ed46cf0ced5ffa2ede",
+          "size": 174818
         },
         {
           "path": "hoi4_wiki/music_modding.md",
@@ -26441,8 +26441,8 @@
         },
         {
           "path": ".claude/skills/hoi4-focus-trees/SKILL.md",
-          "sha256": "221edd32a5dde15ee92b6ea437be39ba734ab56f792e822142eff1bbeee31b10",
-          "size": 15758
+          "sha256": "f83386977f7fc01252c8d7b69b059bc6385d92e6cbab12ebba9a8c14f21c9015",
+          "size": 15761
         },
         {
           "path": ".claude/skills/hoi4-focus-trees/references/audit-documentation-and-handoff.md",
@@ -32081,8 +32081,8 @@
         },
         {
           "path": ".claude/skills/hoi4-focus-trees/SKILL.md",
-          "sha256": "221edd32a5dde15ee92b6ea437be39ba734ab56f792e822142eff1bbeee31b10",
-          "size": 15758
+          "sha256": "f83386977f7fc01252c8d7b69b059bc6385d92e6cbab12ebba9a8c14f21c9015",
+          "size": 15761
         },
         {
           "path": ".claude/skills/hoi4-focus-trees/references/audit-documentation-and-handoff.md",
@@ -37721,8 +37721,8 @@
         },
         {
           "path": ".claude/skills/hoi4-focus-trees/SKILL.md",
-          "sha256": "221edd32a5dde15ee92b6ea437be39ba734ab56f792e822142eff1bbeee31b10",
-          "size": 15758
+          "sha256": "f83386977f7fc01252c8d7b69b059bc6385d92e6cbab12ebba9a8c14f21c9015",
+          "size": 15761
         },
         {
           "path": ".claude/skills/hoi4-focus-trees/references/audit-documentation-and-handoff.md",
@@ -43361,8 +43361,8 @@
         },
         {
           "path": ".claude/skills/hoi4-focus-trees/SKILL.md",
-          "sha256": "221edd32a5dde15ee92b6ea437be39ba734ab56f792e822142eff1bbeee31b10",
-          "size": 15758
+          "sha256": "f83386977f7fc01252c8d7b69b059bc6385d92e6cbab12ebba9a8c14f21c9015",
+          "size": 15761
         },
         {
           "path": ".claude/skills/hoi4-focus-trees/references/audit-documentation-and-handoff.md",
