@@ -5,7 +5,7 @@
 <h1 align="center">Agentic HOI4 Modding</h1>
 
 <p align="center">
-  Tools, skills, specialist agents, an <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/tree/main/hoi4_wiki">offline wiki</a> and project instructions that let your coding agent build <em>Hearts of Iron IV</em> mods.
+  Tools, skills, specialist agents, an <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/tree/main/hoi4_wiki">offline wiki</a> and project instructions that let your coding agent build mods for <em>Hearts of Iron IV</em> (HOI4), Paradox's World War II strategy game.
 </p>
 
 <p align="center">
@@ -14,27 +14,45 @@
 </p>
 
 <p align="center">
+  <a href="https://hoi4factory.app"><img src="https://hoi4factory.app/img/workshop/cards/website.gif" width="100%" alt="HOI4 Factory website"></a>
+  <a href="https://docs.hoi4factory.app/agentic-hoi4-modding-kit/"><img src="https://hoi4factory.app/img/workshop/cards/docs.gif" width="100%" alt="Documentation"></a>
+  <a href="https://discord.gg/rAXesGcT2t"><img src="https://hoi4factory.app/img/workshop/cards/discord.gif" width="100%" alt="HOI4 Factory Discord"></a>
+  <a href="https://www.youtube.com/@ChaosRedux"><img src="https://hoi4factory.app/img/workshop/cards/youtube.gif" width="100%" alt="Chaos Redux on YouTube"></a>
+</p>
+
+<p align="center">
   <a href="https://hoi4factory.app/downloads"><img alt="Download HOI4 Agentic Setup" src="https://img.shields.io/badge/Download-HOI4%20Agentic%20Setup-2ea44f"></a>
   <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/releases/latest"><img alt="Kit release" src="https://img.shields.io/github/v/release/hoopsmc/Agentic-HOI4-Modding?label=Kit%20release&logo=github&color=1f6feb"></a>
   <br>
-  <a href="https://discord.gg/rAXesGcT2t"><img alt="Discord" src="https://img.shields.io/badge/Discord-Join%20Community-7289da?logo=discord&logoColor=white"></a>
-  <a href="https://www.youtube.com/@ChaosRedux"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-Chaos%20Redux-ff0000?logo=youtube&logoColor=white"></a>
   <a href="https://ko-fi.com/hoopsmccann"><img alt="Ko-fi" src="https://img.shields.io/badge/Ko--fi-Support%20the%20Project-ff5e5b?logo=kofi&logoColor=white"></a>
   <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/issues"><img alt="Issues" src="https://img.shields.io/badge/Bugs%20%26%20Ideas-Issues-24292f?logo=github&logoColor=white"></a>
 </p>
 
-<p align="center">
-  <a href="#built-with-these-tools">Built with these tools</a> ·
-  <a href="#3d-units-and-animation">3D gallery</a> ·
-  <a href="#get-started">Get started</a> ·
-  <a href="#inside-your-mod">Inside your mod</a> ·
-  <a href="#hoi4-factory-tools">HOI4 Factory tools</a> ·
-  <a href="#preview-a-mod-before-launching-hoi4">Previews</a><br>
-  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/catalog.md">Skills and agents</a> ·
-  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/manual-setup.md">Manual setup</a> ·
-  <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/runtimes.md">Coding clients</a> ·
-  <a href="https://hoi4factory.app/wiki/tools/modding-kit">Kit wiki</a>
-</p>
+## How an agent knows that a mod works
+
+A HOI4 mod is a folder of script, map bitmaps, window layouts, textures and 3D models. The game ships no test runner for them and no API for reading a campaign. A script can parse, name an existing country and still do nothing when the player presses the button. An agent that sees only the text files cannot tell.
+
+This kit gives the agent its instructions, checks and reference pages. Two loops show it the result:
+
+- **Offline.** [HOI4 Agent Tools](https://github.com/hoopsmc/hoi4-agent-tools) checks the source and draws maps, focus trees (a country's branching list of goals) and windows without starting the game.
+- **Live.** [HOI4 Live Tools](https://github.com/hoopsmc/HOI4-Live-Tools) runs the game with the mod, acts through player input and returns a report with the log line, the screenshot and the game date.
+
+<picture>
+  <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="docs/images/architecture/architecture-phone-dark.svg">
+  <source media="(max-width: 900px)" srcset="docs/images/architecture/architecture-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture/architecture-dark.svg">
+  <img width="100%" src="docs/images/architecture/architecture-light.svg" alt="A modder describes a mod to a coding agent. In the offline loop the agent checks and renders the mod folder through HOI4 Agent Tools. In the live loop Hearts of Iron IV loads the mod, and HOI4 Live Tools plays it and returns a report to the agent. Content tools add art and models, and HOI4 Agentic Setup installs the kit and registers the MCP servers.">
+</picture>
+
+[How the workflow works](https://hoi4factory.app/blog/how-the-modding-workflow-works/) follows one mod through both loops. The kit is open source under the [Apache License 2.0](LICENSE).
+
+## Who uses it
+
+Numbers for the kit and the tools it works with, read on 31 December 2026.
+
+- [HOI4 Agentic Setup](https://github.com/hoopsmc/HOI4-Mod-Setup/releases), which installs this kit: 2,351 installer downloads since 13 October, without update checks.
+- [`hoi4-agent-tools` on npm](https://www.npmjs.com/package/hoi4-agent-tools): 8,022 downloads from 1 to 30 December. npm counts automated installs too.
+- Three independent projects on GitHub use the kit or its tools: a country mod, a voice assistant and a setup in which language models play the game against each other.
 
 ## Built with these tools
 
@@ -158,19 +176,21 @@ See how the kit [remembers project preferences](docs/learning.md), check the [kn
 
 ## HOI4 Factory tools
 
+The wiki has a guide to [this tool](https://hoi4factory.app/wiki/tools/modding-kit) and to [all the others](https://hoi4factory.app/wiki/tools).
+
 [Desktop Setup](https://hoi4factory.app/downloads) installs a pinned version of this kit.
 
 | Tool | What it does and how to get it |
 | --- | --- |
-| [HOI4 Agentic Setup](https://github.com/hoopsmc/HOI4-Mod-Setup) | Creates a mod or updates an existing project.<br>Get it: [Desktop app](#get-started) or [browser ZIP export](#other-ways-to-install-the-kit) |
-| [Agentic HOI4 Modding](https://github.com/hoopsmc/Agentic-HOI4-Modding) | Gives a coding agent HOI4 tools, skills, specialist agents and an offline wiki.<br>Get it: [Desktop](https://hoi4factory.app/downloads) or [browser Setup](https://hoi4factory.app/setup/) |
-| [HOI4 Agent Tools](https://github.com/hoopsmc/hoi4-agent-tools) | Edits and previews mod content, checks scripts and searches references.<br>Get it: [Desktop Setup](https://hoi4factory.app/downloads) |
-| [HOI4 Imagegen](https://github.com/hoopsmc/hoi4-imagegen-mcp) | Makes icons, flags and event art in game formats.<br>Get it: [Desktop Setup](https://hoi4factory.app/downloads) |
-| [HOI4 Portraits for ComfyUI](https://github.com/hoopsmc/comfyui-hoi4-portraits) | Turns reference photos into painted leader portraits.<br>Get it: [Desktop Setup](https://hoi4factory.app/downloads) with ComfyUI or RunPod |
-| [HOI4 Blender Tools](https://github.com/hoopsmc/hoi4-blender-tools) | Imports, checks and exports models and animations.<br>Get it: [Desktop Setup](https://hoi4factory.app/downloads)’s [3D workflow](docs/3d-setup.md) or separate add-on |
-| [HOI4 Live Tools](https://github.com/hoopsmc/HOI4-Live-Tools) | Lets an agent playtest a mod in the running game.<br>Get it: [Desktop Setup](https://hoi4factory.app/downloads) on Windows and macOS. Separate Linux reader |
-| [HOI4 Script Extender](https://github.com/hoopsmc/hoi4-script-extender) | Lets scripts react to battles and change terrain.<br>Get it: [Downloads and supported platforms](https://github.com/hoopsmc/hoi4-script-extender/releases/latest) |
-| [HOI4 Engine Accelerator](https://github.com/hoopsmc/hoi4-engine-accelerator) | Explores faster simulation for playtests.<br>Experimental, no release yet |
+| [HOI4 Agentic Setup](https://github.com/hoopsmc/HOI4-Mod-Setup) | Prepares a new or existing mod for AI agents, installs the tools and keeps them updated.<br>Get it: [Desktop app](#get-started) or [browser ZIP export](#other-ways-to-install-the-kit) |
+| [Agentic HOI4 Modding](https://github.com/hoopsmc/Agentic-HOI4-Modding) | Teaches a coding agent to plan, build and test a whole mod, with tools, skills, specialist agents, an offline wiki and checks.<br>Get it: [Desktop](https://hoi4factory.app/downloads) or [browser Setup](https://hoi4factory.app/setup/) |
+| [HOI4 Agent Tools](https://github.com/hoopsmc/hoi4-agent-tools) | Looks up script, finds errors, edits and draws maps, focus trees, technologies, windows and events, and tests mechanics.<br>Get it: [Desktop Setup](https://hoi4factory.app/downloads) |
+| [HOI4 Imagegen](https://github.com/hoopsmc/hoi4-imagegen-mcp) | Makes all the art of a mod: icons, portraits, flags, event pictures, unit counters, buildings, interface skins and animated sprites.<br>Get it: [Desktop Setup](https://hoi4factory.app/downloads) |
+| [HOI4 Portraits for ComfyUI](https://github.com/hoopsmc/comfyui-hoi4-portraits) | Makes painted leader portraits from photos or descriptions, restores old photos and exports single pictures or whole folders.<br>Get it: [Desktop Setup](https://hoi4factory.app/downloads) with ComfyUI or RunPod |
+| [HOI4 Blender Tools](https://github.com/hoopsmc/hoi4-blender-tools) | Opens, edits, checks, previews and exports the game’s 3D models and animations.<br>Get it: [Desktop Setup](https://hoi4factory.app/downloads)’s [3D workflow](docs/3d-setup.md) or separate add-on |
+| [HOI4 Live Tools](https://github.com/hoopsmc/HOI4-Live-Tools) | Lets an agent use the running game: test a mod, read the campaign, give orders like a player and play whole campaigns.<br>Get it: [Desktop Setup](https://hoi4factory.app/downloads) on Windows and macOS. Separate Linux reader |
+| [HOI4 Script Extender](https://github.com/hoopsmc/hoi4-script-extender) | Gives mods abilities the game’s own script does not have: new moments to react to, map changes, light and weather, camera scenes, windows and rules.<br>Get it: [Downloads and supported platforms](https://github.com/hoopsmc/hoi4-script-extender/releases/latest) |
+| [HOI4 Engine Accelerator](https://github.com/hoopsmc/hoi4-engine-accelerator) | Explores a faster game simulation for test campaigns with the same outcome.<br>Experimental, no release yet |
 | [ChaosX Bot](https://github.com/hoopsmc/chaosx-discord-bot) | Answers questions about [Chaos Redux](https://hoi4factory.app/wiki/chaos-redux) and Factory tools in Discord.<br>Get it: Separate Discord bot |
 
 The [Factory wiki](https://hoi4factory.app/wiki/tools) explains how the tools work together. On Intel Macs, [Desktop Setup](https://hoi4factory.app/downloads) omits [Agent Tools](https://github.com/hoopsmc/hoi4-agent-tools) and the [3D workflow](docs/3d-setup.md).
@@ -216,18 +236,6 @@ The [Factory wiki](https://hoi4factory.app/wiki/tools) explains how the tools wo
     <td width="50%" valign="top"><a href="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/312ba999ac0f6e7058765f5b121562bc5c2c81d4/docs/images/speed.webp"><img width="100%" src="https://raw.githubusercontent.com/hoopsmc/hoi4-script-extender/312ba999ac0f6e7058765f5b121562bc5c2c81d4/docs/images/speed.webp" alt="Game speed controls"></a><br>The script sets <code>hse_speed</code> to 2. The speed stays at 2 when the player presses the button.</td>
   </tr>
 </table>
-
-<p align="center">
-  <a href="https://hoi4factory.app"><img src="https://hoi4factory.app/img/workshop/cards/website.gif" width="100%" alt="HOI4 Factory website · Tools, downloads and tutorials"></a>
-</p>
-
-<p align="center">
-  <a href="https://docs.hoi4factory.app/agentic-hoi4-modding-kit/"><img src="https://hoi4factory.app/img/workshop/cards/docs.gif" width="100%" alt="Documentation for Agentic HOI4 Modding"></a>
-</p>
-
-<p align="center">
-  <a href="https://discord.gg/rAXesGcT2t"><img width="100%" src="https://hoi4factory.app/img/workshop/cards/discord.gif" alt="Join the HOI4 Factory Discord"></a>
-</p>
 
 ## Other ways to install the kit
 
