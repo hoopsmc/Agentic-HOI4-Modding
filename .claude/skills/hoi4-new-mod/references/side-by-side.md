@@ -21,7 +21,9 @@ Pictures can start as soon as the style is agreed: one process makes them beside
 
 Give each builder a brief that stands alone:
 
-- the ledger row with its acceptance lines, and the path of `common-base.md`, the brief, the canon and the feature's spec
+- the affected `hoi4-mod-wiki` articles, sources and illustrations to edit or a reason for no impact. Give one builder each shared page and merge dependencies before the release review
+- the ledger row with its acceptance lines, and the path of `common-base.md`, the relevant GDD section, the canon and the feature's spec
+- for gameplay, the player's cue, choice, reason to take part and visible result, with the prototype or example to try
 - the files it owns (`owns` in the row). Nobody else writes them, and it writes nothing else
 - the ids, flags, variables and sprites it may use and those it must create
 - what it takes from other parts, by name, also when they do not exist yet
@@ -47,7 +49,8 @@ A feature of a later phase may start early when nothing it needs is missing. Set
 
 - Join shared files yourself, then run the slow checks once for the whole group of finished parts: `check.py quick`, the script validation, renders, `hoi4.mod_health`. They are the real queue. A run per part costs more time than the building.
 - Start the specialist audits of the group at the same time, one per part (in a live build not here: they run once, at the end). A second audit of a part only when the first found a serious fault.
-- Send a fault back to the builder that made it, with the finding. Fix a one-line fault yourself.
+- Include [player enjoyment](../../hoi4-feature-planning/SKILL.md#player-enjoyment) in the group's existing `hoi4_feature_completion_auditor` review. Compare the intended choice with what the player can actually do and see. Apply the same review yourself in a solo client.
+- Return the specific obstacle and its cause to the responsible builder or designer. Fix a one-line fault yourself. Recheck the affected path after repair.
 - Set `passes` with the evidence, commit each feature on its own, and go on until the ledger is done.
 
 Without subagents in the client, build the features one after the other in the order `gate --next` gives.

@@ -286,7 +286,25 @@ class PlanTest(unittest.TestCase):
 		problems = self.gate_problems()
 		self.assertTrue(problems and "vision.md" in problems[0], problems)
 		self.write("docs/mod/vision.md", VISION)
+		self.assertIn("docs/mod/brief.md", self.gate_problems()[0])
+		self.write("docs/mod/brief.md", "# Campaign\n[Design](campaign.md)")
+		self.assertIn("docs/mod/brief.md", self.gate_problems()[0])
+		self.write("docs/mod/campaign.md", "Food deliveries keep the league together through winter.")
 		self.assertIn("write the feature ledger", self.gate_problems()[0])
+
+	def test_design_check_only_for_new_mod_rounds(self):
+		self.plan("--start", "mod", "--name", "Ferry")
+		ledger = self.ledger()
+		def missing():
+			return any("brief.md" in line for line in mod_plan.plan_problems(self.root, ledger, building=True))
+		self.assertTrue(missing())
+		self.write("docs/mod/brief.md", "# Design\n<!-- empty -->")
+		self.assertTrue(missing())
+		self.write("docs/mod/brief.md", "Idle patrols reduce next month's cargo capacity.")
+		self.assertFalse(missing())
+		self.write("docs/mod/brief.md", "")
+		del ledger["planning"]["requires_design"]
+		self.assertFalse(missing())
 
 	def test_autonomous_level_lets_the_agent_choose(self):
 		text = "Make me a highland league mod. Work autonomously, don't ask me anything."

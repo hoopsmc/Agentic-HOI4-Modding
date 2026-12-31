@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- The kit now requires all 48 Agent Tools routes, including `hoi4.oob_write` for editing an order of battle, and the integration guide lists each of them.
+
+## package-2026-12-30
+
+- `hoi4-new-mod` writes a living game design document before building a campaign. Expansions update the same design and connect each feature to play checks and the player wiki.
+- Qoder installations include the skill copies required by the synchronizer. Update or repair existing installations to restore missing skills.
+- Start an illustrated player wiki with `hoi4-mod-wiki`. Its local checker flags changed rules and images, broken links and missing pages. The public index includes only the articles you clear for readers. Reference articles describe subjects and rules. Interactive lessons and step-by-step guides have separate entries.
+- Feature plans and reviews now follow a player's choice from the first cue to its payoff. A new mechanic gets an interactive lesson and a matching guide, including how to recover from a mistake.
+- Playable prototypes can find the mod's Python environment when the default Python lacks the required packages.
+- HOI4 Agent Tools 4.25.0 adds `hoi4.oob_write` for editing a single division template, division, fleet or air wing block. The full profile lists 48 tools. The kit still checks its 47 required routes.
+
+- The 3D setup installs HOI4 Blender Tools 0.1.1. You can open meshes without stored bounding boxes in Blender.
+
 - Pin HOI4 Live Tools 1.6.0 (was 1.5.2).
 - The HOI4 Live Tools setup checks the native runtime it downloads against a size and SHA-256 pinned in the kit, as it does for the release archive.
 - The checks of a large mod no longer run for minutes: `check.py` lists the mod's files once per run, keeps what it read out of each file and reads only what changed, runs once at a time per mod (a second caller waits and takes the result) and runs at low priority. `check.py changed` also reports findings in other files that name what was changed, such as a removed text key.
@@ -11,7 +24,7 @@
 - The super-event helper takes its ID from a variable (`set_variable = { global.<mod_prefix>_super_event_id = 2 }`, then `<mod_prefix>_show_super_event = yes`), because the game takes no arguments for a scripted effect. A mod with the earlier package moves its callers and localisation branches together: see [Super Events](docs/super_events/README.md#from-an-earlier-package).
 - Manual setup says where the Agent Tools server gets the game folder (`HOI4_GAME_ROOT`) and which command Linux and macOS register, and the kit's tool tests skip what a manual install does not have.
 - A window built from a picture now looks like the picture. The guides told the agent to take only the mood from it, so it built base-game frames and buttons, and the reviewer compared the result with a base-game window. The reference is now taken apart: a measured list of parts, one texture per part, live texts on top, and reference and render side by side until a fresh reader finds nothing large that differs. New tool `.tools/preview/reference_parts.py` (`measure`, `cut`, `compare`), and `preview.py` gives the reviewer the concept itself.
-- Pin HOI4 Agent Tools 4.25.0 (was 4.24.1), measured on Windows, Linux and macOS by the pin workflow. The kit now checks all 48 routes, including `hoi4.oob_write` for editing an order of battle.
+- Pin HOI4 Agent Tools 4.25.0 (was 4.24.1), measured on Windows, Linux and macOS by the pin workflow. The 47-tool contract is unchanged.
 - A 3D setup problem now ends in one plain line that says what to do, the setup no longer waits for free memory, and it switches HOI4 Blender Tools on again when it was off.
 - The 3D setup also installs HOI4 Blender Tools 0.1.0 in your Blender (pinned, checked against its SHA-256). You can open a finished unit, see it at map size, change it and export a copy. A damaged copy is repaired by the next setup run, and a newer version you installed yourself stays.
 - The unit check lets HOI4 Blender Tools read every finished mesh and clip a second time (`UNIT-SECOND-READER`). It finds faults that the kit's own check missed, such as skin weights that do not add up to one.
@@ -86,6 +99,8 @@
 - HOI4 Live Tools is pinned to 1.5.0 (was 1.4.2), the release HOI4 Agentic Setup installs. On macOS the native runtime reads HOI4 1.20.3.0 (build A7252CC4) and every session starts in testing mode; on Windows the Python server reads 1.20.3.0 from the screen (unit-tested, not yet confirmed in a live check). The provider reference, the macOS page and the known limits now describe 1.5.0.
 - Pin HOI4 Agent Tools 4.23.1 (was 4.23.0), measured on Windows, Linux and macOS by the pin workflow. The 47-tool contract is unchanged.
 - The kit moves its HOI4 Agent Tools pin by itself: the workflow `Pin HOI4 Agent Tools` checks a new release against its `release-identity.json`, measures it on Windows, Linux and macOS after reproducing the current pin on each runner, and moves `main` only when Validate and the install check pass. It never pins a prerelease or an older version. Start it from the Actions tab with a version to pin now.
+## package-2026-12-19
+
 - Pin `hoi4-imagegen` v1.0.0 (was v0.4.8). It ends the six-hour hold after a provider rate limit and serves 26 tools.
 - Fix: the doctor's HOI4 Agent Tools version check starts the server with its `.mcp.json` arguments and waits at most 15 s. HOI4 Agentic Setup registers the server as `node <entry script>`, and without the script a bare `node` never answered, so every new install waited 90 s on "Installing selected files".
 - Pin HOI4 Agent Tools 4.23.0 (was 4.22.3), measured on Windows, Linux and macOS. The 47-tool contract is unchanged. Islands that `add_landmass` makes no longer get one-pixel province tails.

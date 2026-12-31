@@ -4,6 +4,8 @@ Part of the [hoi4-project-rules](../SKILL.md) skill. `CLAUDE.md` summarizes sect
 
 ## 5. Completion Proof and Simplification Reporting
 
+For each change check the `hoi4-mod-wiki` page and media updates or the specific reason no article changes. Before release compare the full source inventory, check links and stale illustrations, and inspect the public export for spoilers and private data.
+
 A goal can never be marked complete unless it is actually complete.
 
 For every goal, especially large event, mechanic, focus-tree, country-package, balance, UI, or asset goals, completion requires evidence. The agent must finish the requested implementation, update all related files, run or document the required checks, and report any blocker or simplification.
@@ -15,6 +17,8 @@ In-game testing is a completion step exactly as the recorded in-game testing ans
 If a specific render, measurement, or test result is itself a requested output, its absence still leaves that output incomplete.
 
 Validation reporting must be useful. Run basic syntax hygiene internally when helpful, but do not spend the final report listing checks that only restate mandatory rules, such as unsupported operator checks or brackets balance or BOM encoding checks, etc. Never tell the user directly: `Validation passed: diff whitespace check, brace balance on touched scripts, no unsupported <=/>=, localisation BOM intact, git diff --check passed, no remaining X references, workspace is clean.` Mention validation only when it is task-specific, could realistically fail, found a problem, changed the implementation, or gives the user useful evidence. Leave passing boilerplate checks out of the user-facing report.
+
+For gameplay, `hoi4_feature_completion_auditor` owns the [player enjoyment](../../hoi4-feature-planning/SKILL.md#player-enjoyment) judgment in the existing review. Apply it yourself if working alone. Compare a representative choice in the design or prototype with the built result and any authorised play evidence. State what was observed and what remains an inference. Return a dull or burdensome interaction with its cause to the responsible designer or builder, improve it within scope and recheck the changed path. Stop when the problem is resolved. No extra score, report or approval step.
 
 Do not claim completion when:
 

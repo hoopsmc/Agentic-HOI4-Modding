@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 PREVIEW = Path(__file__).resolve().parents[1] / "preview"
 sys.path.insert(0, str(PREVIEW))
@@ -197,6 +198,13 @@ class SkinCss(unittest.TestCase):
 		css = self.css()
 		self.assertIn(" 8 fill/8px", css)
 		self.assertIn("width:30px;height:10px", css)
+
+	def test_cached_skin_without_pillow_uses_the_same_fallback_as_a_cold_build(self) -> None:
+		with patch.dict(sys.modules, {"PIL": None}):
+			plain = self.css()
+		self.assertIn("data:image/png", self.css())
+		with patch.dict(sys.modules, {"PIL": None}):
+			self.assertEqual(self.css(), plain)
 
 	def test_png_cache_is_kept_and_reused(self) -> None:
 		self.css()

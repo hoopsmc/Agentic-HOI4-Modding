@@ -6,6 +6,8 @@ Part of the [hoi4-project-rules](../SKILL.md) skill. `CLAUDE.md` summarizes sect
 
 Use repo skills as required implementation guidance, not as optional notes.
 
+- Use `hoi4-mod-wiki` on setup and every gameplay, content, asset, localisation, balance and release change. Include the affected article IDs and media or the reason for no impact in the feature handoff.
+
 - Use `hoi4-events` for ordinary HOI4 event implementation, event chains, news events, report events, localisation, on_actions, documentation, and validation.
 - Use `hoi4-new-mod` when the user asks for a whole new mod, a total conversion, an add-on that spans several surfaces from a short idea, or any other big request, even in an existing mod (a nation, a focus tree with its rewards, an event chain, a mechanic with its screens; the skill's "Big or small" rule decides, and a small edit stays direct): it writes the creative brief, the build plan, the canon policy and the feature ledger, and builds the mod feature by feature to the completion gate (`python -B .tools/check.py gate`). Each of its features that needs design depth still gets a spec through `hoi4-feature-planning`.
 - Use `hoi4-feature-planning` when designing or expanding feature ideas, feature mechanics, country packages, focus-tree route plans, decision plans, achievements, AI behavior, asset needs, text and audio research gates, and implementation-ready specifications before coding.

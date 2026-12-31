@@ -59,6 +59,7 @@ LEDGER = Path("docs/mod/ledger.json")
 RESEARCH = Path("docs/mod/research.md")
 DIRECTIONS = Path("docs/mod/directions.md")
 VISION = Path("docs/mod/vision.md")
+BRIEF = Path("docs/mod/brief.md")
 IDENTITY = Path("docs/mod/identity.md")
 STATE = Path(".tmp/mod-gate/state.json")
 LEARN = Path(".tools/learn/learn.py")
@@ -1055,6 +1056,28 @@ def setup_problems(root: Path) -> List[str]:
 		"HOI4 Agentic Setup, or vanilla art and their own pictures later) and record the answer as a row named `Art route`"]
 
 
+def design_body(path: Path) -> str:
+	text = re.sub(r"<!--.*?-->", "", read(path), flags=re.S)
+	body = re.sub(r"^#+ .*?$", "", text, flags=re.M).strip()
+	return "" if body.lower() in ("todo", "tbd") or "<who plays, what they want" in body else body
+
+
+def design_present(root: Path) -> bool:
+	"""Check for a design or a direct pointer. The completion reviewer judges the content."""
+	brief = root / BRIEF
+	body = design_body(brief)
+	link = re.fullmatch(r"\[[^\]]+\]\(([^)]+)\)", body)
+	if link:
+		target = link[1].partition("#")[0].strip("<>")
+		if re.match(r"https?://", target):
+			return True  # Access and content need review in the project's own system.
+		path = brief.parent / target
+		if not path.is_file() or path.resolve() == brief.resolve():
+			return False
+		return bool(design_body(path)) if path.suffix.lower() in (".md", ".txt") else path.stat().st_size > 0
+	return bool(body)
+
+
 def plan_problems(root: Path, ledger: Dict[str, Any], building: bool) -> List[str]:
 	"""Everything the planning round still needs, in order. While building, also the vision coverage and reviews."""
 	if planning_of(ledger).get("tier") == "legacy":
@@ -1075,6 +1098,9 @@ def plan_problems(root: Path, ledger: Dict[str, Any], building: bool) -> List[st
 	if steps and not building:
 		return problems + steps
 	problems += steps + vision_problems(root, tier)
+	if (building or not problems) and planning_of(ledger).get("requires_design") and not design_present(root):
+		problems.append("docs/mod/brief.md: write the game design document or link the existing design before building "
+			"(hoi4-new-mod/references/creative-brief.md)")
 	if building:
 		problems += (feature_vision_problems(root, ledger) + review_problems(root, ledger, level) + setup_problems(root)
 			+ identity_problems(root, ledger) + audit_problems(root, ledger) + checkpoint_problems(root, ledger, level) + package_problems(root, ledger))
@@ -1151,6 +1177,7 @@ def start(root: Path, kind: str, name: str, request: str) -> int:
 		print(f"{LEDGER.as_posix()} is `{ledger.get('state')}`; archive a finished ledger first (`check.py gate --archive`)")
 		return 1
 	state = load_json(root / STATE) or {}
+	new_mod = ledger is None and kind == "mod"
 	ledger = ledger or {"schema": "hoi4-mod-ledger/1", "mod": name, "state": "planning", "features": []}
 	scope = ledger.setdefault("scope", {})
 	scope["kind"] = kind
@@ -1158,6 +1185,8 @@ def start(root: Path, kind: str, name: str, request: str) -> int:
 		scope["request"] = request
 	planning = ledger.setdefault("planning", {})
 	planning.setdefault("tier", "light" if kind == "addition" else "full")
+	if new_mod:
+		planning["requires_design"] = True
 	if kind == "mod":
 		planning.setdefault("depth", {})
 		planning.setdefault("identity", True)
@@ -1177,7 +1206,7 @@ def start(root: Path, kind: str, name: str, request: str) -> int:
 		print("In the message that asks this first question, also send the four research helpers of `references/identity.md` (hoi4-new-mod) in the background.")
 	for line in depth_problems(ledger):
 		print(line)
-	print("Next: research (`docs/mod/research.md`), then the directions, then the choice, then the vision. "
+	print("Next: research (`docs/mod/research.md`), then the directions, then the choice, then the vision. Write or revise the game design document via `docs/mod/brief.md` before building. "
 		"`python -B .tools/check.py plan` names the next missing step.")
 	return 0
 

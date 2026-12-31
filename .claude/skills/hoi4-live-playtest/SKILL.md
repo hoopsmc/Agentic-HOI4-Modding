@@ -9,6 +9,8 @@ In-game testing is a normal step of the workflow, run as the user decided. The u
 
 Live-testing provider: HOI4 Live Tools when HOI4 Agentic Setup installed it (Windows and macOS), otherwise manual testing.
 
+For [player enjoyment](../hoi4-feature-planning/SKILL.md#player-enjoyment), use the same choice as the design or prototype in the agreed play session or manual recipe. Follow it through the visible payoff and a repeat use where relevant. Pass what the player saw and did to the completion auditor with the existing evidence. Observer runs can confirm outcomes. Leave player effort and enjoyment unverified where nobody tried the interaction.
+
 ## Run form: hands-off
 
 An agent never plays the game itself on Windows or Linux. A game run there is hands-off:

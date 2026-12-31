@@ -39,7 +39,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--registry", type=Path, help="a registry .json kept outside the mod (instead of <mod root>/.hoi4_3d/anim_claims.json)")
     parser.add_argument("--mod", help="import: the mod's name in the table's first column")
     parser.add_argument("--source", default="", help="claim: where the clips come from (free preset, or made with its task id)")
-    args = parser.parse_args(argv)
+    args = parser.parse_intermixed_args(argv)
 
     if args.action in ("claim", "check"):
         if not (args.jobs_config and args.slug):

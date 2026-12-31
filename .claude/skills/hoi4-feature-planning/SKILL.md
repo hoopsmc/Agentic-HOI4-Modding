@@ -5,11 +5,15 @@ description: Use when expanding a Hearts of Iron IV mod feature idea into a deep
 
 # HOI4 Feature Planning
 
+Record the reader need, affected wiki IDs or reason unaffected, governing sources, disclosure and illustration needs in acceptance (`hoi4-mod-wiki`). For new mechanics require a neutral reference article, a linked description of the tutorial and a separate interactive lesson covering purpose, prerequisite, action, success and recovery.
+
 Use this skill to design or expand features for a Hearts of Iron IV mod.
 
 This skill creates feature specifications. It does not implement code. Implementation belongs to the owning implementation skill for the surface being designed, such as `hoi4-events` for event content, `hoi4-focus-trees` for focus trees, `hoi4-decisions-missions` for decisions and missions, and repository-specific implementation rules for other systems. Visual asset generation and processing belongs to `hoi4-feature-assets`. Animated sprite planning, frame-sheet requirements, animated portrait packages, and animation handoff details belong to `hoi4-frame-animation` when motion is needed. Quote, remark, and audio research belongs to `hoi4-text-audio-research`.
 
-Treat the accepted specification as the design source of truth. Plans, prompts, manifests, audits, and handoffs may refine or report it, but an accepted design change must be promoted into the relevant spec or explicitly queued/rejected with a reason. Keep implementation prompts context-complete: pass stable feature identifiers, exact spec/plan paths, file ownership, outputs, dependencies, named MCP evidence requirements, known blockers, and forbidden simplifications instead of relying on inherited chat context.
+Read the mod's game design document (GDD) via `docs/mod/brief.md` or the project's own instructions. For a new mod or meaningful expansion, use [hoi4-new-mod](../hoi4-new-mod/SKILL.md) to write or revise it before specifying features. Cite the affected section, pillar and ledger ID where present. Show how the choice changes another system and what stays compatible. Keep a standalone fix local unless it changes the design.
+
+The accepted specification governs feature behavior. If it conflicts with the campaign design, resolve the difference against decisions and canon before building. Update both affected sources when the design changes. Plans, prompts, manifests, audits, and handoffs may refine or report it, but an accepted design change must be promoted into the relevant spec or explicitly queued/rejected with a reason. Keep implementation prompts context-complete: pass stable feature identifiers, exact spec/plan paths, file ownership, outputs, dependencies, named MCP evidence requirements, known blockers, and forbidden simplifications instead of relying on inherited chat context.
 
 This file is a router. It keeps the preconditions and the rules that apply to every spec, and every other design standard sits, moved verbatim, in exactly one reference below. Open the reference that matches the part of the spec you are writing.
 
@@ -76,11 +80,18 @@ When the idea is already detailed, preserve the core direction and improve struc
 
 ## 3. Design purpose
 
-The goal is to create a feature that feels like a layered mod system, not a basic popup.
+Player enjoyment comes first. Design a concrete moment worth playing and carry it into the acceptance criteria and builder brief. Build atmosphere, escalation, lore, replay value and visual support around it.
 
-The feature should have atmosphere, player choice, consequences, escalation, lore, replay value, and enough visual support to feel finished.
+### Player enjoyment
 
-The design should be ambitious. Do not get lazy, conservative, or minimal unless the feature is genuinely small. Depth matters more than speed. Take the time needed to research, compare patterns, think through consequences, and design the feature as if the coding agent will implement exactly what is written.
+- From the player's first cue, can they tell what they can do, why it matters and what they risk? Follow a real choice through its consequence. Would another approach change their plans? Can they recognise and enjoy the result, even if it comes later?
+- Why take part? A close escape, a discovery, progress towards a goal, a story worth following or the pleasure of mastering a hard move can be enough. Optional play can earn attention without a penalty for skipping it.
+- Try the common path again at campaign pace. Where would an ordinary player give up reading, stop clicking or ignore repeated upkeep? Keep difficult trade-offs, uncertainty and earned rewards. Make the controls obvious, put detail within reach and cut chores.
+- Could the same idea play better? For example, choosing which pass receives the last supplies can be tense. Confirming the same shipment every week adds work. Let the order stand until conditions change and show what the garrison held.
+
+Use this moment in the prototype when there is one and in the existing gameplay review. A weak moment needs a specific cause and a repair by the responsible designer or builder. Recheck the affected choice and stop when it works. Skip speculative polish and extra review rounds.
+
+Match depth to the idea. Research, compare patterns and think through consequences so a builder can implement the full design as written.
 
 The finished spec should make the coding agent feel that the feature has already been designed in full.
 

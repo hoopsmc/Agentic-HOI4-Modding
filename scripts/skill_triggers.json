@@ -1,8 +1,11 @@
 {
   "about": "Prompts a modder types, with the skills that may load first. Run with scripts/skill_trigger_eval.py. Names and places are invented.",
   "prompts": [
+    {"id": "wiki-start", "set": "tune", "prompt": "Start a searchable illustrated player wiki for our mod.", "accept": ["hoi4-mod-wiki"], "reject": ["hoi4-new-mod"]},
+    {"id": "wiki-update", "set": "holdout", "prompt": "The harbour price changed. Fix the guide, examples and stale screenshots for this release.", "accept": ["hoi4-mod-wiki"], "reject": ["hoi4-new-mod"]},
+
     {"id": "t01", "set": "tune", "prompt": "Add a news event that fires when the capital of Varn falls.", "accept": ["hoi4-events"], "reject": ["hoi4-new-mod"]},
-    {"id": "t02", "set": "tune", "prompt": "The VRN_industry focus is placed on top of another focus in the tree. Fix the layout.", "accept": ["hoi4-focus-trees", "hoi4-investigate"], "reject": ["hoi4-new-mod", "hoi4-debug-playtest"]},
+    {"id": "t02", "set": "tune", "prompt": "The VRN_industry focus is placed on top of another focus in the tree. Fix the layout.", "accept": ["hoi4-focus-trees", "hoi4-investigate"], "reject": ["hoi4-mod-wiki", "hoi4-new-mod", "hoi4-debug-playtest"]},
     {"id": "t03", "set": "tune", "prompt": "Make a decision category for Varn's harbour projects with three decisions that cost political power.", "accept": ["hoi4-decisions-missions"], "reject": ["hoi4-new-mod"]},
     {"id": "t04", "set": "tune", "prompt": "Some localisation keys show as raw text in game, like VRN_harbour_desc. Find out why.", "accept": ["hoi4-localisation", "hoi4-investigate"], "reject": ["hoi4-debug-playtest"]},
     {"id": "t05", "set": "tune", "prompt": "Give Varn a new national spirit that lowers consumer goods by 5 percent.", "accept": ["hoi4-ideas-modifiers"], "reject": ["hoi4-new-mod"]},
@@ -42,6 +45,6 @@
     {"id": "h18", "set": "holdout", "prompt": "Make the third option of event varn.7 say 'We refuse' instead of 'No'.", "accept": ["hoi4-localisation", "hoi4-events"], "reject": ["hoi4-new-mod", "hoi4-improvement-loop", "hoi4-investigate"]},
     {"id": "h19", "set": "holdout", "prompt": "Find a public-domain march to play when Varn joins the war.", "accept": ["hoi4-text-audio-research", "hoi4-super-events"], "reject": []},
     {"id": "h20", "set": "holdout", "prompt": "Plan the full feature set for Varn before we build anything: focus tree, decisions, AI and achievements.", "accept": ["hoi4-feature-planning", "hoi4-new-mod"], "reject": []},
-    {"id": "h21", "set": "holdout", "prompt": "Our mod uses hse_on_ship_sunk. When does it fire, and what happens for players who do not have the extender?", "accept": ["hoi4-script-extender"], "reject": ["hoi4-new-mod"]}
+    {"id": "h21", "set": "holdout", "prompt": "Our mod uses hse_on_ship_sunk. When does it fire, and what happens for players who do not have the extender?", "accept": ["hoi4-script-extender"], "reject": ["hoi4-mod-wiki", "hoi4-new-mod"]}
   ]
 }

@@ -7,6 +7,8 @@ description: Use when implementing, updating, auditing or documenting HOI4 event
 
 Use this skill for ordinary HOI4 event work in a mod repository.
 
+Use `hoi4-mod-wiki` for each changed episode. Update its story, conditions, response costs, follow-ups, reverse links and pictures with the script, including the private branches.
+
 This includes:
 
 - adding or updating country events, hidden events, news events, report-style events, and narrative event chains

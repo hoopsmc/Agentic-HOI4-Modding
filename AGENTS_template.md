@@ -1,13 +1,12 @@
 # Project Instructions
 
-This file describes how to read, edit and extend the `[MOD_NAME]` codebase.
+For `[MOD_NAME]`.
 
 <!-- HOI4_MOD_SETUP:COMPONENT:docs.linux:START -->
 Native Linux setup: `docs/linux.md`.
 <!-- HOI4_MOD_SETUP:COMPONENT:docs.linux:END -->
 
-Each section is a summary and never replaces its full rule, which is in `.claude/skills/hoi4-project-rules/references/`, one file per topic.
-Read the file a section names before the work it governs.
+Read applicable rules before work under `.claude/skills/hoi4-project-rules/references/`.
 
 ## Placeholder Guide
 
@@ -15,12 +14,12 @@ Setup fills these values and removes this section.
 
 Install this template as `AGENTS.md`.
 
-Replace these everywhere outside examples:
+Replace outside examples:
 
-- `[MOD_NAME]`: full mod name used in prose.
-- `[MOD_PREFIX]`: short script prefix, namespace or internal identifier prefix.
-- `[HOI4_GAME_DIR]`: the installed Hearts of Iron IV folder, for example `C:/Program Files (x86)/Steam/steamapps/common/Hearts of Iron IV`.
-- `[STEAM_WORKSHOP_DIR]`: the Workshop content folder, for example `C:/Program Files (x86)/Steam/steamapps/workshop/content/394360`.
+- `[MOD_NAME]`: full mod name.
+- `[MOD_PREFIX]`: script prefix or namespace.
+- `[HOI4_GAME_DIR]`: installed Hearts of Iron IV folder.
+- `[STEAM_WORKSHOP_DIR]`: Workshop content folder for 394360.
 
 Blocks wrapped in `<!-- HOI4_MOD_SETUP:COMPONENT:<component>:START -->` and the matching `END` comment belong to optional components: keep one when its component is installed, otherwise delete it with its markers. The paths `docs/`, `.claude/skills/` and `.claude/agents/` stay as they are.
 
@@ -38,9 +37,10 @@ Blocks wrapped in `<!-- HOI4_MOD_SETUP:COMPONENT:<component>:START -->` and the 
 
 ### Repo Skills
 
-Repo skills are required implementation guidance. Open the matching one before the work it names:
+Open matching skills before work:
 
-- Plan and verify: `hoi4-new-mod` (a whole mod from a short idea, or any big request), `hoi4-feature-planning`, `hoi4-improvement-loop`, `hoi4-investigate` (any bug or "done" report), `hoi4-save-inspection`, `hoi4-subagents`.
+- Update player guides, examples and images with each change (`hoi4-mod-wiki`) or explain why unaffected.
+- Plan and verify: `hoi4-new-mod` (write or revise the game design document before a mod or big addition), `hoi4-feature-planning`, `hoi4-improvement-loop`, `hoi4-investigate` (any bug or "done" report), `hoi4-save-inspection`, `hoi4-subagents`.
 - Content: `hoi4-events`, `hoi4-focus-trees`, `hoi4-decisions-missions`, `hoi4-native-raids`, `hoi4-super-events`, `hoi4-scripted-gui`, `hoi4-mtth`.
 - Systems: `hoi4-equipment`, `hoi4-technology-doctrines`, `hoi4-units-divisions`, `hoi4-characters-leaders`, `hoi4-ideas-modifiers`, `hoi4-map-states`, `hoi4-diplomacy-war`, `hoi4-ai-strategies`, `hoi4-localisation`, `hoi4-on-actions`, `hoi4-ideologies`, `hoi4-scripted-triggers-effects`.
 - Assets: `hoi4-imagegen` (any 2D asset), `hoi4-feature-assets`, `hoi4-frame-animation`, `hoi4-3d-model-pipeline`, `hoi4-text-audio-research`, `xlsx`.
@@ -98,8 +98,8 @@ The `hoi4_agent_tools` server does lookups, script validation and analysis of fo
 ### Subagents
 
 - Use a project subagent for bounded research, asset, audit or documentation work.
-- The main agent keeps final implementation, wiring, validation and every completion claim, and reviews every handoff.
-- Give a subagent a fully explicit, self-contained prompt, because it gets no conversation context.
+- The main agent reviews handoffs and owns final implementation, wiring, validation and completion claims.
+- Give each subagent a self-contained brief. It gets no chat history.
 - Use the named specialist, never the built-in `Explore`, `Plan` or `general-purpose` agents. `hoi4-subagents` is the source of truth for routing.
 - A subagent may make small local improvements inside the task surface, never expands the design, and hands off every edit.
 <!-- HOI4_MOD_SETUP:COMPONENT:workflow.super_events:START -->
@@ -186,7 +186,9 @@ Full text: `checks-and-tools.md`.
 
 ## 5. Completion Proof and Simplification Reporting
 
-A goal is complete only when it is. Finish the whole implementation, update every related file, run the useful checks and report each blocker or simplification.
+Finish implementation, update related files, run useful checks and report blockers or simplifications.
+
+- Put fun first. Give `hoi4_feature_completion_auditor` the player's choice and payoff to review (`completion-proof.md`).
 
 - An unavailable check limits what was verified. It never counts as passed and does not by itself stop otherwise finished work.
 - Do not claim completion when only the visible part exists, content is generic or copied, balance, localisation, AI or assets are missing, maintained docs are stale, a fallback lacked approval, a picture was not rendered and read, or a known fault is open.
@@ -195,7 +197,7 @@ A goal is complete only when it is. Finish the whole implementation, update ever
 - List every simplification under `Simplifications, omissions, and blockers`, or say there were none and give the evidence.
 - Lead with the result and any needed user action. After each task run `python -B .tools/usage.py record` (`completion-proof.md`).
 
-Full text, with the completion report contents: `completion-proof.md`.
+Full text and report contents: `completion-proof.md`.
 
 ## 6. Event Integration
 
