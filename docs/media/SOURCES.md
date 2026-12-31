@@ -9,6 +9,10 @@ Every picture here comes from a real tool run or a real game capture. None is a 
 | `3d/k11-war-brood.webp` | Still frame of the War-Brood unit among the armies on the map, cropped from a raw 1920x1080 capture to 1344x722, not scaled | Chaos Redux's unit made with the kit's 3D workflow on the Meshy route, captured in Hearts of Iron IV on Windows | Capture 3 October 2026 |
 | `gallery/rat-brutes.webp` | Still of the rat brutes unit, cropped to the unit | Chaos Redux unit made with the kit's 3D workflow, captured in Hearts of Iron IV | December 2026 |
 | `gallery/clone-infantry.webp` | Still of the clone infantry unit, cropped to the unit | Chaos Redux unit made with the kit's 3D workflow, captured in Hearts of Iron IV | December 2026 |
+| `gallery/undead.webp` | Still of the undead unit, cropped to the unit | Chaos Redux unit made with the kit's 3D workflow, captured in Hearts of Iron IV | December 2026 |
+| `gallery/assassin.webp` | Still of the assassin unit, cropped to the unit | Chaos Redux unit made with the kit's 3D workflow, captured in Hearts of Iron IV | December 2026 |
+| `gallery/chaos-battalion.webp` | Still of the chaos assault battalion unit, cropped to the unit | Chaos Redux unit made with the kit's 3D workflow, captured in Hearts of Iron IV | December 2026 |
+| `gallery/zin-rune-table.webp` | Preview of the Rune Table window, scaled to 800 px | ZIN, drawn from its window files, as published on hoi4factory.app | December 2026 |
 | `gallery/zin-giant-wide.webp` | Still of a giant beside a walled town | ZIN, captured in Hearts of Iron IV | December 2026 |
 | `gallery/zin-giant.webp` | Still of the same giant, cropped | ZIN, captured in Hearts of Iron IV | December 2026 |
 | `gallery/zin-riders.webp` | Still of an armoured knight, cropped | ZIN, captured in Hearts of Iron IV | December 2026 |

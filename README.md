@@ -56,7 +56,7 @@
     <td colspan="2"><a href="https://hoi4factory.app/wiki/zin/heroes"><img width="100%" src="docs/media/gallery/zin-heroes.webp" alt="The Hall of Heroes window open over the campaign map"></a><br>The Hall of Heroes.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/how-zin-is-built"><img width="100%" src="https://hoi4factory.app/blog/how-zin-is-built/battle.webp" alt="Armies and commanders along a front in ZIN"></a><br>A front with its armies and commanders.</td>
+    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/how-zin-is-built"><img width="100%" src="docs/media/gallery/zin-rune-table.webp" alt="The Rune Table of ZIN with signs around a sword"></a><br>The Rune Table, a preview made from the window files.</td>
     <td width="50%" valign="top"><a href="https://hoi4factory.app/wiki/chaos-redux"><img width="100%" src="docs/media/gallery/chaos-meter.webp" alt="The Chaos Meter window of Chaos Redux listing what changed the world"></a><br>The Chaos Meter of <a href="https://hoi4factory.app/wiki/chaos-redux">Chaos Redux</a>.</td>
   </tr>
 </table>
@@ -72,11 +72,16 @@ Models made for [Hearts of Iron IV](docs/3d-units.md), from infantry to ships. P
     <td width="50%" valign="top"><img width="100%" src="docs/media/gallery/rat-brutes.webp" alt="Rat brutes in the game"><br><b>Rat brutes</b><br><a href="https://hoi4factory.app/wiki/chaos-redux">Chaos Redux</a>. Fighters of the Rat Nation.</td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img width="50%" src="docs/media/gallery/dragon.webp" alt="Dragon, rendered model"><br><b>Dragon</b> <sub>Render</sub><br>In flight, wings spread.</td>
+    <td width="50%" valign="top"><img width="100%" src="docs/media/gallery/undead.webp" alt="Undead in the game"><br><b>Undead</b><br><a href="https://hoi4factory.app/wiki/chaos-redux">Chaos Redux</a>. From the Zombie Apocalypse scenario.</td>
+    <td width="50%" valign="top"><img width="100%" src="docs/media/gallery/dragon.webp" alt="Dragon, rendered model"><br><b>Dragon</b> <sub>Render</sub><br>In flight, wings spread.</td>
   </tr>
   <tr><th colspan="2">Infantry and riders</th></tr>
   <tr>
     <td width="50%" valign="top"><img width="100%" src="docs/media/gallery/clone-infantry.webp" alt="Clone infantry in the game"><br><b>Clone infantry</b><br><a href="https://hoi4factory.app/wiki/chaos-redux">Chaos Redux</a>. A rifleman of the clone army.</td>
+    <td width="50%" valign="top"><img width="100%" src="docs/media/gallery/assassin.webp" alt="Assassin in the game"><br><b>Assassin</b><br><a href="https://hoi4factory.app/wiki/chaos-redux">Chaos Redux</a>. A gunman of the Assassin Network.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img width="100%" src="docs/media/gallery/chaos-battalion.webp" alt="Chaos assault battalion in the game"><br><b>Chaos assault battalion</b><br><a href="https://hoi4factory.app/wiki/chaos-redux">Chaos Redux</a>. Infantry with gas masks.</td>
     <td width="50%" valign="top"><img width="100%" src="docs/media/gallery/zin-riders.webp" alt="Knight in the game"><br><b>Knight</b><br><a href="https://hoi4factory.app/wiki/zin">ZIN</a>. Armoured horse and rider.</td>
   </tr>
   <tr>
