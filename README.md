@@ -246,7 +246,7 @@ The [Factory wiki](https://hoi4factory.app/wiki/tools) explains how the tools wo
 
 | Path | Contents |
 | --- | --- |
-| `.claude/` | The canonical skills, agents and settings (Claude Code) |
+| `.claude/` | The canonical skills, agents, rules and settings (Claude Code) |
 | `.codex/`, `AGENTS_template.md` | Codex |
 | `.tools/clients/` | The files of every other client, which [HOI4 Agentic Setup](https://github.com/hoopsmc/HOI4-Mod-Setup) installs at their real place |
 | `.tools/` | Synchronizers, repository checks, the MCP bootstrap and the 3D pipeline |
