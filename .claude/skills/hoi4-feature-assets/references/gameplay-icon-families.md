@@ -10,7 +10,7 @@ Never treat focus, idea, and decision icons as interchangeable, and never satisf
 
 Shared visual themes are allowed only when every icon is still designed for its own in-game use:
 
-- focus icons should read as full HOI4 focus art at the `focus` profile canvas (vanilla 100x88) with focus-tree style detail and composition
+- focus icons are free-shaped emblems of a few symbols at the `focus` profile canvas (vanilla 100x88), often on a plaque or medallion, never a landscape or scene painted inside a round rim
 - idea and national spirit icons should read as compact symbolic spirit art at the `idea_spirit` canvas (vanilla 60x68) without borrowing the full focus icon frame
 - decision icons should read clearly at the `decision` canvas (vanilla 33x32) with simpler shapes, stronger silhouettes, and less interior detail
 - decision category icons should be designed for the category button or scripted GUI surface, not derived from a focus icon
@@ -26,9 +26,9 @@ The manifest must record the exact asset type for every icon and should note whe
 
 ## 16. Idea and national spirit icons
 
-Idea and national spirit icons should look like compact HOI4-style icon art.
+A national spirit is one bold free-standing symbol or a tight group, never an everyday scene with a room or street behind it. An industrial concern or manufacturer is the logo of one company: letters, a monogram, an animal or one simple symbol in a few flat colours or one metal, never a scene, a building or a painted medallion.
 
-They should have:
+Spirit icons should have:
 
 - strong central symbol
 - clear silhouette
@@ -45,14 +45,13 @@ Inspect `icons/ideas/` and the matching row in `CATALOG.md` before generating or
 
 ## 17. Focus icons
 
-Focus icons should look like normal HOI4 focus icons.
+A focus icon is an emblem built from a few symbols, such as a wreath, flags, a crown, a map, a portrait or an object, with a varied outline.
 
 They should have:
 
 - strong central symbol
 - clear silhouette
 - aged texture
-- painterly detail
 - readable contrast
 - meaningful relation to the focus
 - no generated text

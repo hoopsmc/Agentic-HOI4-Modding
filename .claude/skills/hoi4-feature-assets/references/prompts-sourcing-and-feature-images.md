@@ -47,13 +47,13 @@ Read [`references/event-images-and-flags.md`](event-images-and-flags.md) wheneve
 
 News event images may use internet-sourced imagery or generated period-news imagery. Prefer generated news images when the event needs a unique fictional or alternate-history scene, invented crisis, or scene that is unlikely to exist in archives. Use real sources when the image must depict a real person, real historical scene, or real archival item.
 
-News images should look like black-and-white documentary photographs or period news illustrations.
+News images should look like wide black-and-white documentary photographs, edge to edge, never like a drawing.
 
 For Second World War-era subjects, prefer contemporary newspapers, news photographs, war correspondents' photographs, press agency images, propaganda posters, maps, official visual records, military archive images, museum or library scans, or period illustrations. Do not use modern reenactment photos, modern news photos, film stills, or later images that do not fit the era.
 
 Use:
 
-- old news photograph or period press illustration style
+- old news photograph style
 - Second World War-era visual fit when the feature belongs to that era
 - clear central subject
 - strong contrast

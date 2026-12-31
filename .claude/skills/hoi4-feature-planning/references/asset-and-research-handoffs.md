@@ -122,9 +122,9 @@ Report and news event images should look like documentary photographs, whether s
 
 Large feature presentation images should have a strong central composition, clear dramatic theme, readable subject, and enough contrast for HOI4 UI.
 
-Focus icons should look like HOI4 focus icons, with a central symbol, readable silhouette, aged texture, painterly detail, and strong contrast.
+Focus icons are emblems of a few symbols with a varied outline, aged texture and strong contrast, never a scene painted inside a round rim.
 
-Idea and national spirit icons should look like compact HOI4 icon art. They need strong symbolic shapes and clear readability at their small canvas. They are similar to focus icons, but they are missing the main frame.
+National spirit icons are one bold free-standing symbol or a tight group, clear at their small canvas, never an everyday scene. An industrial concern is the logo of one company, never a building or a painted medallion.
 
 Achievement icons should be readable at 64x64 and have a clear completion theme. The completed version is generated first. Grey and not-eligible variants can be produced later.
 
