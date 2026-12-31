@@ -55,7 +55,7 @@ Specialist roles use model tiers matched to the work. The package maps those tie
 
 ## Image generation and modding tools
 
-Images come from `hoi4-imagegen`, which HOI4 Agentic Setup installs. It makes the 40 HOI4 asset families at the mod's canvas sizes (vanilla by default). Sign in once with your ChatGPT account, use an OpenAI, Gemini or fal key from the environment or a ComfyUI endpoint, or make art yourself. See the [provider research](../image-generation-providers.md) for models, access needs, costs, and size limits.
+Images come from `hoi4-imagegen`, which HOI4 Agentic Setup installs. It makes 57 kinds of HOI4 pictures at the mod's canvas sizes (vanilla by default). Sign in once with your ChatGPT account, use an OpenAI, Gemini or fal key from the environment or a ComfyUI endpoint, or make art yourself. See the [provider research](../image-generation-providers.md) for models, access needs, costs, and size limits.
 
 ## Modding and live testing
 
