@@ -17,6 +17,7 @@ Every picture here comes from a real tool run or a real game capture. None is a 
 | `gallery/ballista.webp` | Render of the ballista model, cut out and set on a plain background | Made with the kit's 3D workflow for ZIN, rendered in Blender | December 2026 |
 | `gallery/bombard.webp` | Render of the bombard model, cut out and set on a plain background | Made with the kit's 3D workflow for ZIN, rendered in Blender | December 2026 |
 | `gallery/zin-heroes.webp` | The Hall of Heroes window, scaled | ZIN, captured in Hearts of Iron IV, as published in the ZIN wiki | December 2026 |
+| `gallery/zin-mountains.webp` | Frame of the clip `ridge.mp4` on hoi4factory.app, scaled to 800 px | ZIN, captured in Hearts of Iron IV | December 2026 |
 | `gallery/zin-comic.webp` | A comic panel of Aenor, scaled | ZIN, as published in the ZIN wiki | December 2026 |
 | `gallery/chaos-meter.webp` | The Chaos Meter window, scaled | Chaos Redux, captured in Hearts of Iron IV, as published in its wiki | December 2026 |
 | `gallery/dragon.webp` | Render of the dragon model, cut out and set on a plain background | Made with the kit's 3D workflow, rendered in Blender | December 2026 |

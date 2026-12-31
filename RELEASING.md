@@ -60,7 +60,7 @@ In repository Settings ? Pages, choose **GitHub Actions** as the build source. T
 
 Choose a version tag after the generated manifest passes. Create the release from the manifest commit and attach `Agentic-HOI4-Modding.zip`. Build the ZIP from tracked files at that tag (for example `git archive --format=zip --output=Agentic-HOI4-Modding.zip <tag>`), including hidden runtime directories. Do not zip an entire working directory with caches, credentials, or untracked files. Test manual installation from the ZIP.
 
-The README shows GIFs and stills hosted on hoi4factory.app and links to the storm and ridge clips there. Check the map and focus tree animations, both clips, tool cards and wiki destinations on the live site before publishing. Keep hosted media outside the package. Verify the tracked screenshots used by Pages.
+The README shows GIFs and stills hosted on hoi4factory.app and links to the storm and ridge clips there. Check the focus tree animation, both clips, tool cards and wiki destinations on the live site before publishing. Keep hosted media outside the package. Verify the tracked screenshots used by Pages.
 
 ## Existing mod checkouts
 

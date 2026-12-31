@@ -45,7 +45,7 @@
     <td colspan="2"><img width="100%" src="https://hoi4factory.app/img/workshop/zin-tree.gif" alt="Scrolling through the focus tree of Aenor in the game"><br>The focus tree of Aenor, in the game.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img width="100%" src="https://hoi4factory.app/img/workshop/zin-map.gif" alt="The camera crosses the mountains, coasts and cities of the ZIN map"><br>The map of ZIN in the game. A <a href="https://hoi4factory.app/blog/how-zin-is-built/ridge.mp4">second flight</a> follows the mountain wall.</td>
+    <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/how-zin-is-built/ridge.mp4"><img width="100%" src="docs/media/gallery/zin-mountains.webp" alt="A snowy mountain wall between forests on the map of ZIN"></a><br>Mountains on the map of ZIN. <a href="https://hoi4factory.app/blog/how-zin-is-built/ridge.mp4">Watch the flight</a>.</td>
     <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/how-zin-is-built/storm.mp4"><img width="100%" src="https://hoi4factory.app/blog/how-zin-is-built/storm.jpg" alt="Lightning strikes beside a walled city in ZIN"></a><br>Lightning hits the land. <a href="https://hoi4factory.app/blog/how-zin-is-built/storm.mp4">Watch the storm</a>.</td>
   </tr>
   <tr>
@@ -163,7 +163,7 @@ See how the kit [remembers project preferences](docs/learning.md), check the [kn
 | [HOI4 Blender Tools](https://github.com/hoopsmc/hoi4-blender-tools) | Imports, checks and exports models and animations.<br>Get it: [Desktop Setup](https://hoi4factory.app/downloads)’s [3D workflow](docs/3d-setup.md) or separate add-on |
 | [HOI4 Live Tools](https://github.com/hoopsmc/HOI4-Live-Tools) | Lets an agent playtest a mod in the running game.<br>Get it: [Desktop Setup](https://hoi4factory.app/downloads) on Windows and macOS. Separate Linux reader |
 | [HOI4 Script Extender](https://github.com/hoopsmc/hoi4-script-extender) | Lets scripts react to battles and change terrain.<br>Get it: [Downloads and supported platforms](https://github.com/hoopsmc/hoi4-script-extender/releases/latest) |
-| [HOI4 Engine Accelerator](https://github.com/hoopsmc/hoi4-engine-accelerator) | Explores faster simulation for playtests.<br>Get it: Experimental, no release yet |
+| [HOI4 Engine Accelerator](https://github.com/hoopsmc/hoi4-engine-accelerator) | Explores faster simulation for playtests.<br>Experimental, no release yet |
 | [ChaosX Bot](https://github.com/hoopsmc/chaosx-discord-bot) | Answers questions about [Chaos Redux](https://hoi4factory.app/wiki/chaos-redux) and Factory tools in Discord.<br>Get it: Separate Discord bot |
 
 The [Factory wiki](https://hoi4factory.app/wiki/tools) explains how the tools work together. On Intel Macs, [Desktop Setup](https://hoi4factory.app/downloads) omits [Agent Tools](https://github.com/hoopsmc/hoi4-agent-tools) and the [3D workflow](docs/3d-setup.md).
