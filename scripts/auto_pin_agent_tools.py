@@ -148,7 +148,7 @@ def measure(version: str, integrity: str, platform: str, prefix: Path | None, ca
     if routes:
         modules = prefix.resolve(strict=True) / ("lib/node_modules" if platform in {"linux", "macos"} else "node_modules")
         pin.check_routes(["node", str(modules / PACKAGE / evidence["runtime_entry"])])
-        print("auto-pin: the tool list equals the reviewed contract")
+        print(f"auto-pin: found all {len(pin.ROUTE_CONTRACT)} required routes with all profiles")
     print("MEASURED " + json.dumps(evidence, sort_keys=True))
     if out:
         out.write_text(json.dumps(evidence, sort_keys=True, indent=2) + "\n", encoding="utf-8", newline="\n")
@@ -190,7 +190,7 @@ def apply(evidence_dir: Path, version: str, previous: str = "") -> None:
                           .replace(f"{PACKAGE}@{previous}", f"{PACKAGE}@{version}").encode("utf-8"))
         log = CHANGELOG.read_text(encoding="utf-8")
         line = (f"- Pin HOI4 Agent Tools {version} (was {previous}), measured on Windows, Linux and macOS by the pin "
-                "workflow. The 47-tool contract is unchanged.\n")
+                f"workflow. The package includes all {len(pin.ROUTE_CONTRACT)} routes the kit uses.\n")
         if "## Unreleased\n\n" not in log:
             raise SystemExit("auto-pin: CHANGELOG.md has no Unreleased section")
         CHANGELOG.write_bytes(log.replace("## Unreleased\n\n", "## Unreleased\n\n" + line, 1).encode("utf-8"))
