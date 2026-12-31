@@ -1563,6 +1563,15 @@ def summarise_expected(
 	return missing, {bucket: len(keys) for bucket, keys in seen.items()}
 
 
+def record_implicit(findings: Findings, sink: KeySink, known: Set[str]) -> None:
+	"""Store what the engine looks up by itself, and take those keys off the unused list."""
+	findings.implicit_missing, findings.implicit_totals = summarise_expected(sink, known)
+	findings.implicit_dynamic = resolve_dynamic(sink, known)
+	# A key the engine builds from an id (`<decision>_desc`) is used although no script names it.
+	looked_up = {key for row in sink.expected for key in (row[2], *row[6])}
+	findings.dead_keys = [row for row in findings.dead_keys if row[0] not in looked_up]
+
+
 def calibrate_against_vanilla() -> int:
 	"""Run every extractor on the installed game and print per-category coverage."""
 	if not VANILLA_ROOT.is_dir():
@@ -1885,8 +1894,7 @@ def main() -> int:
 	for extractor in EXTRACTORS:
 		print(f"  {extractor.__name__} ...", file=sys.stderr)
 		extractor(REPO_ROOT, sink)
-	findings.implicit_missing, findings.implicit_totals = summarise_expected(sink, known)
-	findings.implicit_dynamic = resolve_dynamic(sink, known)
+	record_implicit(findings, sink, known)
 
 	paths = requested_paths(arguments)
 	selected = select(normalised_findings(findings), paths)

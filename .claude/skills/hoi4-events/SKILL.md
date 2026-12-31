@@ -16,7 +16,7 @@ This includes:
 - keeping localisation, event pictures, report pictures, news pictures, text and audio packages, docs, and any parent-provided tracking records aligned
 - validating event ids, namespaces, scopes, triggers, effects, options, localisation keys, pictures, and follow-up hooks
 
-Repository-wide reading and style rules live in `AGENTS.md`. This skill adds the event-specific implementation contract. It does not replace focus-tree, decision, asset, animation, text and audio research, or subagent skills.
+Repository-wide reading and style rules live in `CLAUDE.md`. This skill adds the event-specific implementation contract. It does not replace focus-tree, decision, asset, animation, text and audio research, or subagent skills.
 
 When event work creates broad visible text, use `hoi4_localisation_auditor` before completion when that subagent is available. When repeated dynamic logic appears across events, decisions, focuses, GUI, or country setup, use `hoi4_scripted_system_architect` before duplicating logic.
 
@@ -108,7 +108,7 @@ Read [`references/event-presentation.md`](references/event-presentation.md) when
 
 ## Validation checks
 
-Before review, run `python -B .tools/check.py quick` on the changed files and fix every error it lists; it covers localisation and GFX wiring, the script syntax rules and MCP script validation, and proves only those properties (`AGENTS.md` section 4a).
+Before review, run `python -B .tools/check.py quick` on the changed files and fix every error it lists; it covers localisation and GFX wiring, the script syntax rules and MCP script validation, and proves only those properties (`CLAUDE.md` section 4a).
 
 Use task-specific validation that can realistically catch mistakes.
 

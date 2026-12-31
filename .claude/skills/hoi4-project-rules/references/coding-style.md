@@ -2,7 +2,7 @@
 
 Part of the [hoi4-project-rules](../SKILL.md) skill. `CLAUDE.md` summarizes section 1. Read before writing or reviewing any Clausewitz script.
 
-In this file `GAME` is the vanilla Hearts of Iron IV folder, `WORKSHOP` the Workshop content folder and `PREFIX` the mod's script prefix. `CLAUDE.md` names all three.
+In this file `GAME` is the vanilla Hearts of Iron IV folder, `WORKSHOP` the Workshop content folder and `PREFIX` the mod's script prefix. `CLAUDE.md` shows `WORKSHOP` in the path of its approved reference mods and `PREFIX` in its file names. `GAME` is `steamapps/common/Hearts of Iron IV` in the Steam library that holds the game, which need not be the library of `WORKSHOP`.
 
 ## 1. Coding Style
 

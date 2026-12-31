@@ -44,7 +44,7 @@ Final step: before writing the final prompt files and before the final response 
 
 Before writing the feature specification, use the following as the design baseline:
 
-- `AGENTS.md`
+- `CLAUDE.md`
 - `hoi4-events` when the feature includes ordinary HOI4 events, news events, report events, event chains, or event-triggered content
 - `hoi4-feature-assets` when the feature needs visual assets
 - `hoi4-frame-animation` when the feature has animated sprites, animated UI, animated route emblems, animated portraits, warning pulses, hover loops, glow loops, float loops, particle loops, or frame-by-frame presentation needs
