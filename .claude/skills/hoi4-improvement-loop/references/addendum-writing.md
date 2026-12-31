@@ -24,7 +24,7 @@ Research should help the planner find:
 - asset and portrait constraints for real people, real symbols, and real historical images
 - hidden branches that feel earned because the region, ideology, leader, artifact, or prior event supports them
 
-Use the approved repository research method from `AGENTS.md` when the existing files do not provide enough support. Do not invent source claims. If a historical connection is uncertain, mark it as uncertain and use it as inspiration rather than as a factual assertion.
+Use the approved repository research method from `CLAUDE.md` when the existing files do not provide enough support. Do not invent source claims. If a historical connection is uncertain, mark it as uncertain and use it as inspiration rather than as a factual assertion.
 
 The result should still play well. Research should make mechanics sharper, not turn the plan into a dry history note.
 

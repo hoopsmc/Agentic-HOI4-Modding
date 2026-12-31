@@ -53,7 +53,7 @@ The prompt must tell the coding agent to:
 - create the final exact focus layout and connections cleanly in implementation while preserving the spec's path logic
 - implement every country package from the spec, including tag, history, names, cosmetic names, ideology names, ruling parties, leaders, leader changes, flags, route-specific identity changes, starting divisions, dynamic unit packages, force-growth decisions and focuses, volunteer routes, decisions, ideas, AI behavior, localisation, assets, and docs
 - implement the full AI strategy matrix from the spec, including route preferences, foreign influence behavior, focus choices, unit-raising choices, decision choices, faction behavior, and extreme-route exceptions
-- follow `AGENTS.md`
+- follow `CLAUDE.md`
 - follow `hoi4-events` if the feature includes ordinary HOI4 events, event chains, news events, or report events
 - use `hoi4-feature-assets` if visual assets are required
 - use `hoi4-text-audio-research` if sourced text or audio is required

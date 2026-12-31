@@ -56,7 +56,7 @@ A decision category with its own picture or a mechanic window gets a concept bef
 
 Before editing decisions or missions, read:
 
-- `AGENTS.md`
+- `CLAUDE.md`
 - relevant cited sections found through the live schemas of `hoi4.reference_context`, `hoi4.reference_search`, and `hoi4.reference_read`: Decision modding and whichever trigger, effect, localisation, modifier, scope, or data-structure rule the task uses. Keep paths, lines, and revisions. Resolve any live `omittedSources` by raising the context limit or targeted search/read before claiming source coverage; `missing` denotes absent files. Use `hoi4.source_lookup` for exact definitions and usages. If a route is unavailable, read the pertinent local sections directly and record the exact gap.
 - vanilla decision files from `C:/Program Files (x86)/Steam/steamapps/common/Hearts of Iron IV/`
 - vanilla documentation in `C:/Program Files (x86)/Steam/steamapps/common/Hearts of Iron IV/documentation`

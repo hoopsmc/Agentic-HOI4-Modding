@@ -149,7 +149,7 @@ For each research package, include:
 
 The `hoi4-text-audio-research` prompt should ask the researcher to:
 
-- find a real quote using the repository research workflow from `AGENTS.md`
+- find a real quote using the repository research workflow from `CLAUDE.md`
 - verify quote wording and attribution
 - find a meaningful cultural remark, reference, allusion, slogan, or short line where appropriate
 - follow copyright limits for songs, films, books, games, poems, and other protected works
