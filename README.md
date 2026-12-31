@@ -24,6 +24,8 @@
 </p>
 
 <p align="center">
+  <a href="#how-an-agent-knows-that-a-mod-works">How it works</a> ·
+  <a href="#who-uses-it">Who uses it</a> ·
   <a href="#built-with-these-tools">Built with these tools</a> ·
   <a href="#3d-units-and-animation">3D gallery</a> ·
   <a href="#get-started">Get started</a> ·
@@ -35,6 +37,34 @@
   <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/blob/main/docs/runtimes.md">Coding clients</a> ·
   <a href="https://hoi4factory.app/wiki/tools/modding-kit">Kit wiki</a>
 </p>
+
+## How an agent knows that a mod works
+
+A HOI4 mod is a folder of script, map bitmaps, window layouts, textures and 3D models. The game ships no test runner for them and no API for reading a campaign. A script can parse, name an existing country and still do nothing when the player presses the button. An agent that sees only the text files cannot tell.
+
+This kit gives the agent its instructions, checks and reference pages. Two loops show it the result:
+
+- **Offline.** [HOI4 Agent Tools](https://github.com/hoopsmc/hoi4-agent-tools) checks the source and draws maps, focus trees (a country's branching list of goals) and windows without starting the game.
+- **Live.** [HOI4 Live Tools](https://github.com/hoopsmc/HOI4-Live-Tools) runs the game with the mod, acts through player input and returns a report with the log line, the screenshot and the game date.
+
+<picture>
+  <source media="(max-width: 900px) and (prefers-color-scheme: dark)" srcset="docs/images/architecture/architecture-phone-dark.svg">
+  <source media="(max-width: 900px)" srcset="docs/images/architecture/architecture-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture/architecture-dark.svg">
+  <img width="100%" src="docs/images/architecture/architecture-light.svg" alt="A modder describes a mod to a coding agent. In the offline loop the agent checks and renders the mod folder through HOI4 Agent Tools. In the live loop Hearts of Iron IV loads the mod, and HOI4 Live Tools plays it and returns a report to the agent. Content tools add art and models, and HOI4 Agentic Setup installs the kit and registers the MCP servers.">
+</picture>
+
+[How the workflow works](https://hoi4factory.app/blog/how-the-modding-workflow-works/) follows one mod through both loops. The kit is open source under the [Apache License 2.0](LICENSE).
+
+## Who uses it
+
+Read on 31 December 2026.
+
+- [HOI4 Agentic Setup](https://github.com/hoopsmc/HOI4-Mod-Setup/releases), which installs this kit: 2,351 installer downloads since 13 October, without update checks.
+- [`hoi4-agent-tools` on npm](https://www.npmjs.com/package/hoi4-agent-tools): 8,022 downloads from 1 to 30 December. npm counts automated installs too.
+- [patis-hoi4-agora-addon](https://github.com/negabols1-cyber/patis-hoi4-agora-addon), a mod with a 170-focus tree for Syria, has the kit in its repository.
+- [Shelter](https://github.com/IT-Shelter-Labs/shelter), a voice assistant for Windows, Linux and Android, connects to HOI4 through [Live Tools](https://github.com/hoopsmc/HOI4-Live-Tools).
+- [HOI_BattleOfAgents](https://github.com/Jianqu0817/HOI_BattleOfAgents) lets language models play countries against each other. It checks its Windows controls with a pinned version of [Live Tools](https://github.com/hoopsmc/HOI4-Live-Tools).
 
 ## Built with these tools
 
