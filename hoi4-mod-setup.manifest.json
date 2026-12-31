@@ -1,7 +1,7 @@
 {
   "schema_version": "7.0.0",
   "manifest_id": "agentic-hoi4-modding",
-  "generated_for_revision": "b5f51dd3c65ae3ce6af7e5b6a53405353d5f1c30",
+  "generated_for_revision": "a7cecfb59c6d7632452e4ad56e06636ea1fd5f21",
   "repository": {
     "provider": "github",
     "owner": "hoopsmc",
@@ -882,6 +882,11 @@
           "size": 2264
         },
         {
+          "path": ".tools/tests/test_hooks_without_tools.py",
+          "sha256": "73a5e308e50d439fbc260a05c106ee7e0d4679e28c1fc3f0dac9772dbde1f326",
+          "size": 3290
+        },
+        {
           "path": ".tools/tests/test_imagegen_page.py",
           "sha256": "a5870119d7470a7de2fba668691c3a51ccaa5189817e41a84394df17374f1001",
           "size": 8491
@@ -1218,8 +1223,8 @@
         },
         {
           "path": ".claude/settings.json",
-          "sha256": "e73247cae14f5425ad647a65715a2bf71052b37720e19529fd469beb7afc2a91",
-          "size": 5266
+          "sha256": "1f13658c37f0ddb07b2aa3c26e840bf817c03fda5146dc7e3d6b3172ac5bb875",
+          "size": 6054
         }
       ]
     },
@@ -14082,8 +14087,8 @@
       "expected_files": [
         {
           "path": "README.md",
-          "sha256": "1d4d64ce67dfd68ce3db341dcdc7ae4ee37e4461cc9acd8ce72ed7e589c140a8",
-          "size": 25535
+          "sha256": "92122aff9a240c6e771158b363c4f95892fc634591ed7be342e914feb854b31a",
+          "size": 25736
         }
       ]
     },
