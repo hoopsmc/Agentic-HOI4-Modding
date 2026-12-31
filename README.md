@@ -52,8 +52,7 @@ Numbers for the kit and the tools it works with, read on 31 December 2026.
 
 - [HOI4 Agentic Setup](https://github.com/hoopsmc/HOI4-Mod-Setup/releases), which installs this kit: 2,351 installer downloads since 13 October, without update checks.
 - [`hoi4-agent-tools` on npm](https://www.npmjs.com/package/hoi4-agent-tools): 8,022 downloads from 1 to 30 December. npm counts automated installs too.
-- [patis-hoi4-agora-addon](https://github.com/negabols1-cyber/patis-hoi4-agora-addon), a mod with a 170-focus tree for Syria, keeps the kit's skills and agents in its repository.
-- [Shelter](https://github.com/IT-Shelter-Labs/shelter), a voice assistant for Windows, Linux and Android, can connect to HOI4 through [Live Tools](https://github.com/hoopsmc/HOI4-Live-Tools).
+- Three independent projects on GitHub use the kit or its tools: a country mod, a voice assistant and a setup in which language models play the game against each other.
 
 ## Built with these tools
 
