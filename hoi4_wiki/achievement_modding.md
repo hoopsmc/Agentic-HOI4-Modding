@@ -72,24 +72,24 @@ custom_ribbon = {
 
 How vanilla differs from the mod format described above, and what the page's code keys are.
 
-- Vanilla defines its 293 achievements in one file, `common/achievements.txt`, not in a `common/achievements/` folder. Each block has a numeric `id` (unique, from 2 to 294) and the two trigger blocks `possible` and `happened`; one block adds `hidden = yes` (`vojtek_commander`). There is no `unique_id` and no `ribbon` key anywhere in the file.
+- Vanilla defines its 298 achievements in one file, `common/achievements.txt`, not in a `common/achievements/` folder. Each block has a numeric `id` (unique, from 2 to 299) and the two trigger blocks `possible` and `happened`; one block adds `hidden = yes` (`vojtek_commander`). There is no `unique_id` and no `ribbon` key anywhere in the file.
 - The file header says what the two blocks are for: `possible` filters achievements out at game start so the game does not check them all the time, and `happened` is checked to see whether the achievement was earned.
 - `unique_id` is the mod's own identifier. The trigger text for `has_completed_custom_achievement` says its `mod` argument is the id "set in common/achievements files". `hoi4.exe` also holds the load error "Achievement read error ... unique_id is mandatory in achievement file" next to the strings `common/achievements.txt` and `common/achievements/`, so a mod file without it is probably rejected. (unverified)
-- `custom_achievement` and `custom_ribbon` in the example are the tokens of the two achievements, which you replace with your own. The same token names the icon files: all 293 vanilla tokens have a `<token>.dds` in `gfx/achievements/`. In the trigger, the token is the `achievement` argument.
+- `custom_achievement` and `custom_ribbon` in the example are the tokens of the two achievements, which you replace with your own. The same token names the icon files: all 298 vanilla tokens have a `<token>.dds` in `gfx/achievements/`. In the trigger, the token is the `achievement` argument.
 - `mod` and `achievement` are the two arguments of `has_completed_custom_achievement` and appear only there.
 - The `ribbon = { frames = { ... } colors = { ... } }` block is mod-side syntax from the wiki tutorial and has no counterpart in vanilla `common/achievements.txt`. Its shape matches vanilla ribbons, which live in `common/ribbons/00_ribbons.txt` and write `frames` and `colors` directly: all 36 vanilla ribbons give 4 frame numbers (values 1 to 3) and 4 colours as `{ R G B A }` with R, G and B up to 255.0 and A as 1.0. Whether the engine reads the wrapper block from a mod achievement file cannot be checked in the game files. (unverified)
 - Vanilla ribbons and medals are a separate career-profile system. Their blocks (`name`, `description`, `quote_text`, `frames`, `colors`, `happened` or `bronze`/`silver`/`gold`, and a `debug` list) read career-profile values through `career_profile_check_value`, `career_profile_check_ratio` and `career_profile_set_temp_variable`. No documentation file mentions `common/ribbons/` or `common/medals/`, so nothing says that mods can add to them. The engine does read mod files in `common/ribbons/`: a mod ribbon file with a deliberate unknown trigger in its `happened` block was reported at load under the mod file's name ("Unknown trigger-type"), and a valid mod ribbon file drew no error line. Whether a mod ribbon shows in the career profile was not seen.
 
-Habits of the 293 vanilla achievements that the page's example mirrors or leaves out.
+Habits of the 298 vanilla achievements that the page's example mirrors or leaves out.
 
 | Habit | Vanilla |
 | --- | --- |
-| `is_ironman = yes` in `possible` | 293 of 293. The wiki example omits it. `documentation/triggers_documentation.md` only says `is_ironman` checks "if current game is ironman"; whether a mod achievement also needs ironman is unverified |
-| `difficulty > 1`, `has_any_custom_difficulty_setting = no`, `game_rules_allow_achievements = yes` in `possible` | 293 of 293 |
-| `has_start_date < 1936.01.02` in `possible` | 289 of 293 (the other four use other bookmark dates) |
+| `is_ironman = yes` in `possible` | 298 of 298. The wiki example omits it. `documentation/triggers_documentation.md` only says `is_ironman` checks "if current game is ironman"; whether a mod achievement also needs ironman is unverified |
+| `difficulty > 1`, `has_any_custom_difficulty_setting = no`, `game_rules_allow_achievements = yes` in `possible` | 298 of 298 |
+| `has_start_date < 1936.01.02` in `possible` | 294 of 298 (the other four use other bookmark dates) |
 | tag checks (`tag`, `original_tag`) in `possible` | common, so an achievement is only possible for one country |
-| `has_dlc = "..."` | 18 lines over six DLCs, either in `possible` (`original_tag = TUR` with `has_dlc = "Battle for the Bosporus"`) or inside `happened` in an `if = { limit = { has_dlc = ... } }` block |
-| `happened` driven by a country flag | for example `has_country_flag = achievement_has_joined_faction`; 42 distinct flags named `achievement_*` are set with `set_country_flag` in `common/`, `events/` and `history/` (38 as `set_country_flag = <flag>` and 4 in the `{ flag = <flag> }` form) |
+| `has_dlc = "..."` | 24 lines over seven DLCs, either in `possible` (`original_tag = TUR` with `has_dlc = "Battle for the Bosporus"`) or inside `happened` in an `if = { limit = { has_dlc = ... } }` block |
+| `happened` driven by a country flag | for example `has_country_flag = achievement_has_joined_faction`; 42 distinct flags named `achievement_*` are set with `set_country_flag` in `common/`, `events/` and `history/` (38 as `set_country_flag = <flag>` and 4 only in the `{ flag = <flag> }` form) |
 
 The documentation describes the helper triggers: `difficulty` compares against the difficulty enum 0 to 2 (so `difficulty > 1` leaves only the highest level), `has_start_date` compares the start date of the game, `has_any_custom_difficulty_setting` is true when any custom difficulty is on, `game_rules_allow_achievements` is true when every active game rule allows achievements, and `is_ironman` checks the ironman flag. All are usable in any scope.
 
@@ -104,9 +104,9 @@ Images for achievements require three different images which are provided in `gf
 - custom_achievement_test_grey.dds
   - Refers to the icon if it is possible to be earned during that playthrough
 
-Icon size and naming in vanilla. The folder `gfx/achievements/` holds 882 files: 295 base icons, 294 `_grey` and 293 `_not_eligible`, one trio per achievement token. Every one is a DDS texture of 64 by 64 px; 792 are uncompressed and 90 use DXT5. Use 64 by 64 px for the three mod icons. No `spriteType` refers to them, which agrees with the page: no `.gfx` or `.gui` file under `interface/` mentions `gfx/achievements`.
+Icon size and naming in vanilla. The folder `gfx/achievements/` holds 897 files: 300 base icons, 299 `_grey` and 298 `_not_eligible`, one trio per achievement token. Every one is a DDS texture of 64 by 64 px; 807 are uncompressed and 90 use DXT5. Use 64 by 64 px for the three mod icons. No `spriteType` refers to them, which agrees with the page: no `.gfx` or `.gui` file under `interface/` mentions `gfx/achievements`.
 
-The names are the achievement token plus a suffix (`<token>.dds`, `<token>_grey.dds`, `<token>_not_eligible.dds`). `hoi4.exe` contains `gfx/achievements/`, `_grey` and `_not_eligible` as separate strings, which fits the engine building the path from the token. (unverified) Vanilla follows this rule: 293 of 293 tokens have `<token>.dds` and `<token>_grey.dds`, and 292 of 293 have `<token>_not_eligible.dds` (see the exception below). Vanilla has two irregular names that you should not copy: `sapmi_united_by_the_fire` has no matching trio but a stray `sapmi_united_by_the_fire_eligible.dds`, and `urugorn.dds` matches no achievement.
+The names are the achievement token plus a suffix (`<token>.dds`, `<token>_grey.dds`, `<token>_not_eligible.dds`). `hoi4.exe` contains `gfx/achievements/`, `_grey` and `_not_eligible` as separate strings, which fits the engine building the path from the token. (unverified) Vanilla follows this rule: 298 of 298 tokens have `<token>.dds` and `<token>_grey.dds`, and 297 of 298 have `<token>_not_eligible.dds` (see the exception below). Vanilla has two irregular names that you should not copy: `sapmi_united_by_the_fire` has no matching trio but a stray `sapmi_united_by_the_fire_eligible.dds`, and `urugorn.dds` with its `_grey` twin matches no achievement.
 
 ## Localization
 

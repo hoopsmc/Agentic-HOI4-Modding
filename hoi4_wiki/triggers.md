@@ -1,10 +1,10 @@
 # Triggers
 
-How this page lines up with `documentation/triggers_documentation.md` of build 1.19.3.0.
+How this page lines up with `documentation/triggers_documentation.md` of build 1.20.3.
 
-- The file documents 596 triggers under 13 scope headings: ACE, CHARACTER, COMBATANT, COUNTRY, FACTION, INDUSTRIAL_ORG, OPERATION, PURCHASE_CONTRACT, RAID_INSTANCE, SPECIAL_PROJECT, STATE, STRATEGIC_REGION and any. There is no DIVISION heading, and the division triggers show an empty scope list.
-- The wiki text above says the file was last updated in 1.17.0 (as of 1.17.1.1). That is stale: the wiki tables never named 56 of the 596 triggers. They are described on this page: the iterator and collection triggers under "Trigger scopes"; the temp-variable, array, loop and expression triggers under "Variables"; `career_profile_set_temp_variable`, `career_profile_set_temp_playthrough_variable` and `num_of_career_profile_points` under "Career profile"; `scope_exists` under "General" (any scope); ten country triggers under "General" of the country scope; four character triggers under "General" of the character scope; `has_cavalry_ratio` and `province_vp` under "Combat"; `is_operation_type` under "Special projects".
-- `all_purchase_contract`, `pc_is_untouched_loser` and `pc_is_liberated_by` are not documented triggers in 1.19.3 (corrections under "Trigger scopes" and "Peace conferences").
+- The file documents 601 triggers under 13 scope headings: ACE, CHARACTER, COMBATANT, COUNTRY, FACTION, INDUSTRIAL_ORG, OPERATION, PURCHASE_CONTRACT, RAID_INSTANCE, SPECIAL_PROJECT, STATE, STRATEGIC_REGION and any. There is no DIVISION heading, and the division triggers show an empty scope list.
+- The wiki text above says the file was last updated in 1.17.0 (as of 1.17.1.1). That is stale: the wiki tables never named 56 triggers that 1.19 had. They are described on this page (the five that 1.20.3 added are listed at the end): the iterator and collection triggers under "Trigger scopes"; the temp-variable, array, loop and expression triggers under "Variables"; `career_profile_set_temp_variable`, `career_profile_set_temp_playthrough_variable` and `num_of_career_profile_points` under "Career profile"; `scope_exists` under "General" (any scope); ten country triggers under "General" of the country scope; four character triggers under "General" of the character scope; `has_cavalry_ratio` and `province_vp` under "Combat"; `is_operation_type` under "Special projects".
+- `all_purchase_contract`, `pc_is_untouched_loser` and `pc_is_liberated_by` are not documented triggers in 1.20.3 (corrections under "Trigger scopes" and "Peace conferences").
 - The rows under "Useful scripted triggers" are scripted triggers defined in vanilla script, not engine triggers.
 - The only trigger the documentation marks deprecated is `has_unit_leader_flag`; it still works in vanilla (see "Unit leaders").
 
@@ -20,7 +20,7 @@ The equality sign can either mean strict equality (Unlike previous games in the 
 
 Not all triggers support the equality sign or comparison signs. See the details for each trigger in the notes for it. If not stated otherwise, the trigger only supports the equality sign.
 
-Which comparisons the 1.19.3 documentation spells out.
+Which comparisons the documentation spells out.
 
 - `collection_size` is documented as inclusive: `value > X` actually means `value >= X`, and `<` is inclusive in the same way. The documentation gives this warning for no other trigger.
 - `any_collection_element` takes an optional `count`, documented as "equal or larger", so `count = 3` passes when at least 3 elements pass.
@@ -199,11 +199,11 @@ any_state_of = {
 }
 ```
 
-Rows in the table above that differ from the 1.19.3 documentation.
+Rows in the table above that differ from the documentation.
 
 - `all_purchase_contract` is not the engine name. The documentation has `all_purchase_contracts` (plural) and `any_purchase_contract` (singular).
 - The descriptions of `all_core_state` and `any_core_state` are swapped: `all_core_state` needs every core state of the country to pass, `any_core_state` needs at least one.
-- `all_scientists` is the name; the example `all_scientistst` in that row is a typo. `all_active_scientist` is the documented heading, although the documentation's own example writes `all_active_scientists`. Both spellings occur as strings in `hoi4.exe`. The plural form `all_active_scientists` is not a trigger in 1.19.4.1: it logged "Invalid trigger 'all_active_scientists'" and "Unknown trigger-type" at load. A scripted trigger whose only content was that unknown trigger still evaluated TRUE.
+- `all_scientists` is the name; the example `all_scientistst` in that row is a typo. `all_active_scientist` is the documented heading, although the documentation's own example writes `all_active_scientists`. Both spellings occur as strings in `hoi4.exe`. The plural form `all_active_scientists` is not a trigger: it logged "Invalid trigger 'all_active_scientists'" and "Unknown trigger-type" at load. A scripted trigger whose only content was that unknown trigger still evaluated TRUE.
 - `all_other_country` and `any_other_country` are documented with scope `any`, not "country scope only", and both skip the current country.
 - The all_*/any_* iterators accept `tooltip = <loc key>` to override the title. The unit leader, army leader, navy leader and MIO iterators also take `include_invisible = yes` (default no). Vanilla uses `include_invisible` once, in `common/national_focus/finland.txt`.
 - `any_state_in` takes exactly one of `array`, `continent`, `ai_area` (the id of an AI area) or `strategic_region`, and an optional `tooltip`. The documentation says there is no default tooltip for `array` and `ai_area`, so add `tooltip` for those; its own example misspells `continent` as `conteinent`. Vanilla has 17 blocks: `strategic_region` in 12, `array` in 5, with `tooltip` in 3.
@@ -249,7 +249,7 @@ count_in_collection = {
 ```
 Vanilla form from `common/factions/goals/faction_goals_long_term.txt`.
 
-**The "Version Added" column.** The column is the wiki's claim. No installed file records when a trigger was added (`changelog.txt` only links to the forum), and the documentation names no versions. No trigger was added or removed in 1.19.4.
+**The "Version Added" column.** The column is the wiki's claim. No installed file records when a trigger was added (`changelog.txt` only links to the forum), and the documentation names no versions. 1.20.3 added `any_war_participation`, `equipment_cost`, `has_volunteers`, `is_deployed` and `is_fighting_in_strategic_region`.
 
 - Rows with no usable version: the cell is blank for `has_idea`, `has_market_access_with`, `network_national_coverage`, `pc_is_state_claimed_and_taken_by` and `has_officer_name`. It says `???` for the eight `career_profile_*` triggers, `has_advisor_role`, `has_artillery_ratio`, `has_unit_type` and the two `resource` rows.
 
@@ -339,7 +339,7 @@ controller = {
 
 Scope keywords as vanilla script spells and uses them.
 
-- Vanilla writes the scope keywords in both cases: `owner = {` 1086 times and `OWNER = {` 601, `controller = {` 1331 and `CONTROLLER = {` 509, `overlord = {` 105 and `OVERLORD = {` 450.
+- Vanilla writes the scope keywords in both cases: `owner = {` 1187 times and `OWNER = {` 631, `controller = {` 1444 and `CONTROLLER = {` 724, `overlord = {` 121 and `OVERLORD = {` 471.
 - The table marks `owner` and `controller` as not usable as targets. Vanilla uses them as targets of state-scope triggers: `is_fully_controlled_by = controller` inside `609 = { ... }` in `common/decisions/JAP.txt` (8 uses), `is_controlled_by = OWNER` in `common/national_focus/iraq.txt`, and `is_core_of = controller` and `is_owned_by = controller` elsewhere. In these blocks the scope is a state, so the keyword stands for that state's owner or controller. (unverified)
 - The documentation lists THIS, ROOT, PREV, FROM, OWNER, CONTROLLER, OCCUPIED and CAPITAL as the supported targets of triggers that take a scope. Vanilla script never writes `OCCUPIED` or `CAPITAL` as a target.
 
@@ -455,12 +455,12 @@ custom_override_tooltip = {
 }
 ```
 
-Spelling and options of the flow control triggers in 1.19.3.
+Spelling and options of the flow control triggers.
 
-- Vanilla accepts the flow keywords in either case. It has `IF = {` 6971 times next to `if = {` 20323, `ELSE` 1228 next to `else` 3729, `ELSE_IF` 1653 next to `else_if` 4160, and lowercase `not = {` 933 times, `or = {` 23 and `and = {` 3, in effect and trigger blocks.
+- Vanilla accepts the flow keywords in either case. It has `IF = {` 6975 times next to `if = {` 20906, `ELSE` 1229 next to `else` 3865, `ELSE_IF` 1654 next to `else_if` 4314, and lowercase `not = {` 936 times, `or = {` 24 and `and = {` 3, in effect and trigger blocks.
 - The documentation lists the lowercase `and`, `or` and `not` as triggers of their own (scope any).
 - `hidden_trigger` takes `tooltip_evaluation = eval`, `no_eval` or `legacy`. `eval` is the standard evaluation and is what you want when the hidden block has side effects (temporary variables) or random parts. `no_eval` is slightly faster when it has neither. `legacy` is the old behaviour and using it explicitly is "very likely a bug". Vanilla uses `eval` twice, in `common/factions/goals/faction_goals_short_term.txt`.
-- `custom_trigger_tooltip` is documented as a backward-compatible alias of `custom_override_tooltip`. Vanilla still uses `custom_trigger_tooltip` 1818 times in 166 files against 107 uses of `custom_override_tooltip` in 16 files, and never uses `not_tooltip`.
+- `custom_trigger_tooltip` is documented as a backward-compatible alias of `custom_override_tooltip`. Vanilla still uses `custom_trigger_tooltip` 1878 times in 170 files against 107 uses of `custom_override_tooltip` in 16 files, and never uses `not_tooltip`.
 
 ## Any scope
 
@@ -515,7 +515,7 @@ Notes on the any-scope triggers.
 
 - `scope_exists = yes` (scope any) checks that the scope itself exists. `exists` checks that the country of the scope exists in the game. Variable scopes are always valid. For example `sp:sp_land_flamethrower_tank = { character = { scope_exists = yes } }` is true when the project has an assigned scientist. Vanilla script does not use it.
 - `has_completed_custom_achievement` takes `mod` (the id the mod sets in its achievements file) and `achievement`; the documentation comment says "set in common/achievements files".
-- `has_dlc` strings must match exactly. Vanilla script uses these 16, none with diacritics: "Man the Guns", "Arms Against Tyranny", "No Compromise, No Surrender", "La Resistance", "By Blood Alone", "No Step Back", "Gotterdammerung", "Battle for the Bosporus", "Thunder at Our Gates", "Graveyard of Empires", "Trial of Allegiance", "Together for Victory", "Waking the Tiger", "Peace For Our Time", "Death or Dishonor" and "Poland: United and Ready".
+- `has_dlc` strings must match exactly. Vanilla script uses these 17, none with diacritics: "To The Bitter End", "Man the Guns", "Arms Against Tyranny", "No Compromise, No Surrender", "La Resistance", "By Blood Alone", "No Step Back", "Gotterdammerung", "Battle for the Bosporus", "Thunder at Our Gates", "Graveyard of Empires", "Trial of Allegiance", "Together for Victory", "Waking the Tiger", "Peace For Our Time", "Death or Dishonor" and "Poland: United and Ready".
 
 ### Career profile
 
@@ -671,7 +671,7 @@ Temp-variable, array and expression entries that the documentation lists as trig
 | `check_expr` | `check_expr = { value = <x> add = <y> greater_than = <z> }`. True when the math expression evaluates to non-zero. |
 | `debug_math_expr` | Evaluates a math expression and writes the number to the tooltip. Always true; for debugging. |
 
-- Vanilla uses (key assignments in `common/`, `events/`, `history/`): `add_to_temp_variable` 535, `subtract_from_temp_variable` 426, `multiply_temp_variable` 235, `divide_temp_variable` 82, `clamp_temp_variable` 35 (`var` always, `min` in 24, `max` in 30), `add_to_temp_array` 29, `round_temp_variable` 12, `clear_temp_array` 6, `modulo_temp_variable` 3, `check_expr` 3 (in `gain_xp` of `common/unit_leader/00_traits.txt`), `set_temp_variable_to_random` 2, `get_supply_vehicles_temp` 2 (`common/ribbons/00_ribbons.txt`), `find_highest_in_array` 1. `remove_from_temp_array`, `resize_temp_array`, `find_lowest_in_array`, `get_highest_scored_country_temp`, `get_sorted_scored_countries_temp`, `debug_math_expr` and `all_of` are not used in vanilla script.
+- Vanilla uses (key assignments in `common/`, `events/`, `history/`): `add_to_temp_variable` 541, `subtract_from_temp_variable` 430, `multiply_temp_variable` 237, `divide_temp_variable` 85, `clamp_temp_variable` 35 (`var` always, `min` in 24, `max` in 30), `add_to_temp_array` 30, `round_temp_variable` 12, `clear_temp_array` 6, `modulo_temp_variable` 3, `check_expr` 3 (in `gain_xp` of `common/unit_leader/00_traits.txt`), `set_temp_variable_to_random` 2, `get_supply_vehicles_temp` 2 (`common/ribbons/00_ribbons.txt`), `find_highest_in_array` 1. `remove_from_temp_array`, `resize_temp_array`, `find_lowest_in_array`, `get_highest_scored_country_temp`, `get_sorted_scored_countries_temp`, `debug_math_expr` and `all_of` are not used in vanilla script.
 - Trap: the default names of the loop temp variables are documented differently. `any_of` is documented with `value` and `index`, while `all_of`, `find_highest_in_array` and `find_lowest_in_array` are documented with `v` and `i`. Vanilla relies on `v` after a bare `any_of = { array = ... }` (six uses, all `var:v = { ... }`, in `common/decisions/ENG.txt`, `JAP.txt` and `SOV.txt`) and on `v` and `i` after `find_highest_in_array = { array = ... }` in `common/scripted_effects/operation_strat_effects.txt`. Name `value` and `index` explicitly if you do not want to depend on either.
 - `any_of` also appears in `common/ai_equipment/` as a plain list of module ids. That is a different keyword use and has nothing to do with the array trigger.
 - `check_variable` also takes `tooltip = <loc key>`; the text may contain the tokens `LEFT` and `RIGHT` for the two sides of the comparison. Vanilla uses it in 37 blocks, 17 of them in `common/decisions/RAJ_GOE.txt`.
@@ -1577,7 +1577,7 @@ has_mined = {
 
 Keys and examples for rows in the table above.
 
-- `has_navy_size` also takes `unit = <sub-unit>` (a sub unit definition such as `heavy_cruiser` or `battleship`) next to `type` and `archetype`. The documentation comments `size > 39 unit = heavy_cruiser` as "40 or more". Vanilla uses `unit` in 53 of its 226 `has_navy_size` blocks, `type` in 110 and `archetype` in 24.
+- `has_navy_size` also takes `unit = <sub-unit>` (a sub unit definition such as `heavy_cruiser` or `battleship`) next to `type` and `archetype`. The documentation comments `size > 39 unit = heavy_cruiser` as "40 or more". Vanilla uses `unit` in 53 of its 230 `has_navy_size` blocks, `type` in 111 and `archetype` in 24.
 - The example under `has_mines` is wrong: it shows `has_mined` with `target` and `amount`. `has_mines` takes `region` (a strategic region id) and `amount`, for example `has_mines = { region = <strategic region id> amount = 5 }`. `has_mined` takes `target` and `value`. Vanilla uses `has_mined` once (`common/achievements.txt`) and never uses `has_mines`.
 
 ### Doctrine
@@ -1920,7 +1920,7 @@ Peace conference-only country-scoped triggers:
 | pc_total_score | `<decimal>`<br>Scope to check for. | `pc_total_score > 2400` | Checks if the current scope has the specified amount in total score within the peace conference. | Can only be used for the winning countries. | 1.12 |
 | pc_current_score | `<decimal>`<br>Scope to check for. | `pc_current_score > 100` | Checks if the current scope has the specified amount in current score within the peace conference. | Can only be used for the winning countries. | 1.12 |
 
-Two triggers in this table do not exist in 1.19.3, and one parameter is mislabelled.
+Two triggers in this table do not exist in 1.20.3, and one parameter is mislabelled.
 
 - `pc_is_untouched_loser` and `pc_is_liberated_by` are not in `documentation/triggers_documentation.md`. It documents 19 triggers with the `pc_` prefix: `pc_current_score`, `pc_does_state_stack_demilitarized`, `pc_does_state_stack_dismantled`, `pc_is_forced_government`, `pc_is_forced_government_by`, `pc_is_forced_government_to`, `pc_is_liberated`, `pc_is_loser`, `pc_is_on_same_side_as`, `pc_is_on_winning_side`, `pc_is_puppeted`, `pc_is_puppeted_by`, `pc_is_state_claimed`, `pc_is_state_claimed_and_taken_by`, `pc_is_state_claimed_by`, `pc_is_state_outside_influence_for_winner`, `pc_is_winner`, `pc_total_score` and `pc_turn`. Both missing triggers are rejected: `pc_is_untouched_loser = yes` and `pc_is_liberated_by = GER` each logged "Invalid trigger" with "Unknown trigger-type" at load.
 - Neither name occurs in vanilla script or localisation (`common/`, `events/`, `history/`, `interface/`, `localisation/`). A read-only string search of `hoi4.exe` finds neither name either, so treat both as invalid and do not look for a documented replacement of the same meaning. (unverified)
@@ -2122,7 +2122,8 @@ has_railway_level = {
 Scope, key and syntax details for rows in the table above.
 
 - `ships_in_area` is a COUNTRY trigger in the documentation, not a state trigger. It takes `area`, `size` and an optional `type`. Vanilla runs it inside `owner = { ... }`, for example `ships_in_area = { area = 95 size > 29 }` in `common/on_actions/14_sea_on_actions.txt`, and uses `type` in 16 of 32 blocks. A comment there says it counts all ships, convoys and submarines included.
-- `any_province_building_level` compares with `level`, not `limit` as the row says (`level < 3`; 141 of 141 vanilla blocks). The `province = { ... }` block takes repeatable `id`, or `all_provinces = yes` (instead of `id`), and the filters `limit_to_border`, `limit_to_coastal`, `limit_to_victory_point` (provinces with more than 0 victory points) and `limit_to_naval_base`, all default no.
+- `any_province_building_level` compares with `level`, not `limit` as the row says (`level < 3`; 140 of 140 vanilla blocks). The `province = { ... }` block takes repeatable `id`, or `all_provinces = yes` (instead of `id`), and the filters `limit_to_border`, `limit_to_coastal`, `limit_to_victory_point` (provinces with more than 0 victory points) and `limit_to_naval_base`, all default no.
+- `free_building_slots` also takes `include_constructions = yes`, which counts queued constructions as occupied slots (vanilla does not use it).
 - `free_building_slots` also takes `province = <id>` to check the buildings of one province. Vanilla uses it in 146 blocks, mostly bunkers in focuses such as `common/national_focus/austria.txt`.
 - `has_railway_connection` and `can_build_railway` are documented with scope any and take the same route keys. They pick the route in this order: `path = { <province ids> }`, then `start_province` and `target_province` (the shortest path), then `start_state` and `target_state` (the best node). `fallback = yes` (default no) lets each option fall back to the next, and `build_only_on_allied = yes` (default no) restricts a country scope to allied territory. `can_build_railway` also takes `controller_priority = { base = 1 modifier = { tag = MAN add = 2 } }`, where a negative value stops pathing to that controller and a non-negative value is the path cost. Vanilla uses `start_state` and `target_state` (10 blocks), `start_province` and `target_province` (1) and `build_only_on_allied` (1).
 
@@ -2446,7 +2447,7 @@ Details for rows and examples in this section.
 - The documentation uses `trait = <token>` for `has_mio_trait`, `is_mio_trait_available` and `is_mio_trait_completed` (or the bare token as value). The three examples above write `token = ...`, a key the documentation does not mention. Vanilla script uses `has_mio_trait` (3 times, `common/national_focus/soviet.txt`) and `is_mio_trait_completed` (5 times, `common/characters/GER.txt` and `common/military_industrial_organization/organizations/AST_organization.txt`) only with a bare token as value, and never uses `is_mio_trait_available`.
 - `is_mio_trait_available` takes two optional switches, `check_mio_parent_completed` and `check_mio_mutually_exclusive`, both yes by default; the wiki row describes them as the parent-trait and mutually-exclusive-trait tests.
 - `is_mio_available` is not a visibility check as its row says: it is true when the MIO's `available` and `visible` triggers both pass. `is_mio_visible` is true when the `visible` trigger passes.
-- Equipment types for `has_mio_equipment_type` come from `script_enum_equipment_bonus_type` in `common/script_enums.txt` and from `common/equipment_groups/` (a folder, holding `mio_equipment_groups.txt` in 1.19.3); the file `common/equipment_groups.txt` named in the row does not exist. Vanilla uses the trigger 195 times in 5 files, mostly the policy files under `common/military_industrial_organization/policies/`.
+- Equipment types for `has_mio_equipment_type` come from `script_enum_equipment_bonus_type` in `common/script_enums.txt` and from `common/equipment_groups/` (a folder, holding `mio_equipment_groups.txt`); the file `common/equipment_groups.txt` named in the row does not exist. Vanilla uses the trigger 195 times in 5 files, mostly the policy files under `common/military_industrial_organization/policies/`.
 - The MIO triggers also run through a variable or `mio:` scope, for example `var:my_mio_var = { has_mio_size > 5 }`; `has_mio_size` and `has_mio_number_of_completed_traits` accept `<` or `>` against a number or a variable.
 
 ## Contract scope
@@ -2733,7 +2734,7 @@ Scripted triggers:
 | is_controlled_by_ROOT_or_ally | State | `is_controlled_by_ROOT_or_ally = yes` | Checks if the current state is controlled by ROOT, a subject of ROOT, or a country in the same faction as ROOT. |  |
 | owns_or_subject_of | State | `owns_or_subject_of = yes` | Checks if the current scope is owned by ROOT or a subject of ROOT. |  |
 
-All eight rows were compared with their vanilla definitions and match. They are defined in `common/scripted_triggers/00_scripted_triggers.txt`, except `is_enemy_ideology`, which is in `common/scripted_triggers/ideology_scripted_triggers.txt`. `has_same_ideology` accepts the groups democratic, fascism, communism and neutrality, and `is_free_or_subject_of_root` is true for any country with `is_subject = no` and for subjects of ROOT. Vanilla uses `is_controlled_by_ROOT_or_ally` 508 times, `controls_or_subject_of` 436, `has_same_ideology` 37 and `is_enemy_ideology` 24.
+All eight rows were compared with their vanilla definitions and match. They are defined in `common/scripted_triggers/00_scripted_triggers.txt`, except `is_enemy_ideology`, which is in `common/scripted_triggers/ideology_scripted_triggers.txt`. `has_same_ideology` accepts the groups democratic, fascism, communism and neutrality, and `is_free_or_subject_of_root` is true for any country with `is_subject = no` and for subjects of ROOT. Vanilla uses `is_controlled_by_ROOT_or_ally` 541 times, `controls_or_subject_of` 436, `has_same_ideology` 37 and `is_enemy_ideology` 24.
 
 ## References and notes
 
@@ -2748,10 +2749,10 @@ All eight rows were compared with their vanilla definitions and match. They are 
 
 | Trigger | Scope | Form and meaning |
 | --- | --- | --- |
-| any_war_participation | country | `any_war_participation > 0.5`, the country's share of its side's war effort in any of its wars, from 0 to 1. Operators `>`, `<`, `=`. Vanilla uses it in `common/decisions/ROM.txt`. |
-| has_volunteers | country | `has_volunteers = FROM`, the country has volunteers in the target. The vanilla script form for a count is `has_volunteers_amount_from`. |
-| is_deployed | character | `is_deployed = yes`, the general's headquarters is on the map. The dynamic variables `province_deployed` and `state_deployed` give its place. |
-| is_fighting_in_strategic_region | combatant | `is_fighting_in_strategic_region = 50`, the battle takes place in that strategic region. |
+| any_war_participation | country | `any_war_participation > 0.5`, the country's share of its side's war effort in any of its wars, from 0 to 1. Operators `>`, `<`, `=`. Vanilla uses it 4 times, in `common/decisions/ROM.txt` and `events/TTBE_Romania.txt`. |
+| has_volunteers | country | `has_volunteers = FROM`, the country has volunteers in the target. Vanilla uses it once, in `common/scripted_triggers/diplomacy_scripted_triggers.txt`; to test a number of volunteers it uses `has_volunteers_amount_from = { tag = X count > N }`. |
+| is_deployed | character | `is_deployed = yes`, the general's headquarters is on the map. The dynamic variables `province_deployed` and `state_deployed` give its place. Vanilla script does not use the trigger. |
+| is_fighting_in_strategic_region | combatant | `is_fighting_in_strategic_region = 50`, the battle takes place in that strategic region. Vanilla uses it in `common/on_actions/14_sea_on_actions.txt`. |
 | equipment_cost | country | Documented only as "check cost of equipment production line", with no syntax and no vanilla use, so its form is unverified. |
 
 `any_war_score` compares warscore points. For a share of the war effort use `any_war_participation`.

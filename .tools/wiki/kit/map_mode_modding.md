@@ -2,19 +2,18 @@
 
 <!-- kit:page -->
 
-<!-- kit:begin id="review" build="1.19.4.1" checked="2026-11-01" sources="common/map_modes/ common/decisions/ common/scripted_guis/ common/defines/ documentation/effects_documentation.md documentation/console_commands_documentation.md interface/ localisation/english/" -->
-**Kit review (HOI4 1.19.3.0, 2026-10-31).** Written from: `common/map_modes/documentation.md` (the only file in that folder), the `force_update_map_mode` entry in `documentation/effects_documentation.md`, the map mode bar in `interface/mapmodes_interface.gui`/`.gfx`, `localisation/english/mapmode_l_english.yml` and the `NMapMode` defines.
-Checked by search: no vanilla script, event or scripted GUI defines or switches a scripted map mode, so every key below is documented but untested.
-Gaps left: whether `color` accepts conditions, the value range of the colour variables, the icon size of a scripted mode and how the "all map modes" window lists scripted modes are not stated anywhere in the files.
-**1.19.4.1 re-check (2026-11-01).** 9 kit statements depended on files the update changed (the whole-game text search, the graphics defines, the map mode localisation, the map mode bar interface file, the decisions and scripted GUI folders and the strings of `hoi4.exe`) and all were re-measured. One number moved: `on_map_mode` has 569 uncommented uses in `common/decisions/` (was 528), still with the same three values. Every other statement cites files that are byte-identical in 1.19.4.1 (Steam depot manifest diff).
+<!-- kit:begin id="review" build="1.20.3.0" checked="2026-12-31" sources="common/map_modes/ common/decisions/ common/scripted_guis/ common/defines/ documentation/effects_documentation.md documentation/console_commands_documentation.md interface/ localisation/english/" -->
+Re-checked on 1.20.3.0 by script: `common/map_modes/documentation.md` (still the only file there), no vanilla use of scripted map modes, the effect and console entries, the map mode bar sprites, colour defines, localisation keys, `on_map_mode` count and `hoi4.exe` strings.
+Changed: added one colour table, updated one count.
+Not checked: anything that needs a running game; the `mapmode` console and `map_mode` scripted GUI results are from 1.19.4.1.
 <!-- kit:end id="review" -->
 
-A scripted map mode is a map mode whose country or state border colours are computed by script. [docs] `common/map_modes/documentation.md`. The game ships the feature and its documentation but no scripted map mode of its own, so a mod supplies the whole set: one definition file, localisation keys and two button sprites. [vanilla-confirmed 1.19.3] `common/map_modes/` holds only `documentation.md`.
+A scripted map mode is a map mode whose country or state border colours are computed by script. [docs] `common/map_modes/documentation.md`. The game ships the feature and its documentation but no scripted map mode of its own, so a mod supplies the whole set: one definition file, localisation keys and two button sprites. [vanilla-confirmed 1.20.3] `common/map_modes/` holds only `documentation.md`.
 
 ## Overview
 
 - A map mode is one block in `scripted_map_modes = { ... }` inside a `.txt` file of `common/map_modes/`. The block name is the map mode id. [docs] `common/map_modes/documentation.md`.
-- `common/map_modes/` contains only `documentation.md` in 1.19.4.1, and no other vanilla file, event, decision or scripted GUI mentions `scripted_map_modes`. [vanilla-confirmed 1.19.4.1] text search of the whole game folder; only `documentation.md` and `hoi4.exe` match.
+- `common/map_modes/` contains only `documentation.md` in 1.20.3, and no other vanilla file, event, decision or scripted GUI mentions `scripted_map_modes`. [vanilla-confirmed 1.20.3] text search of the whole game folder; only `documentation.md` and `hoi4.exe` match.
 - The string `scripted_map_modes` is present in `hoi4.exe`, so the folder is read by the engine. [unverified] string match only.
 - The map mode has two draw layers, `bottom` and `top`, drawn in that order. Each layer asks the script for a colour per border. [docs] `common/map_modes/documentation.md`.
 
@@ -70,10 +69,10 @@ The `color` block sets these temp variables. [docs] `common/map_modes/documentat
 | `thickness` | Border width. The doc example uses `10.0`. Only read when the layer has `thickness = yes`. |
 | `highlighted` | If set, the border pulsates. The doc example sets `1.0`. |
 
-- The documentation example uses 0.0 to 1.0 per channel. [docs] `common/map_modes/documentation.md`. The three map mode colour tables in `common/defines/00_graphics.lua` also keep every colour column between 0 and 1. [vanilla-confirmed 1.19.4.1] Whether `color` accepts values outside that range is [unverified].
+- The documentation example uses 0.0 to 1.0 per channel. [docs] `common/map_modes/documentation.md`. The map mode colour tables in `common/defines/00_graphics.lua` also keep every colour column between 0 and 1. [vanilla-confirmed 1.20.3] Whether `color` accepts values outside that range is [unverified].
 - The doc says the colour trigger "returns true" for a border it wants drawn, and that the game then expects the temp variables. Whether an `if` with a `limit` inside `color` hides a border is not stated; limit the drawn scopes with `targets` instead. [unverified]
 - There is no gradient key. A gradient is a number you compute from game data and write into the channels, for example a value between 0 and 1 copied into `green` with `red` set to one minus that value (see the example). [unverified] design advice built on the documented temp variables.
-- The built-in resistance, compliance and temperature modes use fixed gradient tables in `common/defines/00_graphics.lua`. Each row is a value followed by red, green, blue, alpha, and the colour is interpolated between the two nearest rows. The names are `OCCUPATION_RESISTANCE_MAP_MODE_COLORS`, `OCCUPATION_COMPLIANCE_MAP_MODE_COLORS` and `TEMPERATURE_MAP_MODE_COLORS`. [vanilla-confirmed 1.19.4.1] `common/defines/00_graphics.lua`. Scripted modes cannot read these tables. [unverified]
+- The built-in resistance, compliance and temperature modes use fixed gradient tables in `common/defines/00_graphics.lua`. Each row is a value followed by red, green, blue, alpha, and the colour is interpolated between the two nearest rows. The names are `OCCUPATION_RESISTANCE_MAP_MODE_COLORS`, `OCCUPATION_COMPLIANCE_MAP_MODE_COLORS`, `TEMPERATURE_MAP_MODE_COLORS` and `RAILWAY_GUN_ASSIGNMENTS_MAP_MODE_COLORS`. [vanilla-confirmed 1.20.3] `common/defines/00_graphics.lua`. Scripted modes cannot read these tables. [unverified]
 
 ## Targets
 
@@ -86,7 +85,7 @@ The `color` block sets these temp variables. [docs] `common/map_modes/documentat
 - `far_text` and `near_text` choose what the game writes on the map. Allowed values: `none`, `country`, `state`, `faction`, `player`. [docs] `common/map_modes/documentation.md`.
 - `update_daily = yes` rebuilds once a day. For a map mode that depends on events, leave it off and rebuild with `force_update_map_mode`. [docs]
 - `force_update_map_mode = { limit = { always = yes } mapmode = my_mod_map_mode }` rebuilds a scripted map mode. It works in any scope, makes no tooltip, and `limit` is "limit to check against player". [docs] `documentation/effects_documentation.md`.
-- No vanilla file calls `force_update_map_mode`. [vanilla-confirmed 1.19.4.1] text search of `common/`, `events/`, `history/` and `interface/`.
+- No vanilla file calls `force_update_map_mode`. [vanilla-confirmed 1.20.3] text search of `common/`, `events/`, `history/` and `interface/`.
 
 ## Localisation and GFX
 
@@ -103,17 +102,17 @@ For a map mode with id `my_mod_map_mode` the game looks for these keys and sprit
 | Button icon, selected | `GFX_mapmode_buttons_selected_small_my_mod_map_mode` |
 
 - The loc keys are the upper-case id; the two tooltip keys use the id as written. [docs]
-- Vanilla modes follow the same pattern: `MAPMODE_FACTIONS`, `MAPMODE_FACTIONS_NAME` and `MAPMODE_FACTIONS_DESCRIPTION` exist. [vanilla-confirmed 1.19.4.1] `localisation/english/mapmode_l_english.yml`.
-- The vanilla small icons are one strip per state: `GFX_mapmode_buttons_selected_small` and `GFX_mapmode_buttons_deselected_small` have 18 frames in a 360 by 18 texture, so one frame is 20 by 18 pixels. [vanilla-confirmed 1.19.3] `interface/mapmodes_interface.gfx`, DDS header of `gfx/interface/mapmode/mapmode_buttons_selected_small.dds`.
+- Vanilla modes follow the same pattern: `MAPMODE_FACTIONS`, `MAPMODE_FACTIONS_NAME` and `MAPMODE_FACTIONS_DESCRIPTION` exist. [vanilla-confirmed 1.20.3] `localisation/english/mapmode_l_english.yml`.
+- The vanilla small icons are one strip per state: `GFX_mapmode_buttons_selected_small` and `GFX_mapmode_buttons_deselected_small` have 18 frames in a 360 by 18 texture, so one frame is 20 by 18 pixels. [vanilla-confirmed 1.20.3] `interface/mapmodes_interface.gfx`, DDS header of `gfx/interface/mapmode/mapmode_buttons_selected_small.dds`.
 - The documentation does not state whether a scripted mode's own sprite must use the same 20 by 18 size. [docs] `common/map_modes/documentation.md`. Define the two sprites as plain `spriteType` entries in a `.gfx` file ([Graphical asset modding](graphical_asset_modding.md#spritetype)). Whether the engine needs the vanilla size is [unverified].
 
 ## Activating a map mode
 
-- There is no effect, trigger or on action that switches the player to a map mode. The only map mode effect in the documentation is `force_update_map_mode`, which rebuilds one. [vanilla-confirmed 1.19.3] the effect names in `documentation/effects_documentation.md` were searched for "map" and "mode"; only `force_update_map_mode` matches.
-- The player selects a scripted mode in the map mode bar. How the bar and the "all map modes" window list scripted modes is not stated in the files. The bar has configurable slots 4 to 10 (`UI_CONFIGURABLE_SLOT_FROM` and `UI_CONFIGURABLE_SLOT_TO`, 0-based). [vanilla-confirmed 1.19.4.1] `common/defines/00_graphics.lua`, `interface/mapmodes_interface.gui`.
+- There is no effect, trigger or on action that switches the player to a map mode. The only map mode effect in the documentation is `force_update_map_mode`, which rebuilds one. [vanilla-confirmed 1.20.3] the effect names in `documentation/effects_documentation.md` were searched for "map" and "mode"; only `force_update_map_mode` matches.
+- The player selects a scripted mode in the map mode bar. How the bar and the "all map modes" window list scripted modes is not stated in the files. The bar has configurable slots 4 to 10 (`UI_CONFIGURABLE_SLOT_FROM` and `UI_CONFIGURABLE_SLOT_TO`, 0-based). [vanilla-confirmed 1.20.3] `common/defines/00_graphics.lua`, `interface/mapmodes_interface.gui`.
 - Console: `mapmode <int>` changes the map mode by number, and `rebuildlayers` reloads the map modes. [docs] `documentation/console_commands_documentation.md`. Use `rebuildlayers` after editing a map mode file during a test. The documentation gives only "Mapmode type (int)" and no number for a scripted mode. [docs] Which number a scripted mode gets is [unverified]. In a test, `mapmode 12` to `mapmode 20` and `mapmode 1` each answered "Unknown mapmode", so the integer form selected no scripted mode there and no scripted mode number was found. No game crash followed. [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, console replies read by OCR. The last reply could belong to the previous command, and `mapmode 0` and names such as `mapmode factions` were not tried.
-- `on_map_mode` in decisions is a different feature. Its three values `map_only`, `map_and_decisions_view` and `decision_view_only` choose where a decision is shown. [vanilla-confirmed 1.19.4.1] 569 uncommented uses in `common/decisions/`, no other value.
-- A scripted GUI can be limited to a map mode with `map_mode = map_mode_name`. No vanilla scripted GUI sets it. [docs] `common/scripted_guis/_documentation.md`. See [Scripted GUI modding](scripted_gui_modding.md). The documentation shows only the placeholder `map_mode_name` and lists no valid names. [docs] 1.19.4.1 does not accept the key at all: a `scripted_gui` block with `map_mode` was rejected at load as "Unexpected token: map_mode", whether the name was a scripted map mode id, a hard-coded layer name (`game_map_mode_factions`) or a made-up name. [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, error.log read at load. Because the key itself is rejected, nothing is known about which names would be valid, and whether the rest of those scripted GUIs loaded was not checked.
+- `on_map_mode` in decisions is a different feature. Its three values `map_only`, `map_and_decisions_view` and `decision_view_only` choose where a decision is shown. [vanilla-confirmed 1.20.3] 584 uncommented uses in `common/decisions/`, no other value.
+- A scripted GUI can be limited to a map mode with `map_mode = map_mode_name`. No vanilla scripted GUI sets it. [docs] `common/scripted_guis/_documentation.md`. See [Scripted GUI modding](scripted_gui_modding.md). The documentation shows only the placeholder `map_mode_name` and lists no valid names. [docs] Version 1.19.4.1 did not accept the key at all: a `scripted_gui` block with `map_mode` was rejected at load as "Unexpected token: map_mode", whether the name was a scripted map mode id, a hard-coded layer name (`game_map_mode_factions`) or a made-up name. [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, error.log read at load. Because the key itself is rejected, nothing is known about which names would be valid, and whether the rest of those scripted GUIs loaded was not checked.
 
 ## Minimal example
 

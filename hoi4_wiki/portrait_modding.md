@@ -77,7 +77,7 @@ The **navy** paths are used for Naval Commanders.
 
 The **political** paths are used for country leaders of the specified ideologies.
 
-Sizes and sprites. The page's 156 by 210 is right for the large portrait: all 154 large sprites of `interface/_random_portraits.gfx` and 1,124 of the 1,126 sprites of `interface/_leader_portraits.gfx` whose image is in `gfx/leaders/` have exactly that size (the other two are 155 by 210 and 156 by 209). The small icon that goes with each is 65 by 67 pixels (154 of 154 in the random file). DDS headers of `gfx/leaders/` and `gfx/interface/ideas/`
+Sizes and sprites. The page's 156 by 210 is right for the large portrait: all 154 large sprites of `interface/_random_portraits.gfx` and 1,224 of the 1,226 sprites of `interface/_leader_portraits.gfx` whose image is in the base `gfx/leaders/` folder have exactly that size (the other two are 155 by 210 and 156 by 209). The small icon that goes with each is 65 by 67 pixels (154 of 154 in the random file). DDS headers of `gfx/leaders/` and `gfx/interface/ideas/`
 
 Each name in a `portraits/*.txt` file is a sprite name. The sprite comes from a `spriteType` in an `interface/*.gfx` file: `_random_portraits.gfx` for the generic pools (a large sprite `GFX_Portrait_Europe_Generic_1` and a `..._small` partner; `GFX_Portrait_Africa_Generic_1_small` uses `gfx/interface/ideas/idea_africa_generic_1.dds`), `_leader_portraits.gfx` for named leaders, `_scientists_portraits.gfx` for scientists.
 
@@ -121,7 +121,7 @@ Shortened from vanilla.
 
 Other ways a portrait is chosen. See [Character modding](character_modding.md) for the full character syntax.
 
-- A character in `common/characters/*.txt` names its own sprites: `portraits = { civilian = { large = GFX_portrait_GER_adolf_hitler small = GFX_portrait_GER_eva_braun_small } }`. Over the 232 vanilla character files, `civilian` is used 1505 times, `army` 4554 and `navy` 42, each with `large` and/or `small`.
+- A character in `common/characters/*.txt` names its own sprites: `portraits = { civilian = { large = GFX_portrait_GER_adolf_hitler small = GFX_portrait_GER_eva_braun_small } }`. Over the 232 vanilla character files, `civilian` is used 1541 times, `army` 4595 and `navy` 42, each with `large` and/or `small`.
 - The effects `set_portraits`, `set_country_leader_portrait` and `set_leader_portrait` change a portrait at runtime. `set_portraits` takes the character file syntax (`army = { small = ... }`, `civilian = { large = ... }`).
 - `generate_scientist_character` takes an optional `portrait = GFX_...` (a random one by default) and `portrait_tag_override = TAG`, which makes the random pick use another country's pool. `create_operative_leader` documents the same `portrait_tag_override`, and a `gfx = GFX_...` key for a chosen sprite.
 - A random pick is the case where no sprite is given. For it the game uses the pools above, matched on country (the tag block, else the capital's continent, else `default`), role (army, navy, political, operative, scientist) and gender. This is the page's account; the lookup order is not written in a game file and is untested. (unverified) `portraits/00_portraits.txt`

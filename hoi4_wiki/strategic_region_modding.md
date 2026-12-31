@@ -56,7 +56,7 @@ Each weather system is defined within a **period** scope within the **weather** 
 
 Each of the weather states are given a weight, determining how likely the state will occur within the weather system. The weather states can be found in `/Hearts of Iron IV/common/weather.txt`.
 
-Keys of a `period` block in 1.19.3. All 304 vanilla regions have exactly 12 periods (3648 in total), one per month, written as `between = { 0.<month> <last day>.<month> }` with day and month counted from 0 (January is `0.0 30.0`, February `0.1 27.1`).
+Keys of a `period` block in 1.20.3. All 304 vanilla regions have exactly 12 periods (3648 in total), one per month, written as `between = { 0.<month> <last day>.<month> }` with day and month counted from 0 (January is `0.0 30.0`, February `0.1 27.1`).
 
 | Key | Vanilla use |
 | --- | --- |
@@ -64,7 +64,7 @@ Keys of a `period` block in 1.19.3. All 304 vanilla regions have exactly 12 peri
 | `arctic_water` | weight like the other weather types; in 3636 of 3648 periods, missing from the wiki example above |
 | `temperature_day_night` | in no vanilla period (consistent with the struck-through line above) |
 
-`common/weather.txt` is not a list of weather states. It holds `terrain_modifiers` (extra weight per terrain for `no_phenomenon`, `mud`, `rain_light`, `rain_heavy`, `snow`, `blizzard`, `sandstorm`, plus extra degrees for `temperature`) and a `settings` block with `temperature`, `mud`, `snowing`, `arctic_water`, `chance_increase`, `duration` and `performance` tuning.
+`common/weather.txt` is not a list of weather states. It holds `terrain_modifiers` (extra weight per terrain for `no_phenomenon`, `mud`, `rain_light`, `rain_heavy`, `snow`, `blizzard`, `sandstorm`, plus extra degrees for `temperature`), a `weather_effects` block (the map entities shown for `rain_light`, `rain_heavy`, `snow`, `blizzard` and `sandstorm`) and a `settings` block with `temperature`, `mud`, `snowing`, `arctic_water`, `chance_increase`, `duration` and `performance` tuning.
 
 ## Tips
 
@@ -78,13 +78,13 @@ The exe also has the error texts "The land province ... has no strategic region 
 
 The page says that skipping strategic region ids causes crashes. It does: removing the file of region 100 so that the ids skip from 99 to 101 crashed 1.19.4.1 at load (EXCEPTION_ACCESS_VIOLATION), and so did a variant that moved all provinces of region 100 into a new region 305 (only the id gap differs). The mod's `.mod` file carried `replace_path="map/strategicregions"` in both runs. Before each crash error.log logged "map/weatherpositions.txt error at line 207: invalid region id." and the same for line 208, because the vanilla `map/weatherpositions.txt` still names region 100 in both variants. So the crash may come from that dangling reference and not from the id gap itself. A variant that also edits `weatherpositions.txt` was not run.
 
-## Region files in 1.19.3
+## Region files in 1.20.3
 
 | Fact | Detail |
 | --- | --- |
 | Files | 304, named `<id>-<name>.txt`, one `strategic_region = { ... }` block each; the file name prefix equals the `id` in all 304 |
 | Ids | 1 to 304 with no gaps |
-| Name keys | `name = "STRATEGICREGION_<id>"`; the localisation file defines `STRATEGICREGION_1` to `STRATEGICREGION_304` |
+| Name keys | `name = "STRATEGICREGION_<id>"` in 303 files; region 215 uses `STRATEGICREGION_NAMIBIA`. The English file defines no `STRATEGICREGION_15` although region 15 names it |
 | Top-level keys | `id`, `name`, `provinces`, `weather` in all 304; `naval_terrain` in 63; `static_modifiers` in 10 |
 
 Two keys the wiki page does not describe:
@@ -97,7 +97,7 @@ static_modifiers = {
 }
 ```
 
-Both sit directly inside `strategic_region = { ... }`, next to `provinces` and `weather`. In vanilla they are separate: the 10 regions with `static_modifiers` (for example region 75) have no `naval_terrain`.
+Both sit directly inside `strategic_region = { ... }`, next to `provinces` and `weather`. They can be combined: of the 10 vanilla regions with `static_modifiers`, 7 also set `naval_terrain` (for example region 78) and 3 do not (for example region 75).
 
 - `naval_terrain = <terrain>` names a terrain category from `common/terrain/00_terrain.txt` that has `naval_terrain = yes`. Vanilla values: `water_deep_ocean` (37 regions), `water_fjords` (14), `water_shallow_sea` (12). In `definition.csv` all 3133 sea provinces have the terrain `ocean`, so a deep, shallow or fjord terrain can only come from this key (the Map modding page says the same).
 - `static_modifiers = { <static modifier> = always }` applies a static modifier from `common/modifiers/` to the region. Vanilla uses it only for `water_modifier_shark_infested` (`navy_casualty_on_sink = 0.6`) in 10 Pacific regions.
@@ -111,4 +111,5 @@ Script that takes a region id or scope (docs name the files):
 | `region` | state | trigger that checks the state's strategic region id |
 | `any_state_in = { strategic_region = <id> ... }` | any | iterate states of a region |
 | `add_mines = { region = <id> amount = <n> }` | country | add mines to a region |
+| `is_fighting_in_strategic_region = <id>` | combatant | the battle takes place in that region |
 | `add_region_efficiency` | `STRATEGIC_REGION` | the only effect with that scope; no vanilla file uses it |

@@ -81,7 +81,7 @@ sub_units = {
 
 You cannot add new internal or map icon types, but you can add new groups.
 
-### Sub-unit keys in 1.19.4.1
+### Sub-unit keys in 1.20.3
 
 Every one of the 158 vanilla sub-units sets `sprite`, `priority`, `active` and `type`. Those four are the safe minimum; vanilla never omits them.
 
@@ -119,6 +119,7 @@ Keys vanilla sub-units use, with the number of sub-units (of 158) that set each.
 | `land_air_wing_size`, `carrier_air_wing_size`, `mega_carrier_air_wing_size`, `submarine_carrier_air_wing_size` | 25, 8, 19, 8 | Air wing sizes (for example 100 planes on land, 10 on a carrier). |
 | `critical_parts`, `critical_part_damage_chance_mult`, `hit_profile_mult` | 7, 7, 7 | Ship damage model keys. |
 | `own_equipment_fuel_consumption_mult` | 12 | Fuel use multiplier, `0.0` for non-fuel support. |
+| `equipment_capture_factor`, `supply_consumption_factor`, `fuel_consumption_factor`, `recovery`, `acclimatization_hot_climate_gain_factor`, `acclimatization_cold_climate_gain_factor` | 4, 3, 2, 1, 1, 1 | Modifiers a support company gives the division, for example in `logistics.txt` and `maintenance.txt`. |
 
 Terrain blocks. 73 of the 158 sub-units contain at least one terrain block. The keys vanilla uses are `forest` (67), `jungle` (66), `marsh` (63), `river` (63), `mountain` (60), `amphibious` (56), `hills` (48), `urban` (45), `fort` (21), `plains` (17), `desert` (14) and `snow` (2). Inside a terrain block vanilla uses only three keys: `attack` (420 times), `movement` (308) and `defence` (81, spelled with a `c`).
 
@@ -233,6 +234,8 @@ The list is correct but incomplete. Vanilla sub-units use 33 type values: the 23
 - mobile
 - armor
 
+The file name in the localisation step above is not a vanilla file. Put `group_<name>_title` in any `*_l_english.yml` file of your mod; vanilla keeps its group titles in `localisation/english/deployment_l_english.yml`.
+
 `group` has 7 values in vanilla, three more than the list above. Counts are sub-units of 122 that set `group`.
 
 | Group | Count | What it holds | Loc key and icon |
@@ -292,9 +295,11 @@ For *combat_width*, vanilla uses the following values:
 - armor support: 1
 - armor: 2
 
-The "vanilla uses" values are outdated. Measured over the 158 sub-units in 1.19.4.1:
+`max_strength` adds flat HP and `max_strength_factor` a percentage. The factor is valid in a unit definition, technology, doctrine or `add_unit_bonus`, is a load error in equipment, modules, MIO traits and policies, `equipment_bonus` blocks and `battalion_mult`, and does nothing on railway guns. No vanilla file in `common/units/` sets it.
 
-| Stat | Wiki says | 1.19.4.1 shows |
+The "vanilla uses" values are outdated. Measured over the 158 sub-units in 1.20.3:
+
+| Stat | Wiki says | 1.20.3 shows |
 | --- | --- | --- |
 | `max_organisation` | infantry support 20, armor 10, armor support 0, ship 40, cavalry 70 | `infantry` group 70 (7), 60 (3), 100 (1), 50 (1), 45 (1); `armor` 10 (8 of 11); `mobile` 60 (5), 70 (2), 20 (1), 100 (1); `support` 0 (22), 20 (21), 30 (16), 10 (4), 60 (2), 12 (1), 45 (1), 70 (1); the three brigade groups 0; ships (no group) 40 (5), 50 (2), 35 (1), 30 (1) |
 | `combat_width` | infantry 0, artillery 0, armor support 1, armor 2 | `infantry`, `mobile` and `armor` battalions 2 (one infantry sub-unit has 1); `support` 0 for every sub-unit that sets it (59 of 68); `combat_support` and `mobile_combat_support` 1 or 3; `armor_combat_support` 2 |
@@ -385,7 +390,7 @@ carrier_capable = yes           # Is usable in carriers (air only)
 
 ### Navy-specific
 
-None of the names in this section or in "Air-specific" is a sub-unit key in vanilla: `naval_speed`, `torpedo_attack`, `anti_air_attack`, `surface_detection`, `naval_range`, `air_range`, `air_agility`, `air_bombing`, `air_superiority`, `carrier_size` and the others are equipment stats (all in `script_enum_equipment_stat`), set in `common/units/equipment/` and on modules. No vanilla sub-unit sets any of them, except `air_attack`, which 11 land anti-air sub-units set as a damage stat against planes. Whether the engine would accept them on a sub-unit was not tested. Four names in this list do not exist at all in 1.19.4.1: `fire_range`, `shore_bombardment`, `evasion` and `port_capacity_usage` (see the Equipment modding page for the evidence). Do not write them. Real sub-unit stats for ships are `max_organisation` and `supply_consumption`, plus the damage model keys `critical_parts`, `critical_part_damage_chance_mult` and `hit_profile_mult`. The engine behaviour (unverified)
+None of the names in this section or in "Air-specific" is a sub-unit key in vanilla: `naval_speed`, `torpedo_attack`, `anti_air_attack`, `surface_detection`, `naval_range`, `air_range`, `air_agility`, `air_bombing`, `air_superiority`, `carrier_size` and the others are equipment stats (all in `script_enum_equipment_stat`), set in `common/units/equipment/` and on modules. No vanilla sub-unit sets any of them, except `air_attack`, which 11 land anti-air sub-units set as a damage stat against planes. Whether the engine would accept them on a sub-unit was not tested. Four names in this list do not exist at all in 1.20.3: `fire_range`, `shore_bombardment`, `evasion` and `port_capacity_usage` (see the Equipment modding page for the evidence). Do not write them. Real sub-unit stats for ships are `max_organisation` and `supply_consumption`, plus the damage model keys `critical_parts`, `critical_part_damage_chance_mult` and `hit_profile_mult`. The engine behaviour (unverified)
 
 ```text
 naval_speed = 28                        # Max Speed - maximum speed in kilometres per hour of the ship, higher means faster in combat too
@@ -459,4 +464,4 @@ spriteTypes = {
 }
 ```
 
-In `interface/subuniticons.gfx` vanilla defines three sprite suffixes per sub-unit: `GFX_unit_<name>_icon_medium` (184 sprites, `divisions_large` art, 2 frames), `GFX_unit_<name>_icon_medium_white` (138, `divisions_small/onmap_` art) and `GFX_unit_<name>_icon_medium_black` (12). The `_small` sprite the template shows is not in that file. Group icons use `GFX_group_<group>_icon` (6 of the 7 groups; `support` has none).
+In `interface/subuniticons.gfx` vanilla defines three sprite suffixes per sub-unit: `GFX_unit_<name>_icon_medium` (186 sprites, `divisions_large` art, 2 frames), `GFX_unit_<name>_icon_medium_white` (138, `divisions_small/onmap_` art) and `GFX_unit_<name>_icon_medium_black` (12). The `_small` sprite the template shows is not in that file. Group icons use `GFX_group_<group>_icon` (6 of the 7 groups; `support` has none).

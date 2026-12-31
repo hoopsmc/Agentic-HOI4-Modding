@@ -40,7 +40,7 @@ TAG_decision_category = {
 
 ### Script constants with constant:
 
-The `@` constants above only work inside the file that defines them. HOI4 1.19.3 also has script constants, which any script file can read through the `constant:` prefix.
+The `@` constants above only work inside the file that defines them. The game also has script constants, which any script file can read through the `constant:` prefix.
 
 - Where: definition files sit in `common/script_constants/`. Vanilla ships `country_groups.txt`, `state_groups.txt`, `propaganda_campaigns.txt` and `special_project_constants.txt`.
 - Format: one block per category. Its first entry must be `schema = { ... }`, which uses either `key = name` or `any_key = yes`, plus a `data` rule (`int`, `fixed_point`, a nested rule list, or `array = country` as in `country_groups.txt`). All other entries are the data.
@@ -82,7 +82,7 @@ This goes into a separate file set to be evaluated after the base game defines, 
 In the base game files, the graphical defines are set to be merged into NDefines in the last line of the base game file. However, since Lua does not create copies of tables by default, the base game's NDefines contains pointers to the actual elements, which are contained within NDefines_Graphics regardless. For this reason, modifying either NDefines or NDefines_Graphics works for changing graphical defines.
 A mod should **never** contain the 00_defines.lua and 00_graphics.lua files within of itself: these files are commonly changed even in minor game updates, and having a define missing from a file results in the mod being unstable, potentially having a crash on startup.
 
-In 1.19.4.1 `common/defines/` holds three base files: `00_defines.lua`, `00_graphics.lua` and `01_career_profile.lua`. The warning above names only the first two. A same-name copy of `01_career_profile.lua` with its last define line (`PROFILE_PICTURE_BACKGROUND_OPACITY`) deleted logged "LUA Error: incorrect lua value: PROFILE_PICTURE_BACKGROUND_OPACITY" at load, the only line not in the clean controls. The game did not crash: it reached the main menu and ran to 1936.01.01. So the damage seen from this file was a define error that names the missing define. The career profile screen was not opened, and the value the game used in place of the missing define was not read.
+`common/defines/` holds three base files: `00_defines.lua`, `00_graphics.lua` and `01_career_profile.lua`. The warning above names only the first two. A same-name copy of `01_career_profile.lua` with its last define line (`PROFILE_PICTURE_BACKGROUND_OPACITY`) deleted logged "LUA Error: incorrect lua value: PROFILE_PICTURE_BACKGROUND_OPACITY" at load, the only line not in the clean controls. The game did not crash: it reached the main menu and ran to 1936.01.01. So the damage seen from this file was a define error that names the missing define. The career profile screen was not opened, and the value the game used in place of the missing define was not read.
 
 The values behind the references below are unchanged: `EVENT_TIMEOUT_DEFAULT = 13`, `FOCUS_TREE_CONTINUE_FACTOR = 1.5`, `END_DATE = "1949.1.1.1"`, `UNIT_EXP_LEVELS = { 0.1, 0.3, 0.75, 0.9 }` and `MAX_EFFECT_ITERATION = 1000`.
 
@@ -111,7 +111,7 @@ The exact same principles apply with global, state, and character flags. The onl
 
 Flags can also be targeted towards a certain country. This is usually done by appending the `@TAG` to the name of the flag, though it can be placed anywhere within the tag name except for the first character. For example, `set_country_flag = my_targeted_flag_@PREV` will set it to be targeted towards the country represented by PREV, which we'll take as TAG. *This just appends the PREV's tag to the flag's name*. After this, `has_country_flag = my_targeted_flag_TAG` will come up as true for the same country it was set in. This can be used to create dynamic flags without relying on [meta effects](effects.md#meta-effects). You cannot have more than one target specifier in a single tag, You can only use @ROOT, @PREV, @FROM, and @THIS, even @PREV.PREV does not work. Both of these restrictions do not apply to targeted variables, so those may be a more flexible alternative if you need.
 
-The list of five flag scopes above is incomplete for 1.19.3. There are six current flag types and one deprecated type.
+The list of five flag scopes above is incomplete. There are six current flag types and one deprecated type.
 
 | Flag type | Set / clear / modify (effects) | Check (trigger) | Scope |
 | --- | --- | --- | --- |
@@ -123,7 +123,7 @@ The list of five flag scopes above is incomplete for 1.19.3. There are six curre
 | special project | `set_project_flag` / `clr_project_flag` / `modify_project_flag` | `has_project_flag` | SPECIAL_PROJECT |
 | unit leader (deprecated) | `set_unit_leader_flag` / `clr_unit_leader_flag` / `modify_unit_leader_flag` | `has_unit_leader_flag` | CHARACTER |
 
-- Special project flags are the type the wiki text never mentions. Vanilla uses them in 4 files under `common/special_projects/` (61 `set_project_flag` lines, 66 `has_project_flag` lines). `has_project_flag` measures `date` and `days` from the last time the flag was modified.
+- Special project flags are the type the wiki text never mentions. Vanilla uses them in 4 files under `common/special_projects/` (61 `set_project_flag` lines, 65 `has_project_flag` lines). `has_project_flag` measures `date` and `days` from the last time the flag was modified.
 - MIO flags are documented but no vanilla file sets or checks one.
 - The docs mark `set_unit_leader_flag` as deprecated in favour of `set_character_flag`, and `has_unit_leader_flag` in favour of `has_character_flag`. Vanilla still uses the old pair (14 and 21 files), so it keeps working; write new script with the character pair. The wiki's guess that it will be removed soon is unverified.
 - `modify_<type>_flag = { flag = <name> value = <number> }` only changes a flag that already exists. Vanilla uses `modify_country_flag` in 7 files, `modify_state_flag` in 7 and `modify_global_flag` in 3; `modify_character_flag` has no vanilla use.
@@ -272,20 +272,20 @@ There are two types of event targets: regular and global. The difference between
 
 A scope can be checked if it has an event target assigned using `has_event_target = name_of_event_target`.
 
-The four event-target commands as the 1.19.3 documentation describes them. The docs give one line each and say nothing about lifetime.
+The event-target commands as the documentation describes them. The docs give one line each and say nothing about lifetime.
 
 Lifetime of a regular target against a global one: a regular target saved with `save_event_target_as` was gone in a later, separate effect run, while a global target saved with `save_global_event_target_as` was still there. In the same effect, and in events fired from the saving event both at once and after a delay of one day, the regular target was still available, so the wiki's rule that it disappears with the event chain it started did not show in a one-day chain. Only a one-day delay was tested.
 
 | Command | Kind and scope | Docs wording | Vanilla use |
 | --- | --- | --- | --- |
 | `save_event_target_as` | effect, any scope | save an event target | 516 lines in 83 files |
-| `save_global_event_target_as` | effect, any scope | save a global event target | 134 lines in 40 files |
-| `clear_global_event_target` | effect, any scope | clear a global event target | 61 lines in 17 files |
+| `save_global_event_target_as` | effect, any scope | save a global event target | 146 lines in 44 files |
+| `clear_global_event_target` | effect, any scope | clear a global event target | 62 lines in 18 files |
 | `clear_global_event_targets` | effect, takes a scope keyword | clear all global event targets | none |
 | `has_event_target` | trigger, any scope | checks if the current scope or the global scope has the target saved | 105 lines in 16 files |
 
 - `clear_global_event_targets` accepts the scope keywords THIS, ROOT, PREV, FROM, OWNER, CONTROLLER, OCCUPIED and CAPITAL as its value, but vanilla never uses it. What a keyword selects is not documented. Clear named targets one at a time with `clear_global_event_target = <name>` instead. In a test, `clear_global_event_targets = ROOT` (run in GER, with ROOT being ENG) and `clear_global_event_targets = THIS` each left both saved global targets alive. `= yes` was not tried.
-- A saved target is read as a scope (`event_target:name = { ... }`, 639 block openers in 80 files) and as a value (`key = event_target:name`, 459 lines in 75 files, for example `tag`, `target` and `is_in_faction_with`). Both kinds of target use the same `event_target:` prefix.
+- A saved target is read as a scope (`event_target:name = { ... }`, 675 block openers in 83 files) and as a value (`key = event_target:name`, 473 lines in 77 files, for example `tag`, `target` and `is_in_faction_with`). Both kinds of target use the same `event_target:` prefix.
 
 ### Global event targets
 
@@ -579,7 +579,7 @@ This is the effect itself. Within localisation, this would be done:
  add_cat_to_dogs_tt: "Adds [ENG.GetAdjective] cats to our $LEFT$ dog(s) to get $RIGHT$ in total."
 ```
 
-The text above says `check_variable` cannot take a tooltip. In 1.19.3 it can.
+The text above says `check_variable` cannot take a tooltip. It can.
 
 - `check_variable` accepts `tooltip = <loc key>`, and the text may use `$LEFT$` and `$RIGHT$`.
 - `set_variable` and `set_temp_variable` document the same `tooltip`.
@@ -587,20 +587,20 @@ The text above says `check_variable` cannot take a tooltip. In 1.19.3 it can.
 
 | Operator | Blocks | With tooltip | Files with tooltip |
 | --- | --- | --- | --- |
-| `add_to_variable` | 6593 | 3973 | 97 |
-| `set_variable` | 8255 | 147 | 18 |
-| `subtract_from_variable` | 882 | 18 | 7 |
-| `check_variable` | 5619 | 37 | 6 |
-| `multiply_variable` | 492 | 0 | 0 |
-| `divide_variable` | 161 | 0 | 0 |
+| `add_to_variable` | 6858 | 4092 | 101 |
+| `set_variable` | 8320 | 147 | 18 |
+| `subtract_from_variable` | 899 | 18 | 7 |
+| `check_variable` | 5772 | 37 | 6 |
+| `multiply_variable` | 496 | 0 | 0 |
+| `divide_variable` | 164 | 0 | 0 |
 | `modulo_variable` | 3 | 0 | 0 |
 | `clamp_variable` | 272 | 0 | 0 |
 
 - The operator table above lists `tooltip` for `multiply_variable`, `divide_variable` and `modulo_variable`. The docs do not list it there. The engine accepts it on `multiply_variable` and `divide_variable`: with `tooltip = <key>` the variables gave the expected values (4 and 4). On `modulo_variable` a `tooltip` key made the effect fail with "modulo is not positive" in `error.log` and the variable stayed unchanged, while the same modulo without a tooltip worked (value 1). The `tooltip = <key>` string form on `add_to_variable` also worked (value 2). The block form `tooltip = { <key> }` on `add_to_variable` broke the parse of the effect (load logged "Non assign effect is not enclosed in {}") and the variable stayed unchanged. The tooltip text itself was not read.
 - The example on this page uses `tooltip = add_cats_to_dogs_tt` but defines the key `add_cat_to_dogs_tt`. The two spellings differ, so copy one spelling into both places. (unverified)
-- `$LEFT$` and `$RIGHT$` take the same pipe codes as `[?var|code]`. Vanilla writes `$RIGHT|+=%1$` 288 times, `$RIGHT|-=%1$` 81 times and `$RIGHT|0Y$` 5 times. `$LEFT` appears on only 8 lines in 6 files, `$RIGHT` on 525 lines in 16 files.
+- `$LEFT$` and `$RIGHT$` take the same pipe codes as `[?var|code]`. Vanilla writes `$RIGHT|+=%1$` 290 times, `$RIGHT|-=%1$` 82 times and `$RIGHT|0Y$` 5 times. `$LEFT` appears on only 8 lines in 6 files, `$RIGHT` on 530 lines in 17 files.
 
-Codes after the pipe in `[?variable|code]` that vanilla localisation uses. There are 444 such references in `localisation/english/`; the table lists the most common ones.
+Codes after the pipe in `[?variable|code]` that vanilla localisation uses. There are 445 such references in `localisation/english/`; the table lists the most common ones.
 
 | Code | Uses | Files |
 | --- | --- | --- |
@@ -617,18 +617,21 @@ Codes after the pipe in `[?variable|code]` that vanilla localisation uses. There
 | `2` | 8 | 1 |
 | `%0G` | 5 | 2 |
 | `%+` | 4 | 1 |
+| `Y2` | 4 | 1 |
+| `2Y` | 4 | 1 |
+| `0+` | 4 | 1 |
 | `+%0` | 3 | 1 |
 
 - The digit, the colour letter and the sign or percent symbol can come in either order (`%G0` and `%0G`, `H0` and `0H`).
-- The colour letter `H` is common in vanilla (19 references) but the table above does not explain it. It is the header colour: `interface/core.gfx` gives `H` the same yellow as `Y` and comments it "Header". The exact code `%+0` does not occur in 1.19.4.1 vanilla `[?variable|code]` references; `+0`, `%+` and `+%0` do.
+- The colour letter `H` is common in vanilla (19 references) but the table above does not explain it. It is the header colour: `interface/core.gfx` gives `H` the same yellow as `Y` and comments it "Header". The exact code `%+0` does not occur in vanilla `[?variable|code]` references; `+0`, `%+` and `+%0` do.
 
 #### Bindable and formatted localisation
 
-Many 1.19.3 tooltip arguments take more than a plain key.
+Many tooltip arguments take more than a plain key.
 
 - Bound object: `tooltip = { localization_key = KEY PARAM = <value> }`. Each `PARAM` fills `$PARAM$` in the text of `KEY`, and a value can itself be a plain key, a string or another bound object.
-- Formatted form: `formatter|token`, for example `custom_effect_tooltip = idea_desc|canadian_pacific_railway`. The shipped formatters are `advisor_desc`, `building_state_modifier`, `character_name`, `country_culture`, `country_leader_desc`, `idea_desc`, `idea_name` and `tech_effect`.
-- Vanilla uses `localization_key =` in 99 files under `common/` and `events/`, and a parameter value may be a scripted localisation call such as `CHARACTER = [GetAscendedAdvisorName1]`.
+- Formatted form: `formatter|token`, for example `custom_effect_tooltip = idea_desc|canadian_pacific_railway`. The shipped formatters are `advisor_desc`, `building_state_modifier`, `character_name`, `country_culture`, `country_leader_desc`, `equipment_directories_that_can_use_module`, `idea_desc`, `idea_name` and `tech_effect`.
+- Vanilla uses `localization_key =` in 104 files under `common/` and `events/`, and a parameter value may be a scripted localisation call such as `CHARACTER = [GetAscendedAdvisorName1]`.
 - Formatter strings on `custom_effect_tooltip` appear on 18 vanilla lines.
 - Support is per argument. `custom_effect_tooltip` and `custom_override_tooltip` take it, and the docs say the `tooltip` of `every_allied_country`, `random_allied_country`, `any_country_of` and `all_claimant` does too.
 - The `tooltip` of the variable operators is documented only as a loc key with LEFT and RIGHT tokens, so the bound-object form there is unverified.
@@ -901,7 +904,7 @@ Math functions
 { value = 16  root = 2  round = yes }
 ```
 
-Rules the 1.19.3 documentation adds to the function table above.
+Rules the documentation adds to the function table above.
 
 - A math expression is a `value` accumulator that sequential statements change. Statement kinds: no-argument operations (`round = yes`), operations that take a number, variable or nested expression (`add = 5`, `clamp = { min = 0 max = 100 }`), flow control (`if` whose `limit` is itself a math expression, plus `else`), and collection iterators (`every_collection`).
 - All arithmetic is fixed point. Any non-zero value is true, and every comparison or logic function returns 1.0 or 0.0.
@@ -1126,9 +1129,9 @@ The modifier definition's ID is also used as the [localisation](localisation.md)
 
 Defaults and reach that the section above leaves out.
 
-- Defaults in the shipped template: `color_type` is `bad`, `value_type` is `number`, `postfix` is `none`, `category` is `all`.
+- Defaults in the commented template: `color_type` is `bad`, `value_type` is `number`, `postfix` is `none`, `category` is `all`.
 - `modifier@token` reads a token in state and country scope; `leader_modifier@token` and `unit_modifier@token` read it in unit leader scope. The dynamic variable documentation also lists `modifier` for military industrial organizations (`modifier@military_industrial_organization_research_bonus`) and for states (`123.modifier@local_manpower`).
-- The shipped file contains only the commented template. Vanilla defines no custom modifier tokens, so every token you read this way must be defined by your mod.
+- `modifier_definitions.txt` holds only that commented template. The one other file, `lar_operation_modifiers_pre_definition.txt`, defines `operation_outcome`, `operation_cost` and `operation_infiltrate_outcome`; a new token you read this way must be defined by your mod.
 
 ### Examples
 
@@ -1200,7 +1203,7 @@ Temporary and regular arrays exist, with the same distinction between them as in
 
 A single element of an array is considered a variable in every regard: `set_variable = { arrayname^0 = 10 }` will set the first element to be equal to 10 (with `set_temp_variable` used for temporary arrays), `check_variable = { arrayname^0 > 10 }` is also valid syntax, and `[?arrayname^0]` will print the value of the element in localisation. However, the element must already exist for it to be edited. **There is no simple way to print an entire array in localisation**, however a recursive scripted localisation can be used, which modifies the value of a temporary variable by one until hitting the array's size each time that it's used.
 
-Collections are the 1.19.3 alternative to an array plus a loop when you need to build or filter a set of scopes: a collection has an `input`, optional `operators` and an optional `name`. The docs call them more efficient and easier to script in many cases, and warn that a collection can contain the same object more than once.
+Collections are the alternative to an array plus a loop when you need to build or filter a set of scopes: a collection has an `input`, optional `operators` and an optional `name`. The docs call them more efficient and easier to script in many cases, and warn that a collection can contain the same object more than once.
 
 Syntax, inputs, operators and the triggers and effects that read collections are on [Collection modding](collection_modding.md).
 
@@ -1454,7 +1457,7 @@ for_loop_effect = {
 }
 ```
 
-Defaults the 1.19.3 documentation gives for the commands above.
+Defaults the documentation gives for the commands above.
 
 | Command | Documented defaults |
 | --- | --- |
@@ -1474,7 +1477,7 @@ Defaults the 1.19.3 documentation gives for the commands above.
 - A loop stops when the temp variable named by `break` is set to a non-zero value.
 - Correction: the `for_loop_effect` row says its limit is checked at the beginning and after each run. `for_loop_effect` has no `limit`; `start`, `end`, `compare` and `add` control it. `while_loop_effect` is the one with a `limit`.
 - The loop cap is `MAX_EFFECT_ITERATION = 1000` ("maximum allowed iteration for loop effects"), so the wiki figure still holds.
-- Vanilla use (lines / files): `for_each_scope_loop` 187 / 49, `is_in_array` 325 / 68, `any_of` 249 / 23, `all_of_scopes` 61 / 16, `while_loop_effect` 46 / 21, `for_loop_effect` 23 / 9, `for_each_loop` 6 / 4, `random_scope_in_array` 3 / 2. `all_of`, `find_lowest_in_array` and `resize_array` have no vanilla use.
+- Vanilla use (lines / files): `for_each_scope_loop` 194 / 52, `is_in_array` 339 / 72, `any_of` 248 / 23, `all_of_scopes` 61 / 16, `while_loop_effect` 49 / 22, `for_loop_effect` 23 / 9, `for_each_loop` 6 / 4, `random_scope_in_array` 3 / 2. `all_of`, `find_lowest_in_array` and `resize_array` have no vanilla use.
 
 ### Scorers
 
@@ -1935,16 +1938,16 @@ Military industrial organisation-scoped game variables:
 | number_of_unlocked_traits | None. | Unlocked traits in the MIO. |
 | number_of_unused_trait_points | None. | Unused trait points in the MIO. |
 
-### Dynamic variables in 1.19.3
+### Dynamic variables in the current documentation
 
 The game documents these read-only variables as dynamic variables, in six scopes: global, country, state, unit_leader, military_industrial_organization and special_project. There is no operative scope: the operative rows in the tables above (`operation_country`, `operative_captor` and the rest) are listed under unit_leader.
 
-- Variables per scope: country 265, unit_leader 66, state 22, global 19, military_industrial_organization 8, special_project 3.
+- Variables per scope: country 271, unit_leader 68, state 22, global 19, military_industrial_organization 8, special_project 3.
 - Some names exist in several scopes: `modifier` (country, state, MIO), `resource` (country, state), `power_balance_value` (country, global), and `num_battalions`, `num_battalions_with_type`, `num_equipment`, `num_ships`, `num_ships_with_type` (country, unit_leader).
 - 94 entries are generated from the trigger of the same name.
 - Targets use `@`, for example `GER.air_intel@ENG` or `faction_resource_extracted@steel`.
 
-The 41 documented variables this page never named.
+The 43 documented variables this page never named.
 
 | Variable | Scope | Meaning |
 | --- | --- | --- |
@@ -1957,6 +1960,7 @@ The 41 documented variables this page never named.
 | `deployed_total_manpower_k` | country | total deployed manpower in thousands |
 | `energy_ratio` | country | current energy fulfilment compared with what the factories need, 1 is 100% |
 | `facility_province_id`, `facility_state` | special_project | province and state where the project is researched |
+| `province_deployed`, `state_deployed` | unit_leader | province ID, or state ID, of the general's deployed HQ; 0 if not deployed (the state also when the HQ is not in one) |
 | `scientist` | special_project | the scientist researching the project |
 | `faction_influence_rank`, `faction_influence_ratio`, `faction_influence_score` | country | the country's influence rank, ratio and value inside its faction |
 | `faction_manifest_fulfillment` | country | fulfilment value of the country's faction manifest |

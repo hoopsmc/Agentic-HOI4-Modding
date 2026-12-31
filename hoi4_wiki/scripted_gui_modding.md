@@ -36,11 +36,11 @@ The scripted GUI will affect every single element located inside of the containe
 
 Most commonly, the containers used by scripted GUI are defined inside of fully separate interface files to ensure no overlap.
 
-What vanilla scripted GUIs look like in 1.19.4.1, so that the rest of this page can be judged against it.
+What vanilla scripted GUIs look like in 1.20.3, so that the rest of this page can be judged against it.
 
-- `common/scripted_guis/` holds 19 scripted GUIs in 19 files, and all 19 use `context_type = decision_category`. Their keys are `context_type` (19), `window_name` (19), `properties` (12), `triggers` (4), `dynamic_lists` (2) and `dirty` (1). None uses `visible`, `effects`, `parent_*`, `map_mode` or any `ai_*` key. The documentation describes all those keys, so they are supported. `dynamic_lists` and `dirty` first appear in vanilla in 1.19.4.1, in the added files `MTG_naval_treaty_scripted_gui.txt` and `RAJ_GOE_partition_scripted_gui.txt`. For the keys that are still unused, nothing in vanilla shows them working.
-- Vanilla scripted GUIs are attached by a decision category: 19 `scripted_gui = <name>` lines in 13 files of `common/decisions/categories/`, for example `scripted_gui = AST_cabinet_trust_ui` in `AST_decision_categories.txt`. `INS_revolution_scripted_gui` is attached by two lines, and `swe_rearnament_system_ui` only by a commented-out line, so it is attached nowhere.
-- The window is a top-level `containerWindowType` in its own file, named after the scripted GUI file: `AST_cabinet_trust_ui` has `window_name = "AST_cabinet_trust_ui_window"` and the container sits in `interface/AST_cabinet_trust_scripted_gui.gui` with `size = { width = 100% height = 150 }`. Vanilla writes percentages both as `100%%` (706 uses in `interface/*.gui`) and as `100%` (348 uses).
+- `common/scripted_guis/` holds 20 scripted GUIs in 20 files, and all 20 use `context_type = decision_category`. Their keys are `context_type` (20), `window_name` (20), `properties` (13), `triggers` (5), `dynamic_lists` (3), `dirty` (1), `effects` (1), `visible` (1) and `ai_enabled` (1); the last three appear only in `ROM_diplomacy_scripted_gui.txt`, the file to copy for a clickable player-only window. None uses `parent_*`, `map_mode`, `ai_check`, `ai_weights` or `ai_test_*`. The documentation describes all those keys, so they are supported. For the keys that are still unused, nothing in vanilla shows them working.
+- Vanilla scripted GUIs are attached by a decision category: 20 `scripted_gui = <name>` lines in 14 files of `common/decisions/categories/`, for example `scripted_gui = AST_cabinet_trust_ui` in `AST_decision_categories.txt`. `INS_revolution_scripted_gui` is attached by two lines, and `swe_rearnament_system_ui` only by a commented-out line, so it is attached nowhere.
+- The window is a top-level `containerWindowType` in its own file, named after the scripted GUI file: `AST_cabinet_trust_ui` has `window_name = "AST_cabinet_trust_ui_window"` and the container sits in `interface/AST_cabinet_trust_scripted_gui.gui` with `size = { width = 100% height = 150 }`. Vanilla writes percentages both as `100%%` (662 uses in `interface/*.gui`) and as `100%` (280 uses).
 
 A complete vanilla scripted GUI is as short as this:
 
@@ -167,7 +167,7 @@ More on the contexts.
 - `selected_country_context` targets the country the player right-clicks and `selected_state_context` the state the player left-clicks; the documentation text for the state case says "target country", which looks like a slip for the state.
 - `country_mapicon` and `state_mapicon` take a `mapicon_targets = { ... }` block that uses targeting code like targeted decisions. The documentation gives no more detail on that block, and no vanilla scripted GUI uses it.
 - The `diplomatic_action` context pairs with two keys of a scripted diplomatic action, `send_scripted_gui` (shown before the request is sent) and `receive_scripted_gui` (shown to the receiver instead of the yes/no popup). They are described in the comment block of `common/scripted_diplomatic_actions/scripted_diplomatic_actions.txt`; each has a `reset_send_effect` or `reset_receive_effect` to clear the state, and the `can_be_sent` and `can_be_accepted` triggers.
-- `decision_category` is the only context vanilla uses, in all 19 scripted GUIs.
+- `decision_category` is the only context vanilla uses, in all 20 scripted GUIs.
 
 ## Dirty
 
@@ -216,8 +216,8 @@ The names flagged in the page inventory are placeholders, suffix patterns or doc
 
 - `Button_1_click` and `Button_2_click` in the dynamic list example are the element names `Button_1` and `Button_2` from the `.gui` file plus the `_click` suffix. `my_button_alt_right_click` and `my_temp_array_calculator_click_enabled` follow the same pattern. The modifiers `right`, `alt`, `control` and `shift` go in front of `click`.
 - `_click`, `_click_enabled` and `_visible` are suffixes that attach an effect or a trigger to an element: `<element>_click` goes in `effects`, and `<element>_click_enabled` and `<element>_visible` go in `triggers`.
-- Four vanilla scripted GUIs use `triggers`. `RAJ_tax_fraud_scripted_ui` has four `eic_current_taxes_<n>_visible` triggers that each test `check_variable`. `sov_paranoia_system_ui`, `MTG_naval_treaties_ui` and `RAJ_GOE_partition_scripted_ui` have one `_visible` trigger each, testing `has_country_flag`, `check_variable` and `has_global_flag`. Only the tax fraud GUI used `triggers` in 1.19.3.
-- Vanilla uses no `effects` block, so the `<element>_click` form has no vanilla precedent.
+- Five vanilla scripted GUIs use `triggers`. `RAJ_tax_fraud_scripted_ui` has four `eic_current_taxes_<n>_visible` triggers that each test `check_variable`. `sov_paranoia_system_ui`, `MTG_naval_treaties_ui` and `RAJ_GOE_partition_scripted_ui` have one `_visible` trigger each, testing `has_country_flag`, `check_variable` and `has_global_flag`. `ROM_diplomacy_ui_container` has `_visible` and `_click_enabled` triggers.
+- One vanilla GUI has an `effects` block: `ROM_diplomacy_ui_container` uses `<element>_click` with `ROM = { ... }` and a scripted effect inside, and `PREV` there is the list entry.
 
 ### Temporary variable usage
 
@@ -409,8 +409,8 @@ Checks of the dynamic list section against `common/scripted_guis/_documentation.
 - A dynamic list entry has `array` (one GUI element per array element), `value` (name of the variable that holds the current element, default `v`), `index` (name of the variable that holds the current index, default `i`) and `change_scope` (when `yes`, the scope changes to the array element while the child is built).
 - The entry container is picked with `entry_container = "<container>"`, and the documentation says all the container keys accept scripted localisation. It also lists `country_scope_entry_container`, which the documentation writes twice; the second line was probably meant to be `state_scope_entry_container`, a token that exists in `hoi4.exe` and that vanilla writes in `RAJ_GOE_partition_scripted_gui.txt`.
 - A dynamic list entry may hold its own `ai_weights` block, and the list uses the `effects` and `triggers` of the same scripted GUI.
-- Two vanilla scripted GUIs have a `dynamic_lists` block, `MTG_naval_treaties_ui` and `RAJ_GOE_partition_scripted_ui`, both added in 1.19.4.1. Each holds one list, named after a `gridBoxType` in the window's `.gui` file (the file comment says the binding is by name). The list sets `array` (a `global.` array in one, a country array in the other) and `change_scope = yes`, plus `country_scope_entry_container` or `state_scope_entry_container`. That key holds a quoted scripted localisation call, and the call returns the name of a container in the `.gui` file; an empty result drops the entry, as the file comments say. Neither list sets `value`, `index` or `ai_weights`.
-- Element sizes in vanilla `.gui` files, for the example windows above: `containerWindowType` blocks that set `size` write `{ width = .. height = .. }` (1,794 of 1,809, while 13 add `min` and 2 write only `width`), while `buttonType` blocks that set `size` all write `{ x = .. y = .. }`: 82 of 2,054 `buttonType` blocks set a size and all 82 use the x and y form. A `buttonType` normally takes its size from its sprite and writes no `size`.
+- Three vanilla scripted GUIs have a `dynamic_lists` block. `ROM_diplomacy_ui_container` writes a plain `entry_container = rom_diplomacy_list_entry` with `array = global.rom_diplomacy_partners` and `change_scope = yes`. The other two are `MTG_naval_treaties_ui` and `RAJ_GOE_partition_scripted_ui`. Each holds one list, named after a `gridBoxType` in the window's `.gui` file (the file comment says the binding is by name). The list sets `array` (a `global.` array in one, a country array in the other) and `change_scope = yes`, plus `country_scope_entry_container` or `state_scope_entry_container`. That key holds a quoted scripted localisation call, and the call returns the name of a container in the `.gui` file; an empty result drops the entry, as the file comments say. None of the three lists sets `value`, `index` or `ai_weights`.
+- Element sizes in vanilla `.gui` files, for the example windows above: `containerWindowType` blocks that set `size` write `{ width = .. height = .. }` (1,796 of 1,811, while 13 add `min` and 2 write only `width`), while `buttonType` blocks that set `size` all write `{ x = .. y = .. }`: 82 of 2,057 `buttonType` blocks set a size and all 82 use the x and y form. A `buttonType` normally takes its size from its sprite and writes no `size`.
 
 ## Properties
 
@@ -463,7 +463,7 @@ defined_text = {
 
 This is an example of using scripted localization to supply the property with the texture string.
 
-Vanilla `properties` blocks (12 of the 19 scripted GUIs) use only two attributes: `frame` (51 times) and `image` (32 times).
+Vanilla `properties` blocks (13 of the 20 scripted GUIs) use only two attributes: `frame` (51 times) and `image` (33 times).
 
 - `image` takes a string that holds a scripted localisation call, for example `image = "[GET_WAR_ESCALATION_LEVEL_1_COLOR]"`, and the call returns a GFX name. `MTG_naval_treaty_scripted_gui.txt` also writes `image = "[This.GetFlag]"`, a localisation object function instead of a scripted localisation entry.
 - `frame` takes a plain number (`frame = 3`), a variable name (`frame = SOV_poster_left_icon_frame`) or an array element (`frame = SOV_paranoia_generic_portraits_array^1`).
@@ -498,7 +498,7 @@ These attributes determine when the AI checks the scripted GUI.
 **ai_test_variance** determines the variance in time (In percent) for the check, which is the specified variance divided by 2 for plus and minus. By default set to 0.2
 As such, an interval of 100 with a variance of 0.2 will make the AI check every 90 to 110 hours (100±`[10% of 100, which is 10]`).
 
-The two sources disagree on `ai_test_variance`. The documentation example sets `ai_test_interval = 24` and `ai_test_variance = 24` under the comment "ai test interval & variance in hours", while this page describes the variance as a fraction with default 0.2. No vanilla scripted GUI sets either attribute (0 of 19), so the unit cannot be settled from the game files. Write both `ai_test_interval` and `ai_test_variance` explicitly and check the result in `scripted_ai.log`. Which unit the variance uses is untested. (unverified) The value changes how often the AI tests the button, by a lot. A button with `ai_test_variance = 24` was pressed by each of 97 AI countries about once per game hour (528 presses per country in 6 days, every gap 1 hour). Two buttons with `ai_test_variance = 0.2` were pressed 3 to 17 times per country, with gaps of about 22 to 24 hours or a multiple of that. The AI countries pressed the buttons without `human_ai` being needed for them. The unit is not settled by this: one of the two `0.2` buttons also set `ai_test_parent`, and that key's effect was not separated.
+The two sources disagree on `ai_test_variance`. The documentation example sets `ai_test_interval = 24` and `ai_test_variance = 24` under the comment "ai test interval & variance in hours", while this page describes the variance as a fraction with default 0.2. No vanilla scripted GUI sets either attribute (0 of 20), so the unit cannot be settled from the game files. Write both `ai_test_interval` and `ai_test_variance` explicitly and check the result in `scripted_ai.log`. Which unit the variance uses is untested. (unverified) The value changes how often the AI tests the button, by a lot. A button with `ai_test_variance = 24` was pressed by each of 97 AI countries about once per game hour (528 presses per country in 6 days, every gap 1 hour). Two buttons with `ai_test_variance = 0.2` were pressed 3 to 17 times per country, with gaps of about 22 to 24 hours or a multiple of that. The AI countries pressed the buttons without `human_ai` being needed for them. The unit is not settled by this: one of the two `0.2` buttons also set `ai_test_parent`, and that key's effect was not separated.
 
 ### AI Check
 
@@ -689,24 +689,25 @@ scripted_gui = {
 }
 ```
 
-Every top-level key of a scripted GUI that the sources name. "Vanilla" counts the 19 vanilla scripted GUIs that use the key.
+Every top-level key of a scripted GUI that the sources name. "Vanilla" counts the 20 vanilla scripted GUIs that use the key.
 
 | Key | Source | Vanilla |
 | --- | --- | --- |
-| `context_type` | docs, wiki | 19 |
-| `window_name` | docs, wiki | 19 |
+| `context_type` | docs, wiki | 20 |
+| `window_name` | docs, wiki | 20 |
 | `parent_window_token` | docs, wiki | 0 |
 | `parent_window_name` | wiki, `hoi4.exe` (the docs spell it `parent_window_window`) | 0 |
 | `parent_scripted_gui` | docs | 0 |
 | `map_mode` | docs | 0 |
 | `mapicon_targets` | docs, `hoi4.exe` | 0 |
-| `visible` | docs, wiki | 0 |
-| `effects` | docs, wiki | 0 |
-| `triggers` | docs, wiki | 4 |
-| `properties` | docs, wiki | 12 |
-| `dynamic_lists` | docs, wiki | 2 |
+| `visible` | docs, wiki | 1 |
+| `effects` | docs, wiki | 1 |
+| `triggers` | docs, wiki | 5 |
+| `properties` | docs, wiki | 13 |
+| `dynamic_lists` | docs, wiki | 3 |
 | `dirty` | docs, wiki | 1 |
-| `ai_enabled`, `ai_check`, `ai_check_scope` | docs, wiki | 0 |
+| `ai_enabled` | docs, wiki | 1 |
+| `ai_check`, `ai_check_scope` | docs, wiki | 0 |
 | `ai_test_interval`, `ai_test_variance`, `ai_test_scopes` | docs, wiki | 0 |
 | `ai_weights`, `ai_max_weight_taken_per_test` | docs, wiki | 0 |
 | `ai_test_parent` | wiki, `hoi4.exe` | 0 |
@@ -745,7 +746,7 @@ Console commands for working on scripted GUIs.
 - `reloadinterface` reloads the entire interface, which picks up edits to `interface/*.gui` without a restart. See [Console commands](console_commands.md).
 - `dbg_enable_scripted_gui <scope>` enables scripted GUIs and is not available in the release build. `guibounds` (alias `gui`) toggles GUI bounds debugging and `debug_nogui` toggles the whole GUI.
 
-The statement that event targets cannot be used in scripted GUIs is not in the documentation, and vanilla scripted GUIs contain no script that would test it (0 of 19 use `event_target`). Whether event targets work there is untested. (unverified)
+The statement that event targets cannot be used in scripted GUIs is not in the documentation, and vanilla scripted GUIs contain no script that would test it (0 of 20 use `event_target`). Whether event targets work there is untested. (unverified)
 
 ## See also
 

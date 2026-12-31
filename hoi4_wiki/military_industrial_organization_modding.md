@@ -32,13 +32,13 @@ Finally, AI Bonus Weights are defined in `/Hearts of Iron IV/common/military_ind
 
 In all three directories of the game you can find a "documentation.info" text file describing some of the thoughts of the designers and some guidance.
 
-The `documentation.info` files named above do not exist in 1.19.3. Each of the three folders holds a `_documentation.md` instead, and `organizations/_documentation.md` also lists the equipment stats a trait bonus can use.
+The `documentation.info` files named above do not exist. Each of the three folders holds a `_documentation.md` instead, and `organizations/_documentation.md` also lists the equipment stats a trait bonus can use.
 
-What the three folders hold in 1.19.4.1.
+What the three folders hold in 1.20.3.
 
 | Folder | Content |
 | --- | --- |
-| `organizations/` | 55 `.txt` files with 553 top-level MIO definitions: `00_generic_organization.txt` (30 archetypes), one file per country tag, `00_DEBUG_organization.txt`, `mio.txt` (test MIOs, `allowed = { always = no }`) and `_template_organization.txt` (comments only). One shipped file is named `RAJ_GOE_organization .txt`, with a space before the extension. |
+| `organizations/` | 55 `.txt` files with 557 top-level MIO definitions: `00_generic_organization.txt` (30 archetypes), one file per country tag, `00_DEBUG_organization.txt`, `mio.txt` (test MIOs, `allowed = { always = no }`) and `_template_organization.txt` (comments only). One shipped file is named `RAJ_GOE_organization .txt`, with a space before the extension. |
 | `policies/` | `_air_policies.txt` (5 policies), `_general_policies.txt` (7), `_land_policies.txt` (5), `_navy_policies.txt` (5). |
 | `ai_bonus_weights/` | the single file `ai_bonus_weights.txt`. |
 
@@ -155,26 +155,26 @@ tree_header_text = {
 }
 ```
 
-Key-by-key check of the table above. Counts are MIO definitions that write the key at MIO level, out of 553 in `organizations/`.
+Key-by-key check of the table above. Counts are MIO definitions that write the key at MIO level, out of 557 in `organizations/`.
 
-| Key | In 1.19.3 |
+| Key | In 1.20.3 |
 | --- | --- |
-| `name` | Lookup is `<TAG>_<name>` first, then `<name>`, with TAG the tag of the MIO owner; the key may use scripted localisation with the MIO as scope. Written in 114 definitions, all Delta MIOs that reuse another name: `GRE_royal_hellenic_naval_shipyard_bftb_organization` points at the key of its non-DLC twin. |
-| `icon` | Order is the `icon` value, then `GFX_<TAG>_<MIO token>`, then `GFX_<MIO token>`, then `GFX_idea_unknown`. Written in 502 definitions. |
+| `name` | Lookup is `<TAG>_<name>` first, then `<name>`, with TAG the tag of the MIO owner; the key may use scripted localisation with the MIO as scope. Written in 118 definitions, all Delta MIOs that reuse another name: `GRE_royal_hellenic_naval_shipyard_bftb_organization` points at the key of its non-DLC twin. |
+| `icon` | Order is the `icon` value, then `GFX_<TAG>_<MIO token>`, then `GFX_<MIO token>`, then `GFX_idea_unknown`. Written in 506 definitions. |
 | `background` | Documented as the GFX key of the Details window background, with a standard background chosen by equipment type when absent. No vanilla definition writes it. |
-| `allowed` | Country scope. Evaluated once at game start for every country, including tags that do not exist yet; a true result creates an instance of the MIO for that country. 552 definitions write it; the one that does not inherits it through `include`. |
-| `visible`, `available` | Both default to `always = yes`, run in MIO scope with `FROM` as the country, and the AI and script treat an MIO as enabled only when both are true. Written in 101 and 251 definitions. How script reaches the country is in the note below the table. |
-| `equipment_type`, `research_categories` | Written in 62 and 52 definitions; the others inherit both from an archetype with `include`. A Delta MIO may replace `equipment_type` (`BEL_cockerill_shipyards_organization` does). |
+| `allowed` | Country scope. Evaluated once at game start for every country, including tags that do not exist yet; a true result creates an instance of the MIO for that country. 556 definitions write it; the one that does not inherits it through `include`. |
+| `visible`, `available` | Both default to `always = yes`, run in MIO scope with `FROM` as the country, and the AI and script treat an MIO as enabled only when both are true. Written in 101 and 254 definitions. How script reaches the country is in the note below the table. |
+| `equipment_type`, `research_categories` | Written in 64 and 54 definitions; the others inherit both from an archetype with `include`. A Delta MIO may replace `equipment_type` (`BEL_cockerill_shipyards_organization` does). |
 | `on_design_team_assigned_to_tech` and the five other `on_*` blocks | Documented as optional on-action effects that run in MIO scope with `FROM` as the country. No vanilla definition uses any of them. |
-| `research_bonus` | The default is the define `DESIGN_TEAM_RESEARCH_BONUS`, 0.05 in 1.19.3. Two definitions set it: `BUL_varna_naval_dockyard_organization` (0) and a test MIO in `mio.txt`. |
-| `task_capacity` | A real, documented key: the number of tasks the MIO can run in parallel, with the default taken from the define `DEFAULT_INITIAL_TASK_CAPACITY`. No vanilla definition writes it, which is why the page inventory could not find it in vanilla. The switch that turns it on is off in 1.19.4.1: see the note below the table. |
+| `research_bonus` | The default is the define `DESIGN_TEAM_RESEARCH_BONUS`, 0.05 in 1.20.3. Two definitions set it: `BUL_varna_naval_dockyard_organization` (0) and a test MIO in `mio.txt`. |
+| `task_capacity` | A real, documented key: the number of tasks the MIO can run in parallel, with the default taken from the define `DEFAULT_INITIAL_TASK_CAPACITY`. No vanilla definition writes it, which is why the page inventory could not find it in vanilla. The switch that turns it on is off in 1.20.3: see the note below the table. |
 | `ai_will_do` | MIO scope with `FROM` as the country. The result is a multiplier applied to the weights from `ai_bonus_weights`. One vanilla MIO writes it, `SPR_hispano_suiza_organization`, as `factor = 1` plus a `modifier` block. |
-| `tree_header_text` | `x` is the column of the cell where the label is centred, and a decimal such as 1.2 centres it between two cells; there is room for one line of text. Vanilla writes 178 of these blocks with values such as 0.11, 4.2, 6.5 and 8.97, so "0 to 9" is a range, not a list of integers. |
+| `tree_header_text` | `x` is the column of the cell where the label is centred, and a decimal such as 1.2 centres it between two cells; there is room for one line of text. Vanilla writes 183 of these blocks with values such as 0.11, 4.2, 6.5 and 8.97, so "0 to 9" is a range, not a list of integers. |
 
 Notes on rows of the table above:
 
 - `visible`, `available`: The country is reached with `FROM`, with `owner` (`owner = { has_completed_focus = ... }` in `GRE_organization.txt`) or by its tag (`AFG = { has_country_flag = ... }` in `AFG_organization.txt`).
-- `task_capacity`: The defines `ENABLE_TASK_CAPACITY = false` and `DEFAULT_INITIAL_TASK_CAPACITY = 0` ship in 1.19.4.1. With the switch off, `task_capacity` limits nothing: a test MIO with `task_capacity = 1` became the manufacturer of two infantry lines at once, and both line badges read "IGC Task MIO". With a mod define that sets `ENABLE_TASK_CAPACITY = true`, the MIO picker gains a Capacity column, the test MIO showed 1/1 after the first line, vanilla MIOs showed 0/0 (`DEFAULT_INITIAL_TASK_CAPACITY = 0`), and the second assignment did not take. The modifier `military_industrial_organization_task_capacity` and `add_mio_task_capacity` were not tested, so their effect with the switch off is unverified.
+- `task_capacity`: The defines `ENABLE_TASK_CAPACITY = false` and `DEFAULT_INITIAL_TASK_CAPACITY = 0` ship in 1.20.3. With the switch off, `task_capacity` limits nothing: a test MIO with `task_capacity = 1` became the manufacturer of two infantry lines at once, and both line badges read "IGC Task MIO". With a mod define that sets `ENABLE_TASK_CAPACITY = true`, the MIO picker gains a Capacity column, the test MIO showed 1/1 after the first line, vanilla MIOs showed 0/0 (`DEFAULT_INITIAL_TASK_CAPACITY = 0`), and the second assignment did not take. The modifier `military_industrial_organization_task_capacity` and `add_mio_task_capacity` were not tested, so their effect with the switch off is unverified.
 
 ### Trait Layout
 
@@ -361,23 +361,23 @@ ai_will_do = {
 }
 ```
 
-Checks of the trait table against the documentation and the 1,279 `trait`, `add_trait` and `override_trait` blocks in vanilla.
+Checks of the trait table against the documentation and the 1,298 `trait`, `add_trait` and `override_trait` blocks in vanilla.
 
-- Names and icons follow the same fallback chains as the MIO: a trait without `name` uses the key `<MIO token>_<trait token>`, preferring a `<TAG>_` prefixed version, and a trait without `icon` tries `GFX_<TAG>_<MIO token>_<trait token>`, `GFX_<MIO token>_<trait token>` and then `GFX_idea_unknown`. 556 of 557 vanilla `add_trait` blocks set `name` explicitly.
-- `parent` takes `traits = { ... }` and `num_parents_needed`, which defaults to 1. `any_parent` is the shorthand for 1 and `all_parents` the shorthand for "all of them". A trait that is not first in the tree needs at least one of the three. Vanilla uses `all_parents` and `any_parent` throughout and writes `parent` in only 2 of the 1,279 blocks.
+- Names and icons follow the same fallback chains as the MIO: a trait without `name` uses the key `<MIO token>_<trait token>`, preferring a `<TAG>_` prefixed version, and a trait without `icon` tries `GFX_<TAG>_<MIO token>_<trait token>`, `GFX_<MIO token>_<trait token>` and then `GFX_idea_unknown`. 565 of 566 vanilla `add_trait` blocks set `name` explicitly.
+- `parent` takes `traits = { ... }` and `num_parents_needed`, which defaults to 1. `any_parent` is the shorthand for 1 and `all_parents` the shorthand for "all of them". A trait that is not first in the tree needs at least one of the three. Vanilla uses `all_parents` and `any_parent` throughout and writes `parent` in only 2 of the 1,298 blocks.
 - `mutually_exclusive` must be written on every trait of the set, otherwise the player can take the excluded one second.
 - `position` is the absolute grid cell, with x=0 y=0 at the top left, unless `relative_position_id` is set, and then it is an offset from that trait. Two traits must not share a cell in one tree. Vanilla absolute `y` runs 0 to 4, relative offsets run from -5 to 7, and values may be script constants, as in `position = { x=@tank_hoesch_X y=@tank_hoesch_Y }`.
 - `visible` and `available` default to `always = yes`, run in MIO scope with `FROM` as the country, and the AI and script treat a trait as enabled only when both hold.
 - `on_complete` runs in MIO scope with `FROM` as the country, so country effects go inside `FROM = { ... }`: `GER_mio_trait_hoesch_facilities` sets a country flag this way.
 - `limit_to_equipment_type` may only narrow the MIO's own `equipment_type` list, and equipment groups work there too.
-- `ai_will_do` on a trait overrides the weights of a "central tree" trait. 201 vanilla trait blocks write it: 197 contain only `base` (190 of them `base = 2`) and 4 add a `modifier` block, which also has `base = 2`.
-- 46 vanilla `trait` blocks in six Delta MIOs (`BEL_cockerill_shipyards_organization` and its `_no_wuw` twin, `NOR_akers_mekaniske_verksted_organization`, `PHI_compania_maritima_de_cebu_organization`, and one block each in two `CHI_` MIOs) repeat the token of an inherited trait and write no `position`, only `limit_to_equipment_type`. The documentation prescribes `override_trait` for changing an inherited trait and says nothing about this form. Whether it replaces the inherited trait or adds a second one is not stated. (unverified)
+- `ai_will_do` on a trait overrides the weights of a "central tree" trait. 202 vanilla trait blocks write it: 198 contain only `base` (191 of them `base = 2`) and 4 add a `modifier` block, which also has `base = 2`.
+- 46 vanilla `trait` blocks in six Delta MIOs (`BEL_cockerill_shipyards_organization` and its `_no_wuw` twin, `NOR_akers_mekaniske_verksted_organization`, `PHI_compania_maritima_de_cebu_organization`, and one block each in two `CHI_` MIOs) repeat the token of an inherited trait and write no `position`. All but the two `CHI_` blocks change only `limit_to_equipment_type`; those two rewrite `any_parent`. The documentation prescribes `override_trait` for changing an inherited trait and says nothing about this form. Whether it replaces the inherited trait or adds a second one is not stated. (unverified)
 
 ## Delta MIO
 
 TODO: Write
 
-The wiki leaves this section as "TODO: Write". A Delta MIO is an MIO that names another MIO with `include` and then changes parts of it. In 1.19.4.1 the mechanism is documented and heavily used: 517 of the 553 vanilla definitions use `include`.
+The wiki leaves this section as "TODO: Write". A Delta MIO is an MIO that names another MIO with `include` and then changes parts of it. In 1.20.3 the mechanism is documented and heavily used: 521 of the 557 vanilla definitions use `include`.
 
 | Key | Effect |
 | --- | --- |
@@ -393,11 +393,11 @@ The documentation warns that when the included and the including MIO sit in two 
 
 Vanilla patterns, all:
 
-- The `include` targets are the 30 archetypes of `00_generic_organization.txt` (`generic_infantry_equipment_organization` 50 times, `generic_motorized_mechanized_organization` 42, `generic_artillery_organization` 40, and so on) plus `CZE_tank_destroyer_organization`, `CZE_automatic_weapons_equipment_organization` and the test MIO `my_custom_mio`. No definition includes one that itself uses `include`.
-- 23 of the 30 archetypes carry `allowed = { always = no }` (for example `generic_helicopter_organization`, which is also gated by `has_dlc = "Gotterdammerung"`), so they exist only to be included. A Delta MIO therefore writes its own `allowed`; 516 of the 517 do, and the exception, `my_mio_with_include` in `mio.txt`, inherits `always = no`.
-- Counts of the trait operations in vanilla: `add_trait` 557, `override_trait` 180, `remove_trait` 7, `delete_included_values` 0. 141 of the 180 `override_trait` blocks set `position`, which is how `GER_porsche_organization` moves `generic_mio_trait_wide_tracks`. The `override_trait` example in the documentation also shows `is_available = { ... }`. The trait key is `available`. The engine does not accept `is_available`: inside `override_trait` it was rejected at load as "Unexpected token: is_available", and the trait stayed available (`is_mio_trait_available` TRUE), while `available = { always = no }` worked and made it unavailable. The game's own `organizations/_documentation.md` uses `is_available` in its `override_trait` example, so that example is wrong. The trait was read with the trigger, not on the screen.
+- The `include` targets are the 30 archetypes of `00_generic_organization.txt` (`generic_infantry_equipment_organization` 51 times, `generic_motorized_mechanized_organization` 41, `generic_artillery_organization` 40, and so on) plus `CZE_tank_destroyer_organization`, `CZE_automatic_weapons_equipment_organization` and the test MIO `my_custom_mio`. No definition includes one that itself uses `include`.
+- 23 of the 30 archetypes carry `allowed = { always = no }` (for example `generic_helicopter_organization`, which is also gated by `has_dlc = "Gotterdammerung"`), so they exist only to be included. A Delta MIO therefore writes its own `allowed`; 520 of the 521 do, and the exception, `my_mio_with_include` in `mio.txt`, inherits `always = no`.
+- Counts of the trait operations in vanilla: `add_trait` 566, `override_trait` 187, `remove_trait` 7, `delete_included_values` 0. 143 of the 187 `override_trait` blocks set `position`, which is how `GER_porsche_organization` moves `generic_mio_trait_wide_tracks`. The `override_trait` example in the documentation also shows `is_available = { ... }`. The trait key is `available`. The engine does not accept `is_available`: inside `override_trait` it was rejected at load as "Unexpected token: is_available", and the trait stayed available (`is_mio_trait_available` TRUE), while `available = { always = no }` worked and made it unavailable. The game's own `organizations/_documentation.md` uses `is_available` in its `override_trait` example, so that example is wrong. The trait was read with the trigger, not on the screen.
 
-**DLC gating as vanilla does it.** `has_dlc` appears 712 times in `organizations/*.txt`, naming 16 DLCs. The patterns, all:
+**DLC gating as vanilla does it.** `has_dlc` appears 727 times in `organizations/*.txt`, naming 17 DLCs. The patterns, all:
 
 1. A country MIO that needs a DLC puts `has_dlc = "..."` beside the tag check in `allowed`: `AFG_tanks_organization` uses `has_dlc = "Graveyard of Empires"` and `tag = AFG`.
 2. A twin without the DLC: `SPR_secn_vanilla_organization` includes `generic_task_force_ship_organization` with `NOT = { has_dlc = "La Resistance" }`, while `SPR_secn_organization` includes `generic_battle_line_ship_organization` with `has_dlc = "La Resistance"`. Both are in `SPR_organization.txt`.
@@ -629,7 +629,7 @@ List of stats that can be used for different equipments.
 | mines_sweeping |
 | night_penalty |
 
-`naval_supremacy_factor` in the Ships table is not a stat in 1.19.4.1. The documentation lists `naval_dominance_factor`, and `naval_supremacy_factor` appears nowhere under `common/`. No vanilla trait uses `naval_dominance_factor` either; it appears in the documentation and in comments only. The string `naval_dominance_factor` is present in `hoi4.exe`, which fits a real but unused stat. (unverified) The documented name was not accepted in a test either: in the `equipment_bonus` of an `initial_trait` of a `screen_ship` organisation, `naval_dominance_factor` was rejected at load as "Unexpected token: naval_dominance_factor", the same error `naval_supremacy_factor` and a made-up stat got, and all three organisations still existed. The test organisation had no `limit_to_equipment_type`. The stat might need a capital-ship organisation or a trait other than `initial_trait`, and the tooltip was not read.
+`naval_supremacy_factor` in the Ships table is not a stat in 1.20.3. The documentation lists `naval_dominance_factor`, and `naval_supremacy_factor` appears nowhere under `common/`. No vanilla trait or policy uses `naval_dominance_factor` as a bonus (in `organizations/` it is only in comments), although the ship hull files under `common/units/equipment/` set it as a base stat. The string `naval_dominance_factor` is present in `hoi4.exe`. (unverified) The documented name was not accepted in a test either: in the `equipment_bonus` of an `initial_trait` of a `screen_ship` organisation, `naval_dominance_factor` was rejected at load as "Unexpected token: naval_dominance_factor", the same error `naval_supremacy_factor` and a made-up stat got, and all three organisations still existed. The test organisation had no `limit_to_equipment_type`. The stat might need a capital-ship organisation or a trait other than `initial_trait`, and the tooltip was not read.
 
 The Tanks list above is incomplete. The documentation also lists `soft_attack`, `hard_attack`, `ap_attack`, `air_attack`, `fuel_consumption` and `hardness` for tanks. It marks `entrenchment` as needing the NSB DLC and the `dozer_blade` module, and `fuel_capacity` as needing NSB and the `expanded_fuel_tank` module.
 
@@ -646,7 +646,7 @@ Stats the documentation lists for the other equipment classes.
 | Train | `armor_value`, `build_cost_ic`, `air_attack` |
 | Railway gun | `reliability`, `maximum_speed`, `railway_gun_attack`, `build_cost_ic` |
 
-The same file marks several ship and plane stats as conditional. For planes, `thrust`, `weight` and `night_penalty` need the BBA DLC, and `mines_planting` and `mines_sweeping` need MtG and BBA. For ships, many combat stats (`lg_attack`, `hg_attack`, `torpedo_attack`, `sub_attack`, `anti_air_attack`, `armor_value`, `sub_detection` and others) need modules that carry a base value, and `mines_sweeping` and `mines_planting` need MtG. A bonus on a stat the equipment has no base value for gives nothing unless a module adds it.
+The same file marks several ship and plane stats as conditional. For planes, `thrust`, `weight` and `night_penalty` need the BBA DLC, and `mines_planting` and `mines_sweeping` need MtG and BBA. The ship list also has `manpower` and `carrier_size`, the latter with a warning from the developers against modifying it. For ships, many combat stats (`lg_attack`, `hg_attack`, `torpedo_attack`, `sub_attack`, `anti_air_attack`, `armor_value`, `sub_detection` and others) need modules that carry a base value, and `mines_sweeping` and `mines_planting` need MtG. A bonus on a stat the equipment has no base value for gives nothing unless a module adds it.
 
 Three stats appear in vanilla `equipment_bonus` blocks but not in the documentation lists: `patrol_coordination`, `fuel_consumption_factor` and `naval_weather_penalty_factor`. All three have an entry in the AI `default` weights.
 
@@ -666,9 +666,9 @@ Production Boni
 | production_resource_penalty_factor | Modify the penalty the production line suffers from not having enough resources. | production_resource_penalty_factor = -0.1 |
 | production_conversion_speed_factor | Change the speed, at which equipment conversions are performed. | production_conversion_speed_factor = 0.5 |
 
-The sign matters. The example `production_cost_factor = 0.05` in the table above would make the line more expensive. Savings are negative values: the documentation example is `production_cost_factor = -0.1`, and 83 of the 93 plain numeric vanilla uses are negative, the 10 positive ones being the price of a trade-off trait. The same holds for `production_resource_need_factor` (38 of 41 negative) and `production_resource_penalty_factor` (27 of 28 negative). `production_efficiency_cap_factor`, `production_efficiency_gain_factor`, `production_capacity_factor` and `production_conversion_speed_factor` are positive when they help.
+The sign matters. The example `production_cost_factor = 0.05` in the table above would make the line more expensive. Savings are negative values: the documentation example is `production_cost_factor = -0.1`, and 84 of the 94 plain numeric vanilla uses are negative, the 10 positive ones being the price of a trade-off trait. The same holds for `production_resource_need_factor` (38 of 41 negative) and `production_resource_penalty_factor` (27 of 28 negative). `production_efficiency_cap_factor`, `production_efficiency_gain_factor`, `production_capacity_factor` and `production_conversion_speed_factor` are positive when they help.
 
-All seven production keys in the table are valid, and vanilla traits use all seven (`production_capacity_factor` 185 times, `production_cost_factor` 114, `production_efficiency_cap_factor` 66, `production_efficiency_gain_factor` 73, `production_resource_need_factor` 41, `production_resource_penalty_factor` 28, `production_conversion_speed_factor` 11). A trait's `production_bonus` applies when the MIO is assigned to a production line; in a policy it is keyed by equipment type instead.
+All seven production keys in the table are valid, and vanilla traits use all seven (`production_capacity_factor` 189 times, `production_cost_factor` 115, `production_efficiency_cap_factor` 67, `production_efficiency_gain_factor` 74, `production_resource_need_factor` 41, `production_resource_penalty_factor` 28, `production_conversion_speed_factor` 11). A trait's `production_bonus` applies when the MIO is assigned to a production line; in a policy it is keyed by equipment type instead.
 
 ### Organization Boni
 
@@ -687,7 +687,7 @@ Organization Boni
 | military_industrial_organization_size_up_requirement | Modifies the funds it takes to level up an MIO, effectively accelerating the rate at which you unlock traits. Consider applying this if you design a MIO with an above-average number of traits. | military_industrial_organization_size_up_requirement = -0.1 |
 | military_industrial_organization_funds_gain | Modifies the rate at which funds are obtained, which are then used to level the MIO and unlock molre traits. Another lever to increase the levelling rate of an MIO. | military_industrial_organization_funds_gain = 0.2 |
 
-The seven keys in the table are exactly the organisation modifiers the documentation allows in `organization_modifier`, in a trait or a policy. Vanilla trait counts: `military_industrial_organization_research_bonus` 122, `military_industrial_organization_funds_gain` 29, `military_industrial_organization_design_team_assign_cost` 11, `military_industrial_organization_size_up_requirement` 3, `military_industrial_organization_design_team_change_cost` 2, `military_industrial_organization_industrial_manufacturer_assign_cost` 1, `military_industrial_organization_task_capacity` 2 (both in the test file `mio.txt`, with values -50 and -49).
+The seven keys in the table are exactly the organisation modifiers the documentation allows in `organization_modifier`, in a trait or a policy. Vanilla trait counts: `military_industrial_organization_research_bonus` 123, `military_industrial_organization_funds_gain` 29, `military_industrial_organization_design_team_assign_cost` 11, `military_industrial_organization_size_up_requirement` 3, `military_industrial_organization_design_team_change_cost` 2, `military_industrial_organization_industrial_manufacturer_assign_cost` 1, `military_industrial_organization_task_capacity` 2 (both in the test file `mio.txt`, with values -50 and -49).
 
 The design team assign cost and the industrial manufacturer assign cost are daily political power costs, and the design team change cost is an experience cost for changing the MIO in the equipment designer.
 

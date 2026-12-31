@@ -19,7 +19,7 @@ Names of the nine AI focuses as the game files spell them. The section titles be
 | Military equipment | `ai_focus_military_equipment` | `ai_focus_military_equipment_factor` |
 
 - `ai_focus_defensive` and `ai_focus_production_factor` appear in no documentation, in no live vanilla script (the second only as a commented line) and in no `hoi4.exe` string, so do not use them; use the ids above.
-- Vanilla applies the modifiers in a few places: `ai_focus_aggressive_factor = 0.5` in 4 country leader traits and 1 Italian idea, `ai_focus_aggressive_factor = 1` in another Italian idea, and `ai_focus_defense_factor = 0.5` in 1 trait.
+- Vanilla applies the modifiers in a few places: `ai_focus_aggressive_factor = 0.5` in 4 country leader traits and 1 Italian idea, `ai_focus_aggressive_factor = 1` in another Italian idea, `ai_focus_defense_factor = 0.5` in 1 trait, and Romanian ideas with `ai_focus_war_production_factor` (0.15 and 0.35) and `ai_focus_defense_factor = 0.35`.
 - The aviation and naval air focus values also steer air production: the AI strategy documentation multiplies the number of wanted land-based planes by the hard-coded aviation focus value (after `ai_focus_aviation_factor`) and the wanted carrier planes by the naval air focus value (after `ai_focus_naval_air_factor`).
 
 ### Defensive
@@ -95,7 +95,7 @@ Here is a generic example:
 }
 ```
 
-What vanilla `common/ai_focuses/` holds in 1.19.4.1.
+What vanilla `common/ai_focuses/` holds in 1.20.3.
 
 - 8 files: `generic.txt` (block ids `ai_focus_<name>`) and one per country with its own weights (`ENG`, `FRA`, `GER`, `ITA`, `JAP`, `SOV`, `USA`; block ids `ai_focus_<name>_<TAG>`, for example `ai_focus_naval_USA`). Each block holds only `research = { <key> = <weight> }`. No block holds national focuses.
 - A country file replaces the whole generic block for that country, so a country block should list every research key it still wants. Not confirmed by a test (unverified).
@@ -116,4 +116,4 @@ ai_historical_focus_list_<tag> = {
 }
 ```
 
-In 1.19.4.1 historical focus lists are written in strategy plans, not in `ai_focuses`. The only `ai_historical_focus_list_USA` in vanilla sits in `common/ai_focuses/USA.txt`, and every line of it is commented out. Live lists are the `ai_national_focuses = { ... }` blocks of `common/ai_strategy_plans/*.txt` (124 plan files hold one; 70 plan files test `is_historical_focus_on = yes`, a trigger documented as "check if the historical focus is active"). See [AI modding](ai_modding.md#ai-strategy-plans) for the plan format and `focus_factors`. That the string `ai_historical_focus_list` still exists in `hoi4.exe` does not show that the old block is read. In a test the old block was still read: an `ai_historical_focus_list_<TAG>` block in `common/ai_focuses` loaded with no log line, and each of the four generic-tree countries that had one started the focus it names first (TIB and NEP `aviation_effort`, YEM and SAU `army_effort`) by day 3. The controls without a list started `industrial_effort` (OMA, MON) and `army_effort` (LIB), so the army pair is weaker evidence than the aviation pair. POL did not follow its list because its vanilla historical plan was still loaded (`POL_complete_april_constitution`), so that run does not say which source wins.
+In 1.20.3 historical focus lists are written in strategy plans, not in `ai_focuses`. The only `ai_historical_focus_list_USA` in vanilla sits in `common/ai_focuses/USA.txt`, and every line of it is commented out. Live lists are the `ai_national_focuses = { ... }` blocks of `common/ai_strategy_plans/*.txt` (126 plan files hold one; 71 plan files test `is_historical_focus_on = yes`, a trigger documented as "check if the historical focus is active"). See [AI modding](ai_modding.md#ai-strategy-plans) for the plan format and `focus_factors`. That the string `ai_historical_focus_list` still exists in `hoi4.exe` does not show that the old block is read. In a test the old block was still read: an `ai_historical_focus_list_<TAG>` block in `common/ai_focuses` loaded with no log line, and each of the four generic-tree countries that had one started the focus it names first (TIB and NEP `aviation_effort`, YEM and SAU `army_effort`) by day 3. The controls without a list started `industrial_effort` (OMA, MON) and `army_effort` (LIB), so the army pair is weaker evidence than the aviation pair. POL did not follow its list because its vanilla historical plan was still loaded (`POL_complete_april_constitution`), so that run does not say which source wins.

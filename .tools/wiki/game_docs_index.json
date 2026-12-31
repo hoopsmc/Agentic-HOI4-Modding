@@ -1,5 +1,5 @@
 {
- "build": "1.19.4.1",
+ "build": "1.20.3.0",
  "depots": {
   "1158100": "4721386625305758373",
   "1348661": "2398449775181876803",
@@ -7,8 +7,8 @@
   "2183930": "8666729742739656847",
   "3152780": "2597162523324191326",
   "3796260": "8733835811564979229",
-  "394361": "1788788840131312370",
-  "394362": "6421553452046622612",
+  "394361": "2837225169538624916",
+  "394362": "382681536270118252",
   "460559": "5093762405086364885",
   "460600": "1482098517571169599",
   "460610": "6692245069856235421",
@@ -57,6 +57,7 @@
     "Examples of AI strategy usage / avoid_starting_wars": "dfbe7a22",
     "Examples of AI strategy usage / become_spymaster": "b6688322",
     "Examples of AI strategy usage / build_building": "33c2ca71",
+    "Examples of AI strategy usage / building_level_target": "48ee2b3b",
     "Examples of AI strategy usage / building_target": "6ac46f66",
     "Examples of AI strategy usage / coast_defense": "eab44860",
     "Examples of AI strategy usage / convoy_raiding_target": "ec028598",
@@ -103,14 +104,14 @@
     "List of available strategy tokens / Related to fronts and armies": "0d34018d",
     "List of available strategy tokens / Related to intelligence": "5e9d5d57",
     "List of available strategy tokens / Related to navies": "5336e29d",
-    "List of available strategy tokens / Related to production and resources": "e2bf799c",
+    "List of available strategy tokens / Related to production and resources": "0ba6c95a",
     "List of available strategy tokens / Related to raids": "cc4e9666",
     "UNIT RATIOS": "da39a3ee",
     "UNIT RATIOS / AIR": "a42d04ea",
     "UNIT RATIOS / ALL BUT AIR": "2843b436",
     "UNIT RATIOS / EQUIPMENT PRODUCTION FACTOR": "4293d633"
    },
-   "sha1": "35f307cc9c787d95f20544df8de87070baadc7b0"
+   "sha1": "4d90ee266ce612a275c0506c7e50003ba4f5ebdb"
   },
   "common/ai_templates/_documentation.md": {
    "entries": {
@@ -169,12 +170,12 @@
     "Script Examples": "ac02f9b9",
     "Scripting Activation Effects": "3a2e5c70",
     "Scripting Activation Effects / Add equipment bonuses": "8cbbca2d",
-    "Scripting Activation Effects / Add unit stat bonuses": "7a9d64e2",
+    "Scripting Activation Effects / Add unit stat bonuses": "ddc316f5",
     "Scripting Activation Effects / Any scripted effects": "4a7d8aea",
     "Scripting Activation Effects / Country-level modifiers": "b7f3e1a8",
     "Scripting Activation Effects / Enabling tactics": "6f2cefcc"
    },
-   "sha1": "10a94b8321a2ab36613152e9a39ce7e054d6e15c"
+   "sha1": "88dad45b021b030c061be233ee51ad4cdcf4dfc8"
   },
   "common/doctrines/subdoctrines/_documentation.md": {
    "entries": {
@@ -194,13 +195,8 @@
    "sha1": "b795bc6c50277b23bfea3bb2d5fa635d430952ed"
   },
   "common/factions/_documentation.md": {
-   "entries": {
-    " / List of faction-related effects": "19c58440",
-    " / List of faction-related modifiers": "7caa9e69",
-    " / List of faction-related triggers": "2a28f316",
-    " / NFactions": "10370867"
-   },
-   "sha1": "3fc4af6ef752ca3215d1979576f99b4e7120b49c"
+   "entries": {},
+   "sha1": "6cab270abf1a9c599be27322008a7f18d4d01682"
   },
   "common/focus_inlay_windows/documentation.md": {
    "entries": {
@@ -350,13 +346,20 @@
     "Agency.KeepExcessOperatives": "978728c5",
     "All Console Commands": "da39a3ee",
     "All Tweakable Variables": "e4a59875",
+    "ApplicationUtils.Update": "ea5367ab",
     "Audio.Compressor": "ea5367ab",
     "Audio.Debug": "ea5367ab",
     "Audio.Debug.ExtendedRange": "ea5367ab",
+    "Audio.Debug.Levels": "ea5367ab",
+    "Audio.Debug.LevelsSampleRate": "f4de3f55",
+    "Audio.DebugMax": "ea5367ab",
+    "Audio.DebugMin": "ea5367ab",
     "Audio.PlayEffect": "388dff76",
     "BattleSound.Debug": "ea5367ab",
     "BattleSound.PlayBackground": "ea5367ab",
     "BorderLOD.Threaded": "ea5367ab",
+    "BoundingVolumes": "ea5367ab",
+    "Collisions": "ea5367ab",
     "CounterIntelligence.TestShieldColors": "978728c5",
     "CrashReporter.DeleteCrashData": "e02ecb97",
     "CrashReporter.SimulateCrash": "20acaf43",
@@ -378,18 +381,26 @@
     "Focus.AutoComplete": "978728c5",
     "Focus.IgnorePrerequisites": "978728c5",
     "Focus.NoChecks": "978728c5",
-    "IP": "35c05fea",
+    "GUI.Wireframe": "ea5367ab",
     "IntelNetwork.Instant": "978728c5",
     "InternationalMarket.AddSubsidyForTags": "bb435f03",
     "InternationalMarket.AddSubsidyForTrigger": "8978bb00",
     "InternationalMarket.CancelPurchase": "2db3f53f",
-    "InternationalMarket.Dev.SetMarketRequestAutomation": "e469300f",
+    "InternationalMarket.Dev.SetMarketRequestAutomation": "f5ea9b6e",
     "InternationalMarket.ReleaseFromMarketStockpile": "2d953d37",
     "InternationalMarket.RequestPurchase": "78cefdb0",
     "InternationalMarket.ReserveToMarketStockpile": "cec52740",
     "InternationalMarket.SetPriceLevel": "9e6097a2",
     "ListIncorrectCenterOfRegions": "88c99a78",
+    "Mesh.MipLevels": "ea5367ab",
+    "Mesh.Names": "978728c5",
+    "Mesh.TextureNames": "978728c5",
+    "Mesh.Wireframe": "ea5367ab",
+    "Normals": "ea5367ab",
     "Operation.Instant": "978728c5",
+    "Particle.MipLevels": "ea5367ab",
+    "Particle.UseRingbuffer": "ea5367ab",
+    "Particle.Wireframe": "ea5367ab",
     "PostEffectVolumes.Default": "4b5840ae",
     "PostEffectVolumes.Draw": "ea5367ab",
     "PostEffectVolumes.Enabled": "ea5367ab",
@@ -467,7 +478,7 @@
     "clear_critical_hits": "acc5ffc7",
     "clear_intel_pools": "628100d7",
     "clear_tech": "da39a3ee",
-    "collaboration": "b4502749",
+    "collaboration": "9046d917",
     "collision": "61f00ca9",
     "combat_analyzer": "91856d1e",
     "combatsound": "36fa67d1",
@@ -554,6 +565,7 @@
     "eval_effect": "0a98ce51",
     "eval_trigger": "bb7659b9",
     "event": "50e6bb9c",
+    "exit": "0c813626",
     "fa": "978728c5",
     "faction_goal_slot": "ff0e6498",
     "faction_influence": "bbb90920",
@@ -564,6 +576,7 @@
     "flagsoutput": "466c9144",
     "focus_count": "a8151861",
     "force_operative_detection": "be41420c",
+    "force_tamper": "c81c1238",
     "forget_medals_and_ribbons": "d2182787",
     "fow": "944e4362",
     "freefocuses": "7facc48d",
@@ -585,8 +598,8 @@
     "goto_state": "b8f997aa",
     "grow_intel_network": "653cf954",
     "guibounds": "12874837",
+    "guibounds (2)": "978728c5",
     "hdr": "80c5821a",
-    "hdr_debug": "34d92405",
     "help": "f54efa38",
     "helphelp": "e516f551",
     "helplog": "42c9058d",
@@ -609,6 +622,7 @@
     "list_leader_modifiers": "105c5edb",
     "list_modifiers": "39cc7f8d",
     "list_vars": "7a0726c4",
+    "lobby_id": "fa2fdde8",
     "loc_check": "7a50fb34",
     "loc_check_characters": "30dfdbe4",
     "loc_check_decisions": "74522956",
@@ -658,6 +672,7 @@
     "print_operation_tokens": "69d7b7c5",
     "print_radar_intel": "2845bb32",
     "profile": "e6d85dea",
+    "profile_capture": "3d3eeacf",
     "province_ids": "5cb121a8",
     "provtooltipdebug": "04885ca6",
     "puppet": "3cebab21",
@@ -670,6 +685,7 @@
     "rebuildlayers": "7714e4a9",
     "reduce_opinion": "6e97e700",
     "release": "7d140b6b",
+    "reload_keybinds": "3fc0b621",
     "reload_textures": "bd8a59c5",
     "reloadfx": "37e7dc0c",
     "reloadinterface": "cb593f9f",
@@ -678,6 +694,7 @@
     "reloadweather": "8ac21566",
     "remove_core": "f5b8ae96",
     "remove_ideas": "87a0c2df",
+    "rendertype": "1e18bf9c",
     "research": "ff940572",
     "research_fast": "c05eef64",
     "research_on_icon_click": "1dd0c5c9",
@@ -689,6 +706,13 @@
     "run": "3a937cc8",
     "savecheck": "42b39f44",
     "savegame": "2a716afa",
+    "scenario_testing.clear_production": "7ee95209",
+    "scenario_testing.default": "2d66cf0c",
+    "scenario_testing.delete_equipment_stockpile": "f4e6e6b2",
+    "scenario_testing.run_all_tests": "356ea1b9",
+    "scenario_testing.run_fixture": "3564e469",
+    "scenario_testing.run_test": "b252177c",
+    "scenario_testing.stop_evaluation": "d7a30821",
     "select": "3b07dd85",
     "set_cosmetic_tag": "79f25512",
     "set_country_flag": "08f63917",
@@ -772,10 +796,11 @@
     "window": "df637c5b",
     "xp": "2bd739d6"
    },
-   "sha1": "63b46e31fd4faf7f9974858836a5783afb30c1f6"
+   "sha1": "cb9fb21fa189b3840b4f01608f25c6e25ac06054"
   },
   "documentation/dynamic_variables_documentation.md": {
    "entries": {
+    "Dynamic variables for scope country / Example": "534a8dbd",
     "Dynamic variables for scope country / Examples": "bcc0ebd7",
     "Dynamic variables for scope country / Examples (2)": "c1b9042d",
     "Dynamic variables for scope country / Examples (3)": "0b171df0",
@@ -825,7 +850,7 @@
     "Dynamic variables for scope country / allies": "eb4f7362",
     "Dynamic variables for scope country / amount_manpower_in_deployment_queue": "03bf6bf8",
     "Dynamic variables for scope country / amount_research_slots": "ecec678c",
-    "Dynamic variables for scope country / any_war_score": "52141c6d",
+    "Dynamic variables for scope country / any_war_score": "1ff14aca",
     "Dynamic variables for scope country / army_chief": "b6c93cb5",
     "Dynamic variables for scope country / army_experience": "cbf90b45",
     "Dynamic variables for scope country / army_intel": "b53edfba",
@@ -1159,13 +1184,15 @@
     "Dynamic variables for scope unit_leader / own_harmed_time_factor": "76cadf26",
     "Dynamic variables for scope unit_leader / planning_level": "7e5caac3",
     "Dynamic variables for scope unit_leader / planning_skill_level": "b993961b",
+    "Dynamic variables for scope unit_leader / province_deployed": "f0cc2af1",
     "Dynamic variables for scope unit_leader / skill": "296ac15a",
     "Dynamic variables for scope unit_leader / skill_level": "3b5643e2",
+    "Dynamic variables for scope unit_leader / state_deployed": "4a79d705",
     "Dynamic variables for scope unit_leader / sum_unit_terrain_modifier": "2da9768f",
     "Dynamic variables for scope unit_leader / unit_modifier": "2bcc7dcd",
     "Dynamic variables for scope unit_leader / unit_ratio_ready_for_plan": "063cd46a"
    },
-   "sha1": "593f092ab1da39ea60c7796c183812f2c60a4c6a"
+   "sha1": "921ca802f6083026a0134c8da38379150133cbcf"
   },
   "documentation/effects_documentation.md": {
    "entries": {
@@ -1606,7 +1633,7 @@
     "send_equipment": "2db984ba",
     "send_equipment_fraction": "8608d521",
     "set_air_oob": "6e9c819c",
-    "set_autonomy": "7c53ae7e",
+    "set_autonomy": "bbc4c5cb",
     "set_border_war": "dc3d07c6",
     "set_border_war_data": "9d91ce14",
     "set_building_level": "77472c02",
@@ -1719,12 +1746,13 @@
     "show_mio_tooltip": "fd4c9615",
     "show_unit_leaders_tooltip": "91e055c9",
     "sound_effect": "9f5d8ab2",
-    "start_border_war": "502b09bc",
+    "start_border_war": "36a55676",
     "start_civil_war": "329b86b4",
     "start_peace_conference": "96e492a3",
     "start_resistance": "32f6ab12",
     "state_event": "f0571d87",
     "steal_random_tech_bonus": "31e5ffb4",
+    "store_ref": "891773c4",
     "strategic_province_location": "762d6879",
     "strategic_state_location": "b2f3f2d7",
     "subtract_from_temp_variable": "f69ae90a",
@@ -1757,7 +1785,7 @@
     "while_loop_effect": "84c4eb56",
     "white_peace": "5d6a748d"
    },
-   "sha1": "60b51e0aaa000a4b8dfd7c0f08dd0f6a60e7de3c"
+   "sha1": "d9bef4630c2353760d8af929ff75efa744bb9d13"
   },
   "documentation/loc_formatter_documentation.md": {
    "entries": {
@@ -1775,6 +1803,8 @@
     "country_leader_desc / Example": "51c6442c",
     "country_leader_desc / Localization Scope Object": "c3190d4b",
     "country_leader_desc / Parameters": "e049333d",
+    "equipment_directories_that_can_use_module": "cbac57b0",
+    "equipment_directories_that_can_use_module / Example": "75ca720e",
     "idea_desc": "447065b6",
     "idea_desc / Example": "8426bb3d",
     "idea_desc / Localization Scope Object": "c3f7bf8d",
@@ -1785,7 +1815,7 @@
     "tech_effect / Example": "30ce453e",
     "tech_effect / Localization Scope Object": "221638af"
    },
-   "sha1": "088d78122caff6ed6491ca0963ab41eefd21192a"
+   "sha1": "a502f1a5df35f932a1c441d18c7779bb8984a56f"
   },
   "documentation/loc_objects_documentation.md": {
    "entries": {
@@ -1839,8 +1869,8 @@
   },
   "documentation/modifiers_documentation.md": {
    "entries": {
-    "<Building>_max_level_terrain_limit": "b9c4e1d2",
-    "<Building>_max_level_terrain_limit (2)": "26f26c90",
+    "<Building>_max_level_terrain_limit": "bbbc9828",
+    "<Building>_max_level_terrain_limit (2)": "6bd91df2",
     "<CombatTactic>_preferred_weight_factor": "8abe73af",
     "<Doctrine>_mastery_gain_factor": "8aad4ff0",
     "<Doctrine>_mastery_gain_factor (2)": "4367eab5",
@@ -1854,9 +1884,9 @@
     "<Ideology>_drift_from_guarantees": "145eccd5",
     "<ModifierStat>_factor": "4ab3e0d6",
     "<ModifierStatValue>_value_factor": "694cebbc",
-    "<Operation>_cost": "0e5b09ad",
-    "<Operation>_outcome": "c0e05ab9",
-    "<Operation>_risk": "f4d3a36a",
+    "<Operation>_cost": "51310030",
+    "<Operation>_outcome": "6ca64b91",
+    "<Operation>_risk": "ba6babf0",
     "<SpecialProject>_speed_factor": "6eaa4334",
     "<Technology>_cost_factor": "a4f87189",
     "<Trait>_xp_gain_factor": "b12150e0",
@@ -2103,9 +2133,9 @@
     "exiled_divisions_attack_factor": "c58480bf",
     "exiled_divisions_defense_factor": "c58480bf",
     "exiled_government_weekly_manpower": "c4c8ddc8",
-    "experience_gain_<Unit>_combat_factor": "5e60bfea",
-    "experience_gain_<Unit>_mission_factor": "d4e2321f",
-    "experience_gain_<Unit>_training_factor": "dcab48d7",
+    "experience_gain_<Unit>_combat_factor": "45a587f0",
+    "experience_gain_<Unit>_mission_factor": "28aa38bb",
+    "experience_gain_<Unit>_training_factor": "8dca4f09",
     "experience_gain_air": "79e2cee8",
     "experience_gain_air_factor": "e709760c",
     "experience_gain_army": "0c073cd2",
@@ -2466,14 +2496,14 @@
     "positioning": "4fddd042",
     "power_balance_daily": "2ad77408",
     "power_balance_weekly": "2ad77408",
-    "production_cost_<Building>_factor": "16ccc7ec",
+    "production_cost_<Building>_factor": "179f9fb6",
     "production_cost_max_<NavalEquipment>": "9caadf20",
     "production_factory_efficiency_gain_factor": "f06ad0a4",
     "production_factory_max_efficiency_factor": "f06ad0a4",
     "production_factory_start_efficiency_factor": "f06ad0a4",
     "production_lack_of_resource_penalty_factor": "f06ad0a4",
     "production_oil_factor": "f06ad0a4",
-    "production_speed_<Building>_factor": "eab16fcc",
+    "production_speed_<Building>_factor": "3d43b4ca",
     "production_speed_buildings_factor": "f06ad0a4",
     "production_speed_buildings_powered_factor": "f06ad0a4",
     "production_speed_facility_factor": "2ad77408",
@@ -2489,7 +2519,7 @@
     "recruitable_population_factor": "9bbc10a5",
     "refit_ic_cost": "e6e825bd",
     "refit_speed": "e6e825bd",
-    "repair_speed_<Building>_factor": "b5099bf2",
+    "repair_speed_<Building>_factor": "74ef1915",
     "repair_speed_factor": "3737c4fc",
     "request_lease_tension": "8fdb86bc",
     "required_garrison_factor": "895dbe8c",
@@ -2544,12 +2574,12 @@
     "stability_weekly": "2ad77408",
     "stability_weekly_factor": "2ad77408",
     "starting_compliance": "895dbe8c",
-    "state_<Building>_max_level_terrain_limit": "2b5ad5b7",
-    "state_<Building>_max_level_terrain_limit (2)": "03fc6a7a",
-    "state_production_speed_<Building>_factor": "51ccb6e2",
+    "state_<Building>_max_level_terrain_limit": "bd0a07b9",
+    "state_<Building>_max_level_terrain_limit (2)": "d6ceebd5",
+    "state_production_speed_<Building>_factor": "82a2225e",
     "state_production_speed_buildings_factor": "fd6c6dab",
     "state_production_speed_facility_factor": "9bbc10a5",
-    "state_repair_speed_<Building>_factor": "87ebcf65",
+    "state_repair_speed_<Building>_factor": "32ab51c5",
     "state_resource_<Resource>": "f80b2363",
     "state_resource_cost_<Resource>": "274c3f69",
     "state_resources_<Resource>_factor": "9aaf9e5e",
@@ -2581,13 +2611,13 @@
     "training_time_army": "3df14c6d",
     "training_time_army_factor": "3df14c6d",
     "training_time_factor": "e1fd093d",
-    "trait_<Trait>_xp_gain_factor": "e25ce68d",
+    "trait_<Trait>_xp_gain_factor": "c19375ce",
     "transport_capacity": "0d496ce0",
     "truck_attrition": "ac9e4aaa",
     "truck_attrition_factor": "895dbe8c",
     "underway_replenishment_convoy_cost": "2ad77408",
     "underway_replenishment_range": "2ad77408",
-    "unit_<Unit>_design_cost_factor": "22c8c846",
+    "unit_<Unit>_design_cost_factor": "e6e2cf5d",
     "unit_leader_as_advisor_cp_cost_factor": "7698ff37",
     "unit_medal_effectiveness": "e6e825bd",
     "unit_upkeep_attrition_factor": "e8f1399c",
@@ -2604,7 +2634,7 @@
     "winter_attrition_factor": "90ab5237",
     "wounded_chance_factor": "2db96a44"
    },
-   "sha1": "6518872664e2a6598f7ecef1282127a4db45b456"
+   "sha1": "b10787f76de28f1c40aa040a566add9a16baf543"
   },
   "documentation/script_collection_input.md": {
    "entries": {
@@ -2614,6 +2644,8 @@
     "constant NAME / Example": "39074371",
     "game all_countries": "f4f0a611",
     "game all_countries / Example": "87590a7f",
+    "game all_majors": "564c8626",
+    "game all_majors / Example": "df127474",
     "game all_possible_countries": "77ac3502",
     "game all_possible_countries / Example": "886fdcf7",
     "game all_states": "6f79420e",
@@ -2621,7 +2653,7 @@
     "game scope": "2e6d0ed9",
     "game scope / Example": "c72f4cc7"
    },
-   "sha1": "02dfc7f7eeb1c26262ff3a535398a5dc2c94b21c"
+   "sha1": "b5b5bf1331e40b50b45c64029e0576d033cf84f1"
   },
   "documentation/script_collection_operator.md": {
    "entries": {
@@ -2631,12 +2663,16 @@
     "country_and_all_subjects / Example": "ba13f4b1",
     "faction_members": "08b7e25f",
     "faction_members / Example": "d9cdd186",
+    "is_core_of = PAYLOAD": "d27ed84e",
+    "is_core_of = PAYLOAD / Example": "af78c7a2",
+    "is_not_core_of = PAYLOAD": "495f60b7",
+    "is_not_core_of = PAYLOAD / Example": "69f491a5",
     "limit = PAYLOAD": "11327ee9",
     "limit = PAYLOAD / Example": "8f94d806",
     "owned_states": "e086ae3e",
     "owned_states / Example": "25fcb5cf"
    },
-   "sha1": "a0186689d4437b18a1aea36f89a5714f2f63c03e"
+   "sha1": "e9e0353c908312c17a7b1f352cff307f1ca1fb7b"
   },
   "documentation/script_concept_documentation.md": {
    "entries": {
@@ -2667,7 +2703,7 @@
     "> / Example": "38bc2c3f",
     "add": "78e8056c",
     "add / Example": "3cc1d63e",
-    "and": "ec644e6c",
+    "and": "b06e3b61",
     "and / Example": "db4bf92e",
     "atan": "3993c4cb",
     "atan / Example": "b9c12819",
@@ -2681,7 +2717,7 @@
     "divide / Example": "caefeb6d",
     "equals": "5fea2d69",
     "equals / Example": "8f529aeb",
-    "every_collection": "cbcea3e9",
+    "every_collection": "132c056c",
     "every_collection / Example": "302ed92d",
     "greater_than_or_equals": "f4ec221c",
     "greater_than_or_equals / Example": "7613e77b",
@@ -2705,7 +2741,7 @@
     "not / Example": "beb80858",
     "not_equals": "aa9b79ad",
     "not_equals / Example": "9f947aea",
-    "or": "2e7dc9bb",
+    "or": "228966f1",
     "or / Example": "fa274a09",
     "pow": "c540c0bf",
     "pow / Example": "6879b6f3",
@@ -2722,7 +2758,7 @@
     "xor": "d24b706c",
     "xor / Example": "85c980ab"
    },
-   "sha1": "bf3aef7ef51e30beb4aa1cbdd7a4058ad66b8318"
+   "sha1": "835526d9975e2fd3d4ed7716464b0dcf6e8cde21"
   },
   "documentation/triggers_documentation.md": {
    "entries": {
@@ -2818,13 +2854,16 @@
     "any_state_of / Example": "5cc14657",
     "any_subject_country": "eea89b3a",
     "any_unit_leader": "2c522e30",
-    "any_war_score": "0bdae6c0",
+    "any_war_participation": "8a14d0cd",
+    "any_war_participation / Example": "122d433e",
+    "any_war_score": "298008ee",
+    "any_war_score / Example": "5a82e154",
     "area": "026078af",
     "armor": "188a65fe",
     "army_manpower_in_state": "83f938fa",
     "attack_skill_level": "8dcc7ea1",
     "average_stats": "53fdadd1",
-    "building_count_trigger": "e485e9b0",
+    "building_count_trigger": "789cfb78",
     "buyer": "9735bb77",
     "can_assign_supportive_scientist_to_faction": "304a38f6",
     "can_be_captured": "9815bd38",
@@ -2902,6 +2941,7 @@
     "enemies_naval_strength_ratio": "08d5026d",
     "enemies_strength_ratio": "c8f9ba1d",
     "energy_ratio": "60e6cbd5",
+    "equipment_cost": "38519f6d",
     "estimated_intel_max_armor": "72dea92a",
     "estimated_intel_max_piercing": "37dafacc",
     "exists": "c4da7724",
@@ -2925,7 +2965,7 @@
     "find_lowest_in_array": "e22db72a",
     "focus_progress": "448a039f",
     "foreign_manpower": "ba53d66c",
-    "free_building_slots": "0de6e1ad",
+    "free_building_slots": "af3189fc",
     "frontage_full": "5ac5027f",
     "fuel_ratio": "672e66c9",
     "game_rules_allow_achievements": "53cdb156",
@@ -3120,6 +3160,8 @@
     "has_unit_leader_flag": "dd4cb367",
     "has_unit_type": "aa2f21e9",
     "has_variable": "dd1fa5ea",
+    "has_volunteers": "1749a93b",
+    "has_volunteers / Example": "d536a17b",
     "has_volunteers_amount_from": "a964888a",
     "has_war": "d2518ee8",
     "has_war_support": "120d3149",
@@ -3161,6 +3203,8 @@
     "is_decrypting": "9cc941a0",
     "is_defender": "1e94772b",
     "is_demilitarized_zone": "d215cf10",
+    "is_deployed": "abed5aef",
+    "is_deployed / Examples": "c6e79864",
     "is_dynamic_country": "e8b8ad69",
     "is_embargoed_by": "24bc9220",
     "is_embargoing": "ea2d82ed",
@@ -3172,6 +3216,8 @@
     "is_female": "0d2d902c",
     "is_field_marshal": "7ea5d21f",
     "is_fighting_air_units": "3da668c8",
+    "is_fighting_in_strategic_region": "f4df1d20",
+    "is_fighting_in_strategic_region / Example": "0242b1a0",
     "is_fighting_in_terrain": "89fc5f90",
     "is_fighting_in_weather": "eb9eb70b",
     "is_fully_controlled_by": "378f7f48",
@@ -3373,7 +3419,7 @@
     "unit_strength": "89704bd9",
     "war_length_with": "a16156ef"
    },
-   "sha1": "2df701e7bb8f235892452d632db9b326f9bd62cd"
+   "sha1": "5305c68b190e3f948da50ec5c7017ca749e4d5c7"
   },
   "gfx/interface/equipmentdesigner/graphic_db/_documentation.info": {
    "entries": {},
@@ -3384,6 +3430,6 @@
    "sha1": "2540c4e30525578503ea07ab9146738781557fd2"
   }
  },
- "recorded": "2026-11-01",
- "version": "Operation Postern v1.19.4.1.99a5 (f584)"
+ "recorded": "2026-12-31",
+ "version": "Operation Postern v1.20.3.0.bb4c (9926)"
 }

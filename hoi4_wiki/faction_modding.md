@@ -6,12 +6,12 @@
 
 If you don’t own dlc “**No Compromise, No Surrender”** then you don’t have access towards most of the new faction system. If you don’t want your mod to be dependent on dlc ownership but still want to use basic faction you can do [create_faction_from_template](effects.md).
 
-Two facts about creating factions in 1.19.3.
+Two facts about creating factions in 1.20.3.
 
-- The effect documentation calls `create_faction = LOC_KEY` deprecated and says to prefer `create_faction_from_template`, and that `create_faction` uses `FACTION_DEFAULT_EFFECT_TEMPLATE` if the "Deeper Factions" DLC is enabled (no vanilla file defines that name). Vanilla still uses `create_faction =` in 44 files and `create_faction_from_template` in 90.
+- The effect documentation calls `create_faction = LOC_KEY` deprecated and says to prefer `create_faction_from_template`, and that `create_faction` uses `FACTION_DEFAULT_EFFECT_TEMPLATE` if the "Deeper Factions" DLC is enabled (no vanilla file defines that name). Vanilla still uses `create_faction =` in 40 files and `create_faction_from_template` in 90.
 - `NDefines.NFactions.FACTION_DEFAULT_TEMPLATE = "faction_template_generic"` is the template used when none is named "when playing with NCNS", and `FACTION_DEFAULT_ICON = "GFX_faction_logo_generic"` is the icon of a generic faction without one. Whether a player without the "No Compromise, No Surrender" DLC gets templates, goals and rules is not confirmed here (unverified). No vanilla template or rule file contains a `has_dlc` check. One goal file does, for "La Resistance" (`common/factions/goals/faction_goals_short_term.txt`).
 
-`create_faction_from_template` takes either the template id or a block: `create_faction_from_template = { template = <id> name = <loc key> icon = <GFX> color = { r g b } }`; `name`, `icon` and `color` are optional overrides (vanilla blocks set `template` with `name`, and sometimes `icon`, except one block in `common/national_focus/italy.txt` that sets only `template` and `icon`; no vanilla block sets `color`, and the documentation example writes it as fractions).
+`create_faction_from_template` takes either the template id or a block: `create_faction_from_template = { template = <id> name = <loc key> icon = <GFX> color = { r g b } }`; `name`, `icon` and `color` are optional overrides (vanilla blocks set `template` with `name`, and sometimes `icon`, except one block in `common/national_focus/italy.txt` that sets only `template` and `icon`; one vanilla block, in `common/national_focus/romania_ttbe.txt`, sets `color = { 210 170 110 }` in 0 to 255 values although the documentation example writes fractions).
 
 ### With DLC
 
@@ -27,7 +27,7 @@ Faction with DLC is really modable in almost every aspect of it for you to chang
 - [Member upgrades](#member-upgrades) - manpower sharing
 - Template - a way to combine all above things
 
-Layout of `common/factions/` in 1.19.4.1 and how big vanilla is. The list of blocks is also in `common/factions/_documentation.md`.
+Layout of `common/factions/` in 1.20.3 and how big vanilla is. The list of blocks is also in `common/factions/_documentation.md`.
 
 | Folder or file | Holds | Vanilla |
 | --- | --- | --- |
@@ -236,7 +236,7 @@ The following game rules exist as possible options:
 
 Where the progress keys sit in vanilla, and the collection forms it uses.
 
-- `range`, `scale`, `reversed` and `progress_sections` are written inside `ratio_progress = { }` in the vanilla manifests (91 matching lines in `faction_manifests.txt`); every manifest has only `name`, `description`, `is_manifest` and `ratio_progress` at its top level. `auto_complete = yes` is written on the goal itself, outside `ratio_progress` (3 medium-term goals). The documentation also shows `progress_sections` in a plain `progress = { }` block, which no vanilla goal uses.
+- `range`, `scale`, `reversed` and `progress_sections` are written inside `ratio_progress = { }` in the vanilla manifests (90 lines in `faction_manifests.txt`); every manifest has only `name`, `description`, `is_manifest` and `ratio_progress` at its top level. `auto_complete = yes` is written on the goal itself, outside `ratio_progress` (3 medium-term goals). The documentation also shows `progress_sections` in a plain `progress = { }` block, which no vanilla goal uses.
 - A `progress_sections` entry may have only `min` (`manifest_fulfilled = { min = @manifest_fulfilled_value ... }` with the file constant `@manifest_fulfilled_value = 0.75`); `max` is then simply absent. Each section holds `modifier`, and the documentation names `rule` as well. `on_activate` and `on_deactivate` are disabled for faction goals.
 - Collections take three forms: `total_amount_collection = collection:states_on_my_continent`, `= game:all_states`, or a block `completed_amount_collection = { input = collection:the_northern_mandate_states operators = { limit = { is_controlled_by_ROOT_or_ally = yes } } name = COLLECTION_FACTION_CONTROLS_NORTHERN_MANDATE }` where `name` is a loc key for the tooltip line. `input = game:scope` with `operators = { faction_members }` walks the faction. ROOT inside them is the faction leader. See [Collection modding](collection_modding.md) for the input and operator syntax.
 - Fixed amounts also accept variables: one manifest uses `total_amount = global.global_resource_extracted_total` and `completed_amount = faction_resource_extracted_total` with `total_amount_custom_tooltip` and `completed_amount_custom_tooltip`.
@@ -489,7 +489,7 @@ More facts about rule keys, from the documentation and vanilla:
 - `dismissal_rules` rules put their condition in `dismiss_member_trigger`; `member_rules` has two vanilla uses: `goals_only_faction_leader` (a `trigger` of `is_faction_leader = yes`, which limits who may set goals) and `government_in_exile_allowed` (`government_in_exile_allowed_trigger`). The wiki line "can change faction goals (documentation might be wrong)" is right for the first; the documentation's "can become government in exile" describes the second.
 - `contribution_rule` rules (`manpower_contribution_small`, `_medium`, `_high`) use `available = { has_faction_military_unlocked = yes }` and `effect = { set_faction_member_upgrade_min = { upgrade = faction_manpower_sharing1 } }` to set the minimum member upgrade.
 - `available` and `can_remove` do not stop `set_faction_rule` or `remove` effects; they only gate the player's choice. Rule `ai_will_do` runs in the faction leader's scope and a value of 0 or less means the AI never picks the rule. Vanilla writes `ai_will_do = { base = 0 modifier = { add = 1 ... } }` (61 of 64 rules). The rule name is shown through the loc key of the rule id with Country and Faction loc scopes (`joining_rule_non_fascist` in `localisation/english/factions_l_english.yml`).
-- The game rule table earlier on this page is the autonomy `rule` table. It has one name the game does not know, one missing name and four names vanilla never uses; see [Autonomy state modding](autonomy_state_modding.md), block `autonomy-rule-list-fixes`, for the corrected list. That table belongs to `rule = { }` in autonomy states and progress sections, not to faction rules.
+- The game rule table earlier on this page is the autonomy `rule` table. It has one name the game does not know, one missing name and several names vanilla never uses; see [Autonomy state modding](autonomy_state_modding.md), block `autonomy-rule-list-fixes`, for the corrected list. That table belongs to `rule = { }` in autonomy states and progress sections, not to faction rules.
 
 #### Triggers
 
@@ -541,7 +541,7 @@ Rule groups - used to combine same purpose rule into one category. They are defi
 
 `rules = { }` - list of rules in this group, you can define rules right there which is not recommend.
 
-In vanilla `rule_groups.txt` every `default_rule` line is commented out (`#default_rule = ...`), so no vanilla group sets one; the starting rules come from each template's `default_rules`, which the documentation says override the groups' defaults. Group ids in vanilla: `rule_group_ideology`, `rule_group_geographical`, `rule_group_war_relation`, `rule_group_dismissal_ideology`, `rule_group_dismissal_actions`, `rule_group_war_declaration_declarer`, `rule_group_call_to_war`, `rule_group_peace_rules`, `rule_group_leader_faction` and others (19 in all). A rule that is in no group never shows up.
+In vanilla `rule_groups.txt` every `default_rule` line is commented out (`#default_rule = ...`), so no vanilla group sets one; the starting rules come from each template's `default_rules`, which the documentation says override the groups' defaults. Group ids in vanilla: `rule_group_ideology`, `rule_group_geographical`, `rule_group_war_relation`, `rule_group_dismissal_ideology`, `rule_group_dismissal_actions`, `rule_group_war_declaration_declarer`, `rule_group_call_to_war`, `rule_group_peace_rules`, `rule_group_leader_faction` and others (19 in all). A rule that is in no group never shows up (the one vanilla rule outside every group is `war_declaration_rule_any_country`).
 
 #### Code examples
 
@@ -676,13 +676,13 @@ Faction templates - the way to combine all mentioned above things, plus add cust
 
 `default_rules = { }` - a block where you can set the default rules of faction, this block overrides default rules in the group. For more info see [rules](#rules)
 
-Template facts for 1.19.3.
+Template facts for 1.20.3.
 
-- `visible` empty means the template is never offered in the creation screen, which is how script-only templates are made; `available` empty means always available. Vanilla fallbacks use `visible = { always = no }`. Of 69 vanilla templates, 19 set `visible`, 9 set `available`, 19 set `can_leader_join_other_factions`; every one sets `manifest`, `goals`, `default_rules` and `icon`.
+- `visible` empty means the template is never offered in the creation screen, which is how script-only templates are made; `available` empty means always available. Vanilla fallbacks use `visible = { always = no }`. Of 69 vanilla templates, 19 set `visible`, 9 set `available`, 19 set `can_leader_join_other_factions`; every one sets `manifest`, `goals`, `default_rules` and `icon`, and 68 set `name`.
 - `color` is documented by the wiki but no vanilla template sets it: the only lines are commented out with the note "this should default to faction leader's color".
 - `name` is a loc key, but vanilla also has literal values such as `name = Axis`.
 - `goals` takes ids or inline definitions, at most one per category by default (see `faction-goal-slots`).
-- Logo sprites: `GFX_faction_logo_axis` has `noOfFrames = 2` and a 200 by 100 texture; the `GFX_faction_logo_axis_miniature` sprite is a separate 32 by 32 texture. 29 `_miniature` sprites are defined in the same file.
+- Logo sprites: `GFX_faction_logo_axis` has `noOfFrames = 2` and a 200 by 100 texture; the `GFX_faction_logo_axis_miniature` sprite is a separate 32 by 32 texture. 31 `_miniature` sprites are defined in the same file.
 
 #### Code example:
 
@@ -752,7 +752,7 @@ faction_template_my_faction = {
 - add_faction_influence_score - adds influence to the country in the faction
 - add_faction_influence_ratio - adds influence to the country based on the given ratio of the faction's total influence
 
-Faction effects in the 1.19.3 effect documentation that the list above lacks.
+Faction effects in the 1.20.3 effect documentation that the list above lacks.
 
 | Effect | Use |
 | --- | --- |
@@ -779,7 +779,7 @@ Faction effects in the 1.19.3 effect documentation that the list above lacks.
 - has_manpower_to_become_leader - checks if the current country exceeds the current faction leader and its subjects in deployed manpower
 - has_industry_to_become_leader - checks if the current country exceeds the faction leader in number of factories
 
-Faction triggers in the 1.19.3 trigger documentation that the list above lacks.
+Faction triggers in the 1.20.3 trigger documentation that the list above lacks.
 
 | Trigger | Use |
 | --- | --- |
@@ -802,7 +802,7 @@ Dynamic variables for the same data: `faction_leader`, `faction_members` (array)
 - faction_influence_expeditionary_force_provider_factor - expeditionary force provider modifier for faction influence
 - faction_influence_expeditionary_force_reciver_factor - expeditionary force reciver modifier for faction influence
 
-Only `faction_influence_war_score_factor` of the six modifiers above is in the 1.19.3 modifier documentation. The other five (`faction_influence_industrial_capacity_factor`, `faction_influence_garrison_support_provider_factor`, `faction_influence_garrison_support_reciver_factor`, `faction_influence_expeditionary_force_provider_factor`, `faction_influence_expeditionary_force_reciver_factor`) appear only in the faction documentation text, not in the modifier documentation or any vanilla script. The matching weights are now defines in `NDefines.NFactions` (`FACTION_INFLUENCE_INDUSTRIAL_CAPACITY_FACTOR` 5, `FACTION_INFLUENCE_GARRISON_SUPPORT_PROVIDER_FACTOR` 0.001, `FACTION_INFLUENCE_EXPEDITIONARY_FORCE_PROVIDER_FACTOR` 0.01 and so on). Do not use the five names as modifiers.
+Only `faction_influence_war_score_factor` of the six modifiers above is in the 1.20.3 modifier documentation. The other five (`faction_influence_industrial_capacity_factor`, `faction_influence_garrison_support_provider_factor`, `faction_influence_garrison_support_reciver_factor`, `faction_influence_expeditionary_force_provider_factor`, `faction_influence_expeditionary_force_reciver_factor`) appear in no documentation file and no vanilla script. The matching weights are now defines in `NDefines.NFactions` (`FACTION_INFLUENCE_INDUSTRIAL_CAPACITY_FACTOR` 5, `FACTION_INFLUENCE_GARRISON_SUPPORT_PROVIDER_FACTOR` 0.001, `FACTION_INFLUENCE_EXPEDITIONARY_FORCE_PROVIDER_FACTOR` 0.01 and so on). Do not use the five names as modifiers.
 
 Faction modifiers that do exist in the modifier documentation: `faction_influence_contribution_factor`, `faction_influence_war_score_factor`, `faction_subject_contribution_gain`, `faction_trade_opinion_factor` and `join_faction_tension`.
 

@@ -2,8 +2,6 @@
 
 Raids are one-off strikes that a country prepares and launches against a province, a state or a building: air bombing, paratrooper drops, marine commando landings, land infiltrations and nuclear strikes. A raid type defines what the raid needs, what it can hit, what it costs, how likely it is to work and what each result does. All definitions live in `common/raids/`. The system is DLC-gated in vanilla: 35 of the 37 raid types name a DLC in `allowed` (22 need Gotterdammerung), and only `nuclear_strike` and `JAP_pearl_harbor_strike` name none.
 
-Evidence tags used on this page: `[docs]` = the game's own documentation, `[vanilla-confirmed 1.19.4.1]` and `[vanilla-confirmed 1.19.3]` = seen in vanilla script of that build, `[unverified]` = plausible but not confirmed. File names in tags are relative to the game folder; `raids/` stands for `common/raids/`.
-
 ## Overview
 
 | Part | Defined in | Role |
@@ -153,7 +151,7 @@ Scopes:
 | Key | Value | Rule | Vanilla |
 | --- | --- | --- | --- |
 | `ai_will_do` | weight block | the AI only does the raid when the weight is above 0; `FROM` = target country; `var:target_state`, `var:target_province` | 35 |
-| `ai_min_success_chance` | 0.0 to 1.0 | per-type override of `RAIDS_MIN_SUCCESS_FOR_LAUNCH` (0.65) | 4 (0.1, 0.15 and 0.45 twice) |
+| `ai_min_success_chance` | 0.0 to 1.0 | per-type override of `RAIDS_MIN_SUCCESS_FOR_LAUNCH` (0.55) | 4 (0.1, 0.15 and 0.45 twice) |
 | `unlimited_ai_range` | yes | the AI ignores `max_distance` | 3 |
 
 See [AI](#ai).
@@ -234,11 +232,11 @@ There are four outcomes: `failure`, `limited_success`, `success`, `critical_succ
 | `destroy_additional_equipment` | | share of the additional equipment destroyed, default 100% | 0 |
 
 - **Names are only for the UI.** `actor_effects` and `victim_effects` run in the same scope, the raid instance. Separating them only splits the outcome report into two lists.
-- **Enter a scope before country or state effects.** Vanilla never puts a country or state effect directly inside either block. The first-level entries are raid effects (`raid_damage_units` 122, `raid_add_unit_experience` 121, `add_raid_history_entry` 48), `var:` scopes (`var:target_state` 122, `var:actor_country` 101, `var:victim_country` 31, `var:target_leader` 3, `var:target_province` 1), numeric state scopes (`16 = { }`), `event_target:` scopes, and a few scope-less helpers (`set_temp_variable` 3, `damage_units` 3).
+- **Enter a scope before country or state effects.** Vanilla never puts a country or state effect directly inside either block. The first-level entries are raid effects (`raid_damage_units` 122, `raid_add_unit_experience` 121, `add_raid_history_entry` 48), `var:` scopes (`var:target_state` 122, `var:actor_country` 104, `var:victim_country` 34, `var:target_leader` 3, `var:target_province` 1), numeric state scopes (`16 = { }`), `event_target:` scopes, and a few scope-less helpers (`set_temp_variable` 3, `damage_units` 3).
 - **Variables** of the raid instance: `var:actor_country`, `var:victim_country`, `var:target_state`, `var:target_province`. Rescue raids also use `var:target_leader`.
 - **ROOT stays the raid instance** inside nested scopes, so a nested block can read the instance with `ROOT`: `province = var:ROOT.target_province`, `scope = var:ROOT.victim_country`, `state = var:ROOT.target_state`.
 - **Temporary variables survive scope changes.** `set_temp_variable = { PRC_equipment_producer = var:victim_country }` in `actor_effects`, then `producer = PRC_equipment_producer` inside `var:actor_country = { }`.
-- **Events from outcomes.** Vanilla fires events from inside a scoped block with a delay, for example `var:victim_country = { country_event = { id = INS_revolution_events.11 hours = 4 } }` (23 `country_event` calls, 19 of them with `hours` or `days`), and records completion with country flags such as `has_successfully_bombed_a_landmark_flag`. No on action, trigger or effect in the documentation reports a finished raid; vanilla `common/on_actions/` has no raid hook. Pass actors and targets to the event as event targets saved in the outcome; temporary variables do not cross into events (unverified).
+- **Events from outcomes.** Vanilla fires events from inside a scoped block with a delay, for example `var:victim_country = { country_event = { id = INS_revolution_events.11 hours = 4 } }` (26 `country_event` calls, 19 of them with `hours` or `days`), and records completion with country flags such as `has_successfully_bombed_a_landmark_flag`. No on action, trigger or effect in the documentation reports a finished raid; vanilla `common/on_actions/` has no raid hook. Pass actors and targets to the event as event targets saved in the outcome; temporary variables do not cross into events (unverified).
 
 ### Effects and triggers for raids
 
@@ -309,8 +307,8 @@ Wiki: [Graphical asset modding](graphical_asset_modding.md#spritetype), [Entity 
 
 - **Weight.** `ai_will_do` on the raid type. The AI only does a raid when the resulting weight is above 0. Scope is the acting country, `FROM` the target, with `var:target_state` and `var:target_province`. A vanilla comment says a weight of 1 roughly stands for 1% of the success chance, that the base should stay at 1, and that reductions should use `factor` so the weight never drops to 0 by accident.
 - **Keeping the AI off or on.** `factor = 0` modifiers gate the AI to potential enemies: `NOT = { is_in_array = { array = potential_and_current_enemies value = FROM } }` (facility strike and the nuclear types). Unique raids use a high base (`base = 100`).
-- **Success threshold.** The AI launches only above `RAIDS_MIN_SUCCESS_FOR_LAUNCH = 0.65`, or the type's `ai_min_success_chance`; it cancels a raid that has been launchable for `RAIDS_CANCEL_AFTER_DAYS_LAUNCHABLE = 60` days.
-- **Other `NAI` defines:** `RAIDS_ENABLE_AI = true`, `RAIDS_CREATE_FREQUENCY_DAYS = 7`, `RAIDS_COMMAND_POWER_CAP_TO_CREATE = 60.0`, `RAIDS_SCORE_DIFF_TO_CANCEL = 0.3`, `RAIDS_NUKE_TARGET_CUT_OFF = 10`, `RAIDS_AVOID_SAME_TARGET_DURATION_DAYS = 180`, `RAIDS_AVOID_SAME_TARGET_FACTOR = 0.4`.
+- **Success threshold.** The AI launches only above `RAIDS_MIN_SUCCESS_FOR_LAUNCH = 0.55`, or the type's `ai_min_success_chance`; it cancels a raid that has been launchable for `RAIDS_CANCEL_AFTER_DAYS_LAUNCHABLE = 60` days.
+- **Other `NAI` defines:** `RAIDS_ENABLE_AI = true`, `RAIDS_CREATE_FREQUENCY_DAYS = 45`, `RAIDS_COMMAND_POWER_CAP_TO_CREATE = 60.0`, `RAIDS_SCORE_DIFF_TO_CANCEL = 0.3`, `RAIDS_NUKE_TARGET_CUT_OFF = 10`, `RAIDS_AVOID_SAME_TARGET_DURATION_DAYS = 180`, `RAIDS_AVOID_SAME_TARGET_FACTOR = 0.4`, and unit choice uses `RAIDS_UNIT_SCORE_SUCCESS_CHANCE_FACTOR = 500.0` and `RAIDS_UNIT_SCORE_DISTANCE_KM_FACTOR = 0.1`.
 - **Country bias.** The AI strategy type `raid_target_country` (`id` = target tag, `value` = percent change in how likely it is targeted): `ENG_raids` uses `value = 200` against `GER`. Wiki: [AI modding](ai_modding.md#ai-strategies).
 - **Range.** `unlimited_ai_range = yes` lets the AI ignore `max_distance`. The marine raid range is `BASE_NAVAL_COMMANDO_RAID_DISTANCE = 1500` km and the country modifier `naval_commando_raid_distance` is probably added to it (an Indonesian idea sets 5000); the addition is unverified.
 

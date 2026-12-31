@@ -27,7 +27,7 @@ By default, the game uses `state_names_l_english.yml`.
 
 `provinces = { 123 456 7890 }` is the list of provinces that are defined as belonging to the state, separated with whitespace characters.
 
-Ids and file names in 1.19.4.1.
+Ids and file names in 1.20.3.
 
 - The ids are exactly 1 to 1081, each once, and every state has `name = "STATE_<id>"` (with the quotes). The English names are in `localisation/english/state_names_l_english.yml`.
 - File names are irregular: 967 are `<id>-<name>.txt`, 113 are `<id> - <name>.txt` (spaces around the dash, for example `1014 - Bahrain.txt`) and one is `1013 -Musamdam.txt`. The wiki says the file name is not read, which fits these irregular names, so match files by the `id` inside, not by name.
@@ -61,7 +61,7 @@ impassable_ignored_links = { 1024 } # Sabah
 - The 21 states are 19 `wasteland` and 2 `enclave`, categories that both have 0 building slots. 18 vanilla states write `infrastructure = 0`.
 - Trigger `impassable` (state scope) checks the flag.
 
-Base game resources in 1.19.3 are seven, not six: `oil`, `aluminium`, `rubber`, `tungsten`, `steel`, `chromium` and `coal`. See [Resources modding](resources_modding.md). 511 of 1081 vanilla state files have a `resources` block (`801-Moesia.txt` has one commented out).
+Base game resources in 1.20.3 are seven, not six: `oil`, `aluminium`, `rubber`, `tungsten`, `steel`, `chromium` and `coal`. See [Resources modding](resources_modding.md). 511 of 1081 vanilla state files have a `resources` block (`801-Moesia.txt` has one commented out).
 
 `local_supplies` is in 1069 of 1081 vanilla states, with values from 0.0 to 16.0; 846 of them are 0.0. It replaces the supply area value (see [Supply areas modding](supply_areas_modding.md)). The wiki's "one unit equals 0.2 supply" is not stated in the game files. (unverified) for the 0.2 factor.
 
@@ -101,21 +101,21 @@ If a building is not mentioned, it does not change the initial value, which is 0
 
 Additionally, history serves as an [effect block](effects.md). Common effects to use within state history include `add_core_of = POL` or `add_claim_by = LIT`, but any effect can be used.
 
-What 1.19.4.1 state history files contain, by key.
+What 1.20.3 state history files contain, by key.
 
 | Key inside `history = { }` | Files or uses |
 | --- | --- |
 | `owner` | 1081 (every state) |
-| `buildings` | 1065 |
+| `buildings` | 1064 files |
 | `victory_points` | 1502 blocks |
-| `add_core_of` | 1529 |
-| `add_claim_by` | 43 |
+| `add_core_of` | 1584 |
+| `add_claim_by` | 49 in 41 files |
 | `strategic_province_location`, `strategic_state_location` | 16 and 8 (see below) |
-| `add_dynamic_modifier`, `set_variable` | 21 and 23 |
-| `set_compliance`, `set_resistance`, `start_resistance`, `set_demilitarized_zone` | 8, 7, 3 and 5 |
-| `add_extra_state_shared_building_slots` | 2 |
+| `add_dynamic_modifier`, `set_variable` | 32 and 23 uses |
+| `set_compliance`, `set_resistance`, `start_resistance`, `set_demilitarized_zone` | 8, 7, 3 and 14 uses |
+| `add_extra_state_shared_building_slots` | 3 |
 | dated blocks such as `1939.1.1 = { }` | 13 distinct dates; `1939.1.1` is by far the most used (114 blocks) |
-| `IF` / `if` blocks | 21; 78 files test `has_dlc` (most often "No Compromise, No Surrender") |
+| `IF` / `if` blocks | in 55 files; 79 files test `has_dlc` (most often "No Compromise, No Surrender") |
 
 The wiki rule under History above, that a dated block runs only if the start date is strictly after its date, is wrong for the exact start moment. With the start at 1936.1.1.12 and `add_core_of = POL` in a dated block of state 64, the block dated `1936.1.1` ran, the one dated `1936.1.2` did not, and blocks dated `1936.1.1.12` (the exact start moment) and `1936.1.1.11` both ran, so a block runs when its date is the start date or earlier. The hour forms `.11` and `.12` were accepted without a date parse error. Core ownership was read with `is_core_of` in a probe, only one start date and one effect were tested.
 
@@ -130,9 +130,9 @@ Each pair has one effect per scope. The names differ by a `_to` suffix, and the 
 | `set_state_owner = <state id>` | country | the state | 0 |
 | `set_state_owner_to = <TAG>` | state | the new owner | 31 in 15 files |
 | `set_state_controller = <state id>` | country | the state | 79 in 9 files |
-| `set_state_controller_to = <TAG>` | state | the new controller | 92 in 17 files |
-| `transfer_state = <state id>` | country | the state; sets owner and controller | 2279 in 154 files |
-| `transfer_state_to = <TAG>` | state | the new owner; sets owner and controller | 811 in 97 files |
+| `set_state_controller_to = <TAG>` | state | the new controller | 100 in 19 files |
+| `transfer_state = <state id>` | country | the state; sets owner and controller | 2286 in 156 files |
+| `transfer_state_to = <TAG>` | state | the new owner; sets owner and controller | 869 in 101 files |
 
 ```text
 GER = { transfer_state = 64 }
@@ -235,7 +235,7 @@ state = {
 
 ## Notes
 
-`map/airports.txt` and `map/rocketsites.txt` do not exist in 1.19.4.1 (the Map modding page says they were removed in patch 1.15), so the second paragraph below no longer applies. The positions of air bases, rocket sites and gun emplacements are now rows in `map/buildings.txt` (ids `air_base`, `rocket_site_spawn`, `anti_air_building` and so on). The exe still prints map errors such as "no air base site defined for state" and "no rocket site defined for state", so a state that lacks those rows is still reported. With every row of state 64 removed from `map/buildings.txt` the game logged "MAP_ERROR: no air base site defined for state 64", "MAP_ERROR: no rocket site defined for state 64" and a third line, "MAP_ERROR: no gun emplacement defined for state 64", at game start, and a history error for the same state from `history/units/GER_1936_air_bba.txt` ("State 64 has no air base"). The mod file had 72 fewer lines than the unmodified one, so one line beyond the rows of state 64 may have gone as well.
+`map/airports.txt` and `map/rocketsites.txt` do not exist in 1.20.3 (the Map modding page says they were removed in patch 1.15), so the second paragraph below no longer applies. The positions of air bases, rocket sites and gun emplacements are now rows in `map/buildings.txt` (ids `air_base`, `rocket_site_spawn`, `anti_air_building` and so on). The exe still prints map errors such as "no air base site defined for state" and "no rocket site defined for state", so a state that lacks those rows is still reported. With every row of state 64 removed from `map/buildings.txt` the game logged "MAP_ERROR: no air base site defined for state 64", "MAP_ERROR: no rocket site defined for state 64" and a third line, "MAP_ERROR: no gun emplacement defined for state 64", at game start, and a history error for the same state from `history/units/GER_1936_air_bba.txt` ("State 64 has no air base"). The mod file had 72 fewer lines than the unmodified one, so one line beyond the rows of state 64 may have gone as well.
 
 The strategic region rule below holds in vanilla: none of the 1081 states has provinces in two strategic regions.
 
@@ -291,16 +291,16 @@ State-level entries (written directly in `buildings = { }`; the number is how ma
 | Key | Entries | Highest level |
 | --- | --- | --- |
 | `infrastructure` | 1069 | 5 |
-| `industrial_complex` | 531 | 11 |
-| `air_base` | 353 | 10 |
+| `industrial_complex` | 532 | 11 |
+| `air_base` | 356 | 10 |
 | `arms_factory` | 257 | 10 |
 | `dockyard` | 110 | 8 |
 | `anti_air_building` | 18 | 5 |
-| `fuel_silo` | 15 | 1 |
+| `fuel_silo` | 16 | 1 |
 | `synthetic_refinery` | 9 | 3 |
 | `radar_station` | 7 | 1 |
 
-Province-level entries sit in a nested block `<province id> = { ... }` inside `buildings` (counts are entries): `naval_base` (536), `coastal_bunker` (59), `bunker` (55), `dam` (15), `naval_headquarters` (9), `naval_supply_hub` (8), `naval_facility` (8), `land_facility` (4), `air_facility` (4), one `dam_mountain`, and 21 `landmark_*` entries of 17 kinds (5 of them `landmark_great_wall_section`). `supply_node` and `rail_way` never appear in state history; they start from `map/supply_nodes.txt` and `map/railways.txt`.
+Province-level entries sit in a nested block `<province id> = { ... }` inside `buildings` (counts are entries): `naval_base` (536), `coastal_bunker` (59), `bunker` (60), `dam` (15), `naval_headquarters` (9), `naval_supply_hub` (8), `naval_facility` (8), `land_facility` (4), `air_facility` (4), one `dam_mountain`, and 22 `landmark_*` entries of 18 kinds (5 of them `landmark_great_wall_section`). `supply_node` and `rail_way` never appear in state history; they start from `map/supply_nodes.txt` and `map/railways.txt`.
 
 ```text
 buildings = {
@@ -315,7 +315,7 @@ buildings = {
 - 117 `buildings` blocks sit inside a dated block or an `if` / `IF`, which is how the 1936 and 1939 starts differ. The numbers in a dated block are the new total level, not an addition (the wiki example shows `infrastructure = 4` in a `1939.1.1` block). (unverified) for the "total, not addition" reading; the wiki states it and vanilla is consistent with it.
 - A level of 0 is legal: 18 states write `infrastructure = 0`.
 - The wiki's rule that coastal-only buildings cannot be set in landlocked states matches `only_costal = yes` in `common/buildings/`, which `naval_facility`, `naval_base`, `coastal_bunker`, `dockyard`, `naval_supply_hub` and `naval_headquarters` carry.
-- Positions of the models are not in the state file. `map/buildings.txt` has one row per model (66664 rows in vanilla, 22 distinct ids); see [Map modding](map_modding.md#buildings).
+- Positions of the models are not in the state file. `map/buildings.txt` has one row per model (66666 rows in vanilla, 22 distinct ids); see [Map modding](map_modding.md#buildings).
 
 ## Building types
 
@@ -360,9 +360,9 @@ These are the different types of buildings in the game (Can also be found inside
 
 Note that while railways and supply nodes are buildings, not all traditional building operations apply to them. Their starting level is defined [outside of state history](map_modding.md) and [a separate effect](effects.md) must be used to construct railways mid-game, with the default [add_building_construction](effects.md) or other building-related effects crashing the game.
 
-The table is incomplete for 1.19.3. `common/buildings/` defines 55 buildings, not 32: the table lacks `cataract_dam_mountain` and 22 `landmark_*` buildings. The full list with level caps and flags is on [Building modding](building_modding.md#types).
+The table is incomplete. `common/buildings/` defines 56 buildings in 1.20.3, not 32: the table lacks `cataract_dam_mountain` and 23 `landmark_*` buildings. The full list with level caps and flags is on [Building modding](building_modding.md#types).
 
-The closing note is partly wrong for supply hubs. Vanilla script builds them with `add_building_construction = { type = supply_node province = <id> level = 1 instant_build = yes }` (72 blocks in 21 files), so the effect does not crash for `supply_node`. No vanilla file builds `rail_way` that way; railways go through `build_railway`.
+The closing note is partly wrong for supply hubs. Vanilla script builds them with `add_building_construction = { type = supply_node province = <id> level = 1 instant_build = yes }` (74 blocks in 22 files), so the effect does not crash for `supply_node`. No vanilla file builds `rail_way` that way; railways go through `build_railway`.
 
 ## State categories
 
@@ -408,7 +408,7 @@ The `set_state_category = category_id` effect can be used to change the state ca
 1. `NDefines.NCountry.POPULATION_YEARLY_GROWTH_BASE = 0.015`
 2. `NDefines.NSupply.MAX_RAILWAY_LEVEL = 5` in [Defines](defines.md).
 
-Vanilla 1.19.3 has 13 categories (one file each in `common/state_category/`), not 12. The table above lacks `large_island`. The "only modifier" claim is also out of date: the island categories use a `buildings_max_level` block.
+Vanilla 1.20.3 has 13 categories (one file each in `common/state_category/`), not 12. The table above lacks `large_island`. The "only modifier" claim is also out of date: the island categories use a `buildings_max_level` block.
 
 | Internal name | Slots (`local_building_slots`) | `color` | Extra |
 | --- | --- | --- | --- |

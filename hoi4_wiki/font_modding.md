@@ -1,5 +1,12 @@
 # Font modding
 
+**On 1.20.3 the game's fonts are TrueType fonts. The BMFont, bitmap, `.fnt` and kerning instructions on this page describe the old system, which vanilla no longer uses.**
+
+- No vanilla `.gfx` file has a `bitmapfont` or `bitmapfont_override` block, and `gfx/fonts/` holds no `.fnt` or font bitmap. There are 45 `truetypefont` entries in five `interface/*.gfx` files, 38 of them in `core.gfx`.
+- A mod entry that points at an old vanilla bitmap such as `gfx/fonts/hoi_18` now points at a missing file, so a copied `interface/core.gfx` or font file from an older version has to be redone.
+- `hoi4.exe` still contains the `bitmapfont` and `bitmapfont_override` tokens. Whether a mod shipping its own `.fnt` and bitmaps still works is not tested. (executable string) (unverified) `hoi4.exe`
+- `interface/core_chinese.gfx` and `interface/core_korean.gfx` do not exist, and `gfx/fonts/` has no `chinese/`, `japanese/` or `korean/` folder.
+
 ## Creating a new font
 
 Making a new font requires the program BMFont, which is used to generate the font page and descriptor file from a font.
@@ -76,15 +83,6 @@ Save the font by clicking "Save bitmap font as..." (CTRL+S) in the options menu.
 
 The font's location is decided by the [bitmapfont definition](#defining-bitmaps), so it is not necessary to use the `/Hearts of Iron IV/gfx/fonts/` folder, however, the base game keeps all of its fonts there. The map font is the `tahoma_60` bitmapfont, which links to the `/Hearts of Iron IV/gfx/fonts/hoi_mapfont4` files by default, and the appropriate `../chinese/` and `../japanese/` folders.
 
-What vanilla shows about the `.fnt` and its bitmap.
-
-- A `.fnt` is a BMFont text descriptor: an `info` line, a `common` line, an optional `page` line, `chars count=`, one `char id=` line per glyph and optional `kerning first= second= amount=` lines.
-- The `page` line often names a file that does not exist. `hoi_18.fnt` names `hoi_18_0.dds` and the folder holds `hoi_18.dds`; `hoi_mapfont4.fnt` names `Hoi4_mapfont_tahoma84_merged_0.dds` and the folder holds `hoi_mapfont4.dds`. This matches the page: the bitmap with the same name as the `.fnt` is the one that loads.
-- `garamond_16.fnt` has no `page` line at all and sits next to `garamond_16.tga`, with no `.dds`, and `ToolTip_Font` uses it. So a same-name `.tga` also works.
-- Of the font `.dds` files in `gfx/fonts/` and its subfolders, 278 are DXT5, 2 are DXT3, 1 is DXT1 and 85 are uncompressed.
-- The 11 Chinese map font bitmaps `hoi_mapfont4_<n>of11EX.dds` are 4096 pixels wide, 3400 to 4000 high, DXT5. The largest is 16,384,128 bytes, which is the "16,001KB" the page mentions.
-- Vanilla spells the Cyrillic bitmaps `..._cryllic` (for example `hoi_18_cryllic.dds`). The spelling is only a file name, so any name works if `fontfiles` matches it.
-
 ### Quick check-list
 
 - Open BMFont and select a font.
@@ -122,8 +120,6 @@ A character's position within a font can be seen in BMFont by looking at the low
     file.close()
 ```
 
-Kerning is optional. 27 of the 59 `.fnt` files in the top level of `gfx/fonts/` have no `kerning` line, including `hoi_18.fnt` and `hoi_mapfont4.fnt`. The most kerning lines in one file is 4819 (`vic_36.fnt`); `garamond_16.fnt` has 199, for example `kerning first=44  second=148 amount=-1`. The script above writes one line for nearly every pair of the 253 codes, which is far more than any vanilla font has.
-
 ## Defining bitmaps
 
 To link a new font in `/Hearts of Iron IV/gfx/fonts`, an entry must be created in a `/Hearts of Iron IV/interface/*.gfx` file. **If editing an already existing font, this entry already exists and does not need to be modified.** An example entry looks like the following:
@@ -150,29 +146,46 @@ bitmapfonts = {
 - `color` defines the colour of the font in hex code of the ARGB format. The first 2 characters after the `0x` define the transparency of the font, `00` meaning full transparency and `FF` meaning full opacity. The latter 6 characters provide the RGB hex code, each colour defined on the scale from `00` to `FF`.
 - `textcolors` provides an override of [text colours](localisation.md), allowing to change a particular text colour to give a different colour when used on this font compared to the default value.
 
-Vanilla facts for a `bitmapfont` entry.
-
-- The base game defines 44 fonts in 7 `interface/*.gfx` files. `interface/fonts.gfx` only holds two debug fonts, so a mod puts its own fonts in a new `interface/*.gfx` file.
-- A `.gui` file picks a font with `font = "<name>"`, and the same name is used for `buttonFont`. The most used names are `hoi_18mbs` and `hoi_16mbs`.
-- `color = 0xAARRGGBB`. Vanilla uses `0xffffffff`, `0xff000000`, `0xffbbbbbb` and others. One font (`hoi_22chat`) has a nine digit value, `0x4ffffffff`; write eight digits.
-- Latin and Cyrillic live in separate bitmaps that one font lists together, for example `hoi_18` plus `hoi_18_cryllic`. 24 of the 44 fonts use `fontfiles`; 20 use `path`.
+How vanilla defines a font now. The font files are grouped into a named family in `gfx/fonts/truetype_fonts.font`:
 
 ```text
-bitmapfonts = {
-	bitmapfont = {
-		name = "AnimatedMapText"
-		fontfiles = {
-			"gfx/fonts/hoi_18"
-			"gfx/fonts/hoi_18_cryllic"
+fontfiles = {
+	name = "ubuntu_medium"
+	group = {
+		languages = { "l_english" "l_french" }
+		files = {
+			"gfx/fonts/ubuntu/Ubuntu-Medium.ttf"
 		}
-		color = 0xff7799ff
 	}
 }
 ```
 
-Vanilla entry, unchanged apart from layout.
+A `truetypefont` in an `interface/*.gfx` file then names the family in `fontfiles` (a single string, not a list of paths):
 
-The map font is `tahoma_60` (`path = "gfx/fonts/hoi_mapfont4"`). No vanilla `.gui` or `.gfx` file refers to it with `font =`, so the engine must look it up by name; that is consistent with the page. The name also exists as a token string in `hoi4.exe` (executable string, so the lookup by name is not settled). (unverified) `hoi4.exe`
+```text
+bitmapfonts = {
+	truetypefont = {
+		name = "Main_16"
+		fontfiles = "eb_garamond_bold"
+		size = 14
+		line_height = 16
+		baseline = 12
+		color = 0xffffffff
+		language_override = {
+			languages = { "l_japanese" "l_simp_chinese" }
+			size = 15
+			hinting = none
+		}
+	}
+}
+```
+
+The first example shortens the language list; the second is the vanilla entry without its comments.
+
+- There are 12 families. Each lists `.ttf` or `.otf` files per language in `group` blocks, and several files in one group act as a list, for example a Japanese font followed by the Latin one.
+- All 45 entries set `name`, `fontfiles`, `size`, `line_height`, `baseline` and `color`. Optional keys in use: `textcolors`, `hinting` (`none`, `native`, `light`), `antialias`, `embolden`, `supersample`, `linear_advances`, `color_pages`, `cursor_offset`, `border_color`, `outline`, `shadow`, `gradient`, `opacity`.
+- `.gui` files still pick a font with `font = "<name>"`, every name they use has a `truetypefont`, and the map font is still `tahoma_60`. The global `textcolors` block still sits inside `bitmapfonts` in `core.gfx`.
+- A mod can put its own family in a `.font` file in `gfx/fonts/` and its own `truetypefont` in a new `interface/*.gfx`. The engine has an error for a family registered twice, so give it a new name. (executable string; loading of extra `.font` files and replacing a vanilla font by name are not tested) (unverified) `hoi4.exe`
 
 ### Overriding bitmaps
 
@@ -198,17 +211,8 @@ bitmapfonts = {
 
 The work involved in generating multiple bitmaps is the only downside. However, using multiple bitmaps is an effective way to organize fonts between different alphabets. Should a mod use custom fonts in entirety, it also provides more space to use larger/higher quality characters and font designs without aliasing.
 
-The page names `interface/code_chinese.gfx`; the file is `interface/core_chinese.gfx`. Where vanilla keeps the language overrides:
+Per-language changes are now `language_override` blocks inside the `truetypefont`, not separate `bitmapfont_override` entries. There is no `code_chinese.gfx` or `core_chinese.gfx` to copy.
 
-| Language code | Where | Override files |
-| --- | --- | --- |
-| `l_simp_chinese` | `interface/core_chinese.gfx` (37 overrides), `interface/chatfonts.gfx`, `interface/load_screen_font.gfx` | `gfx/fonts/chinese/`, usually four `..._<n>of4` bitmaps per font, eleven for `tahoma_60` |
-| `l_korean` | `interface/core_korean.gfx` (37), `interface/chatfonts.gfx`, `interface/load_screen_font.gfx` | `gfx/fonts/korean/`, one bitmap per font |
-| `l_japanese` | `interface/core.gfx` (37) | `gfx/fonts/japanese/`, one bitmap per font (two for `tahoma_60`) |
-| `l_russian` `l_polish` | `interface/core.gfx` (16) | the normal Latin and Cyrillic bitmaps, listed together |
-
-All 139 vanilla `bitmapfont_override` blocks use `fontfiles`; none uses `path`, and the `languages` list takes one or two codes (`"l_russian" "l_polish"` is the only pair). The page's remark that `path` may replace `fontfiles` in an override is not shown by any game file.
-
-The language codes are the keys of `localisation/languages.yml`: `l_english`, `l_braz_por`, `l_french`, `l_german`, `l_polish`, `l_russian`, `l_spanish`, `l_japanese`, `l_simp_chinese`, `l_korean`.
-
-A font that has no override for the active language keeps its default bitmap. Vanilla overrides 41 of its 44 fonts (all fonts of `core.gfx`, `chatfonts.gfx` and `load_screen_font.gfx`) for Chinese, Korean and Japanese; only the debug fonts `garamond_12`, `cw_3d_debug` and `null_font` have no override. English, French, German, Spanish and Portuguese have none.
+- Keys used inside it: `languages`, `size`, `spacing`, `line_height`, `baseline`, `hinting`, `antialias`, `embolden`, `supersample`, `linear_advances`, `fontfiles` (once, for `l_russian` and `l_polish`) and `effects` with `outline`, `shadow`, `gradient`, `opacity`.
+- Which files a language draws with is set mainly by the `group` blocks of the family. A family with no files for the active language falls back to another group and the game logs it. The fallback is from an executable string (unverified) `hoi4.exe`
+- The language codes are the keys of `localisation/languages.yml`: `l_english`, `l_braz_por`, `l_french`, `l_german`, `l_polish`, `l_russian`, `l_spanish`, `l_japanese`, `l_simp_chinese`, `l_korean`.

@@ -28,13 +28,13 @@ Namelist files seem to have a limit of ~1500 lines. Any namelists beyond that li
 
 The vanilla file `common/units/names_divisions/NEP_names_divisions.txt` opens with a comment that defines the keys. In short: the group id is a made-up tag; `for_countries` lists the countries that can use it, and an empty list or a missing key means every country; `can_use` is a country-scope trigger; `division_types` is a hint for automatic choice (the template must have at least one of the listed types); `fallback_name` is used when the numbered names run out, and leaving it out falls back to the old naming; `ordered` numbers start at 1, must not repeat inside one group, and a later file that scripts the same number overrides it; the name must contain `%d` (decimal) or `%s` (Roman numerals); an optional second string is a description shown in the tooltip, and an optional third string is a URL that does not work yet.
 
-- Key census over the 1025 vanilla groups: `name`, `for_countries` and `division_types` in all, `can_use` in 1024, `fallback_name` on 1027 lines, `ordered` in 1019 and `link_numbering_with` in 385.
+- Key census over the 1035 vanilla groups: `name`, `for_countries`, `division_types` and `fallback_name` in all, `can_use` in 1034, `ordered` in 1025 and `link_numbering_with` in 386.
 - The header also documents `unordered` (names without a number). No vanilla group uses it, and no vanilla `ordered` line uses the second string.
-- `division_types` tokens in vanilla: `"infantry"` (272 groups), `"cavalry"`, `"motorized"`, `"mechanized"`, `"mountaineers"`, `"paratrooper"`, `"marine"`, `"ranger_battalion"`, `"militia"`, `"bicycle_battalion"`, and a list of armor types (`"light_armor"` `"medium_armor"` ...).
-- The group id is what a division template names: `division_names_group = GER_Inf_01` (788 uses in `history/units/`). It is also valid inside `division_template` effects and in AI templates.
+- `division_types` tokens in vanilla: `"infantry"` (281 groups), `"cavalry"`, `"motorized"`, `"mechanized"`, `"mountaineers"`, `"paratrooper"`, `"marine"`, `"ranger_battalion"`, `"militia"`, `"bicycle_battalion"`, and a list of armor types (`"light_armor"` `"medium_armor"` ...).
+- The group id is what a division template names: `division_names_group = GER_Inf_01` (782 uses in `history/units/`). It is also valid inside `division_template` effects and in AI templates.
 - `link_numbering_with = { GER_Inf_01 }` makes the group draw numbers from another group, so two groups never hand out the same number. The page calls it an alternative to the fallback name; the vanilla header describes it as a number reservation system tied to another group and does not call it a fallback.
 
-The page says namelist files seem to be limited to about 1500 lines. Vanilla has larger files: `common/units/names_divisions/SOV_names_divisions.txt` has 1905 lines, `GER_names_divisions.txt` 1590, and `common/units/names_ships/GER_ship_name.txt` 3688. A limit of 1500 lines per file is not shown by the base game.
+The page says namelist files seem to be limited to about 1500 lines. Vanilla has larger files: `common/units/names_divisions/SOV_names_divisions.txt` has 1906 lines, `GER_names_divisions.txt` 1590, and `common/units/names_ships/GER_ship_name.txt` 3689. A limit of 1500 lines per file is not shown by the base game.
 
 ## Naval Names
 
@@ -95,7 +95,7 @@ generic = { # Makes it apply to all countries
 The real layout of `common/units/names/`. It holds 8 files: `00_names.txt` (the `generic` block and 55 country tags) and one file each for ENG, FRA, GER, ITA, JAP, SOV and USA. The vanilla header says names are based on equipment types, choosing the type with the largest amount in the pool, and `generic` is used for countries that are not scripted.
 
 - The second level is a unit or equipment type key. Ship keys: `submarine`, `destroyer`, `light_cruiser`, `heavy_cruiser`, `battle_cruiser`, `battleship`, `SH_battleship`, `carrier`. Land keys: `infantry`, `cavalry`, `light_armor`, `medium_armor`, `heavy_armor`, `motorized`, `mechanized`, `mountaineers`, `marine`, `paratrooper`, `militia`, `artillery_brigade`, `engineer` and others. Air keys end in `_airframe` or `_equipment` (`small_plane_airframe`, `jet_fighter_equipment`). There is also `codename` for operatives.
-- Each entry sets `prefix`, `generic` and `unique` (772 entries). 344 also set `generic_pattern`, a localisation key whose text uses `$NR$` and `$NAME$` (`UNIT_GENERIC_NAME_GENERIC_INFANTRY` is `"$NR$. $NAME$"`; `OPERATIVE_GENERIC_CODENAME_PATTERN` is `"Agent $NR$"`).
+- Each entry sets `prefix`, `generic` and `unique` (771 entries). 343 also set `generic_pattern`, a localisation key whose text uses `$NR$` and `$NAME$` (`UNIT_GENERIC_NAME_GENERIC_INFANTRY` is `"$NR$. $NAME$"`; `OPERATIVE_GENERIC_CODENAME_PATTERN` is `"Agent $NR$"`).
 - Country blocks also set `air_wing_names_template` (28 uses) and `fleet_names_template` (3), each a localisation key such as `AIR_WING_NAME_ENG_FALLBACK`.
 - In the `generic` block every `unique` list is empty, as the page says, except the `codename` entry (`unique = { "Agent 007" }`).
 
@@ -145,8 +145,8 @@ The page does not cover `common/names/`. Its only vanilla file, `common/names/00
 | `prefix = o_operation` | the operation name prefix, as a localisation key; the comment says to treat these as keys, not strings |
 | `operation = { 0 = { o_default_operation } }` | pools of operation name keys per strategic region index; `0` is the generic national pool |
 | `first = { ... }` / `second = { ... }` | words for a two part operation name (6 blocks); the header says a first and a second part are picked at random after the historical pool |
-| `use_geographical_default_operation_names`, `offensive_operation_suffix`, `defensive_operation_suffix`, `naval_operation_suffix` | set once in `default` |
+| `use_geographical_default_operation_names`, `offensive_operation_suffix`, `defensive_operation_suffix`, `naval_operation_suffix` | set in `default`; `SOV` also sets these |
 
-Whether a historically named operation is used up once chosen is controlled by the define `HISTORICAL_ORDER_NAME_EXHAUSTION`, which is `false` in 1.19.4.1.
+Whether a historically named operation is used up once chosen is controlled by the define `HISTORICAL_ORDER_NAME_EXHAUSTION`, which is `false` in 1.20.3.
 
 The `default` block is the fallback and uses English names. A country block can list names without quotes when they have no spaces (`Adolf Alfred Anton`) and with quotes when they do (`"Abd al-Rahman"`).

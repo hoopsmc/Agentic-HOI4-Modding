@@ -1,68 +1,66 @@
 # Font modding
 
-<!-- kit:begin id="review" build="1.19.4.1" checked="2026-11-01" revision="72880" sources="interface/core.gfx interface/core_chinese.gfx interface/core_korean.gfx interface/chatfonts.gfx interface/fonts.gfx interface/load_screen_font.gfx interface/core_bare_minimum.gfx gfx/fonts/ localisation/languages.yml" -->
-**Kit review (HOI4 1.19.3.0, 2026-10-31).** Checked against: all 7 vanilla files that hold `bitmapfonts` blocks, the 59 `.fnt` descriptors and the font bitmaps in `gfx/fonts/` (including `chinese/`, `japanese/`, `korean/`), `localisation/languages.yml`, and token strings in `hoi4.exe`.
-Kit blocks added: how the game finds the bitmap behind a `.fnt`, kerning in vanilla, the correct override file names and language codes, notes for a `bitmapfont` entry, a minimal vanilla-style entry.
-Gaps left: the BMFont steps (settings, export, character sets) cannot be checked from game files; the map font lookup for `tahoma_60` happens inside the engine.
-**1.19.4.1 re-check (2026-11-01).** 11 tagged statements depended on files the update changed (`interface/core.gfx` and the `.gui` files) and all of them were re-measured on the installed files. Every count is unchanged (44 fonts in 7 files, 139 overrides, 24 `fontfiles` and 20 `path`), and `gfx/fonts/` and `localisation/languages.yml` are byte-identical. Every other statement cites files that are byte-identical in 1.19.4.1 (Steam depot manifest diff).
+<!-- kit:begin id="review" build="1.20.3.0" checked="2026-12-31" revision="72880" sources="interface/core.gfx interface/chatfonts.gfx interface/fonts.gfx interface/load_screen_font.gfx interface/core_bare_minimum.gfx gfx/fonts/truetype_fonts.font localisation/languages.yml" -->
+**1.20.3 review (2026-12-31).** 1.20.3 replaced the bitmap fonts with TrueType fonts, so the older kit blocks were removed and rewritten from the five `interface/*.gfx` files, `gfx/fonts/`, `localisation/languages.yml` and strings in `hoi4.exe`.
+Not checked: anything in game, including whether a mod's `bitmapfont` still loads; the BMFont steps of the wiki prose.
 <!-- kit:end id="review" -->
 
-<!-- kit:begin id="font-bitmap-lookup" at="section:saving-the-font" -->
-What vanilla shows about the `.fnt` and its bitmap.
+<!-- kit:begin id="font-truetype" at="top" -->
+**On 1.20.3 the game's fonts are TrueType fonts. The BMFont, bitmap, `.fnt` and kerning instructions on this page describe the old system, which vanilla no longer uses.**
 
-- A `.fnt` is a BMFont text descriptor: an `info` line, a `common` line, an optional `page` line, `chars count=`, one `char id=` line per glyph and optional `kerning first= second= amount=` lines. [vanilla-confirmed 1.19.3] `gfx/fonts/garamond_16.fnt`, `gfx/fonts/hoi_mapfont4.fnt`
-- The `page` line often names a file that does not exist. `hoi_18.fnt` names `hoi_18_0.dds` and the folder holds `hoi_18.dds`; `hoi_mapfont4.fnt` names `Hoi4_mapfont_tahoma84_merged_0.dds` and the folder holds `hoi_mapfont4.dds`. This matches the page: the bitmap with the same name as the `.fnt` is the one that loads. [vanilla-confirmed 1.19.3] `gfx/fonts/`
-- `garamond_16.fnt` has no `page` line at all and sits next to `garamond_16.tga`, with no `.dds`, and `ToolTip_Font` uses it. So a same-name `.tga` also works. [vanilla-confirmed 1.19.4.1] `gfx/fonts/garamond_16.fnt`, `interface/core.gfx`
-- Of the font `.dds` files in `gfx/fonts/` and its subfolders, 278 are DXT5, 2 are DXT3, 1 is DXT1 and 85 are uncompressed. [vanilla-confirmed 1.19.3] `gfx/fonts/`
-- The 11 Chinese map font bitmaps `hoi_mapfont4_<n>of11EX.dds` are 4096 pixels wide, 3400 to 4000 high, DXT5. The largest is 16,384,128 bytes, which is the "16,001KB" the page mentions. [vanilla-confirmed 1.19.3] `gfx/fonts/chinese/`
-- Vanilla spells the Cyrillic bitmaps `..._cryllic` (for example `hoi_18_cryllic.dds`). The spelling is only a file name, so any name works if `fontfiles` matches it. [vanilla-confirmed 1.19.4.1] `gfx/fonts/`, `interface/core.gfx`
-<!-- kit:end id="font-bitmap-lookup" -->
+- No vanilla `.gfx` file has a `bitmapfont` or `bitmapfont_override` block, and `gfx/fonts/` holds no `.fnt` or font bitmap. There are 45 `truetypefont` entries in five `interface/*.gfx` files, 38 of them in `core.gfx`. [vanilla-confirmed 1.20.3] `interface/*.gfx`, `gfx/fonts/`
+- A mod entry that points at an old vanilla bitmap such as `gfx/fonts/hoi_18` now points at a missing file, so a copied `interface/core.gfx` or font file from an older version has to be redone. [vanilla-confirmed 1.20.3] `gfx/fonts/`
+- `hoi4.exe` still contains the `bitmapfont` and `bitmapfont_override` tokens. Whether a mod shipping its own `.fnt` and bitmaps still works is not tested. (executable string) [unverified] `hoi4.exe`
+- `interface/core_chinese.gfx` and `interface/core_korean.gfx` do not exist, and `gfx/fonts/` has no `chinese/`, `japanese/` or `korean/` folder. [vanilla-confirmed 1.20.3] `interface/`, `gfx/fonts/`
+<!-- kit:end id="font-truetype" -->
 
-<!-- kit:begin id="font-kerning-vanilla" at="section:kerning" -->
-Kerning is optional. 27 of the 59 `.fnt` files in the top level of `gfx/fonts/` have no `kerning` line, including `hoi_18.fnt` and `hoi_mapfont4.fnt`. The most kerning lines in one file is 4819 (`vic_36.fnt`); `garamond_16.fnt` has 199, for example `kerning first=44  second=148 amount=-1`. The script above writes one line for nearly every pair of the 253 codes, which is far more than any vanilla font has. [vanilla-confirmed 1.19.3] `gfx/fonts/*.fnt`
-<!-- kit:end id="font-kerning-vanilla" -->
-
-<!-- kit:begin id="font-define-notes" at="section:defining-bitmaps" -->
-Vanilla facts for a `bitmapfont` entry.
-
-- The base game defines 44 fonts in 7 `interface/*.gfx` files. `interface/fonts.gfx` only holds two debug fonts, so a mod puts its own fonts in a new `interface/*.gfx` file. [vanilla-confirmed 1.19.4.1] `interface/core.gfx`, `interface/fonts.gfx`
-- A `.gui` file picks a font with `font = "<name>"`, and the same name is used for `buttonFont`. The most used names are `hoi_18mbs` and `hoi_16mbs`. [vanilla-confirmed 1.19.4.1] `interface/*.gui`
-- `color = 0xAARRGGBB`. Vanilla uses `0xffffffff`, `0xff000000`, `0xffbbbbbb` and others. One font (`hoi_22chat`) has a nine digit value, `0x4ffffffff`; write eight digits. [vanilla-confirmed 1.19.4.1] `interface/core.gfx`
-- Latin and Cyrillic live in separate bitmaps that one font lists together, for example `hoi_18` plus `hoi_18_cryllic`. 24 of the 44 fonts use `fontfiles`; 20 use `path`. [vanilla-confirmed 1.19.4.1] `interface/core.gfx`
+<!-- kit:begin id="font-define-truetype" at="section:defining-bitmaps" -->
+How vanilla defines a font now. The font files are grouped into a named family in `gfx/fonts/truetype_fonts.font`:
 
 ```text
-bitmapfonts = {
-	bitmapfont = {
-		name = "AnimatedMapText"
-		fontfiles = {
-			"gfx/fonts/hoi_18"
-			"gfx/fonts/hoi_18_cryllic"
+fontfiles = {
+	name = "ubuntu_medium"
+	group = {
+		languages = { "l_english" "l_french" }
+		files = {
+			"gfx/fonts/ubuntu/Ubuntu-Medium.ttf"
 		}
-		color = 0xff7799ff
 	}
 }
 ```
 
-Vanilla entry, unchanged apart from layout. [vanilla-confirmed 1.19.4.1] `interface/core.gfx`
+A `truetypefont` in an `interface/*.gfx` file then names the family in `fontfiles` (a single string, not a list of paths):
 
-The map font is `tahoma_60` (`path = "gfx/fonts/hoi_mapfont4"`). No vanilla `.gui` or `.gfx` file refers to it with `font =`, so the engine must look it up by name; that is consistent with the page. [vanilla-confirmed 1.19.4.1] `interface/core.gfx`. The name also exists as a token string in `hoi4.exe` (executable string, so the lookup by name is not settled). [unverified] `hoi4.exe`
-<!-- kit:end id="font-define-notes" -->
+```text
+bitmapfonts = {
+	truetypefont = {
+		name = "Main_16"
+		fontfiles = "eb_garamond_bold"
+		size = 14
+		line_height = 16
+		baseline = 12
+		color = 0xffffffff
+		language_override = {
+			languages = { "l_japanese" "l_simp_chinese" }
+			size = 15
+			hinting = none
+		}
+	}
+}
+```
 
-<!-- kit:begin id="font-override-correction" at="section:overriding-bitmaps" -->
-The page names `interface/code_chinese.gfx`; the file is `interface/core_chinese.gfx`. Where vanilla keeps the language overrides:
+The first example shortens the language list; the second is the vanilla entry without its comments. [vanilla-confirmed 1.20.3] `gfx/fonts/truetype_fonts.font`, `interface/core.gfx`
 
-| Language code | Where | Override files |
-| --- | --- | --- |
-| `l_simp_chinese` | `interface/core_chinese.gfx` (37 overrides), `interface/chatfonts.gfx`, `interface/load_screen_font.gfx` | `gfx/fonts/chinese/`, usually four `..._<n>of4` bitmaps per font, eleven for `tahoma_60` |
-| `l_korean` | `interface/core_korean.gfx` (37), `interface/chatfonts.gfx`, `interface/load_screen_font.gfx` | `gfx/fonts/korean/`, one bitmap per font |
-| `l_japanese` | `interface/core.gfx` (37) | `gfx/fonts/japanese/`, one bitmap per font (two for `tahoma_60`) |
-| `l_russian` `l_polish` | `interface/core.gfx` (16) | the normal Latin and Cyrillic bitmaps, listed together |
+- There are 12 families. Each lists `.ttf` or `.otf` files per language in `group` blocks, and several files in one group act as a list, for example a Japanese font followed by the Latin one. [vanilla-confirmed 1.20.3] `gfx/fonts/truetype_fonts.font`
+- All 45 entries set `name`, `fontfiles`, `size`, `line_height`, `baseline` and `color`. Optional keys in use: `textcolors`, `hinting` (`none`, `native`, `light`), `antialias`, `embolden`, `supersample`, `linear_advances`, `color_pages`, `cursor_offset`, `border_color`, `outline`, `shadow`, `gradient`, `opacity`. [vanilla-confirmed 1.20.3] `interface/*.gfx`
+- `.gui` files still pick a font with `font = "<name>"`, every name they use has a `truetypefont`, and the map font is still `tahoma_60`. The global `textcolors` block still sits inside `bitmapfonts` in `core.gfx`. [vanilla-confirmed 1.20.3] `interface/core.gfx`, `interface/*.gui`
+- A mod can put its own family in a `.font` file in `gfx/fonts/` and its own `truetypefont` in a new `interface/*.gfx`. The engine has an error for a family registered twice, so give it a new name. (executable string; loading of extra `.font` files and replacing a vanilla font by name are not tested) [unverified] `hoi4.exe`
+<!-- kit:end id="font-define-truetype" -->
 
-All rows: [vanilla-confirmed 1.19.4.1] the files named in the table.
+<!-- kit:begin id="font-language-override" at="section:overriding-bitmaps" -->
+Per-language changes are now `language_override` blocks inside the `truetypefont`, not separate `bitmapfont_override` entries. There is no `code_chinese.gfx` or `core_chinese.gfx` to copy.
 
-All 139 vanilla `bitmapfont_override` blocks use `fontfiles`; none uses `path`, and the `languages` list takes one or two codes (`"l_russian" "l_polish"` is the only pair). The page's remark that `path` may replace `fontfiles` in an override is not shown by any game file. [vanilla-confirmed 1.19.4.1] `interface/core.gfx`, `interface/core_chinese.gfx`
-
-The language codes are the keys of `localisation/languages.yml`: `l_english`, `l_braz_por`, `l_french`, `l_german`, `l_polish`, `l_russian`, `l_spanish`, `l_japanese`, `l_simp_chinese`, `l_korean`. [vanilla-confirmed 1.19.3] `localisation/languages.yml`
-
-A font that has no override for the active language keeps its default bitmap. Vanilla overrides 41 of its 44 fonts (all fonts of `core.gfx`, `chatfonts.gfx` and `load_screen_font.gfx`) for Chinese, Korean and Japanese; only the debug fonts `garamond_12`, `cw_3d_debug` and `null_font` have no override. English, French, German, Spanish and Portuguese have none. [vanilla-confirmed 1.19.4.1] `interface/core.gfx`
-<!-- kit:end id="font-override-correction" -->
+- Keys used inside it: `languages`, `size`, `spacing`, `line_height`, `baseline`, `hinting`, `antialias`, `embolden`, `supersample`, `linear_advances`, `fontfiles` (once, for `l_russian` and `l_polish`) and `effects` with `outline`, `shadow`, `gradient`, `opacity`. [vanilla-confirmed 1.20.3] `interface/*.gfx`
+- Which files a language draws with is set mainly by the `group` blocks of the family. A family with no files for the active language falls back to another group and the game logs it. [vanilla-confirmed 1.20.3] `gfx/fonts/truetype_fonts.font`; the fallback is from an executable string [unverified] `hoi4.exe`
+- The language codes are the keys of `localisation/languages.yml`: `l_english`, `l_braz_por`, `l_french`, `l_german`, `l_polish`, `l_russian`, `l_spanish`, `l_japanese`, `l_simp_chinese`, `l_korean`. [vanilla-confirmed 1.20.3] `localisation/languages.yml`
+<!-- kit:end id="font-language-override" -->

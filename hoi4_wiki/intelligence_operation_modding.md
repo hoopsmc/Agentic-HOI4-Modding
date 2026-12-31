@@ -123,7 +123,7 @@ Root block per phase in `common/operation_phases/*.txt`; the block name is the p
 | `return_on_complete` | `yes` refunds this phase's equipment at the end. Default `no`. | 2 |
 | `risk_extra` | Loc key of the story text when the operatives were at risk. Not in the documentation. | 7 |
 
-- The seven `risk_extra` users are exfiltration-type phases (four in `lar_exfiltration.txt`, plus `launch_coup_exfiltration`, `heavy_water_exfiltration`, `bruneval_exfiltration`); the values end in `_outcome_fail`. Vanilla never sets `outcome_extra`. Copy the vanilla pattern: `outcome` on every phase, `risk_extra` on exfiltration-style phases. The docs say `outcome_extra` text is used when a `risk_extra` happened and falls back to `outcome`. How the engine uses `risk_extra`, which vanilla sets in place of `outcome_extra`, is unverified.
+- The seven `risk_extra` users are exfiltration-type phases (four in `lar_exfiltration.txt`, plus `lar_fra_launch_coup`, `heavy_water_exfiltration`, `bruneval_exfiltration`); the values end in `_outcome_fail`. Vanilla never sets `outcome_extra`. Copy the vanilla pattern: `outcome` on every phase, `risk_extra` on exfiltration-style phases. The docs say `outcome_extra` text is used when a `risk_extra` happened and falls back to `outcome`. How the engine uses `risk_extra`, which vanilla sets in place of `outcome_extra`, is unverified.
 - A phase is only used when an operation's `phases` blocks name it. Vanilla splits the phases over 16 files by theme (`lar_infiltration.txt`, `lar_exfiltration.txt`, `lar_targeted_sabotage.txt`, ...).
 
 ## Costs and equipment

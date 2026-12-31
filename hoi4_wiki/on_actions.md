@@ -66,12 +66,12 @@ on_actions = {
 }
 ```
 
-The file shape in 1.19.4.1, counted from vanilla.
+The file shape in 1.20.3, counted from vanilla.
 
-- `common/on_actions/` has 17 vanilla files, `00_on_actions.txt` to `16_taog_on_actions.txt` (no `11_`; `00_testing_on_actions.txt` is one of them). Every file is one `on_actions = { ... }` block.
-- Inside a hook block vanilla uses only `effect` (655 times) and `random_events` (13 times). A hook may hold both, as `on_ace_promoted` and `on_nuke_drop` do. Several `random_events` blocks in one hook each pick one event: `on_new_term_election` has several.
+- `common/on_actions/` has 18 vanilla files, `00_on_actions.txt` to `17_ttbe_on_actions.txt` (no `11_`; `00_testing_on_actions.txt` is one of them). Every file is one `on_actions = { ... }` block.
+- Inside a hook block vanilla uses only `effect` (667 times) and `random_events` (13 times). A hook may hold both, as `on_ace_promoted` and `on_nuke_drop` do. Several `random_events` blocks in one hook each pick one event: `on_new_term_election` has several.
 - Hooks with `random_events` in vanilla: `on_new_term_election`, `on_nuke_drop`, `on_justifying_wargoal_pulse`, `on_wargoal_expire` and five ace hooks. `on_justifying_wargoal_pulse` ends its list with `17000 = 0`, the "nothing happens" weight the page describes.
-- The same hook is defined in many files: `on_capitulation` in 14 files, `on_state_control_changed` in 15 (16 blocks), `on_startup` in 14, `on_declare_war` in 11. Each DLC file adds its own block and none repeats another's work, so blocks from different files are additive. The additive rule held in a test: `on_startup` blocks from three mod files all ran, in file name order (a, b, c) in each of three sessions. The file names were a, b and c, so name order and load order cannot be told apart. A capitalised hook name (`ON_STARTUP`) and a capitalised effect keyword (`IF`) worked too.
+- The same hook is defined in many files: `on_capitulation` in 15 files, `on_state_control_changed` in 15 (16 blocks), `on_startup` in 15, `on_declare_war` in 11. Each DLC file adds its own block and none repeats another's work, so blocks from different files are additive. The additive rule held in a test: `on_startup` blocks from three mod files all ran, in file name order (a, b, c) in each of three sessions. The file names were a, b and c, so name order and load order cannot be told apart. A capitalised hook name (`ON_STARTUP`) and a capitalised effect keyword (`IF`) worked too.
 - `on_startup` blocks in vanilla scope explicitly into tags (`GER = { ... }`), as the vanilla comment "Not run on a specific country." and the page's `none` default scope imply.
 
 ## General on actions
@@ -192,7 +192,7 @@ on_monthly_USA = {
 Per-tag hooks, and the broken `on_weekly_BHR` example.
 
 - The `on_weekly_BHR` example above puts its `if` directly in the hook with no `effect = { }` around it. A hook block holds `effect` or `random_events` and nothing else, so the working form is `on_weekly_BHR = { effect = { if = { ... } } }`.
-- The tag in `on_daily_TAG`, `on_weekly_TAG` and `on_monthly_TAG` is a country tag written into the hook name. Vanilla defines 6 daily tags (AST, ETH, GER, ITA, SOV, SWE), 9 weekly (BUL, ECU, ETH, FIN, GER, RAJ, SOV, SWE, VEN) and 21 monthly (AFG, AUS, BUL, CHI, COG, CZE, ENG, GER, INS, JAP, LEB, MEX, NOR, PAL, PER, RAJ, SIA, SOV, SWE, SYR, USA).
+- The tag in `on_daily_TAG`, `on_weekly_TAG` and `on_monthly_TAG` is a country tag written into the hook name. Vanilla defines 7 daily tags (AST, ETH, GER, ITA, ROM, SOV, SWE), 9 weekly (BUL, ECU, ETH, FIN, GER, RAJ, SOV, SWE, VEN) and 22 monthly (AFG, AUS, BUL, CHI, COG, CZE, ENG, GER, INS, JAP, LEB, MEX, NOR, PAL, PER, RAJ, ROM, SIA, SOV, SWE, SYR, USA).
 - Vanilla has one generic `on_daily` (`04_mtg_on_actions.txt`, limited to naval treaty signatories), two generic `on_weekly` (`04_mtg_on_actions.txt` and `05_lar_on_actions.txt`, where AI countries with an intelligence agency run `update_operation_ai`) and two generic `on_monthly` blocks. The per-tag form is the vanilla way to run code for one country each day.
 - `_documentation.md` lists `on_startup`, `on_daily`, `on_weekly`, `on_monthly` and the three `_TAG` forms, and puts `on_nuke_drop`, `on_pride_of_the_fleet_sunk`, `on_naval_invasion` and `on_paradrop` in the same General group (this page files them under Military).
 - `hoi4.exe` contains the message "%s is not a valid tag of on_daily", so a wrong tag in a per-tag hook name is probably reported. (unverified) An `on_daily_ZZZ` hook wrote "ZZZ is not a valid tag of on_daily" to `error.log` at load, and the hook never fired in about 13 game days.
@@ -437,7 +437,7 @@ Diplomacy and war hooks against the documentation and vanilla.
 
 Joining a faction has two hooks, and vanilla comments say which one fires for `add_to_faction`.
 
-- `on_join_faction`: "THIS DOES NOT FIRE ON ADD_TO_FACTION EFFECT! USE ON_OFFER_JOIN_FACTION!" (comment on the hook in seven vanilla files). ROOT is the joining country and FROM the faction leader.
+- `on_join_faction`: "THIS DOES NOT FIRE ON ADD_TO_FACTION EFFECT! USE ON_OFFER_JOIN_FACTION!" (comment on the hook in eight vanilla files). ROOT is the joining country and FROM the faction leader.
 - `on_offer_join_faction`: ROOT (and THIS) is the faction leader and FROM the country invited. A vanilla comment says it also fires when the invited country actually joins and for the `add_to_faction` effect.
 
 ## Autonomy
@@ -528,7 +528,7 @@ on_state_control_changed = {
 Unit leader hooks missing from the table.
 
 - `on_navy_leader_won_combat` and `on_navy_leader_lost_combat` are documented and exist in vanilla (`00_on_actions.txt` empty, `14_sea_on_actions.txt` with content). Scopes: "THIS is the admiral, From is owner country, FromFrom is the combatant".
-- `on_deployed_leader_defeated` is documented. Vanilla runs it in the defeated leader's scope with FROM as the winning country: if `can_be_captured = yes` it does `capture_by = FROM`, otherwise it adds the `wounded` trait for 90 days.
+- `on_deployed_leader_defeated` is documented. Vanilla runs it in the defeated leader's scope with FROM as the winning country: if `can_be_captured = yes` it does `capture_by = FROM` (and sets achievement flags), otherwise it adds the `wounded` trait for 90 days with `add_timed_unit_leader_trait`.
 - `on_unit_leader_level_up` also has `FROM.FROM`: the original owner for exiled leaders.
 - `on_unit_leader_promote_from_ranks_veteran` and `_green` exist only in vanilla (not in the documentation list). The vanilla comment reads "Unit leader scope, FROM is unit".
 
@@ -643,7 +643,7 @@ The "Example: on_units_paradropped_in_state" above repeats the `on_paradrop` exa
 Two rows above are wrong against the vanilla scope comments.
 
 - `on_operative_on_mission_spotted`: ROOT is the country the operative was performing its mission in, and FROM is the country the operative is operating for. The row has them the other way round. THIS is the operative.
-- `on_operative_detected_during_operation` is a different hook from `on_operative_death`; the row and the example above describe the death hook. In vanilla the scope is the operative and the block runs `capture_operative = { captured_by = FROM }` and `kill_operative = { killed_by = FROM }`, so FROM is the country that detected the operative. `FROM.FROM` is the operation's state, set only when the operation has a `selection_target`.
+- `on_operative_detected_during_operation` is a different hook from `on_operative_death`; the row and the example above describe the death hook. In vanilla the scope is the operative and a `random_list` forces the operative into hiding, captures them (`capture_operative = { captured_by = FROM }`), harms them or kills them (`kill_operative = { killed_by = FROM }`), so FROM is the country that detected the operative. `FROM.FROM` is the operation's state, set only when the operation has a `selection_target`.
 
 `on_operative_created` and `on_operative_recruited` are documented but have no vanilla block. The other rows match their vanilla comments.
 
@@ -657,7 +657,7 @@ Two rows above are wrong against the vanilla scope comments.
 | on_mio_industrial_manufacturer_assigned | Trigger the following commands whenever a MIO assigned to a production line. |  | ROOT is the Military Industrial Organization, FROM is the owner of the MIO | 1.13 |
 | on_mio_industrial_manufacturer_unassigned | Trigger the following commands whenever a MIO is unnasigned from a production line. |  | ROOT is the Military Industrial Organization, FROM is the owner of the MIO | 1.13 |
 
-The documentation list also names `on_mio_tech_reseach_cancelled` and `on_mio_tech_reseach_completed`, spelled "reseach". `hoi4.exe` has the same misspelling. Vanilla's `09_aat_on_actions.txt` declares empty blocks under the correct spelling, `on_mio_tech_research_cancelled` and `on_mio_tech_research_completed`. Those names are not the documented hooks, so do not copy them. The exe spelling is unverified.
+The documentation list still names `on_mio_tech_reseach_cancelled` and `on_mio_tech_reseach_completed`, spelled "reseach". Do not copy that spelling. The 1.20.3 executable contains only `on_mio_tech_research_cancelled` and `on_mio_tech_research_completed` and no "reseach" string at all (executable strings), and vanilla's `09_aat_on_actions.txt` declares empty blocks under those two names. Use the "research" spelling; that the hook fires under it was not tested in the game.
 
 Each of these hooks also exists at MIO level without the `mio_` part (`on_design_team_assigned_to_tech`, `on_design_team_assigned_to_variant`, `on_industrial_manufacturer_assigned`, `on_industrial_manufacturer_unassigned`, `on_tech_research_cancelled`, `on_tech_research_completed`). Use the on action for code that applies to any MIO and the MIO-level hook for one organization.
 
@@ -669,15 +669,15 @@ Each of these hooks also exists at MIO level without the `mio_` part (`on_design
 
 `on_project_completion` is defined only in `12_wuw_on_actions.txt` (an achievement counter for Belgium and a flag for the US AI) with the comment "ROOT Tag FROM Project", which matches the row. It is not in `_documentation.md`.
 
-## Hook inventory for 1.19.4.1
+## Hook inventory for 1.20.3
 
-Where each hook name on this page comes from. Vanilla has 121 distinct hook names in 346 blocks: 85 general names and 36 per-tag names. `_documentation.md` lists 84 names: 74 have a vanilla block under that exact name, the three `_TAG` forms have the 36 per-tag names, and 7 have no vanilla block (first row below).
+Where each hook name on this page comes from. Vanilla has 122 distinct hook names in 357 blocks: 84 general names and 38 per-tag names. `_documentation.md` lists 84 names: 74 have a vanilla block under that exact name, the three `_TAG` forms have the 38 per-tag names, and 7 have no vanilla block (first row below).
 
 | Group | Names | Source |
 | --- | --- | --- |
 | Documented, no vanilla block | `on_force_government`, `on_mio_tech_reseach_cancelled`, `on_mio_tech_reseach_completed`, `on_operative_created`, `on_operative_recruited`, `on_recall_volunteers`, `on_ruling_party_change_immediate` (deprecated) | |
 | Vanilla block, not documented | `on_add_history`, `on_call_allies`, `on_join_allies`, `on_project_completion`, `on_unit_leader_promote_from_ranks_green`, `on_unit_leader_promote_from_ranks_veteran`, `on_units_paradropped_in_state` | |
-| Vanilla names that look like typos | `on_subject_annex`, `on_mio_tech_research_cancelled`, `on_mio_tech_research_completed` | |
+| Spelling differs from the documentation | `on_subject_annex` (looks like a vanilla typo), `on_mio_tech_research_cancelled`, `on_mio_tech_research_completed` (the spelling the executable uses) | |
 | Wiki tables only | `on_stage_coup`, `on_guarantee`, `on_military_access`, `on_offer_military_access`, `on_lend_lease`, `on_incoming_lend_lease`, `on_send_expeditionary_force`, `on_return_expeditionary_forces`, `on_request_expeditionary_forces`, `on_ask_for_state_control`, `on_give_state_control`, `on_peace_proposal`, `on_send_attache`, `on_generate_wargoal` | Existence in the engine (unverified) |
 | Strings in `hoi4.exe` only | `on_state_owner_changed`, `on_become_faction_member` | The exe strings (unverified) |
 

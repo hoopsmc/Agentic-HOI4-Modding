@@ -19,11 +19,11 @@ The nudger will always output the files directly into the [user directory](moddi
 - Supply: Used for positioning the starting locations and levels of supply hubs and railways.
 - Leave nudge: Attempts to return to the main menu. If the nudger was entered using the console instead of the main menu, results in a crash to desktop.
 
-The nudger menu as 1.19.3 defines it. The selection window is headed "Choose nudger" and lists, in this order: States, Supply Areas, Strategic Regions, Ambient objects, Database, Weather, Buildings, Units, Supply, and a "Leave Nudge" button. The main menu button is `nudge_button`, labelled "Nudge!".
+The nudger menu as the interface file defines it. The selection window is headed "Choose nudger" and lists, in this order: States, Supply Areas, Strategic Regions, Ambient objects, Database, Weather, Buildings, Units, Supply, and a "Leave Nudge" button. The main menu button is `nudge_button`, labelled "Nudge!".
 
 The console command `nudge` is documented as "Go to the nudge tool".
 
-"Supply Areas" is still in the menu and `nudge_window_supplyarea` is still in the interface file (fields "Supply area name" and "Base value", buttons "Apply value", "Generate", "Regenerate All", "Open File", "Delete region", "Create region", "Update", "Save"). `hoi4.exe` has nudger classes for states, strategic regions, ambient objects, the database, weather, buildings, units and supply hubs, and none for supply areas, which fits the page's remark that the button does nothing. The class list is unverified `hoi4.exe`. The button does nothing visible in 1.19.4.1: from the main menu "Nudge!", the "Choose nudger" list showed States, Supply Areas, Strategic Regions, Ambient objects, Database, Weather, Buildings, Units, Supply and Leave Nudge, and clicking Supply Areas changed nothing on screen, from the start view and from the States view, while clicking States switched the map to a state-border view. No file was written to the user folder. The exe class part was not checked, because no binary was inspected.
+"Supply Areas" is still in the menu and `nudge_window_supplyarea` is still in the interface file (fields "Supply area name" and "Base value", buttons "Apply value", "Generate", "Regenerate All", "Open File", "Delete region", "Create region", "Update", "Save"). `hoi4.exe` has nudger classes for states, strategic regions, ambient objects, the database, weather, buildings, units and supply hubs, and none for supply areas, which fits the page's remark that the button does nothing. The class list is unverified `hoi4.exe`. The button did nothing visible in 1.19.4.1: from the main menu "Nudge!", the "Choose nudger" list showed States, Supply Areas, Strategic Regions, Ambient objects, Database, Weather, Buildings, Units, Supply and Leave Nudge, and clicking Supply Areas changed nothing on screen, from the start view and from the States view, while clicking States switched the map to a state-border view. No file was written to the user folder. The exe class part was not checked, because no binary was inspected.
 
 The game's own map error text tells the player: "You can still access the Nudger to attempt to fix the issues", and after coming back from it, restart the game so everything reloads.
 
@@ -69,7 +69,7 @@ The Buildings section writes `map/buildings.txt` (to the user directory, like th
 
 What a correct vanilla file looks like, to check a nudged file against.
 
-- 66664 rows, each with exactly 7 `;` separated columns, LF line ends, no final newline, coordinates with 2 decimals.
+- 66666 rows, each with exactly 7 `;` separated columns, LF line ends, no final newline, coordinates with 2 decimals.
 - State ids run from 1 to 1081 and every one of the 1081 files in `history/states/` has rows.
 - Every state has exactly 1 `air_base`, 1 `rocket_site_spawn`, 1 `nuclear_reactor_spawn`, 1 `synthetic_refinery`, 1 `fuel_silo`, 1 `radar_station` and 1 `stronghold_network` row, 3 `anti_air_building` rows, 6 `arms_factory` rows and 6 `industrial_complex` rows.
 - The last column is non-zero in all 4696 `naval_base_spawn` and `floating_harbor` rows and 0 in all other rows. It is a sea province in the 2362 `naval_base_spawn` rows and a land province in the 2334 `floating_harbor` rows.
@@ -235,10 +235,10 @@ Which file each nudger section works on, with the size of the vanilla file. The 
 | --- | --- | --- |
 | States | `history/states/*.txt` | 1081 files |
 | States, Strategic regions | `map/strategicregions/*.txt` | 304 files |
-| Buildings | `map/buildings.txt` | 66664 rows |
+| Buildings | `map/buildings.txt` | 66666 rows |
 | Units | `map/unitstacks.txt` | 265355 rows |
 | Supply | `map/supply_nodes.txt` | 727 lines |
-| Supply | `map/railways.txt` | 909 lines |
+| Supply | `map/railways.txt` | 925 lines |
 | Weather | `map/weatherpositions.txt` | 588 rows |
 | Database | `map/definition.csv` | 13414 lines (ids 0 to 13413) |
 | Ambient objects | `map/ambient_object.txt` | see [Entity modding](entity_modding.md) |

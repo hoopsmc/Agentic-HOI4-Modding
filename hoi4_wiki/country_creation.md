@@ -34,7 +34,7 @@ There are some country tags that must be avoided, as they will cause in-game con
 
 A file can have `dynamic_tags = yes` within of itself, which marks every country defined in that file afterwards to be marked as a dynamic country. A dynamic country is one that doesn't have explicit data defined, but instead copies it on the fly from an original country that it branches off. This is most commonly used within civil wars, with [the effect to start one](effects.md) auto-generating one. **If the mod doesn't have enough dynamic countries defined, the game will crash** if there is a sufficient amount of non-dynamic countries, with [the last read file being marked as map/cities.txt or a savegame](troubleshooting.md#crash-data-log) (Though that crash is not necessarily caused by the lack of dynamic countries).
 
-Tags in 1.19.3.
+Tags in 1.20.3.
 
 - 439 tags, and every one has exactly 3 characters: 364 static tags in `00_countries.txt` and 75 dynamic tags (`D01` to `D75`) in `zz_dynamic_countries.txt`, after a line `dynamic_tags = yes`. No static tag contains a digit or a lowercase letter; only the dynamic ones carry digits.
 - Each static tag has exactly one file in `history/countries/` (364 of 364); dynamic tags have none.
@@ -79,8 +79,9 @@ These modifiers do not get applied when using the `tag_color` console command.
 
 What the 440 vanilla country files in `common/countries/` contain.
 
-- Keys: `graphical_culture`, `graphical_culture_2d` and `color`. The 75 files `D01.txt` to `D75.txt` have only `color`. Vanilla values for `graphical_culture`: `asian_gfx` (88), `african_gfx` (64), `western_european_gfx` (62), `eastern_european_gfx` (57), `southamerican_gfx` (38), `middle_eastern_gfx` (32), `commonwealth_gfx` (22), `sami_gfx` (1). `common/graphicalculturetype.txt` lists 16 names (the `_gfx` set plus the `_2d` set). One country file (`Guangxi.txt`) uses `asian_european_gfx`, which that list does not contain.
-- `color` is written without a colour model in 314 country files (`color = { 106 119 89 }`) and with one in 126 (`color = rgb { 232 232 0 }`). The model requirement the wiki gives is about `colors.txt` entries: 302 of its 306 entries use `rgb` and 4 use `HSV` or `hsv` (both spellings are accepted).
+- Keys: `graphical_culture`, `graphical_culture_2d` and `color`. The 75 files `D01.txt` to `D75.txt` have only `color`. Vanilla values for `graphical_culture`: `asian_gfx` (89), `african_gfx` (64), `western_european_gfx` (62), `eastern_european_gfx` (56), `southamerican_gfx` (38), `middle_eastern_gfx` (32), `commonwealth_gfx` (22), `sami_gfx` (1). `common/graphicalculturetype.txt` lists 16 names (the `_gfx` set plus the `_2d` set). One country file (`Guangxi.txt`) uses `asian_european_gfx`, which that list does not contain.
+- `color` is written without a colour model in 314 country files (`color = { 106 119 89 }`) and with one in 126 (`color = rgb { 232 232 0 }`). The model requirement the wiki gives is about `colors.txt` entries: 301 of its 304 entries use `rgb` and 3 use `HSV` or `hsv` (both spellings are accepted).
+- 39 country files also set `use_legacy_ai_pp_spend = yes`, for example `Argentina.txt`. No documentation or define file names the key, so what it changes is unverified.
 - `common/countries/colors.txt` entries are `TAG = { color = rgb { ... } color_ui = rgb { ... } }`. `common/countries/cosmetic.txt` has the same shape for cosmetic tags (for example `RAJ_UK`).
 - The two modifiers behind the footnote live in `NGraphics` in `common/defines/00_graphics.lua` (not in `00_defines.lua`): `COUNTRY_COLOR_SATURATION_MODIFIER = 0.6` and `COUNTRY_COLOR_BRIGHTNESS_MODIFIER = 0.8`.
 
@@ -147,7 +148,7 @@ IF = {
 }
 ```
 
-- 149 of the 364 history files name no order of battle at all (countries that only appear later or have no army), so the "buildings break without an OOB" rule matters for countries that exist at the start. 5 of them (`DON`, `KUB`, `KUM`, `KUR`, `RUT`) have a file with their prefix in `history/units/`. 64 of the 609 unit files are never named in a country history; events load such files with `load_oob` (for example `events/USA.txt` loads `ENG_destroyers_for_bases`).
+- 230 of the 364 history files have no active order of battle line, many only a commented-out one (countries that only appear later or have no army), so the "buildings break without an OOB" rule matters for countries that exist at the start. 7 of them (`CRI`, `DON`, `KAL`, `KUB`, `KUM`, `KUR`, `RUT`) have a file with their prefix in `history/units/`. 65 of the 609 unit files are never named in a country history; events load such files with `load_oob` (for example `events/USA.txt` loads `ENG_destroyers_for_bases`).
 
 `set_oob`, `set_naval_oob` and `set_air_oob` replace the OOB registered under the same key (no key, `naval`, `air`). `load_oob` loads the file at once.
 
@@ -215,12 +216,12 @@ if = {
 
 `recruit_character = TAG_character_name` is used to recruit [the specified character](#starting-characters). This includes country leaders, commanders, admirals, and advisors. Country leaders that are recruited *after* setting political information can fail to appear, so it's recommended to recruit them before setting any political information. If multiple country leaders fall under the same political party, the game will place the first-recruited one as its leader. The recruitment will fail if the effect is placed as the last line in the file: there must be at least one line after the recruitment, even if it's empty.
 
-Differences between the page and the 1.19.3 documentation or vanilla history files. Tags per row.
+Differences between the page and the 1.20.3 documentation or vanilla history files. Tags per row.
 
-| Page says | 1.19.3 |
+| Page says | 1.20.3 |
 | --- | --- |
 | `set_stability = 0.7` (scale 0 to 1) | Vanilla history files use fractions: the 364 files never go above 0.9. The effect documentation's own example says `set_stability = 80`, which does not match vanilla use. |
-| `set_autonomy = { target = SCO autonomous_state = autonomy_integrated_puppet }` | The documentation names the key `autonomy_state` and adds `freedom_level`, `end_wars`, `end_civil_wars`. Vanilla history: `autonomous_state` 23 times, `autonomy_state` once, `target` 24, `freedom_level` 16. |
+| `set_autonomy = { target = SCO autonomous_state = autonomy_integrated_puppet }` | The documentation names the key `autonomy_state` and adds `freedom_level`, `end_wars`, `end_civil_wars` (both default yes) and `keep_subjects` (default no: the new subject releases its own subjects). Vanilla history: `autonomous_state` 21 times, `autonomy_state` once, `target` 22, `freedom_level` 15. |
 | `create_faction = key` | The documentation marks `create_faction` as deprecated and recommends `create_faction_from_template`. Vanilla history uses `create_faction_from_template = faction_template_axis` and similar in 5 files (`CHI`, `ENG`, `GER`, `SOV`, `USA`) and no plain `create_faction`. |
 | `set_politics = { ruling_party last_election election_frequency elections_allowed }` | The keys are right (419 to 424 uses each). The documentation lists two more keys and leaves out two: see the note below the table. |
 | `set_popularities` "if it doesn't add up to 100 it fails" | The documentation says the values must add up to exactly 100, and shows decimals (`54.5` and `45.5`). 415 vanilla uses. |
@@ -511,9 +512,9 @@ What the vanilla flag files look like, from the TGA headers.
 
 | Folder | Files | Size | Headers |
 | --- | --- | --- | --- |
-| `gfx/flags/` | 2207 | 82 x 52 (one file, `SPB_kingdom_neutrality.tga`, is 82 x 55) | 2191 uncompressed 32-bit (5 with the top-left origin bit set); 9 uncompressed 24-bit; 1 uncompressed 16-bit; 6 run-length encoded (type 10, two of them 24-bit) |
-| `gfx/flags/medium/` | 2222 | 41 x 26 (one file, `SPB_kingdom_neutrality.tga`, is 41 x 28) | 2206 uncompressed 32-bit (219 with the top-left origin bit set); 7 uncompressed 24-bit; 9 run-length encoded |
-| `gfx/flags/small/` | 2318 | 10 x 7 (one file, `FRA_VICHY_democratic.tga`, is 10 x 6) | 2308 uncompressed 32-bit; 7 uncompressed 24-bit; 3 run-length encoded |
+| `gfx/flags/` | 2209 | 82 x 52 (one file, `SPB_kingdom_neutrality.tga`, is 82 x 55) | 2193 uncompressed 32-bit (2 with the top-left origin bit set); 9 uncompressed 24-bit; 1 uncompressed 16-bit; 6 run-length encoded (type 10, two of them 24-bit) |
+| `gfx/flags/medium/` | 2224 | 41 x 26 (one file, `SPB_kingdom_neutrality.tga`, is 41 x 28) | 2208 uncompressed 32-bit (213 with the top-left origin bit set); 7 uncompressed 24-bit; 9 run-length encoded |
+| `gfx/flags/small/` | 2320 | 10 x 7 (one file, `FRA_VICHY_democratic.tga`, is 10 x 6) | 2310 uncompressed 32-bit; 7 uncompressed 24-bit; 3 run-length encoded |
 
 So the "no RLE" and "32-bit only" rules on this page are not met by every vanilla file. The engine does not read all of them: it refuses at least one run-length encoded vanilla flag, `KOM_democratic.tga` (a 32 bit type 10 file), with the message in the next paragraph.
 
@@ -521,7 +522,7 @@ Two new files that break the rules were tried as `GER_fascism.tga` in `gfx/flags
 
 The sizes match the defines `COUNTRY_FLAG_TEX_WIDTH = 82`, `COUNTRY_FLAG_TEX_HEIGHT = 52`, the `_MEDIUM_` pair 41 x 26 and the `_SMALL_` pair 10 x 7 in `NGraphics` (`common/defines/00_graphics.lua`), which also has `COUNTRY_FLAG_TEX_MAX_SIZE = 256`, `COUNTRY_FLAG_MEDIUM_TEX_MAX_SIZE = 1024` and `COUNTRY_FLAG_SMALL_TEX_MAX_SIZE = 256`, each with the comment "Tweak dependly on amount of countries". These are probably the sizes of the textures the flags are packed into, which would explain the wiki's remark about many tags; that reading is unverified.
 
-Naming in vanilla: the four ideology groups `neutrality`, `democratic`, `communism` and `fascism` are the suffixes (`ABK_communism.tga`, `ABK_democratic.tga`). Of the 364 static tags, 302 have all four group flags in `gfx/flags/`, 77 have a plain `TAG.tga` (8 of those have no ideology flag), and the 75 dynamic tags have no flag file. The medium folder has 302 tags with all four files too, and so has the small folder. Cosmetic tags and other named countries use the same pattern with a longer stem (`gojjam_democratic.tga`; 354 stems in the standard folder do not start with a vanilla tag), and tags can have extra variants (`PHI_asean_tag_communism.tga`; 453 files of that kind). The three folders do not hold the same names: 112 small flags and 16 medium flags have no standard flag of the same name, and one standard flag (`PLACEHOLDER.tga`) has no medium or small flag.
+Naming in vanilla: the four ideology groups `neutrality`, `democratic`, `communism` and `fascism` are the suffixes (`ABK_communism.tga`, `ABK_democratic.tga`). Of the 364 static tags, 302 have all four group flags in `gfx/flags/`, 77 have a plain `TAG.tga` (8 of those have no ideology flag), and the 75 dynamic tags have no flag file. The medium folder has 302 tags with all four files too, and so has the small folder. Cosmetic tags and other named countries use the same pattern with a longer stem (`gojjam_democratic.tga`), and tags can have extra variants (`PHI_asean_tag_communism.tga`; 454 files of that kind). The three folders do not hold the same names: 112 small flags and 16 medium flags have no standard flag of the same name, and one standard flag (`PLACEHOLDER.tga`) has no medium or small flag.
 
 ## Name
 
@@ -586,9 +587,9 @@ This can *only* be used in country names, regardless if it's an automatically-ap
 
 These localisation keys may unintentionally make the country name be something unexpected. For example, the base game ![Flag of Turkey](media/country_creation_1d4220f262__img19.png) Turkish national spirit `TUR_liberalism` gets used as the country's name when it gets a leader with the `liberalism` ideology type, making it have the name of "Liberalism". To find such instances, [most text editors have capacity to search entire folders](modding.md#searching-multiple-files). By searching for the country's unintended name surrounded by quotes (in this case, `"Liberalism"`) in all of the loaded localisation files (usually the mod and the base game), the file with the root cause can be found to know the localisation key. From this key, every instance of the database entry with the overlapping name can be found and edited with another folder search, with the localisation key either deleted by copying over the entire file if necessary or [replaced without copying the file](localisation.md#replacing).
 
-The language list is out of date. `localisation/languages.yml` in 1.19.3 names ten: `l_english`, `l_braz_por`, `l_french`, `l_german`, `l_polish`, `l_russian`, `l_spanish`, `l_japanese`, `l_simp_chinese` and `l_korean`, and the folders `localisation/korean/` and `localisation/simp_chinese/` exist next to the others. The page's "limited to" list misses Korean and Simplified Chinese.
+The language list is out of date. `localisation/languages.yml` in 1.20.3 names ten: `l_english`, `l_braz_por`, `l_french`, `l_german`, `l_polish`, `l_russian`, `l_spanish`, `l_japanese`, `l_simp_chinese` and `l_korean`, and the folders `localisation/korean/` and `localisation/simp_chinese/` exist next to the others. The page's "limited to" list misses Korean and Simplified Chinese.
 
-Vanilla writes country names in `localisation/english/countries_l_english.yml` (for example `GER_fascism`, `GER_fascism_DEF`, `GER_fascism_ADJ`) and the plain tag name `GER: "Germany"`, and party names as `GER_communism_party` and `GER_communism_party_long`. Subject name templates exist in `countries_cosmetic_l_english.yml` (`INS_subject: "$OVERLORDADJ$ East Indies"`).
+Vanilla writes country names in `localisation/english/countries_l_english.yml` (for example `GER_fascism`, `GER_fascism_DEF`, `GER_fascism_ADJ`) and the plain tag name `GER: "Germany"`. Party names are `GER_communism_party` and `GER_communism_party_long` in `parties_l_english.yml`. Subject name templates exist in `countries_cosmetic_l_english.yml` (`INS_subject: "$OVERLORDADJ$ East Indies"`).
 
 ### Other localisation
 

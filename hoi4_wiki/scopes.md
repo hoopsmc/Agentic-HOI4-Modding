@@ -40,16 +40,16 @@ Additionally, scopes can be divided into 6 types by the targets of the scope for
 
 Only [effects](effects.md) or [triggers](triggers.md) of the same target type can be used. For example, `add_building_construction` can only be used in a state scope such as `random_owned_controlled_state = { ... }`, as you can only construct buildings in states. For countries, [offsite buildings are used instead](effects.md).
 
-### Scope types in the 1.19.3 documentation
+### Scope types in the game documentation
 
 The list above misses several scope types. The effect and trigger documentation sorts commands under the types below. Counts are the commands listed for that type; scope-agnostic commands are listed under `any`.
 
 | Scope type | Effects | Triggers | What the docs list there |
 | --- | --- | --- | --- |
-| COUNTRY | 323 | 336 | the bulk of the commands |
+| COUNTRY | 323 | 339 | the bulk of the commands |
 | STATE | 58 | 63 | state commands |
-| CHARACTER | 68 | 64 | unit leaders, country leaders, advisors, scientists, operatives |
-| COMBATANT | 0 | 44 | combat triggers such as `is_attacker`, `is_winning`, `phase`, `has_trait` |
+| CHARACTER | 68 | 65 | unit leaders, country leaders, advisors, scientists, operatives |
+| COMBATANT | 0 | 45 | combat triggers such as `is_attacker`, `is_winning`, `phase`, `has_trait` |
 | ACE | 0 | 3 | `hidden_trigger`, `is_female`, `meta_trigger` |
 | FACTION | 0 | 2 | `hidden_trigger`, `meta_trigger` |
 | INDUSTRIAL_ORG | 24 | 16 | military industrial organization commands |
@@ -58,7 +58,7 @@ The list above misses several scope types. The effect and trigger documentation 
 | RAID_INSTANCE | 3 | 2 | effects `add_raid_history_entry`, `raid_add_unit_experience`, `raid_damage_units` |
 | SPECIAL_PROJECT | 8 | 3 | project flags, dynamic modifiers, `add_project_progress_ratio`, `complete_prototype_reward_option` |
 | STRATEGIC_REGION | 1 | 2 | effect `add_region_efficiency` |
-| any | 104 | 94 | commands that work in every scope |
+| any | 105 | 94 | commands that work in every scope |
 
 - `hidden_trigger` and `meta_trigger` are listed for all twelve trigger scope types.
 - There is no DIVISION section. Division commands are listed under `any` and are reached through `every_country_division`, `every_state_division`, `any_country_division` and `any_state_division`.
@@ -131,9 +131,9 @@ every_country = {
 }
 ```
 
-`include_invisible = yes` (default no) is documented on more iterators than the page names: `every_unit_leader`, `every_army_leader`, `global_every_army_leader`, `every_character`, `every_scientist`, `every_military_industrial_organization` and the trigger `any_unit_leader`.
+`include_invisible = yes` (default no) is documented on more iterators than the page names: the `every_` effects for unit, army and navy leaders (`global_every_army_leader` too), characters, scientists, active scientists and military industrial organizations; the `random_` effects for unit, army and navy leaders and organizations; and the `any_` and `all_` triggers for unit, army and navy leaders and organizations.
 
-Vanilla sets it once, in `common/national_focus/finland.txt`, so most vanilla script relies on the default. `random_select_amount` is documented on the `every_` iterators and appears in 32 vanilla files.
+Vanilla sets it once, in `common/national_focus/finland.txt`, so most vanilla script relies on the default. `random_select_amount` is documented on the `every_` iterators and appears in 33 vanilla files.
 
 ### Tooltip
 
@@ -238,7 +238,7 @@ every_other_country = {
 }
 ```
 
-`visible_when_empty` does not appear anywhere in `documentation/effects_documentation.md`, yet 45 vanilla files use it, so it is a working but undocumented key.
+`visible_when_empty` does not appear anywhere in `documentation/effects_documentation.md`, yet 47 vanilla files use it, so it is a working but undocumented key.
 
 ### Priority
 
@@ -258,7 +258,7 @@ In this case, the limit will first be evaluated for states 123 and 321. Only if 
 
 `prioritize = { <state id> ... }` is documented for exactly five effects: `random_state`, `random_owned_state`, `random_core_state`, `random_controlled_state` and `random_owned_controlled_state`.
 
-Vanilla uses it in 75 files, mostly under `random_owned_controlled_state`; `random_neighbor_state` is not among the documented five.
+Vanilla uses it in 77 files, mostly under `random_owned_controlled_state`; `random_neighbor_state` is not among the documented five.
 
 ## Dual scopes
 
@@ -351,11 +351,11 @@ Scope keywords and prefixes the table above does not cover.
 
 | Word | Lower case | Upper case |
 | --- | --- | --- |
-| owner | 1086 / 133 | 601 / 82 |
-| controller | 1331 / 118 | 509 / 47 |
-| overlord | 105 / 32 | 450 / 86 |
-| faction_leader | 51 / 25 | 3 / 1 |
-| capital_scope | 761 / 147 | none |
+| owner | 1095 / 137 | 604 / 83 |
+| controller | 1337 / 120 | 509 / 47 |
+| overlord | 113 / 35 | 451 / 87 |
+| faction_leader | 54 / 27 | 3 / 1 |
+| capital_scope | 773 / 149 | none |
 
 - `scope:<name>` is a saved scope that vanilla uses only inside faction goals (`scope:faction`). It is separate from `save_event_target_as`.
 - `temp_var:<name> = { ... }` inside `random_list` is a weight, not a scope. `game:`, `collection:`, `constant:` and `token:` are prefixes for values, not for scope blocks.
@@ -535,20 +535,22 @@ any_state_of = {
 
 ### Trigger scopes missing from the table
 
-The docs list 61 `any_` and `all_` iterator triggers. These are the ones the table above lacks.
+These documented `any_` and `all_` triggers are missing from the table above.
 
 | Trigger | Scope | What the docs say | Vanilla files |
 | --- | --- | --- | --- |
 | `any_country_of`, `all_country_of` | any | any or all of the countries in `target` pass the triggers | 5, 1 |
 | `any_other_country_of` | any | like `any_country_of`, without the current country | 1 |
 | `any_state_of` | any | any state in `target` passes the triggers | 7 |
+| `any_province_building_level` | STATE | any province of the state, narrowed by a `province = { }` block, has the building at the level | not counted |
 | `any_country_with_original_tag_of` | any | any country whose original tag matches a listed country | 10 |
 | `any_other_country_with_original_tag_of` | any | the same, excluding the current country | 17 |
 | `all_claimant` | STATE | all countries that claim the state in scope | 1 |
 | `any_claim` | COUNTRY | "check if there is a claim between a country and all others" | 0 |
-| `any_collection_element`, `all_collection_elements` | any | trigger block over a collection; `any_collection_element` takes an optional `count` | 43, 0 |
+| `any_collection_element`, `all_collection_elements` | any | trigger block over a collection; `any_collection_element` takes an optional `count` | 42, 0 |
 | `scope_exists` | any | true if the current scope exists, which differs from `exists` (does the country exist); variable scopes always exist | 0 |
 
+- `any_war_score` and `any_war_participation` are comparisons (`any_war_score > 40`, `any_war_participation > 0.5`, a share where 1 is all of the side's effort), not scope blocks, despite the prefix.
 - `target` takes either a list (`target = { SWE NOR FIN DEN ICE }`) or `constant:<category>.<entry>`. Collection triggers are covered on [Collection modding](collection_modding.md#triggers).
 - `any_claim` is documented in one line, as a check for a claim between the country in scope and all others. Its exact meaning is unverified. `any_claim = yes` is accepted and takes a boolean, not a block: the block form `any_claim = { always = yes }` logged "Not a valid value: {" at load. The boolean form read false for GER, ITA, HUN, JAP, SOV and LUX in 1936, with no error, and no country with claims was found to test a true result.
 
@@ -713,11 +715,11 @@ every_collection_element = {
 
 **NOTE:** Some of these scopes may have no countries/states that match the criteria.
 
-The effect side of the table is complete for 1.19.3: all 53 `every_`, `random_` and `global_every_` iterator effects in the documentation (not counting `random_list` and `random_scope_in_array`) are listed above.
+The effect side of the table is complete for 1.20.3: all 53 `every_`, `random_` and `global_every_` iterator effects in the documentation (not counting `random_list` and `random_scope_in_array`) are listed above.
 
 - The docs list `every_other_country` and `every_country_with_original_tag` for country scope only, and `random_other_country` and `random_country_with_original_tag` for any scope; the table above says otherwise for some of them. Call all four from country scope, which both readings allow.
 - `global_every_army_leader` is listed under COUNTRY scope in the docs and has no vanilla use (0 files), so the docs do not back the table's "Always usable". It needs a country scope: from GER it visited every country's leaders (1862 visits against GER's 19 army leaders), and inside a state scope it logged "global_every_army_leader: Invalid Scope, supported: Country, provided: State" and visited none.
-- Vanilla use (lines / files): `every_faction_member` 128 / 7, `every_allied_country` 24 / 16, `every_collection_element` 26 / 4. `random_allied_country` 1 / 1, and `party_leader` has none.
+- Vanilla use (lines / files): `every_faction_member` 132 / 8, `every_allied_country` 22 / 15, `every_collection_element` 27 / 5. `random_allied_country` 1 / 1, and `party_leader` has none.
 - For `every_collection_element` see [Collection modding](collection_modding.md#effects-and-math).
 
 ### Effects with scopes
@@ -878,7 +880,7 @@ random_scope_in_array = {
 
 `for_each_scope_loop` also takes `tooltip = <loc>`, which prints the sub-effects under that title, and every array scope names its break variable `break` unless you set another.
 
-Vanilla use (lines / files): `for_each_scope_loop` 187 / 49, `all_of_scopes` 61 / 16, `any_of_scopes` 24 / 11, `random_scope_in_array` 3 / 2.
+Vanilla use (lines / files): `for_each_scope_loop` 192 / 52, `all_of_scopes` 60 / 16, `any_of_scopes` 25 / 12, `random_scope_in_array` 3 / 2.
 
 Collections do the same job without a stored array: [Collection modding](collection_modding.md#collections-and-loops) compares them with the array loops. Loop defaults are in [Data structures](data_structures.md#arguments).
 

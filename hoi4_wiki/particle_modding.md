@@ -9,7 +9,7 @@ Particles are defined in **.asset** files which are found in `/Hearts of Iron IV
 A particle takes three pieces that are linked by name. This is how the vanilla lamp particle is wired.
 
 1. A `particle` block in a `.asset` file under `gfx/particles/`. Its `name` ends in `_file` in vanilla (`lamp_red_file`). Textures are `.dds` files in the same folder tree (`gfx/particles/flare_wide.dds`).
-2. A `pdxparticle` in an `objectTypes` block of a `.gfx` file. Its `type` is the `name` from step 1 and its `name` is the handle that entities use. Vanilla keeps almost all of its 175 in `gfx/entities/particles.gfx` and has one in `gfx/particles/WW_particles.gfx`.
+2. A `pdxparticle` in an `objectTypes` block of a `.gfx` file. Its `type` is the `name` from step 1 and its `name` is the handle that entities use. Vanilla keeps almost all of its 174 in `gfx/entities/particles.gfx` and has one in `gfx/particles/WW_particles.gfx`.
 3. An entity `event` that names the handle: `event = { time = 0.1 node = "lamp" particle = "lamp_red_particle" }`. Entities are described on [Entity modding](entity_modding.md).
 
 ```text
@@ -44,7 +44,7 @@ objectTypes = {
 
 Both files are copies of `gfx/particles/lamp_red.asset` and `gfx/entities/particles.gfx` with names changed and some keys dropped. Every key kept in the subsystem is set by at least 474 of the 486 vanilla subsystems. The trimmed form was not run in the game. (unverified) `gfx/particles/lamp_red.asset`
 
-`scale` is set in all 175 vanilla `pdxparticle` entries (values such as 1, 1.5 and 2).
+`scale` is set in all 174 vanilla `pdxparticle` entries (values such as 1, 1.5 and 2).
 
 Keys of a `subsystem`, with the number of vanilla subsystems (of 486) that set each.
 
@@ -89,9 +89,9 @@ Vanilla force, whitespace changed.
 
 ## Particle Editor
 
-Warning: `particle_editor create <name>` writes `gfx/particles/<name>.asset` into the game install folder immediately, not into the user folder or a mod, and the written file is not a valid asset in 1.19.4.1. Its texture and shader blocks hold raw memory bytes instead of the texture path and the shader name. Do not run the command against a game install you play from. In the test, `particle_editor create b9_test` replied "Created new effect: b9 test" with an empty "Path:" and wrote a 1515 byte file into the install at once.
+Warning: `particle_editor create <name>` writes `gfx/particles/<name>.asset` into the game install folder immediately, not into the user folder or a mod, and the written file was not a valid asset when tested on 1.19.4.1. Its texture and shader blocks hold raw memory bytes instead of the texture path and the shader name. Do not run the command against a game install you play from. In the test, `particle_editor create b9_test` replied "Created new effect: b9 test" with an empty "Path:" and wrote a 1515 byte file into the install at once.
 
-The version limits in the text below (editor works only on 1.11) cannot be checked from game files. What 1.19.4.1 ships: `hoi4.exe` contains the commands `particle_editor create`, `add_subsystem`, `clone_subsystem`, `remove_subsystem`, `add_animation`, `remove_animation`, `add_force`, `remove_force`, `add_childsystem`, `back_subsystem`, `forward_subsystem`, `save`, `undo`, `redo`, `restart` and `exit`, and the folder `previewer_assets/assetviewer_interface/previewer_interface.gui` has a button labelled "Particle Editor". The command names are executable strings. `particle_editor` itself exists in the release build: `help particle_editor` replied "particle_editor - Spawns a particle editor", and the command alone replied "Load a particle effect before running the editor". `add_subsystem`, `save` and `exit` were not run to avoid more writes into the install, and no editor window was seen, so whether the editor works is untested. (unverified) `hoi4.exe`
+The version limits in the text below (editor works only on 1.11) cannot be checked from game files. What the game ships: `hoi4.exe` contains the commands `particle_editor create`, `add_subsystem`, `clone_subsystem`, `remove_subsystem`, `add_animation`, `remove_animation`, `add_force`, `remove_force`, `add_childsystem`, `back_subsystem`, `forward_subsystem`, `save`, `undo`, `redo`, `restart` and `exit`, and the folder `previewer_assets/assetviewer_interface/previewer_interface.gui` has a button labelled "Particle Editor". The command names are executable strings. `particle_editor` itself exists in the release build: `help particle_editor` replied "particle_editor - Spawns a particle editor", and the command alone replied "Load a particle effect before running the editor". `add_subsystem`, `save` and `exit` were not run to avoid more writes into the install, and no editor window was seen, so whether the editor works is untested. (unverified) `hoi4.exe`
 
 Particles are plain text, so a mod can also write them by hand from the key tables above.
 

@@ -224,7 +224,7 @@ The album cover is assigned a sprite as the quadTextureSprite within select_stat
 
 The \*.dds file must be split horizontally into 2 sprites: when it is unselected, and when it is selected.
 
-What 1.19.3 ships for stations. `interface/music_station_base.gui` defines `base_music_faceplate` and `base_music_stations_entry`; `interface/music_station_classic.gui` defines `classic_faceplate` and `classic_stations_entry`. The entry window holds one `checkBoxType` named `select_station_button` whose `quadTextureSprite` is the album art (`GFX_classic_album_art`). Both names follow the page's `<MUSIC STATION>_faceplate` and `<MUSIC STATION>_stations_entry` pattern.
+What 1.20.3 ships for stations. `interface/music_station_base.gui` defines `base_music_faceplate` and `base_music_stations_entry`; `interface/music_station_classic.gui` defines `classic_faceplate` and `classic_stations_entry`. The entry window holds one `checkBoxType` named `select_station_button` whose `quadTextureSprite` is the album art (`GFX_classic_album_art`). Both names follow the page's `<MUSIC STATION>_faceplate` and `<MUSIC STATION>_stations_entry` pattern.
 
 The player window `interface/musicplayer.gui` has the grids that these windows fill: a `faceplate` slot, `default_stations_window` with `stations_grid`, and a `tracks_grid`.
 
@@ -236,4 +236,4 @@ Script can play a song from a decision, focus or event. `play_song = "<song name
 
 Vanilla uses `play_song = "comintern_war_1"` in `common/national_focus/soviet.txt` and `play_song = "peace_in_our_time"` in `common/scripted_effects/zzz_play_speech_effects.txt`.
 
-`play_song = "bella_ciao"` in `common/national_focus/italy.txt` names a song that no `music` block in the game files defines. Define every name you use. An undefined song name is logged and nothing worse: `play_song` with a name no `music` block defines wrote `Song doesnt exist: <name>` to `error.log`, the rest of the effect block ran, and the game ran 48 more hours with no crash. One call was tried.
+Vanilla script itself calls 17 song names, and 14 of them, `bella_ciao` and `peace_in_our_time` among them, have no `music` block in any loose `.asset` file of the install, so do not copy a name from vanilla script without finding its definition. Define every name you use. An undefined song name is logged and nothing worse: `play_song` with a name no `music` block defines wrote `Song doesnt exist: <name>` to `error.log`, the rest of the effect block ran, and the game ran 48 more hours with no crash. One call was tried.

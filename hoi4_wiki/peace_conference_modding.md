@@ -257,11 +257,11 @@ A game run settled the 0 case. All 16 vanilla `ai_peace` files were replaced by 
 | `pc_is_on_same_side_as` | COUNTRY | country | On the same side (winning or losing) as that country | 4 |
 | `pc_is_on_winning_side` | COUNTRY | yes/no | Is on the winning side | none |
 | `pc_is_puppeted` | COUNTRY | yes/no | Is a puppet, or was released as a puppet in the conference | 9 |
-| `pc_is_puppeted_by` | COUNTRY | country | Puppet of, or released as a puppet by, that country | 12 |
+| `pc_is_puppeted_by` | COUNTRY | country | Puppet of, or released as a puppet by, that country | 11 |
 | `pc_is_state_claimed` | STATE | yes/no | Claimed and uncontested in the conference | 1 |
 | `pc_is_state_claimed_and_taken_by` | STATE | country | Claimed with a `take_states` action by that country | none |
 | `pc_is_state_claimed_by` | STATE | country | Claimed in the conference by that country | 9 |
-| `pc_is_state_outside_influence_for_winner` | STATE | country | Outside the valid influence range of that winner | 3 |
+| `pc_is_state_outside_influence_for_winner` | STATE | country | Outside the valid influence range of that winner | 2 |
 | `pc_is_winner` | COUNTRY | yes/no | Is a winner | 4 |
 | `pc_total_score` | COUNTRY | number | The country's conference score; winners only | 8 |
 | `pc_turn` | any | number | The current turn number of the conference | 3 |
@@ -476,7 +476,7 @@ Checks before shipping: the focus `MYM_reclaim_the_homeland` must exist, the cat
 
 - `FROM` means different things in the two systems. In peace scripts it is the taker. In the conference on actions it is the loser and `ROOT` is the winner.
 - Inside `ROOT = { ... }` or `any_country = { ... }`, `FROM` is not the taker. Use `ROOT.FROM`.
-- Vanilla 1.19.3 spelled the type `take_state` in two entries: `defensive_war_take_state` in `cost_modifiers/00_generic_peace.txt` and `dont_take_state_if_already_puppeted_by_us` in `ai_peace/00_misc.txt`. In 1.19.4.1 the first writes `take_states` and the second is commented out, so no vanilla entry uses the singular type. The documented type is `take_states`. Do not write the singular. What the engine does with an unknown type is unverified.
+- No vanilla entry uses a singular type `take_state`; it survives only inside entry names such as `defensive_war_take_state`. The documented type is `take_states`. Do not write the singular. What the engine does with an unknown type is unverified.
 - Vanilla repeats entry names inside one file: `DEN_take_former_overlords_state` (`DEN_peace.txt`), `unlikely_countries` (`ai_peace/00_misc.txt`), `ETH_agreed_expansion` (`ETH.txt`) and `SOV_wants_memel` (`SOV.txt`). Give every entry a unique name; whether the first or the second wins is unverified.
 - The `ai_desire` scale is ambiguous in the game's own files; see [The ai_desire scale](#the-ai_desire-scale).
 - Diplomatic relations and ownership are not updated during a conference. Test `pc_is_puppeted`, `pc_is_liberated`, `pc_is_forced_government` and the other `pc_` triggers for in-conference results.
