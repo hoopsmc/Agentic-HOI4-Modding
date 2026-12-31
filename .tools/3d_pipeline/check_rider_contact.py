@@ -212,6 +212,24 @@ class _Pair:
         return min(max(above, 0.0), _distance(rider[self.body], horse[self.surface]))
 
 
+def _intended_seat(pair: _Pair, horse: np.ndarray, rider: np.ndarray, seated_depth: np.ndarray, clip: str, name: str,
+                   allowed: float) -> List[Finding]:
+    """The findings on the pose every clip is measured against; prints its numbers, and the warning for a low seat."""
+
+    gap, sunk = pair.seat_gap(horse, rider), pair.seat_depth(horse, rider)
+    print(f"NOTE intended seat, first pose of {clip}: gap {100 * gap / pair.height:.1f}%, seat depth "
+          f"{100 * sunk / pair.height:.1f}%, deepest overlap {100 * float(seated_depth.max()) / pair.height:.1f}% of rider height")
+    findings = []
+    if gap > allowed:
+        findings.append(Finding("RIDER-SEAT-GAP", clip, name, 0.0, gap, gap / pair.height, 0.0))
+    if sunk > SEAT_ERROR * pair.height:
+        findings.append(Finding("RIDER-SEAT-SUNK", clip, name, 0.0, sunk, sunk / pair.height, 0.0))
+    elif sunk > SEAT_WARNING * pair.height:
+        print(f"WARNING RIDER-SEAT-SUNK clip={clip} object={name} depth={sunk:.4f} "
+              f"({100 * sunk / pair.height:.1f}% of rider height): look at the seat, every clip is measured against it")
+    return findings
+
+
 def check(mount_path: Path, rider_path: Path, *, node: str = "Saddle_Node", rider_scale: float = 1.0, seat_bone: Optional[str] = None,
           falls: Sequence[str] = ("death",), fall_seated: bool = False, tolerance: float = 0.03, steps: int = 4) -> Tuple[List[Finding], bool]:
     """The findings, and whether a fall's landing was checked."""
@@ -233,18 +251,8 @@ def check(mount_path: Path, rider_path: Path, *, node: str = "Saddle_Node", ride
                            pdx_deform.skinning_matrices(pair.rider, poses(seat_clip))[0])
     seated_gap, seated_depth = pair.seat_gap(horse, rider), pair.inside_depth(horse, rider)
     allowed = tolerance * pair.height
-    findings: List[Finding] = []
-    seat_name, rider_name = mount_clips[seat_role].stem, Path(rider_path).stem
-    sunk = pair.seat_depth(horse, rider)
-    print(f"NOTE intended seat, first pose of {seat_name}: gap {100 * seated_gap / pair.height:.1f}%, seat depth "
-          f"{100 * sunk / pair.height:.1f}%, deepest overlap {100 * float(seated_depth.max()) / pair.height:.1f}% of rider height")
-    if seated_gap > allowed:
-        findings.append(Finding("RIDER-SEAT-GAP", seat_name, rider_name, 0.0, seated_gap, seated_gap / pair.height, 0.0))
-    if sunk > SEAT_ERROR * pair.height:
-        findings.append(Finding("RIDER-SEAT-SUNK", seat_name, rider_name, 0.0, sunk, sunk / pair.height, 0.0))
-    elif sunk > SEAT_WARNING * pair.height:
-        print(f"WARNING RIDER-SEAT-SUNK clip={seat_name} object={rider_name} depth={sunk:.4f} "
-              f"({100 * sunk / pair.height:.1f}% of rider height): look at the seat, every clip is measured against it")
+    seat_name = mount_clips[seat_role].stem
+    findings = _intended_seat(pair, horse, rider, seated_depth, seat_name, Path(rider_path).stem, allowed)
     landing = False
     for role, mount_anim in mount_clips.items():
         rider_anim = rider_clips.get(role) or rider_clips.get("idle")
