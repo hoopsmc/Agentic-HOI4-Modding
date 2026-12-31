@@ -14,8 +14,8 @@ PIPELINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PIPELINE))
 sys.path.insert(0, str(PIPELINE / "tests"))
 
-import check_rider_contact as contact  # noqa: E402
-from test_unit_files import _obj, _prop  # noqa: E402
+import check_rider_contact as contact
+from test_unit_files import _obj, _prop
 
 IDENTITY = [1, 0, 0, 0, 1, 0, 0, 0, 1]
 FACES = [0, 2, 1, 1, 2, 3, 4, 5, 6, 5, 7, 6, 0, 1, 4, 1, 5, 4, 2, 6, 3, 3, 6, 7, 0, 4, 2, 2, 4, 6, 1, 3, 5, 3, 7, 5]

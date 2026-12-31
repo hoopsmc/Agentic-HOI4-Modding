@@ -36,8 +36,8 @@ import numpy as np
 PIPELINE_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PIPELINE_ROOT))
 
-from lib import pdx_binary, pdx_deform, pdx_motion  # noqa: E402
-from tripo.clip_check import InsideTest  # noqa: E402
+from lib import pdx_binary, pdx_deform, pdx_motion
+from tripo.clip_check import InsideTest
 
 SEAT_SAMPLES = 48
 BODY_SAMPLES = 1200
@@ -219,7 +219,7 @@ def check(mount_path: Path, rider_path: Path, *, node: str = "Saddle_Node", ride
         length = (riders.frames - 1) / riders.fps if riders.fps else 0.0
         over = {}  # rule -> (first seconds, worst depth, worst seconds)
 
-        def note(rule: str, seconds: float, depth: float) -> None:
+        def note(rule: str, seconds: float, depth: float, over: dict = over) -> None:
             if depth > allowed:
                 first, worst, when = over.get(rule, (seconds, 0.0, seconds))
                 over[rule] = (first, max(worst, depth), seconds if depth > worst else when)
