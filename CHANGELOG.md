@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The kit now requires all 48 Agent Tools routes, including `hoi4.oob_write` for editing an order of battle, and the integration guide lists each of them.
+
 ## package-2026-12-30
 
 - `hoi4-new-mod` writes a living game design document before building a campaign. Expansions update the same design and connect each feature to play checks and the player wiki.

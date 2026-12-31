@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 import shutil
 import sys
 import types
@@ -313,8 +314,13 @@ class McpBootstrapContractTests(unittest.TestCase):
         self.assertEqual(len(parameters["required_tools"]), 13)
         self.assertEqual(len(set(parameters["required_tools"])), 13)
         self.assertTrue(set(pin.REQUIRED_TOOLS) <= set(pin.ROUTE_CONTRACT))
-        self.assertEqual(len(pin.ROUTE_CONTRACT), 47)
-        self.assertEqual(len(set(pin.ROUTE_CONTRACT)), 47)
+        self.assertEqual(len(pin.ROUTE_CONTRACT), 48)
+        self.assertEqual(len(set(pin.ROUTE_CONTRACT)), 48)
+
+    def test_integration_guide_lists_the_reviewed_routes(self) -> None:
+        guide = (ROOT / "docs/systems/hoi4_agent_tools_mcp_integration.md").read_text(encoding="utf-8")
+        table = "\n".join(line for line in guide.splitlines() if line.startswith("|"))
+        self.assertEqual(set(re.findall(r"`(hoi4\.[a-z_]+)`", table)), set(pin.ROUTE_CONTRACT))
 
     def test_route_check_reads_a_live_listing_and_rejects_a_wrong_one(self) -> None:
         def server(core: tuple[str, ...], everything: tuple[str, ...]) -> list[str]:
@@ -333,8 +339,9 @@ class McpBootstrapContractTests(unittest.TestCase):
         pin.check_routes(server(pin.REQUIRED_TOOLS, (*pin.ROUTE_CONTRACT, "hoi4.new_tool")))  # a new tool never stops a pin
         with self.assertRaisesRegex(ValueError, "core profile"):
             pin.check_routes(server(pin.ROUTE_CONTRACT, pin.ROUTE_CONTRACT))
-        with self.assertRaisesRegex(ValueError, "lacks routes"):
-            pin.check_routes(server(pin.REQUIRED_TOOLS, pin.ROUTE_CONTRACT[:-1]))
+        without_oob = tuple(name for name in pin.ROUTE_CONTRACT if name != "hoi4.oob_write")
+        with self.assertRaisesRegex(ValueError, r"lacks routes.*hoi4\.oob_write"):
+            pin.check_routes(server(pin.REQUIRED_TOOLS, without_oob))
         with self.assertRaisesRegex(ValueError, "no tools/list"):
             pin.list_routes([sys.executable, "-I", "-c", "pass"], None)
 
