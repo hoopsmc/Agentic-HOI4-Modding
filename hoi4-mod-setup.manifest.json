@@ -1,7 +1,7 @@
 {
   "schema_version": "7.0.0",
   "manifest_id": "agentic-hoi4-modding",
-  "generated_for_revision": "1d3130dfc503ba71f5c349c3fb69652416cebe4b",
+  "generated_for_revision": "b5f51dd3c65ae3ce6af7e5b6a53405353d5f1c30",
   "repository": {
     "provider": "github",
     "owner": "hoopsmc",
@@ -2364,8 +2364,8 @@
       "expected_files": [
         {
           "path": ".claude/skills/hoi4-3d-model-pipeline/SKILL.md",
-          "sha256": "043b64dc93d1903eb6558ae1c3a9b0f9d7e5ed219806f8edd768ba2ed5d1e655",
-          "size": 10894
+          "sha256": "557b95c537a62e7ac80eb3c42e5f1bacfcd4b642c0660062bbfe8dc34b353476",
+          "size": 11404
         },
         {
           "path": ".claude/skills/hoi4-3d-model-pipeline/references/live-authoring.md",
@@ -7954,8 +7954,8 @@
       "expected_files": [
         {
           "path": ".claude/skills/hoi4-3d-model-pipeline/SKILL.md",
-          "sha256": "043b64dc93d1903eb6558ae1c3a9b0f9d7e5ed219806f8edd768ba2ed5d1e655",
-          "size": 10894
+          "sha256": "557b95c537a62e7ac80eb3c42e5f1bacfcd4b642c0660062bbfe8dc34b353476",
+          "size": 11404
         },
         {
           "path": ".claude/skills/hoi4-3d-model-pipeline/references/live-authoring.md",
@@ -14159,8 +14159,8 @@
         },
         {
           "path": "docs/3d-units.md",
-          "sha256": "36b5b08a9d3e75e5cda42a18fb5345fc54b32de916f216c7b30722646f3b3a54",
-          "size": 422246
+          "sha256": "09cd288138d5b713bd09bd2a2face56235c36ce12c3ed193872f2b56e1777409",
+          "size": 423661
         }
       ]
     },
@@ -16158,6 +16158,11 @@
           "size": 12813
         },
         {
+          "path": ".tools/3d_pipeline/check_rider_contact.py",
+          "sha256": "468e573f773346c9129074ec0aa9176b391c17730b6983e152eceb6dd04ef430",
+          "size": 23605
+        },
+        {
           "path": ".tools/3d_pipeline/check_unit_files.py",
           "sha256": "02bf827e45352f4fe76a8042b1d51859410414ef1e24797e05cdff3ef7a6950b",
           "size": 63479
@@ -17911,6 +17916,11 @@
           "path": ".tools/3d_pipeline/tests/test_review_unit.py",
           "sha256": "2252a24e13326bf30afb7d836d689f73a39910d7dccab5720599af2836636372",
           "size": 16793
+        },
+        {
+          "path": ".tools/3d_pipeline/tests/test_rider_contact.py",
+          "sha256": "2a8dfdf0a97a8ce7a6e58d285852ea344a9ee195b6cba418487cd4fb72e4e8d5",
+          "size": 10380
         },
         {
           "path": ".tools/3d_pipeline/tests/test_rig_animation_regressions.py",
@@ -21851,8 +21861,8 @@
       "expected_files": [
         {
           "path": ".claude/skills/hoi4-3d-model-pipeline/SKILL.md",
-          "sha256": "043b64dc93d1903eb6558ae1c3a9b0f9d7e5ed219806f8edd768ba2ed5d1e655",
-          "size": 10894
+          "sha256": "557b95c537a62e7ac80eb3c42e5f1bacfcd4b642c0660062bbfe8dc34b353476",
+          "size": 11404
         },
         {
           "path": ".claude/skills/hoi4-3d-model-pipeline/references/live-authoring.md",
@@ -27491,8 +27501,8 @@
       "expected_files": [
         {
           "path": ".claude/skills/hoi4-3d-model-pipeline/SKILL.md",
-          "sha256": "043b64dc93d1903eb6558ae1c3a9b0f9d7e5ed219806f8edd768ba2ed5d1e655",
-          "size": 10894
+          "sha256": "557b95c537a62e7ac80eb3c42e5f1bacfcd4b642c0660062bbfe8dc34b353476",
+          "size": 11404
         },
         {
           "path": ".claude/skills/hoi4-3d-model-pipeline/references/live-authoring.md",
@@ -33131,8 +33141,8 @@
       "expected_files": [
         {
           "path": ".claude/skills/hoi4-3d-model-pipeline/SKILL.md",
-          "sha256": "043b64dc93d1903eb6558ae1c3a9b0f9d7e5ed219806f8edd768ba2ed5d1e655",
-          "size": 10894
+          "sha256": "557b95c537a62e7ac80eb3c42e5f1bacfcd4b642c0660062bbfe8dc34b353476",
+          "size": 11404
         },
         {
           "path": ".claude/skills/hoi4-3d-model-pipeline/references/live-authoring.md",
@@ -38771,8 +38781,8 @@
       "expected_files": [
         {
           "path": ".claude/skills/hoi4-3d-model-pipeline/SKILL.md",
-          "sha256": "043b64dc93d1903eb6558ae1c3a9b0f9d7e5ed219806f8edd768ba2ed5d1e655",
-          "size": 10894
+          "sha256": "557b95c537a62e7ac80eb3c42e5f1bacfcd4b642c0660062bbfe8dc34b353476",
+          "size": 11404
         },
         {
           "path": ".claude/skills/hoi4-3d-model-pipeline/references/live-authoring.md",
