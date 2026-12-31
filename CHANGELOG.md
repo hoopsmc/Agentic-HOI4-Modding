@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## package-2026-12-31
+
+- Pin HOI4 Agent Tools 4.26.0 (was 4.25.0), measured on Windows, Linux and macOS by the pin workflow. The package includes all 48 routes the kit uses.
 - Pin `hoi4-imagegen` v1.1.0 (was v1.0.3).
 - The image skill and the art helpers follow hoi4-imagegen 1.1.0: every generation names its maker in `made_by`, and the tool compares it with the reviewer, so nobody approves their own picture.
 - The art guidance now says the same as hoi4-imagegen about each kind of picture: focus icons and spirits are emblems, a company's icon is its logo, and report and news events are period photographs.
