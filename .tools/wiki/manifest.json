@@ -111,63 +111,59 @@
     ],
     "ai-types-missing": [
      1019,
-     1053
+     1054
     ],
     "ai-types-vanilla-only": [
-     1055,
-     1062
+     1056,
+     1063
     ],
     "ai-types-corrections": [
-     1064,
-     1068
+     1065,
+     1069
     ],
     "ai-unit-ratios": [
-     1070,
-     1076
+     1071,
+     1077
     ],
     "ai-areas-wrapper": [
-     1103,
-     1105
+     1104,
+     1106
     ],
     "ai-focuses-content-fix": [
-     1113,
-     1113
+     1114,
+     1114
     ],
     "ai-peace-1193": [
-     1117,
-     1123
+     1118,
+     1124
     ],
     "ai-plans-1193": [
-     1300,
-     1305
+     1301,
+     1306
     ],
     "ai-plan-example-fixes": [
-     1386,
-     1388
+     1387,
+     1389
     ],
     "ai-templates-1193": [
-     1429,
-     1437
+     1430,
+     1438
     ],
     "ai-equipment-1193": [
-     1565,
-     1572
+     1566,
+     1573
     ],
     "ai-navy-1193": [
-     1636,
-     1687
+     1637,
+     1688
     ],
     "ai-faction-theaters-1193": [
-     1689,
-     1706
+     1690,
+     1707
     ],
     "ai-docs-surface-1193": [
-     1708,
-     1738
-    ],
-    "ai-types-1-20-3": [
-     1740,
-     1751
+     1709,
+     1739
     ]
    }
   },
@@ -194,15 +190,15 @@
     ],
     "autonomy-rule-list-fixes": [
      72,
-     78
+     79
     ],
     "autonomy-defines-extra": [
-     239,
-     239
+     240,
+     240
     ],
     "autonomy-effects-keys": [
-     273,
-     295
+     274,
+     296
     ]
    }
   },
@@ -365,7 +361,7 @@
     ],
     "building-script-surface": [
      503,
-     527
+     528
     ]
    }
   },
@@ -521,47 +517,43 @@
     ],
     "cc-fix-other": [
      433,
-     450
+     451
     ],
     "cc-economy": [
-     452,
-     473
+     453,
+     474
     ],
     "cc-politics": [
-     475,
-     500
+     476,
+     501
     ],
     "cc-projects": [
-     502,
-     516
+     503,
+     517
     ],
     "cc-intel": [
-     518,
-     538
+     519,
+     539
     ],
     "cc-military": [
-     540,
-     580
+     541,
+     581
     ],
     "cc-ai": [
-     582,
-     595
+     583,
+     596
     ],
     "cc-map-view": [
-     597,
-     625
+     598,
+     626
     ],
     "cc-session": [
-     627,
-     667
+     628,
+     675
     ],
     "cc-tweakables": [
-     669,
-     681
-    ],
-    "console-1-20-3": [
-     691,
-     693
+     677,
+     689
     ]
    }
   },
@@ -643,31 +635,31 @@
     ],
     "country-file-facts": [
      80,
-     85
+     86
     ],
     "country-history-oob-pattern": [
-     133,
-     152
+     134,
+     153
     ],
     "country-history-effect-corrections": [
-     218,
-     235
+     219,
+     236
     ],
     "country-date-block-rule": [
-     341,
-     341
+     342,
+     342
     ],
     "country-flag-facts": [
-     510,
-     524
+     511,
+     525
     ],
     "country-name-languages": [
-     589,
-     591
+     590,
+     592
     ],
     "country-character-placeholders": [
-     661,
-     661
+     662,
+     662
     ]
    }
   },
@@ -748,39 +740,39 @@
     ],
     "variable-format-codes": [
      603,
-     623
+     626
     ],
     "bindable-localisation": [
-     625,
-     634
+     628,
+     637
     ],
     "operator-additions": [
-     782,
-     798
+     785,
+     801
     ],
     "math-expression-details": [
-     904,
-     914
+     907,
+     917
     ],
     "modifier-token-defaults": [
-     1127,
-     1131
+     1130,
+     1134
     ],
     "collections-pointer": [
-     1203,
-     1205
+     1206,
+     1208
     ],
     "loop-array-defaults": [
-     1457,
-     1477
+     1460,
+     1480
     ],
     "scorer-notes": [
-     1571,
-     1577
+     1574,
+     1580
     ],
     "dynamic-variables-1-19-3": [
-     1938,
-     1978
+     1941,
+     1982
     ]
    }
   },
@@ -1011,31 +1003,31 @@
     ],
     "doctrine-grand-doctrines": [
      139,
-     183
+     184
     ],
     "doctrine-tracks": [
-     187,
-     214
+     188,
+     215
     ],
     "doctrine-subdoctrines": [
-     218,
-     254
+     219,
+     255
     ],
     "doctrine-mastery": [
-     256,
-     265
+     257,
+     266
     ],
     "doctrine-modifiers-ai": [
-     267,
-     292
+     268,
+     293
     ],
     "doctrine-example": [
-     294,
-     357
+     295,
+     358
     ],
     "doctrine-traps": [
-     359,
-     368
+     360,
+     369
     ]
    }
   },
@@ -1121,143 +1113,143 @@
     ],
     "iterator-options": [
      188,
-     208
+     210
     ],
     "version-added-column": [
-     210,
-     212
+     212,
+     214
     ],
     "general-corrections": [
-     598,
-     603
+     600,
+     605
     ],
     "border-war-keys": [
-     674,
-     708
+     676,
+     711
     ],
     "variables-corrections": [
-     838,
-     858
+     841,
+     861
     ],
     "loop-and-scorer-effects": [
-     923,
-     949
+     926,
+     952
     ],
     "event-effect-options": [
-     1095,
-     1113
+     1098,
+     1116
     ],
     "country-rule-effects": [
-     1115,
-     1128
+     1118,
+     1131
     ],
     "mana-scaled-political-power": [
-     1179,
-     1179
+     1182,
+     1182
     ],
     "release-effects-wording": [
-     1479,
-     1479
+     1482,
+     1482
     ],
     "autonomy-defaults": [
-     1589,
-     1596
+     1592,
+     1599
     ],
     "war-keys": [
-     1821,
-     1824
+     1824,
+     1827
     ],
     "resource-days-key": [
-     1870,
-     1870
+     1873,
+     1873
     ],
     "targeted-decision-correction": [
-     2028,
-     2032
+     2031,
+     2035
     ],
     "swap-ideas-keys": [
-     2159,
-     2159
+     2162,
+     2162
     ],
     "equipment-license-key": [
-     2570,
-     2570
+     2573,
+     2573
     ],
     "navy-transfer-key": [
-     2639,
-     2641
+     2642,
+     2644
     ],
     "create-leader-keys": [
-     3057,
-     3061
+     3060,
+     3064
     ],
     "unit-leader-captivity": [
-     3063,
-     3070
+     3066,
+     3073
     ],
     "history-only-claim": [
-     3438,
-     3440
+     3441,
+     3443
     ],
     "state-event-and-locations": [
-     3761,
-     3766
+     3764,
+     3769
     ],
     "building-tags": [
-     3889,
-     3893
+     3892,
+     3896
     ],
     "character-portrait-groups": [
-     4201,
-     4211
+     4204,
+     4214
     ],
     "character-leader-edits": [
-     4275,
-     4289
+     4278,
+     4292
     ],
     "combat-corrections": [
-     4364,
-     4366
+     4367,
+     4369
     ],
     "division-scope-notes": [
-     4460,
-     4466
+     4463,
+     4469
     ],
     "mio-scope-notes": [
-     4538,
-     4545
+     4541,
+     4548
     ],
     "raid-scope-notes": [
-     4596,
-     4601
+     4599,
+     4604
     ],
     "special-project-corrections": [
-     4655,
-     4659
+     4658,
+     4662
     ],
     "region-efficiency": [
-     4679,
-     4679
+     4682,
+     4682
     ],
     "random-list-options": [
-     4803,
-     4818
+     4806,
+     4821
     ],
     "meta-effect-notes": [
-     4931,
-     4943
+     4934,
+     4946
     ],
     "scripted-effect-console": [
-     4977,
-     4980
+     4980,
+     4983
     ],
     "scripted-effect-corrections": [
-     5000,
-     5006
+     5003,
+     5009
     ],
     "effects-1-20-3": [
-     5008,
-     5010
+     5011,
+     5013
     ]
    }
   },
@@ -1353,39 +1345,39 @@
    "blocks": {
     "equipment-keys": [
      117,
-     152
+     154
     ],
     "equipment-types": [
-     192,
-     206
+     194,
+     208
     ],
     "equipment-group-by": [
-     213,
-     213
+     215,
+     215
     ],
     "equipment-interface-categories": [
-     224,
-     224
+     226,
+     226
     ],
     "equipment-designer-notes": [
-     270,
-     297
+     272,
+     299
     ],
     "equipment-stats-enum": [
-     322,
-     346
+     324,
+     348
     ],
     "equipment-naval-stats-warning": [
-     401,
-     401
+     403,
+     403
     ],
     "equipment-air-stats": [
-     442,
-     442
+     444,
+     444
     ],
     "equipment-localization": [
-     462,
-     462
+     464,
+     464
     ]
    }
   },
@@ -1595,21 +1587,17 @@
     "Overriding_bitmaps": "overriding-bitmaps"
    },
    "blocks": {
-    "font-bitmap-lookup": [
-     79,
-     86
+    "font-truetype": [
+     3,
+     8
     ],
-    "font-kerning-vanilla": [
-     125,
-     125
+    "font-define-truetype": [
+     149,
+     188
     ],
-    "font-define-notes": [
-     153,
-     175
-    ],
-    "font-override-correction": [
-     201,
-     214
+    "font-language-override": [
+     214,
+     218
     ]
    }
   },
@@ -1669,11 +1657,11 @@
     ],
     "gfx-font-types": [
      396,
-     412
+     450
     ],
     "gfx-font-key-notes": [
      470,
-     475
+     474
     ]
    }
   },
@@ -1925,11 +1913,11 @@
     ],
     "if-fonts-notes": [
      505,
-     509
+     510
     ],
     "if-other-types": [
-     511,
-     525
+     512,
+     526
     ]
    }
   },
@@ -2319,17 +2307,21 @@
      276,
      280
     ],
+    "modding-maparrow-file": [
+     282,
+     282
+    ],
     "modding-top-level-folders": [
-     297,
-     303
+     299,
+     305
     ],
     "modding-launch-options": [
-     384,
-     384
+     386,
+     386
     ],
     "modding-descriptor-keys": [
-     506,
-     518
+     508,
+     520
     ]
    }
   },
@@ -2656,67 +2648,67 @@
    "blocks": {
     "focus-tree-vanilla": [
      57,
-     72
+     73
     ],
     "focus-example-corrections": [
-     125,
-     125
+     126,
+     126
     ],
     "focus-inlay-warning": [
-     157,
-     157
+     158,
+     158
     ],
     "focus-inlay-format": [
-     205,
-     233
+     206,
+     234
     ],
     "focus-inlay-declaration": [
-     253,
-     257
+     254,
+     258
     ],
     "focus-prerequisites-vanilla": [
-     316,
-     321
+     317,
+     322
     ],
     "focus-cost-units": [
-     329,
-     332
+     330,
+     333
     ],
     "focus-icon-extras": [
-     415,
-     420
+     416,
+     421
     ],
     "focus-dynamic-vanilla": [
-     443,
-     446
+     444,
+     447
     ],
     "focus-trigger-keys-vanilla": [
-     473,
-     494
+     474,
+     495
     ],
     "focus-effects-vanilla": [
-     521,
-     555
+     522,
+     556
     ],
     "focus-search-filters-vanilla": [
-     615,
-     626
+     616,
+     627
     ],
     "focus-titlebar-vanilla": [
-     719,
-     719
+     720,
+     720
     ],
     "focus-joint-shared-vanilla": [
-     971,
-     976
+     972,
+     977
     ],
     "focus-continuous-vanilla": [
-     1057,
-     1062
+     1058,
+     1063
     ],
     "focus-ai-plans-vanilla": [
-     1201,
-     1203
+     1202,
+     1204
     ]
    }
   },
@@ -3060,19 +3052,19 @@
     ],
     "trigger-scope-additions": [
      536,
-     561
+     563
     ],
     "effect-scope-notes": [
-     716,
-     721
+     718,
+     723
     ],
     "array-scope-notes": [
-     879,
-     883
+     881,
+     885
     ],
     "flow-control-additions": [
-     1143,
-     1149
+     1145,
+     1151
     ]
    }
   },
@@ -3158,11 +3150,11 @@
     ],
     "sg-template-keys": [
      692,
-     714
+     715
     ],
     "sg-tips-notes": [
-     742,
-     748
+     743,
+     749
     ]
    }
   },
@@ -3306,7 +3298,7 @@
     ],
     "region-vanilla-format": [
      81,
-     114
+     115
     ]
    }
   },
@@ -3551,63 +3543,63 @@
     ],
     "state-scope-corrections": [
      2122,
-     2127
+     2128
     ],
     "character-trigger-additions": [
-     2191,
-     2200
+     2192,
+     2201
     ],
     "advisor-warning": [
-     2223,
-     2223
+     2224,
+     2224
     ],
     "unit-leader-notes": [
-     2279,
-     2283
+     2280,
+     2284
     ],
     "scientist-names": [
-     2319,
-     2319
+     2320,
+     2320
     ],
     "combat-notes": [
-     2357,
-     2361
+     2358,
+     2362
     ],
     "division-scope-notes": [
-     2378,
-     2382
+     2379,
+     2383
     ],
     "mio-scope-notes": [
-     2444,
-     2450
+     2445,
+     2451
     ],
     "contract-name": [
-     2465,
-     2465
+     2466,
+     2466
     ],
     "other-scopes": [
-     2486,
-     2495
+     2487,
+     2496
     ],
     "meta-trigger-notes": [
-     2536,
-     2536
+     2537,
+     2537
     ],
     "diplomacy-scripted-trigger-notes": [
-     2685,
-     2690
+     2686,
+     2691
     ],
     "resistance-trigger-notes": [
-     2712,
-     2717
+     2713,
+     2718
     ],
     "useful-scripted-triggers-check": [
-     2736,
-     2736
+     2737,
+     2737
     ],
     "triggers-1-20-3": [
-     2747,
-     2757
+     2748,
+     2758
     ]
    }
   },
@@ -3702,39 +3694,47 @@
    "blocks": {
     "unit-keys": [
      84,
-     121
+     122
     ],
     "unit-terrain-keys": [
-     123,
-     136
+     124,
+     137
     ],
     "unit-internal-types": [
-     227,
-     227
+     228,
+     228
+    ],
+    "unit-group-loc": [
+     237,
+     237
     ],
     "unit-group-types": [
-     236,
-     248
+     239,
+     251
     ],
     "unit-map-icon-types": [
-     259,
-     259
+     262,
+     262
+    ],
+    "unit-hp-factor": [
+     298,
+     298
     ],
     "unit-stat-values": [
-     295,
-     302
+     300,
+     307
     ],
     "unit-boolean-note": [
-     377,
-     377
+     382,
+     382
     ],
     "unit-navy-air-note": [
-     388,
-     388
+     393,
+     393
     ],
     "unit-icons-note": [
-     462,
-     462
+     467,
+     467
     ]
    }
   }

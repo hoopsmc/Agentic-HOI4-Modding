@@ -55,7 +55,7 @@ There are two types of trigger blocks used in technologies.
 
 `allow_branch = { ... }` is a trigger block that, instead, needs to be met in order for the technology to be visible. If it's not met, then any technology connected to it via `path = { ... }` will also become invisible. If it's met, AI will also not be able to select the technology to research.
 
-Vanilla use of the two trigger blocks: `allow` appears in 132 of 552 technologies and `allow_branch` in 47. All 47 `allow_branch` blocks are DLC gates (`has_dlc` in 38, `NOT = { has_dlc = ... }` in 9), so in practice it is the "branch exists only with this DLC" switch. The wiki's last sentence for `allow_branch` (that the AI cannot select the technology when it is met) is not supported by anything in vanilla. The AI sentence (unverified)
+Vanilla use of the two trigger blocks: `allow` appears in 133 of 553 technologies and `allow_branch` in 47. All 47 `allow_branch` blocks are DLC gates (`has_dlc` in 38, `NOT = { has_dlc = ... }` in 9), so in practice it is the "branch exists only with this DLC" switch. The wiki's last sentence for `allow_branch` (that the AI cannot select the technology when it is met) is not supported by anything in vanilla. The AI sentence (unverified)
 
 ### Modifiers
 
@@ -136,7 +136,7 @@ Country-scope effects and triggers about technology, from the game documentation
 | `amount_research_slots`, `original_research_slots` | trigger | Current and starting number of slots. |
 | `is_in_tech_sharing_group`, `num_tech_sharing_groups` | trigger | Membership checks. |
 
-`add_tech_bonus` appears in 1946 vanilla blocks outside comments: 2155 `category` lines in total, `technology` in 187, `ahead_reduction` in 177. Every one of the 90 distinct `category` values is a name from `technology_categories` (see the category list below). `mark_technology_tree_layout_dirty` and `select_tech_tree_icon_origin` are documented but not used by any vanilla file.
+`add_tech_bonus` appears in 1988 vanilla blocks outside comments: 2196 `category` lines and 188 each of `technology` and `ahead_reduction` lines. Every one of the 90 distinct `category` values is a name from `technology_categories` (see the category list below). `mark_technology_tree_layout_dirty` and `select_tech_tree_icon_origin` are documented but not used by any vanilla file.
 
 ### Enabling objects
 
@@ -164,7 +164,7 @@ If desiring to make multiple buildings be unlocked by the same technology, anoth
 
 When unresearched via an effect, this doesn't work entirely properly, rather, the database object in question will remain possible to use for the country until a restart of the game. For this reason, it's better to avoid unresearching technologies such as this and treat these database objects as being granted for forever without being possible to take away.
 
-Vanilla use of the enabling keys across 552 technologies: `enable_equipments` 223, `enable_equipment_modules` 136, `enable_subunits` 70, `enable_building` 14 (always `building` plus `level`). `enable_tactic` appears in none of them; vanilla enables combat tactics through the `enable_tactic` line of a doctrine instead (see the [Doctrine modding](doctrine_modding.md) page), so the wiki's `enable_tactic = my_tactic` in a technology is not used in vanilla. It does not unlock the tactic in 1.19.4.1: a test technology with `enable_tactic = tactic_breakthrough` loaded with no error.log line, and after `set_technology` gave the technology, `has_tactic = tactic_breakthrough` still read FALSE. The technology was set, not researched, and `has_tactic` is a trigger, so no real combat was run.
+Vanilla use of the enabling keys across 553 technologies: `enable_equipments` 223, `enable_equipment_modules` 136, `enable_subunits` 70, `enable_building` 14 (always `building` plus `level`). `enable_tactic` appears in none of them; vanilla enables combat tactics through the `enable_tactic` line of a doctrine instead (see the [Doctrine modding](doctrine_modding.md) page), so the wiki's `enable_tactic = my_tactic` in a technology is not used in vanilla. It does not unlock the tactic in 1.19.4.1: a test technology with `enable_tactic = tactic_breakthrough` loaded with no error.log line, and after `set_technology` gave the technology, `has_tactic = tactic_breakthrough` still read FALSE. The technology was set, not researched, and `has_tactic` is a trigger, so no real combat was run.
 
 ### Hidden technology examples
 
@@ -248,7 +248,7 @@ There are two primary arguments that modify the cost to a technology.
 
 Additionally, it's possible to make the cost be modified by [other technologies pathing to it](#position).
 
-`NDefines.NTechnology.BASE_TECH_COST` is 110 in 1.19.3, not 100, so `research_cost = 1` is about 110 days of default research, not 100; the reference [1] at the bottom of the page is out of date for the same reason. The other cited defines still hold: `BASE_YEAR_AHEAD_PENALTY_FACTOR` 2, `MAX_SUBTECHS` 3, `MAX_TECH_SHARING_BONUS` 0.5 and `NAI.RESEARCH_DAYS_BETWEEN_WEIGHT_UPDATE` 7. Other `NTechnology` defines worth knowing: `BASE_RESEARCH_POINTS_SAVED` 30 (per slot), `LICENSE_PRODUCTION_TECH_BONUS` 0.2, `MIN_RESEARCH_SPEED` 0.1, `USE_BONUS_REGRET_TIMER` 3 days, and the three `DEFAULT_XP_*` research cost defaults (0).
+`NDefines.NTechnology.BASE_TECH_COST` is 110 in 1.20.3, not 100, so `research_cost = 1` is about 110 days of default research, not 100; the reference [1] at the bottom of the page is out of date for the same reason. The other cited defines still hold: `BASE_YEAR_AHEAD_PENALTY_FACTOR` 2, `MAX_SUBTECHS` 3, `MAX_TECH_SHARING_BONUS` 0.5 and `NAI.RESEARCH_DAYS_BETWEEN_WEIGHT_UPDATE` 7. Other `NTechnology` defines worth knowing: `BASE_RESEARCH_POINTS_SAVED` 30 (per slot), `LICENSE_PRODUCTION_TECH_BONUS` 0.2, `MIN_RESEARCH_SPEED` 0.1, `USE_BONUS_REGRET_TIMER` 3 days, and the three `DEFAULT_XP_*` research cost defaults (0).
 
 ### Position
 
@@ -294,11 +294,11 @@ Additionally, `XOR = { ... }` is used to make the technology be mutually-exclusi
 
 ### The grid box rule, verified
 
-A technology only renders in a folder when the tree GUI has a grid box for its branch. `interface/countrytechtreeview.gui` holds 117 `gridboxtype` blocks: 62 are technology branch grids named `<first technology>_tree` (59 distinct names; `experimental_rockets_tree` is repeated in three folders and `early_ship_hull_light_tree` in two), and 55 belong to other windows (`special_project_specialization_list` 23, `stats_grid` 7, `leader_bonuses_grid` 7, `support_category_multipliers_grid` 7, `terrain_modifiers_grid` 5, `subunit_stats_grid` 4, `air_missions_grid` 2).
+A technology only renders in a folder when the tree GUI has a grid box for its branch. `interface/countrytechtreeview.gui` holds 118 `gridboxtype` blocks: 63 are technology branch grids named `<first technology>_tree` (60 distinct names; `experimental_rockets_tree` is repeated in three folders and `early_ship_hull_light_tree` in two), and 55 belong to other windows (`special_project_specialization_list` 23, `stats_grid` 7, `leader_bonuses_grid` 7, `support_category_multipliers_grid` 7, `terrain_modifiers_grid` 5, `subunit_stats_grid` 4, `air_missions_grid` 2).
 
 Check against the technologies: the 59 (folder, technology) pairs where no other technology of the same folder paths to the technology (the branch roots) all have a grid box named `<tech>_tree` in the file; none is missing. Technologies that are reached by `path` use the grid box of the root they connect to.
 
-`hoi4.exe` holds the messages that report a break in this rule: "Found no grid box for tech %s", "Found multiple potential grid boxes for tech %s (%s and %s)" (the case `ignore_for_layout = yes` on a secondary `path` avoids; vanilla uses it 3 times), "couldn't find grid box window with name %s", "Technology %s has no coordinates in folder %s for parent %s", "Mutually exclusive Technologies %s and %s have different starting points in folder %s for parent %s" and "Subtechnology %s has two parents (%s and %s), which is undefined behaviour supported". (unverified) (strings seen only in `hoi4.exe`)
+`hoi4.exe` holds the messages that report a break in this rule: "Found no grid box for tech %s", "Found multiple potential grid boxes for tech %s (%s and %s)" (the case `ignore_for_layout = yes` on a secondary `path` avoids; vanilla uses it 3 times), "couldn't find grid box window with name %.*s under %s:%d", "Technology %s has no coordinates in folder %s for parent %s", "Mutually exclusive Technologies %s and %s have different starting points in folder %s for parent %s" and "Subtechnology %s has two parents (%s and %s), which is undefined behaviour supported". (unverified) (strings seen only in `hoi4.exe`)
 
 A `path` block does not need `leads_to_tech`: vanilla has `path = { research_cost_coeff = 1 }` on 8 technologies (the `excavation` chain, `motorised_infantry`, `heavy_battleship2`, `NOR_rikstanken_tech`).
 
@@ -330,9 +330,9 @@ Technology categories are defined within a `technology_categories = { ... }` blo
 
 In particular, the first one, the same as the category's name, is used for most cases (such as the one-time bonuses and technology sharing groups), while the second one, with _research appended in the end, is used for the research_bonus-type modifiers.
 
-### Technology categories in 1.19.4.1
+### Technology categories in 1.20.3
 
-`common/technology_tags/00_technology.txt` defines 133 distinct categories in `technology_categories = { }`. The file says not to change tags without changing every reference, and that names must be unique. Vanilla technologies use 105 of them in `categories`. The `category` of `add_tech_bonus` comes from this list: `industry` and `construction_tech` are valid, `construction` and `infrastructure` are not in it, and all 90 distinct categories that vanilla passes to `add_tech_bonus` are in it.
+`common/technology_tags/00_technology.txt` defines 133 distinct categories in `technology_categories = { }` (`air_equipment` is listed twice). The file says not to change tags without changing every reference, and that names must be unique. Vanilla technologies use 105 of them in `categories`. The `category` of `add_tech_bonus` comes from this list: `industry` and `construction_tech` are valid, `construction` and `infrastructure` are not in it, and all 90 distinct categories that vanilla passes to `add_tech_bonus` are in it.
 
 ```text
 light_air medium_air heavy_air armor cat_light_armor cat_medium_armor cat_heavy_armor artillery
@@ -407,7 +407,7 @@ Additionally, `ai_research_weights = { offensive = -1.0 }` can be used to make t
 
 ### Doctrines
 
-Doctrines are not technologies in 1.19.4.1. None of the 552 vanilla technologies uses `doctrine = yes` or `doctrine_name`, no technology is placed in `land_doctrine_folder`, `naval_doctrine_folder`, `air_doctrine_folder` or `special_forces_doctrine_folder` (the four folders still exist in `technology_folders` with `doctrine = yes`), and the doctrine window is built from `common/doctrines/` instead. Write new doctrines as grand doctrines, tracks and subdoctrines; see the [Doctrine modding](doctrine_modding.md) page.
+Doctrines are not technologies in 1.20.3. None of the 553 vanilla technologies uses `doctrine = yes` or `doctrine_name`, no technology is placed in `land_doctrine_folder`, `naval_doctrine_folder`, `air_doctrine_folder` or `special_forces_doctrine_folder` (the four folders still exist in `technology_folders` with `doctrine = yes`), and the doctrine window is built from `common/doctrines/` instead. Write new doctrines as grand doctrines, tracks and subdoctrines; see the [Doctrine modding](doctrine_modding.md) page.
 
 In order to mark a technology as a doctrine, it must have `doctrine = yes`. It also will have to be within a technology folder that's assigned to hold doctrines.
 
@@ -423,7 +423,7 @@ In order to mark a technology as a doctrine, it must have `doctrine = yes`. It a
 
 ### Technology keys the page omits
 
-Keys in vanilla technologies that the page does not mention. Counts are technologies out of 552. with the exe tokens as unverified for meaning.
+Keys in vanilla technologies that the page does not mention. Counts are technologies out of 553. with the exe tokens as unverified for meaning.
 
 | Key | Count | Notes |
 | --- | --- | --- |

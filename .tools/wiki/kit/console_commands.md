@@ -1,20 +1,18 @@
 # Console commands
 
-<!-- kit:begin id="review" build="1.19.4.1" checked="2026-11-01" revision="105778" sources="documentation/console_commands_documentation.md localisation/ignored_loc_keys.txt launcher-settings.json documentation/triggers_documentation.md documentation/effects_documentation.md" -->
-**Kit review (HOI4 1.19.3.0, 2026-10-31).** Checked against: `documentation/console_commands_documentation.md` (386 commands and 44 tweakable variables), `localisation/ignored_loc_keys.txt`, `launcher-settings.json`, and a string search of `hoi4.exe` for commands the documentation does not list.
-Kit blocks added: an intro and a glossary, three correction blocks (rows that differ from the documentation, commands that are gone or undocumented, and the "no longer exists" and "unknown what" notes), a table of the commands that matter most for modding (`loc_check` family, `debug_checkportraitssanity`, reload commands, `event`, `effect`, `eval_effect`, `trigger`, `error`, `list_*`), eight tables for the 180 documented commands the page never named, and the 33 tweakable variables it never named.
-Gaps left: the documentation gives one line per command, so what `loc_check` counts as a bad key is [unverified]. Commands were not run in the game before 2026-11-02. Since then only the statements tagged `[game-tested 1.19.4.1]` have been run.
-**1.19.4.1 re-check (2026-11-01).** The documentation index diff shows one change: `debug_types` is gone, so the file now lists 385 commands (70 of them not in release builds) and the same 44 tweakable variables, and `hoi4.exe` 1.19.4.1 no longer contains the string. The correction block at the end of the page now lists it as removed, and the build named in the [docs] blocks is 1.19.4.1. The two other statements that cite changed files were re-measured: the debug launch arguments in `launcher-settings.json` and the `FUNDS_FOR_SIZE_UP` default of 700. Every other statement cites files that are byte-identical in 1.19.4.1 (Steam depot manifest diff).
-**Added for 1.20.3 (2026-12-31).** The commands the 1.20.3 documentation dropped are named at the end of the page. The rest of the page was not re-checked against 1.20.3.
+<!-- kit:begin id="review" build="1.20.3.0" checked="2026-12-31" revision="105778" sources="documentation/console_commands_documentation.md localisation/ignored_loc_keys.txt launcher-settings.json documentation/triggers_documentation.md documentation/effects_documentation.md" -->
+Re-checked on 1.20.3 by script: every command and tweakable variable in the documentation (396 and 61) against the wiki tables and kit tables, with aliases, arguments and release-build labels; the kit's executable strings, launcher arguments, the MIO funds default and `ignored_loc_keys.txt`.
+Changed: 11 new commands and the new variables added, `hdr_debug` and `IP` gone, `rendertype` and `Normals` now documented, one argument list changed.
+Not checked: command behaviour and wiki descriptions beyond the rows corrected. Game-tested statements are from 1.19.4.1.
 <!-- kit:end id="review" -->
 
 <!-- kit:begin id="cc-intro" at="section:list-of-commands" -->
-What the installed documentation covers. `documentation/console_commands_documentation.md` lists 385 console commands and 44 tweakable variables. 70 of the commands and 30 of the variables carry the label "Not available in release build". [docs] 1.19.4.1 removed `debug_types`, which 1.19.3 listed as not available in release builds. [docs]
+What the installed documentation covers. `documentation/console_commands_documentation.md` lists 396 console commands and 61 tweakable variables. 79 of the commands and 44 of the variables carry the label "Not available in release build". [docs] 1.20.3 no longer lists `hdr_debug` and `IP`. [docs]
 
 - Rows below marked "Not in release build" are those labelled commands. Do not rely on them in the shipped game; 32 of them are rows already on this page (listed in the correction block at the end of the page). [docs]
-- A tweakable variable is a switch you type by name. A Boolean one toggles when typed alone, turns on with a non-zero number after it, and off with `0` (`Agency.AutoComplete 1`). All 44 variables in 1.19.4.1 are Boolean. [docs]
+- A tweakable variable is a switch you type by name. A Boolean one toggles when typed alone, turns on with a non-zero number after it, and off with `0` (`Agency.AutoComplete 1`). All are Boolean except `Audio.Debug.LevelsSampleRate`, an integer. [docs]
 - `help` prints all commands or one description, `helplog` writes the whole command list to `game.log`, and `trigger_docs` (aliases `effect_docs`, `scripting_docs`, `docs`) prints the trigger, effect and variable documentation. [docs]
-- Debug launch: the Paradox launcher entry "Open game in Debug Mode" starts `hoi4.exe` with `-gdpr-compliant -debug_mode` (`launcher-settings.json`). [vanilla-confirmed 1.19.4.1] The `is_debug` trigger documentation names the argument `-debug`. [docs] The two are not the same: with `-debug` the main menu version string ended "(D) (S)" and `is_debug` was TRUE, while with `-debug_mode` alone, or with no arguments, the string ended "(S)" and `is_debug` was FALSE. The console worked in all three. [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, `hoi4.exe` started directly with each argument set. The Steam launch option route through the Paradox launcher was not tested.
+- Debug launch: the Paradox launcher entry "Open game in Debug Mode" starts `hoi4.exe` with `-gdpr-compliant -debug_mode` (`launcher-settings.json`). [vanilla-confirmed 1.20.3] The `is_debug` trigger documentation names the argument `-debug`. [docs] The two are not the same: with `-debug` the main menu version string ended "(D) (S)" and `is_debug` was TRUE, while with `-debug_mode` alone, or with no arguments, the string ended "(S)" and `is_debug` was FALSE. The console worked in all three. [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, `hoi4.exe` started directly with each argument set. The Steam launch option route through the Paradox launcher was not tested.
 - `Focus.NoChecks`, `Decision.NoChecks`, `Operation.Instant` and the other dotted names in the variable list are tweakable variables, not commands, so they are typed alone to toggle. `Agency.Instant` is the exception: it is a command that switches on four other switches. [docs]
 <!-- kit:end id="cc-intro" -->
 
@@ -25,7 +23,7 @@ Terms used on this page and in the console documentation. All rows: [docs] `docu
 | --- | --- |
 | Alias | A second name for the same command. The documentation lists them per command and either name works. |
 | Selected scope | Many commands act on what is currently selected: `effect`, `eval_effect`, `trigger`, `eval_trigger` run in the selected scope, and `list_flags`, `list_vars` and `list_modifiers` read the selected country, state or unit leader. |
-| Tweakable variable | A named on/off switch (all Boolean in 1.19.4.1) that is toggled by typing its name. |
+| Tweakable variable | A named on/off switch (almost all Boolean) that is toggled by typing its name. |
 | Release build | The shipped game. Commands labelled "Not available in release build" are missing from it. |
 | Debug mode | The game started with the debug launch option. The `debug` command toggles it on and off. |
 | MIO | Military industrial organisation (`AddFunds`, `AddSize`, `AddTaskCapacity`). |
@@ -38,9 +36,9 @@ Terms used on this page and in the console documentation. All rows: [docs] `docu
 <!-- kit:end id="cc-glossary" -->
 
 <!-- kit:begin id="cc-fix-useful" at="section:useful-commands" -->
-Rows in the table above that differ from the 1.19.4.1 documentation. All rows: [docs] `documentation/console_commands_documentation.md`, except where a cell says [unverified].
+Rows in the table above that differ from the 1.20.3 documentation. All rows: [docs] `documentation/console_commands_documentation.md`, except where a cell says [unverified].
 
-| Page row | What 1.19.4.1 documents |
+| Page row | What 1.20.3 documents |
 | --- | --- |
 | `acclimization` | The command is spelled `acclimatization`, alias `acc`, arguments `<climate_name>, <value 0-100>`. The spelling `acclimization` appears nowhere in the documentation. [docs] hoi4.exe has no such string either (executable string). The console rejects the page's spelling with "Unknown command" in red. [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, console reply. See the notes below the table. |
 | `add_core <state_id>` | Takes a `<Province ID>`, not a state id. |
@@ -61,7 +59,7 @@ Rows in the table above that differ from the 1.19.4.1 documentation. All rows: [
 | `add_autonomy` | Listed with no description and no arguments. |
 | `set_country_flag` | The documentation says it sets the flag on a given tag for a duration and defaults to the current country, value 1 and no expiry, but its argument list shows only the flag name. The page's note that another tag does not work is not in the documentation. [docs] Another tag does not work in the game. [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, console reply. See the notes below the table. |
 | `Focus.AutoComplete (fa)` | `fa` is documented as its own Boolean tweakable variable next to `Focus.AutoComplete`. |
-| `addfunds` ("adds 1000 funds") | The command is `AddFunds` with aliases `mio.AddFunds` and `IndustrialOrganisation.AddFunds`. The first argument is an optional MIO token, the second an optional amount. With no amount it adds `NDefines::NIndustrialOrganisation::FUNDS_FOR_SIZE_UP`, which is 700 in 1.19.4.1 (`common/defines/00_defines.lua`, [vanilla-confirmed 1.19.4.1]), not 1000. |
+| `addfunds` ("adds 1000 funds") | The command is `AddFunds` with aliases `mio.AddFunds` and `IndustrialOrganisation.AddFunds`. The first argument is an optional MIO token, the second an optional amount. With no amount it adds `NDefines::NIndustrialOrganisation::FUNDS_FOR_SIZE_UP`, which is 700 in 1.20.3 (`common/defines/00_defines.lua`, [vanilla-confirmed 1.20.3]), not 1000. |
 | `addTaskCapacity`, `addSize` | Real names `AddTaskCapacity` and `AddSize`, with the same `mio.` and `IndustrialOrganisation.` aliases. A negative task capacity is allowed but the result is capped at 0. |
 | `add_cic_bank` | Also has the aliases `stonks`, `cic` and `bank`. A negative value subtracts. |
 | `force_operative_detection` | Alias `snitch`. The documentation text is a copy of `print_intel_network`'s, so its description is unreliable. |
@@ -75,9 +73,9 @@ Notes on rows of the table above:
 <!-- kit:end id="cc-fix-useful" -->
 
 <!-- kit:begin id="cc-fix-modding" at="section:modding-useful-commands" -->
-Rows in the table above that differ from the 1.19.4.1 documentation. All rows: [docs] `documentation/console_commands_documentation.md`, except where a cell says [unverified].
+Rows in the table above that differ from the 1.20.3 documentation. All rows: [docs] `documentation/console_commands_documentation.md`, except where a cell says [unverified].
 
-| Page row | What 1.19.4.1 documents |
+| Page row | What 1.20.3 documents |
 | --- | --- |
 | `reload [<type>]` | There is no `reload` entry in the documentation. [docs] The page's examples work all the same: ten targets each printed "<name> reloaded!", and bare `reload` printed "Please specify the file name:target". [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, console reply. The targets run and the documented reload commands are in the notes below the table. |
 | `effect (e) [<scripted_effect_name>]` | Arguments are `<tag> scripted_effect_name`. It runs a scripted effect on the selected scope. Inline effect code goes through `eval_effect`. |
@@ -99,12 +97,12 @@ Notes on rows of the table above:
 <!-- kit:begin id="cc-modding-highlights" at="section:modding-useful-commands" -->
 #### Commands that matter most when modding
 
-Every command here exists in 1.19.4.1 under exactly this name, and none is labelled "Not available in release build". All rows: [docs] `documentation/console_commands_documentation.md`, the 39 names in the first column checked one by one, except the one cell marked as not verified.
+Every command here exists in 1.20.3 under exactly this name, and none is labelled "Not available in release build". All rows: [docs] `documentation/console_commands_documentation.md`, the 39 names in the first column checked one by one, except the one cell marked as not verified.
 
 | Command | Aliases | Arguments (as documented) | Use |
 | --- | --- | --- | --- |
 | `loc_check` |  |  | Checks the localisation the game knows about for missing keys. Per-kind variants are in the next row. The exclusion list is `localisation/ignored_loc_keys.txt` (see the note below the table). |
-| `loc_check_characters`, `loc_check_decisions`, `loc_check_events`, `loc_check_focuses`, `loc_check_modifiers`, `loc_check_national_spirits` | | | The same check restricted to one kind of content. These six are the only variants in 1.19.4.1. |
+| `loc_check_characters`, `loc_check_decisions`, `loc_check_events`, `loc_check_focuses`, `loc_check_modifiers`, `loc_check_national_spirits` | | | The same check restricted to one kind of content. These six are the only variants in 1.20.3. |
 | `debug_checkportraitssanity` |  |  | Checks the portraits of all characters and writes failures to the error log. Run it after adding characters or portrait sprites, then read `error.log`. |
 | `error` |  |  | Shows errors from the log. |
 | `event` |  | `event id, <Target Country Tag>` | Fires an event for the target country. |
@@ -134,30 +132,31 @@ Every command here exists in 1.19.4.1 under exactly this name, and none is label
 | `history_logger` |  |  | Toggles the history logger (the `log` effect can write to it; see [Troubleshooting](troubleshooting.md#log-files)). |
 | `trigger_docs`, `helplog` | `effect_docs`, `scripting_docs`, `docs` (for `trigger_docs`) | | Print the trigger, effect and variable documentation; write the command list to `game.log`. |
 
-`localisation/ignored_loc_keys.txt` is the exclusion list for the `loc_check` commands: its first line says keys added to it are ignored by the `loc_check*` commands, and the installed file holds 11 placeholder keys (`test.1.a`, `test_state.1.d` and similar). [vanilla-confirmed 1.19.3] hoi4.exe contains that path and the result lines `No missing or bad loc keys found`, `missing loc keys found`, `bad loc keys found` and `, check error log` (executable strings). The details are in the error log: `loc_check_events` and `loc_check` printed only a count in the console ("122 missing loc keys found and 3 bad loc keys found in events, check error log" and "8060 missing loc keys found and 532 bad loc keys found, check error log"), and `error.log` then held the lists under "Missing loc keys found in events:" and "Missing loc keys found:", each key printed as `key: "TODO"`. A key that exists in a mod loc file was not listed. [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, console (OCR) and error.log read. The mod's own `localisation/ignored_loc_keys.txt` was not tested.
+`localisation/ignored_loc_keys.txt` is the exclusion list for the `loc_check` commands: its first line says keys added to it are ignored by the `loc_check*` commands, and the installed file holds 11 placeholder keys (`test.1.a`, `test_state.1.d` and similar). [vanilla-confirmed 1.20.3] hoi4.exe contains that path and the result lines `No missing or bad loc keys found`, `missing loc keys found`, `bad loc keys found` and `, check error log` (executable strings). The details are in the error log: `loc_check_events` and `loc_check` printed only a count in the console ("122 missing loc keys found and 3 bad loc keys found in events, check error log" and "8060 missing loc keys found and 532 bad loc keys found, check error log"), and `error.log` then held the lists under "Missing loc keys found in events:" and "Missing loc keys found:", each key printed as `key: "TODO"`. A key that exists in a mod loc file was not listed. [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, console (OCR) and error.log read. The mod's own `localisation/ignored_loc_keys.txt` was not tested.
 
 Duplicate localisation keys are not a console check. The game reports them at start-up in `text.log`; see [Log files](troubleshooting.md#log-files). Two files of one mod that define the same key each got a line there with the key, the file and the value ("Duplicate localization found, key: ..."), and the key was not in `error.log`. [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, text.log read. The main menu message for a collision is UI and was not observed.
 <!-- kit:end id="cc-modding-highlights" -->
 
 <!-- kit:begin id="cc-fix-other" at="section:other-in-game-commands" -->
-Rows in the tables above that the 1.19.4.1 documentation does not support. Sources: [docs] `documentation/console_commands_documentation.md`; where a cell says [unverified], the evidence is a string search in `hoi4.exe`.
+Rows in the tables above that the 1.20.3 documentation does not support. Sources: [docs] `documentation/console_commands_documentation.md`; where a cell says [unverified], the evidence is a string search in `hoi4.exe`.
 
-| Page row | Status in 1.19.4.1 |
+| Page row | Status in 1.20.3 |
 | --- | --- |
 | `winwars`, `debug_nuking` | Absent from the documentation. [docs] No such string is in hoi4.exe either (executable string). The console rejects them: both printed "Unknown command" in red, followed by the command. [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, console reply. That agrees with the page's "no longer exists" notes (1.9.1 and 1.15.1). The documented replacement for nuking is `launch_nuke` (alias `ln`): it launches a nuke at given provinces without checking conditions. |
 | `nextsong`, `poll`, `reloadsupply (relsup)`, `add_interest`, `remove_interest`, `requestgamestate`, `debug_commands`, `debug_volume`, `debug_ai_budget`, `profilelog`, `filewatcher`, `browser_base_url` | Not in the documentation, under any name or alias. [docs] No matching command string is in hoi4.exe either. All of them, including the alias `relsup`, printed "Unknown command" in red, like the nonsense word `zzzz`. [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, console reply. Treat them as removed. See the note below the table. |
-| `normals` | Not documented. The only mention of the word is in the description of `collision` ("Toggles debug display of normals/bounding boxes/collision"). [docs] `normals` is still a command: it printed "Command available only for developers." [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, console reply. |
-| `rendertype`, `tweakergui`, `particle_editor` | Not documented. [docs] hoi4.exe contains the strings `rendertype`, `tweakergui` and `particle_editor save/restart/undo/redo/exit` (executable strings). All three are console commands in the game. `rendertype` printed "DirectX 11.1", `particle_editor` printed "Load a particle effect before running the editor", and `tweakergui` printed "You need to provide at least one tweakable variable!". [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, console reply. |
+| `normals` | Documented as the Boolean tweakable variable `Normals`, "Not available in release build". [docs] Typed in the shipped game it printed "Command available only for developers." [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, console reply. |
+| `rendertype`, `tweakergui`, `particle_editor` | `rendertype` is documented ("Reports what render backend is used"); `tweakergui` and `particle_editor` are not. [docs] hoi4.exe contains `tweakergui` and `particle_editor` with subcommands such as `save`, `restart`, `undo`, `redo` and `exit` (executable strings). All three are console commands in the game: `rendertype` printed "DirectX 11.1", `particle_editor` printed "Load a particle effect before running the editor", and `tweakergui` printed "You need to provide at least one tweakable variable!". [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, console reply. |
 | `ShowTechBonus` ("unknown what it does") | A Boolean tweakable variable, labelled "Not available in release build", with no description in the documentation. |
 | `night`, `massconquer`, `aircombat`, `debug_achievements_clear`, `gbreload`, `oos`, `toggle_silhouette_portraits` | The page calls these developer-only or not working. The documentation confirms it: all are labelled "Not available in release build". |
 | `remove_core` ("Command does not work") | Documented with a `<Province ID>` argument. Whether it works is not stated. [docs] It did not work in the test: `remove_core 375`, `remove_core 64 GER` and `remove_core 64` each printed only the command in red, and state 64 stayed a GER core after each. [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, console reply. |
-| `debug_types` | Removed in 1.19.4.1. 1.19.3 documented it as not available in release builds; the 1.19.4.1 documentation no longer lists it and hoi4.exe 1.19.4.1 contains no `debug_types` string. [docs] |
+| `debug_types`, `hdr_debug` | Removed: neither is documented and hoi4.exe 1.20.3 contains neither string. [docs] |
+| `IP` | No longer documented in 1.20.3. [docs] |
 
 Notes on rows of the table above:
 
 - `filewatcher` and `requestgamestate`: hoi4.exe has only a `nofilewatcher` launch argument and game-state command class names, not a `filewatcher` or `requestgamestate` console string.
 
-The page rows that the documentation labels "Not available in release build" are: `debug_crash`, `ShowTechBonus`, `massconquer`, `aircombat`, `ai_front_dump`, `debug_diploactions`, `debug_dumpdiploactions`, `debug_assert`, `debug_fronts`, `debug_off_front_snap`, `debug_lines`, `debug_entities`, `debug_info`, `debug_particle`, `debug_textures`, `debug_texture`, `debug_wireframe`, `debug_achievements_clear`, `debug_air_vs_land`, `gbreload`, `gbpaint`, `oos`, `hdr`, `hdr_debug`, `srgb`, `bloom`, `PostEffectVolumes.Default`, `night`, `createlean`, `hsv`, `browser`, `toggle_silhouette_portraits`. Do not expect them to work in the shipped game. [docs]
+The page rows that the documentation labels "Not available in release build" are: `debug_crash`, `ShowTechBonus`, `massconquer`, `aircombat`, `ai_front_dump`, `debug_diploactions`, `debug_dumpdiploactions`, `debug_assert`, `debug_fronts`, `debug_off_front_snap`, `debug_lines`, `debug_entities`, `debug_info`, `debug_particle`, `debug_textures`, `debug_texture`, `debug_wireframe`, `debug_achievements_clear`, `debug_air_vs_land`, `gbreload`, `gbpaint`, `oos`, `normals`, `hdr`, `srgb`, `bloom`, `PostEffectVolumes.Default`, `night`, `createlean`, `hsv`, `browser`, `toggle_silhouette_portraits`. Do not expect them to work in the shipped game. [docs]
 <!-- kit:end id="cc-fix-other" -->
 
 <!-- kit:begin id="cc-economy" at="section:other-in-game-commands" -->
@@ -178,7 +177,7 @@ All rows: [docs] `documentation/console_commands_documentation.md`. No row in th
 | `add_subsidies_second` |  |  | Listed with no description and no arguments. |
 | `InternationalMarket.AddSubsidyForTrigger` |  | `<CIC>, <Archetype>, <ScriptedTrigger>` | Like `InternationalMarket.AddSubsidyForTags` (on the page), but the sellers are chosen by a scripted trigger instead of a tag. |
 | `InternationalMarket.CancelPurchase` |  | `<SellerTag>, <BuyerTag>, <ContractIndex>` | Cancels the purchase contract between a seller and a buyer. |
-| `InternationalMarket.Dev.SetMarketRequestAutomation` |  | `<AcceptMarketAccess>, <SendMarketAccess>, <AcceptPurchase>` | Sets how market requests are automated (accept market access, send market access, accept purchase). |
+| `InternationalMarket.Dev.SetMarketRequestAutomation` |  | `<SendMarketAccess>` | Sets how market requests are automated; 1.20.3 documents this one argument. |
 | `InternationalMarket.ReleaseFromMarketStockpile` |  | `<EquipmentName>, <EquipmentAmount>` | Moves equipment from the market stockpile back to the main stockpile. |
 | `InternationalMarket.RequestPurchase` |  | `<SellerTag>, <BuyerTag>, <PaidCivs>, <EquipmentName>, <EquipmentAmount>` | Requests an equipment purchase; the arguments are seller tag, buyer tag, PaidCivs, equipment name and amount. |
 | `InternationalMarket.ReserveToMarketStockpile` |  | `<EquipmentName>, <EquipmentAmount>` | Moves equipment from the main stockpile into the market stockpile. |
@@ -386,6 +385,13 @@ All rows: [docs] `documentation/console_commands_documentation.md`. No row in th
 | `compare_to_last_checksum` |  |  | Compares the current checksum with the most recent dump. |
 | `dump_synchronized_members` |  |  | Dumps the synchronised game state (the one with checksum id 2). |
 | `dump_cached_random_logs` |  |  | Dumps cached random logs. |
+| `reload_keybinds` |  |  | Reloads keybind definitions and user overrides. |
+| `lobby_id` |  |  | Shows the Steam lobby id of the session. |
+| `profile_capture` | `pcp` | `ticks=<count>, file=<filename>` | Sets top speed and captures a profile for N ticks (default 300) into a file. Not in release build. |
+| `force_tamper` |  | `<host_only\|unauthorized\|checksum_debug\|checksum_size\|strike>, <machine id> (strike only)` | Provokes the host's tamper detection for testing. Not in release build. |
+| `scenario_testing.run_all_tests`, `scenario_testing.run_fixture`, `scenario_testing.run_test` |  |  | Run all scenario tests, the tests in one `<test_file>`, or one `<test_name>`. Not in release build. |
+| `scenario_testing.default`, `scenario_testing.stop_evaluation` |  |  | Set pre-defined test conditions, or stop the evaluation of `eventually` and `always` effects. Not in release build. |
+| `scenario_testing.clear_production`, `scenario_testing.delete_equipment_stockpile` |  |  | Clear every country's production lines, or delete all stockpiled equipment. Not in release build. |
 | `dump_garrison_templates` |  |  | Dumps garrison templates to the game log. |
 | `select` | `sel` | `<object id>, <object type id> (optional)` | Selects an object by id (and optional object type id). Not in release build. |
 | `Audio.PlayEffect` |  | `effect_name` | Plays a sound effect by name. |
@@ -396,21 +402,15 @@ All rows: [docs] `documentation/console_commands_documentation.md`. No row in th
 <!-- kit:begin id="cc-tweakables" at="section:other-in-game-commands" -->
 #### Tweakable variables not on the page
 
-All rows: [docs] `documentation/console_commands_documentation.md`. The documentation gives only the type (Boolean) for every variable and no description. Type the name alone to toggle it, add a non-zero number to force it on, or `0` to force it off.
+All rows: [docs] `documentation/console_commands_documentation.md`. The documentation gives only the type for each variable and no description. Type the name alone to toggle it, add a non-zero number to force it on, or `0` to force it off.
 
 Available in the release build:
 
-`CounterIntelligence.TestShieldColors`, `Debug.OldCombat`, `IntelNetwork.Instant`, `resistance_system`
+`CounterIntelligence.TestShieldColors`, `Debug.OldCombat`, `IntelNetwork.Instant`, `resistance_system`, `Mesh.Names`, `Mesh.TextureNames`
 
 Labelled "Not available in release build":
 
-`Audio.Compressor`, `Audio.Debug`, `Audio.Debug.ExtendedRange`, `BattleSound.Debug`, `BattleSound.PlayBackground`, `BorderLOD.Threaded`, `Debug.DeleteUnitEachTick`, `Draw.Borders`, `Draw.Objects`, `Draw.Postfx`, `Draw.Refractions`, `Draw.Rivers`, `Draw.ShadowBlur`, `Draw.Shadows`, `Draw.Terrain`, `Draw.Transparent`, `Draw.Tree`, `Draw.Water`, `PostEffectVolumes.Draw`, `PostEffectVolumes.Enabled`, `ShowBorderTypes`, `Terrain.MipLevels`, `Tree.MipLevels`, `Update.Animations`, `Update.Particles`, `supply_debug.show_debug_lines_rail`, `supply_debug.show_debug_lines_supply`, `supply_debug.show_debug_lines_train`, `supply_debug.show_debug_rivers`
+`Audio.Compressor`, `Audio.Debug`, `Audio.Debug.ExtendedRange`, `BattleSound.Debug`, `BattleSound.PlayBackground`, `BorderLOD.Threaded`, `Debug.DeleteUnitEachTick`, `Draw.Borders`, `Draw.Objects`, `Draw.Postfx`, `Draw.Refractions`, `Draw.Rivers`, `Draw.ShadowBlur`, `Draw.Shadows`, `Draw.Terrain`, `Draw.Transparent`, `Draw.Tree`, `Draw.Water`, `PostEffectVolumes.Draw`, `PostEffectVolumes.Enabled`, `ShowBorderTypes`, `Terrain.MipLevels`, `Tree.MipLevels`, `Update.Animations`, `Update.Particles`, `supply_debug.show_debug_lines_rail`, `supply_debug.show_debug_lines_supply`, `supply_debug.show_debug_lines_train`, `supply_debug.show_debug_rivers`, `ApplicationUtils.Update`, `Audio.Debug.Levels`, `Audio.Debug.LevelsSampleRate`, `Audio.DebugMax`, `Audio.DebugMin`, `BoundingVolumes`, `Collisions`, `GUI.Wireframe`, `Mesh.MipLevels`, `Mesh.Wireframe`, `Particle.MipLevels`, `Particle.UseRingbuffer`, `Particle.Wireframe`
 
 The page already covers `Agency.AutoComplete`, `Agency.InstantSlotUnlock`, `Agency.KeepExcessOperatives`, `Decision.FastRemove`, `Decision.NoChecks`, `Focus.AutoComplete`, `Focus.IgnorePrerequisites`, `Focus.NoChecks`, `Operation.Instant`, `fa` and `ShowTechBonus`.  The documentation gives each of them only a type and a release-build flag, with no description. [docs] The variable names suggest draw toggles (`Draw.*`), audio and debug lines, but what they do is untested. [unverified] Typing `Draw.Water`, `Draw.Rivers`, `Draw.Terrain` or `Audio.Debug` printed "Command available only for developers.", so the console refused those four. [game-tested 1.19.4.1] HOI4 Live Tools run, 2026-11-02, console reply.
 <!-- kit:end id="cc-tweakables" -->
-
-<!-- kit:begin id="console-1-20-3" at="bottom" -->
-### Changes in 1.20.3
-
-The 1.20.3 console command documentation no longer lists `hdr_debug` and `IP`, so do not rely on them. It adds further debug commands that this page does not list: look a command up in the game's `documentation/console_commands_documentation.md`. [docs] `documentation/console_commands_documentation.md`
-<!-- kit:end id="console-1-20-3" -->

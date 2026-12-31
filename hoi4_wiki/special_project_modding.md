@@ -2,7 +2,7 @@
 
 Special projects are long research programs run by a scientist inside a facility building. Each project is one node of a tree per specialization. Researching it costs breakthrough points, resources and time. While it runs it rolls random prototype rewards, and when it completes it unlocks equipment, modules, sub-units, buildings or plain effects. Raids can damage the facility and its project (see [Raid modding](raid_modding.md)). 34 of the 49 vanilla projects are gated by `has_dlc` in `allowed` (28 need Gotterdammerung); 15 are not.
 
-Evidence tags used on this page: `[docs]` = the game's own documentation, `[vanilla-confirmed 1.19.3]` and `[vanilla-confirmed 1.19.4.1]` = seen in the vanilla script of that build, `[unverified]` = plausible but not confirmed. File names in tags are relative to the game folder; `sp/` stands for `common/special_projects/`.
+In file names on this page, `sp/` stands for `common/special_projects/`.
 
 ## Overview
 
@@ -42,7 +42,7 @@ Other engine rules from the `NProject` defines:
 | `sp/specialization/*.txt` | specializations | one `<specialization_id> = { }` each | `specializations.txt`, 4 |
 | `sp/project_tags/*.txt` | project tags | one block `project_tags = { tag tag ... }` | `tags.txt`, 13 tags |
 | `common/scientist_traits/*.txt` | scientist traits | one `<trait_id> = { }` each | `00_traits.txt`, 21 |
-| `common/characters/*.txt` | scientist role | `scientist = { }` inside a character | 102 characters |
+| `common/characters/*.txt` | scientist role | `scientist = { }` inside a character | 106 characters |
 | `common/buildings/*.txt` | facility buildings | normal building definitions | `00_buildings.txt`, 4 facilities |
 | `common/script_constants/special_project_constants.txt` | constants used by projects | see [Script constants](#script-constants) | 6 constant groups |
 | `common/scripted_effects/SP_scripted_effects.txt` | variant-creation helper effects | scripted effects | 6 |
@@ -105,7 +105,7 @@ air_facility = {
 
 ### Technologies and breakthrough points
 
-Technologies carry `special_project_specialization = { specialization_x ... }` (338 lines in 10 files under `common/technologies/`; air, land, naval and nuclear are used, and some technologies list two). The `NProject` defines and the program texts describe "basic research" by a scientist in a matching facility: a research bonus on technologies of that specialization (`BASIC_RESEARCH_TECHNOLOGY_BONUS_FACTOR = 0.02` per skill level) and daily breakthrough progress (`BREAKTHROUGH_DAILY_TECHNOLOGY_GAIN = 12` and `BREAKTHROUGH_DAILY_SCIENTIST_SKILL_GAIN = 5` hundredths of a percent). A facility with a scientist and no project does basic research: a level 3 air scientist in an air facility with no project showed "Providing 0.15% breakthrough progress and 6.0% technology research bonus for Aerodynamics and Avionics" on the program tooltip. The 30-day gain was not measured. Progress `1.0` is one point: the effect documentation adds "3 breakthrough points" with `value = 3`.
+Technologies carry `special_project_specialization = { specialization_x ... }` (335 lines in 10 files under `common/technologies/`; air, land, naval and nuclear are used, and some technologies list two). The `NProject` defines and the program texts describe "basic research" by a scientist in a matching facility: a research bonus on technologies of that specialization (`BASIC_RESEARCH_TECHNOLOGY_BONUS_FACTOR = 0.02` per skill level) and daily breakthrough progress (`BREAKTHROUGH_DAILY_TECHNOLOGY_GAIN = 12` and `BREAKTHROUGH_DAILY_SCIENTIST_SKILL_GAIN = 5` hundredths of a percent). A facility with a scientist and no project does basic research: a level 3 air scientist in an air facility with no project showed "Providing 0.15% breakthrough progress and 6.0% technology research bonus for Aerodynamics and Avionics" on the program tooltip. The 30-day gain was not measured. Progress `1.0` is one point: the effect documentation adds "3 breakthrough points" with `value = 3`.
 
 ### Project tags
 
@@ -218,11 +218,11 @@ A scientist is a character with a `scientist = { }` role. Keys:
 | Key | Value | Default | Vanilla |
 | --- | --- | --- | --- |
 | `desc` | loc key | none; the Character modding page lists a bug that it does not show (unverified) | 0 |
-| `traits` | `{ scientist_trait_id ... }` | none | 102 |
-| `skills` | `{ specialization_x = level ... }` | the docs say every specialization starts at level 1 | 102: level 2 in 83 entries, 1 in 11, 3 in 9 |
-| `visible` | trigger, `ROOT` = the character; use `owner = { ... }` for the country | yes | 23 (`owner = { has_completed_focus = ... }`) |
+| `traits` | `{ scientist_trait_id ... }` | none | 106 |
+| `skills` | `{ specialization_x = level ... }` | the docs say every specialization starts at level 1 | 106: level 2 in 85 entries, 1 in 11, 3 in 11 |
+| `visible` | trigger, `ROOT` = the character; use `owner = { ... }` for the country | yes | 24 (`owner = { has_completed_focus = ... }`) |
 
-- Vanilla scientists carry a `large` portrait, almost always in the `army` block (`army` 101 blocks, 19 of them also with `small`; `civilian` 3; `navy` 1), and are put into a country with `recruit_character = <id>` in `history/countries/*.txt` (102 of 102; none in `common/` or `events/`).
+- Vanilla scientists carry a `large` portrait, almost always in the `army` block (`army` 105 blocks, 19 of them also with `small`; `civilian` 3; `navy` 1), and are put into a country with `recruit_character = <id>` in `history/countries/*.txt` (106 of 106; none in `common/` or `events/`).
 - Exactly one vanilla scientist lists two specializations (`SOV_igor_kurchatov`: nuclear 2 and naval 2).
 - `common/characters/_documentation.md` still says the traits come from the country-leader trait database until a scientist trait database exists. That database now exists (`common/scientist_traits/`), and vanilla scientists use only `scientist_trait_*` ids.
 - Default skill level: the character documentation says every specialization starts at 1. Vanilla focus code, however, filters scientists with `has_scientist_level = { level > 0 ... }`, which would be pointless if everyone had level 1. (unverified) A test agrees with the vanilla code and not with the documentation: a scientist role with no `skills` block (`scientist = { }`) read as not above level 0 in nuclear, naval, air and land, and a scientist made by `generate_scientist_character` without skills read the same. Neither started at level 1. As controls, a scientist added with level 3 in air read as above 2 there and not in the other three specializations, and a vanilla scientist read as above 1 and not above 2 in nuclear. The level test cannot tell level 0 from no level, and the interface was not read.
@@ -282,13 +282,13 @@ Use counts are lines outside comments in `common/`, `events/` and `history/`. Wi
 | --- | --- | --- | --- |
 | `complete_special_project` | country | `= sp:id`, `= var:x`, `= PREV`, or `{ project = sp:id scientist = <char> state = <state id> iteration_output = { reward  reward = option } show_modifiers = no }` | 277 (266 in `history/countries`) |
 | `add_breakthrough_points` | country | `{ specialization = <id or all> value = N }` | 6 |
-| `add_breakthrough_progress` | country | `{ specialization = <id or all> value = N }`, value may be an `sp_breakthrough_progress` constant | 335 |
+| `add_breakthrough_progress` | country | `{ specialization = <id or all> value = N }`, value may be an `sp_breakthrough_progress` constant | 339 |
 | `generate_scientist_character` | country | `{ portrait portrait_tag_override gender skills traits }`, all optional | 3 |
 | `add_scientist_role` | country, character | character: `{ scientist = { traits skills desc } }`; country: adds `character = <id>` | 0 |
 | `remove_scientist_role` | country, character | character: `= yes`; country: `{ character = <id> }` | 1 |
 | `every_scientist`, `random_scientist` | country | usual iterator keys plus `tooltip`, `random_select_amount`, `include_invisible`, `display_individual_scopes` | 3 and 15 |
 | `every_active_scientist`, `random_active_scientist` | country | same, only scientists assigned to a project | 0 |
-| `add_scientist_xp` | character | `{ experience = N specialization = <id> }`, `experience` accepts variables | 59 |
+| `add_scientist_xp` | character | `{ experience = N specialization = <id> }`, `experience` accepts variables | 61 |
 | `add_scientist_level` | character | `{ level = N specialization = <id> }` | 15 |
 | `add_scientist_trait` | character | `= <trait id>` | 2 |
 | `injure_scientist_for_days` | character | `= N` | 5 |
@@ -306,7 +306,7 @@ Wiki pages: [Triggers (scientists)](triggers.md#scientists), [Triggers (special 
 
 | Trigger | Scope | Form | Vanilla |
 | --- | --- | --- | --- |
-| `is_special_project_completed` | country | `= sp:id`, `var:x` or `PREV` | 179 |
+| `is_special_project_completed` | country | `= sp:id`, `var:x` or `PREV` | 180 |
 | `is_special_project_being_researched` | country | same | 2 |
 | `has_breakthrough_points` | country | `{ specialization = <id> value = N }` | 0 |
 | `has_facility_specialization` | country | `= specialization_x` | 11 |
@@ -324,7 +324,7 @@ The documentation entries disagree with themselves in places: the heading `all_a
 
 ### Scopes and variables
 
-- The scope is called `SPECIAL_PROJECT`. A project is reached from country scope with the prefix `sp:`, for example `sp:sp_nuclear_bomb = { add_project_progress_ratio = 0.1 }` (190 lines in `common/` and `events/`). Wiki: [Scopes](scopes.md).
+- The scope is called `SPECIAL_PROJECT`. A project is reached from country scope with the prefix `sp:`, for example `sp:sp_nuclear_bomb = { add_project_progress_ratio = 0.1 }` (191 lines in `common/` and `events/`). Wiki: [Scopes](scopes.md).
 - Dynamic variables on the project scope: `facility_state` (State), `facility_province_id` (province id), `scientist` (Character). Vanilla uses `var:scientist = { ... }` 9 times in weights and `province = var:facility_province_id` 7 times in `damage_building`; `var:facility_state` is documented but never used.
 - Localisation scope objects: `[SpecialProject.GetName]`, `[SpecialProject.Owner]`, `[Character.GetName]`, `[State.GetName]`.
 - The building damage helper used by reward outputs: `damage_building = { tags = facility damage = 0.15 province = var:facility_province_id }` (also `repair_speed_modifier`).
@@ -335,7 +335,7 @@ Wiki: [Modifiers](modifiers.md#scientists-scope).
 
 | Modifier | Categories | Notes |
 | --- | --- | --- |
-| `special_project_speed_factor` | country | all project speed; vanilla uses it in scientist traits, country-leader traits, 5 idea files, 5 dynamic-modifier files and one decision file |
+| `special_project_speed_factor` | country | all project speed; vanilla uses it in scientist traits, country-leader traits, 5 idea files, 5 dynamic-modifier files and one decision file (national focuses raise it through variables) |
 | `<project_id>_speed_factor` | country, state | per project, for example `sp_nuclear_bomb_speed_factor`; the docs list all 49 ids |
 | `<sp_tag>_speed_factor` | country, state | per tag, for example `sp_tag_rocket_speed_factor` |
 | `<specialization_id>_speed_factor` | country, state | for example `specialization_nuclear_speed_factor` |

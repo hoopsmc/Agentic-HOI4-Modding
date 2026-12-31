@@ -27,11 +27,11 @@ In addition, `side = { ... }` and `range = { ... }` are possible with more detai
 
 The first bullet above misspells the key. It is `initial_value` (11 BoP blocks in vanilla use it, including the wiki's own example and `_test.txt`). A misspelled `intial_value` is ignored, leaving the start value at about 0: a balance with the typo read neither above 0.05 nor below -0.05, the same as a balance with no start value, while `initial_value = 0.5` read above 0.45. The typo is also reported at load as "Unexpected token: intial_value". The value is a ladder reading, not an exact number.
 
-What the 10 vanilla BoP files use in 1.19.4.1.
+What the 10 vanilla BoP files use in 1.20.3.
 
 - Root block keys: `initial_value`, `left_side`, `right_side`, `decision_category`, `side`, `range`. Side keys: `id`, `icon`, `range`. Range keys: `id`, `min`, `max`, `modifier`, `on_activate`, `on_deactivate`. No vanilla range sets `rule`. The loc object `GetActiveRangeRuleDesc` implies that a range can carry a rule. A `rule = { can_create_factions = yes }` block inside a range takes effect while that range is active: `has_rule = can_create_factions` read TRUE in that range and FALSE before the balance and in the left-side range, which has no rule. The test country's baseline was FALSE, so a range with `= no` cannot be told from no rule at all. The loc object `[THIS.GetActiveRangeRuleDesc]` printed a "Rules:" header and "Can Create Factions" for that range and nothing for the range with `= no`, and `[THIS.GetActiveRangeName]` printed the range id when no loc key existed.
 - Vanilla has 10 BoPs (`BRA`, `CZE`, `DEN` twice, `ETH`, `FIN`, `ITA`, `PRC`, `SWE`, `SWI`), plus `_test_balance` in `_test.txt`, which is the wiki's example without `decision_category` and `rule`. Sides per BoP: 2 for most (both `DEN` BoPs included), 3 for `PRC`, 4 for `ETH`, 9 for `ITA`. So a BoP really can hold more sides than the two shown.
-- Neighbouring ranges share their boundary value (for example -1 to -0.7, -0.7 to -0.4, -0.4 to -0.1), and the middle range sits directly in the BoP, outside any side.
+- Neighbouring ranges share their boundary value (for example -1 to -0.7, -0.7 to -0.4, -0.4 to -0.1), and in most BoPs the middle range sits directly in the BoP, outside any side (both `DEN` BoPs put every range inside a side).
 - `on_activate` and `on_deactivate` are effect blocks; 135 of the 218 vanilla ones are empty. The 83 filled ones swap ideas (`swap_ideas` with `add_idea` and `remove_idea`, 23 blocks), set variables (22), call `promote_character` (10) and `log` (4), and in 38 blocks call `set_power_balance_gfx` to change a side's icon. `promote_character` is documented for country and character scope. The block runs in the owner country's scope: when another country's effect set the value, `THIS`, `ROOT`, `FROM` and `PREV` inside `on_activate`, and `THIS` and `ROOT` inside `on_deactivate`, all read the balance's owner, and each change logged an `on_deactivate` and an `on_activate`. One stand-in owner was used.
 - Every id needs a loc entry of the same name: the BoP id, each side id, each range id and the decision category id (`BRA_political_military_balance`, `BRA_bop_left_side`, `BRA_unstable_government`, `BRA_balance_of_power_category` in `Juno_bop_l_english.yml`).
 - `BRA_political_military_balance` is referenced only by its own file and its loc, and its `decision_category` `BRA_balance_of_power_category` is defined in no decision file: a vanilla leftover, not a pattern to copy.
@@ -212,7 +212,7 @@ The remove_power_balance_modifier effect, with the same syntax, or remove_all_po
 
 Since these are duplicated to each country that has the BoP, the weekly or daily effect for each modifier will increase for each country that is assigned the BoP. For example, if the BoP is assigned to 3 countries, `power_balance_daily = 0.01` in a BoP modifier will, in practice, make the balance get pushed by 3% to the right in total daily.
 
-Facts about the modifier side of a BoP in 1.19.4.1.
+Facts about the modifier side of a BoP in 1.20.3.
 
 - `power_balance_daily` and `power_balance_weekly` are country modifiers with two decimals.
 - Vanilla keeps BoP modifiers in `common/modifiers/` (`AAT_power_balance_modifiers.txt`, `BBA_power_balance_modifiers.txt`, `MUN_power_balance_modifiers.txt`) and gives each a loc key of the same name, which the tooltip shows (`FIN_bop_modifier_eradicate_socialism` in `aat_bop_l_english.yml`). The two `SWI_DEBUG_*` entries in the BBA file have no loc key. `00_static_modifiers.txt` holds a test one, `_test_power_balance_mod = { power_balance_daily = 0.02 }`.
@@ -290,7 +290,7 @@ set_power_balance_gfx = {
 }
 ```
 
-Scopes and the parameters of `set_power_balance` in 1.19.3.
+Scopes and the parameters of the BoP effects in 1.20.3.
 
 | Effect | Scope | Parameters |
 | --- | --- | --- |

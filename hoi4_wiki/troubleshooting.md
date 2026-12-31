@@ -10,7 +10,7 @@ Fatal errors occur when the game cannot load a vital piece of data and cannot op
 
 Non-fatal errors occur when the game encountered invalid data or broken syntax. These errors are almost always printed to the **error.log**.
 
-The wiki says fatal errors print an exception to `exceptions.log`. hoi4.exe 1.19.4.1 has no `exceptions.log` string. It has the strings `crashes/`, `exceptions/`, `meta.yml` and `LastRead: %s (%d)`, which fits a per-crash folder under the user folder, `crashes/hoi4_<yyyymmdd>_<hhmmss>/` (see the crash data section below). (unverified) Three real crashes in the 1.19.4.1 game wrote exactly that folder, and no `exceptions.log` exists anywhere in the user folder.
+The wiki says fatal errors print an exception to `exceptions.log`. hoi4.exe 1.20.3 has no `exceptions.log` string. It has the strings `crashes/`, `exceptions/`, `meta.yml` and `LastRead: %s (%d)`, which fits a per-crash folder under the user folder, `crashes/hoi4_<yyyymmdd>_<hhmmss>/` (see the crash data section below). (unverified) Three real crashes in the 1.19.4.1 game wrote exactly that folder, and no `exceptions.log` exists anywhere in the user folder.
 
 The game's own interface text says map-definition errors "have been logged to error.log" (`localisation/english/core_l_english.yml`, key `MAP_LOADING_ERROR_INTRO`). Other non-fatal errors go to `logs/error.log` as well, with the mod file and line, for example `common/raids/igc_raids.txt:350: original_tag: Invalid Scope ...` from a test mod.
 
@@ -48,9 +48,9 @@ These are useful console commands for modders:
 | set_country_flag | Sets the specified country flag for the current country. |
 | add_ideas | Adds the specified idea to the current country. |
 
-The rows above checked against 1.19.4.1. Rows not named here exist as written: `event`, `nocb` (alias of `allowdiplo`), `observe` (alias `spectator`), `aiview`, `tag`, `update_loc`, `updateequipments`, `updatesubunits`, `research_on_icon_click` (alias `roic`), `Focus.NoChecks`, `Focus.AutoComplete`, `set_country_flag` and `add_ideas`.
+The rows above checked against 1.20.3. Rows not named here exist as written: `event`, `nocb` (alias of `allowdiplo`), `observe` (alias `spectator`), `aiview`, `tag`, `update_loc`, `updateequipments`, `updatesubunits`, `research_on_icon_click` (alias `roic`), `Focus.NoChecks`, `Focus.AutoComplete`, `set_country_flag` and `add_ideas`.
 
-| Wiki row | In 1.19.4.1 |
+| Wiki row | In 1.20.3 |
 | --- | --- |
 | `reload texture` | The documented command is `reload_textures` (aliases `rt`, `reload_texture`) with optional file-name filters. |
 | `reload localization` | The documented command is `update_loc <localization tag>`. There is no `reload` entry in the documentation. |
@@ -61,7 +61,7 @@ The rows above checked against 1.19.4.1. Rows not named here exist as written: `
 | `tdebug` | Alias of `provtooltipdebug`, which toggles the debug info in the province tooltip. |
 | `reloadoob`, `reloadinterface`, `updateequipments`, `updatesubunits` | Exist with the documented effect "reload orders of battle" (argument `<Target Country Tag>`), "reload the entire interface", "update the equipment database" and "update the sub-unit database". |
 
-Commands that are more useful for finding script mistakes than the ones above are `loc_check`, `loc_check_events`, `loc_check_focuses`, `loc_check_decisions`, `loc_check_characters`, `loc_check_modifiers`, `loc_check_national_spirits`, `debug_checkportraitssanity`, `error`, `list_flags`, `list_vars`, `list_ideas`, `list_modifiers`, `eval_effect`, `eval_trigger` and `testevent`. All exist in 1.19.4.1. They are described in [Console commands](console_commands.md#modding-useful-commands).
+Commands that are more useful for finding script mistakes than the ones above are `loc_check`, `loc_check_events`, `loc_check_focuses`, `loc_check_decisions`, `loc_check_characters`, `loc_check_modifiers`, `loc_check_national_spirits`, `debug_checkportraitssanity`, `error`, `list_flags`, `list_vars`, `list_ideas`, `list_modifiers`, `eval_effect`, `eval_trigger` and `testevent`. All exist in 1.20.3. They are described in [Console commands](console_commands.md#modding-useful-commands).
 
 ## Log files
 
@@ -90,7 +90,7 @@ To enable full error logging, add the `-debug` launch command via *Set Launch Op
 | text.log | Prints asserts on localization keys. | Medium |
 | time.log | Prints the time it takes for the various loading steps to complete, and the tick interval. Very useful for crashes during the loading process, to see when the game crashed. | Medium |
 
-Log file names and locations in 1.19.3.
+Log file names and locations.
 
 - User folder: `launcher-settings.json` sets `gameDataPath` to `%USER_DOCUMENTS%/Paradox Interactive/Hearts of Iron IV`, so the logs are in `logs/` under that folder. The Windows Documents folder can be redirected (for example by OneDrive), so look where `%USER_DOCUMENTS%` points. hoi4.exe also contains the argument `userdir=` and the file name `userdir.txt`, which suggests the folder can be moved. (unverified)
 - The four command logs use underscores: `executed_commands.log`, `posted_commands.log`, `received_commands.log` and `sent_commands.log`. The wiki table spells them without underscores. The names `executed_commands`, `posted_commands`, `received_commands`, `sent_commands`, `error`, `game`, `graphics`, `memory`, `message`, `random`, `setup`, `system_debug`, `text`, `time` and `ai_trace` are strings in hoi4.exe, next to `code_revisions`, `scenario_testing` and `custom_automated_stats`. (unverified)
@@ -154,15 +154,15 @@ If the last read file proves useless, it's possible to temporarily remove files 
 
 **This list is non-exhaustive**: There are more potential crashes, and any given file or script can have more causes that are not outlined in the list. This has been broken up into sections on when they happen for easier navigation. The file provided is the file marked as last read by the crash data log.
 
-The "last read" labels the wiki uses are partly present in 1.19.4.1. hoi4.exe contains the exact strings `client_ping`, `hourly_tick`, `set_controller` and `shared_focus`, so those labels can still appear in `LastRead` or `LastScript`. It contains no string `savegame.hoi4` or `numbers.pr`. (unverified)
+The "last read" labels the wiki uses are partly present in 1.20.3. hoi4.exe contains the exact strings `client_ping`, `hourly_tick`, `set_controller` and `shared_focus`, so those labels can still appear in `LastRead` or `LastScript`. It contains no string `savegame.hoi4` or `numbers.pr`. (unverified)
 
 ### Main menu loading
 
-The `map/rocketsites.txt` bullets are out of date. The installed 1.19.4.1 `map/` folder has no `rocketsites.txt` (it holds `adjacencies.csv`, `adjacency_rules.txt`, `ambient_object.txt`, `buildings.txt`, `cities.txt`, `colors.txt`, `continent.txt`, `default.map`, `definition.csv`, `positions.txt`, `railways.txt`, `seasons.txt`, `supply_nodes.txt`, `unitstacks.txt`, `weatherpositions.txt`, the bitmaps and the `strategicregions`, `supplyareas` and `terrain` folders), and hoi4.exe has no `rocketsites` string. The "last read" file for those crashes will be a different one now. (unverified) for hoi4.exe and for the new last-read file.
+The `map/rocketsites.txt` bullets are out of date. The installed 1.20.3 `map/` folder has no `rocketsites.txt` (it holds `adjacencies.csv`, `adjacency_rules.txt`, `ambient_object.txt`, `buildings.txt`, `cities.txt`, `colors.txt`, `continent.txt`, `default.map`, `definition.csv`, `positions.txt`, `railways.txt`, `seasons.txt`, `supply_nodes.txt`, `unitstacks.txt`, `weatherpositions.txt`, the bitmaps and the `strategicregions`, `supplyareas` and `terrain` folders), and hoi4.exe has no `rocketsites` string. The "last read" file for those crashes will be a different one now. (unverified) for hoi4.exe and for the new last-read file.
 
 `numbers.pr` is also absent from hoi4.exe. The career profile file in the user folder is named `career_profile_<id>_v3.pr` in a 1.19.3 install. (unverified)
 
-Files named in the other bullets still exist in 1.19.4.1: `common/countries/cosmetic.txt`, `gfx/models/supply/railroad.shader`, `tutorial/tutorial.txt`, `map/cities.txt`, `map/buildings.txt`, `map/supply_nodes.txt`, `map/railways.txt`, `history/general/`, `history/countries/`, `history/units/`, `common/ai_templates/`, `common/national_focus/`, `common/continuous_focus/`, `common/unit_leader/` and `common/country_tags/` (which holds `00_countries.txt` and `zz_dynamic_countries.txt`).
+Files named in the other bullets still exist in 1.20.3: `common/countries/cosmetic.txt`, `gfx/models/supply/railroad.shader`, `tutorial/tutorial.txt`, `map/cities.txt`, `map/buildings.txt`, `map/supply_nodes.txt`, `map/railways.txt`, `history/general/`, `history/countries/`, `history/units/`, `common/ai_templates/`, `common/national_focus/`, `common/continuous_focus/`, `common/unit_leader/` and `common/country_tags/` (which holds `00_countries.txt` and `zz_dynamic_countries.txt`).
 
 - `common/countries/cosmetic.txt` – Caused by a complete overwriting of `common/national_focus/` or `common/continuous_focus/`.
 - `map/rocketsites.txt` – Caused by a complete overwriting of `history/states/` or `common/unit_leader/`. As there are no "generic files" for states, one should be created manually instead.
@@ -202,7 +202,7 @@ In case the game crashes on startup, but there's no obvious reason why in the er
 
 ### Engine messages a modding agent meets most
 
-Every message in the first column is a string in hoi4.exe 1.19.4.1. (unverified) The "Seen in" column records which log held the message in an earlier 1.19.3 session (modded, single player); "not seen" means it was not in those logs. The "Usual meaning" column is an interpretation of the message text and the surrounding strings, not a documented rule. (unverified)
+Every message in the first column is a string in hoi4.exe 1.20.3. (unverified) The "Seen in" column records which log held the message in an earlier 1.19.3 session (modded, single player); "not seen" means it was not in those logs. The "Usual meaning" column is an interpretation of the message text and the surrounding strings, not a documented rule. (unverified)
 
 Script errors for an unknown token carry two numbers, `near line: <a>` inside the message and `near line: <b>` after the file path. Treat both as pointers and look at the lines between them. (unverified) Not every script error has two numbers, see the test results below.
 

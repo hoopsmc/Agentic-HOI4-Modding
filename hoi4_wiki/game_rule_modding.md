@@ -18,7 +18,7 @@ Key counts are over the 86 vanilla rules.
 | --- | --- | --- | --- |
 | `name` | loc key | 86 | Rule title in the game rules screen. |
 | `group` | loc key | 86 | Category of the rule. The header says a rule may sit in several groups; vanilla uses exactly one. |
-| `option` | block | 434 in total | One choice. |
+| `option` | block | 438 in total | One choice. |
 | `default` | block | 78 rules | One choice that is the default. Same keys as `option`. |
 | `required_dlc` | DLC name in quotes | 61 | The rule is only available with that DLC. |
 | `icon` | sprite name | 16 | Optional icon beside the title. |
@@ -28,15 +28,15 @@ The header comment lists `name`, `required_dlc`, `desc`, `group`, `icon`, `optio
 
 ### Option keys
 
-Counts over the 512 `option` and `default` blocks (434 plus 78).
+Counts over the 516 `option` and `default` blocks (438 plus 78).
 
 | Key | Used by | Meaning |
 | --- | --- | --- |
-| `name` | 512 | The option token. This is the value `has_game_rule` compares with. Quoted or bare; vanilla mixes both. |
-| `text` | 512 | Loc key of the option label. Vanilla reuses shared keys such as `RULE_OPTION_FREE`. |
-| `desc` | 512 | Loc key of the hover text. Not in the header comment, but present on every vanilla option. |
+| `name` | 516 | The option token. This is the value `has_game_rule` compares with. Quoted or bare; vanilla mixes both. |
+| `text` | 516 | Loc key of the option label. Vanilla reuses shared keys such as `RULE_OPTION_FREE`. |
+| `desc` | 516 | Loc key of the hover text. Not in the header comment, but present on every vanilla option. |
 | `allow_achievements` | 170 | `yes` or `no`, see the next section. The header documents it. |
-| `required_dlc` | 69 | The option only exists with that DLC. Not in the header comment. |
+| `required_dlc` | 73 | The option only exists with that DLC. Not in the header comment. |
 | `exclude_dlc` | 14 | The option only exists without that DLC. Not in the header comment. |
 
 ### Default option and achievements
@@ -46,7 +46,7 @@ Counts over the 512 `option` and `default` blocks (434 plus 78).
 - A `default` block does not have to come first: in `peace_score_to_faction_leader` the option `YES` is listed first and `NO` is the default.
 - `allow_achievements = no` blocks achievements when that option is selected. If the key is missing it is `yes` for the default option and `no` for every other option.
 - Vanilla sets `allow_achievements = yes` on chosen non-default options, for example `AI_ONLY` in `allow_coups` and `FASCIST` in `GER_ai_behavior`.
-- The trigger `game_rules_allow_achievements = yes` is true when every active rule option allows achievements. It is in the `possible` block of the vanilla achievements (293 lines in `common/achievements.txt`).
+- The trigger `game_rules_allow_achievements = yes` is true when every active rule option allows achievements. It is in the `possible` block of the vanilla achievements (298 lines in `common/achievements.txt`).
 - The wiki's Bookmark modding page says a modded game already has another checksum and no achievements, so `allow_achievements` changes nothing in a mod. (unverified)
 
 ### Groups
@@ -100,9 +100,9 @@ Counts are `has_game_rule` calls in `.txt` files.
 | --- | --- | --- |
 | Diplomacy gate | `common/scripted_triggers/` (diplomacy triggers) | `allow_release_nations` 49 calls, `allow_access` 12, `allow_wargoals` 10, `allow_lend_lease` 10 |
 | Covert action gate | `common/operations/`, `common/scripted_triggers/` | `allow_coups` in `operation_coup_government` and the coup triggers |
-| Focus branch visibility | `common/national_focus/` (`allow_branch`), 1014 calls | `obsolete_focus_branches_visibility`, options `HIDE` and `SHOW`; the scripted trigger `has_hide_rule` wraps the `HIDE` test |
+| Focus branch visibility | `common/national_focus/` (`allow_branch`), 1091 calls | `obsolete_focus_branches_visibility`, options `HIDE` and `SHOW`; the scripted trigger `has_hide_rule` wraps the `HIDE` test |
 | One-time world change | `on_startup` in `common/on_actions/00_on_actions.txt` and `04_mtg_on_actions.txt` (150 calls in on actions) | `germany_fragmentation_status` with `GERMANY_FRAGMENTED` calls `release` for the German states |
-| AI plan choice | `common/ai_strategy/`, `common/ai_strategy_plans/` (125 files) | `enable` of a plan tests the rule or a country flag |
+| AI plan choice | `common/ai_strategy/`, `common/ai_strategy_plans/` (127 files) | `enable` of a plan tests the rule or a country flag |
 
 ### AI behaviour rules
 
@@ -169,7 +169,7 @@ available = {
 
 ## Traps
 
-- Rule and option names in vanilla script do not always match the case of the definition: 17 rule ids differ only by case (script `SWE_AI_BEHAVIOR`, definition `SWE_ai_behavior`) and 4 option names do (`default` against `DEFAULT`). No vanilla call names a rule that does not exist, so the engine very likely ignores case. Copy the spelling of the definition anyway. The engine does ignore case: `has_game_rule` matched the rule name in upper case and the option name in lower case, and both read TRUE.
+- Rule and option names in vanilla script do not always match the case of the definition: 17 rule ids differ only by case (script `SWE_AI_BEHAVIOR`, definition `SWE_ai_behavior`) and 4 option names do (for example `default` against `DEFAULT`). No vanilla call names a rule that does not exist, so the engine very likely ignores case. Copy the spelling of the definition anyway. The engine does ignore case: `has_game_rule` matched the rule name in upper case and the option name in lower case, and both read TRUE.
 - The same option token may appear in two option blocks of one rule when `required_dlc` or `exclude_dlc` separates them. Do not reuse a token otherwise. Behaviour for plain duplicates is unverified.
 - `has_game_rule` with a rule or option that is spelled wrongly is not caught by the file format. Search your script for every `rule =` after you rename a rule. The game does report it when the script loads: a missing rule drew "has_game_rule: game rule <name> does not exist", a wrong option drew "game rule option <name> is not valid for the rule <rule>", and both tests evaluated FALSE.
 - A new rule changes script only: giving it a hard-coded effect is not possible. For a visible behaviour, add `has_game_rule` to the triggers, `allow_branch` blocks or on actions that should change. (unverified) inferred from the six vanilla rules that script never reads.

@@ -38,7 +38,7 @@ supported_version="1.11.*"
 The sample descriptor above is not a current HOI4 descriptor.
 
 - `archive="workshop/content/281990/..."` uses Steam app id `281990`. HOI4's app id is `394360`, the id in the folder path at the start of this section, so the sample was taken from another game or an old layout. The page's own note says mods since 1.9.0 are not stored as `.zip`, so a current Workshop descriptor has no `archive`.
-- `supported_version="1.11.*"` is far behind the installed build `1.19.4.1`. A mod for this build writes `supported_version="1.19.*"`.
+- `supported_version="1.11.*"` is far behind build `1.20.3.0`. A mod for this build writes `supported_version="1.20.*"`.
 - The keys are real. `hoi4.exe` contains the messages "Invalid supported_version in %s" and "Could not find archive for mod: %s" and the key names `remote_file_id` and `user_dir` (executable strings). The two messages do not behave alike. A bad `supported_version` (`supported_version="abc"` in `descriptor.mod` and in the outer `mod/igc_g.mod`) wrote "Invalid supported_version in file: mod/igc_g.mod line: 3" to error.log (the `%s` is empty, and the file and line follow), and the mod still loaded. An `archive="mod/missing.zip"` pointing to a missing zip did not write "Could not find archive for mod". The game wrote `Incorrect MOD descriptor: "mod/igc_g.mod"` and loaded no mod (Active Mod Count 0). No "Could not find" or "archive" text appeared in error.log, system.log, setup.log, game.log or text.log. The launcher was not used (the runner starts `hoi4.exe` with a scratch user folder), so launcher warnings were not seen, and "Could not find archive" may exist for another path form. What `remote_file_id` does was not tested. (unverified)
 - The launcher text "The mod does not have supported_version set." shows that a descriptor without `supported_version` is accepted and only flagged as outdated.
 
@@ -57,14 +57,14 @@ Encoding in practice. Vanilla does not follow "no BOM in every `.txt`".
 
 | Vanilla files | With a byte order mark |
 | --- | --- |
-| `localisation/**/*.yml` | 2,093 of 2,093 |
-| `common/**/*.txt` | 235 of 2,224 |
-| `events/*.txt` | 87 of 128 |
+| `localisation/**/*.yml` | 2,163 of 2,163 |
+| `common/**/*.txt` | 236 of 2,234 |
+| `events/*.txt` | 87 of 129 |
 | `history/**/*.txt` | 942 of 2,058 |
-| `interface/*.gfx` and `interface/*.gui` | 0 of 616 |
+| `interface/*.gfx` and `interface/*.gui` | 0 of 615 |
 | `map/**/*.txt` | 0 of 317 |
 
-Script files that carry a BOM load fine in vanilla (1,264 of 4,410 `.txt` files in `common/`, `events/` and `history/` start with one), so a BOM in script is tolerated. No BOM stays the safe choice for new script files. Localisation is the strict case: every vanilla `.yml` has the BOM (2,093 of 2,093), and `hoi4.exe` contains the message "Localization file '%s' should be in in utf-8-bom encoding". (unverified) (the message is a string in `hoi4.exe`)
+Script files that carry a BOM load fine in vanilla (1,265 of 4,421 `.txt` files in `common/`, `events/` and `history/` start with one), so a BOM in script is tolerated. No BOM stays the safe choice for new script files. Localisation is the strict case: every vanilla `.yml` has the BOM (2,163 of 2,163), and `hoi4.exe` contains the message "Localization file '%s' should be in in utf-8-bom encoding". (unverified) (the message is a string in `hoi4.exe`)
 
 ### Creating a simple local mod
 
@@ -85,7 +85,7 @@ version="1.0b"                 # Mod version displayed in the game launcher. Thi
 
 This is done to provide the game launcher with information about the mod. This includes the mod's name, location (from the mod file), tags (extra descriptors), supported game version, and other optional information.
 
-Which file holds `path`, and an example for 1.19.
+Which file holds `path`, and an example for 1.20.
 
 The page says `descriptor.mod` "should contain the same information as the first.mod file". The [Modding](modding.md#mod-structure) page is more exact: only the user-specific file in `mod/` carries `path`, and it says `replace_path` has to be written in both files. The game reads `replace_path` from the user-specific file alone: `replace_path="events"` in the outer `mod/<name>.mod` replaced the vanilla `events/` folder (`germany.112` was gone: "*Tried to trigger non-existant event: germany.112", after further lines of the same kind at load for other vanilla events), while the same line in the mod folder's `descriptor.mod` alone had no effect (`germany.112` still ran, with no such line). Writing it in both files gave the same result as the outer file alone, so both files are not needed. Only the `events/` folder was tested, and the dump file of the events was not read. The test mod loaded with `path` only in the outer file, as the runner writes it.
 
@@ -94,7 +94,7 @@ The page says `descriptor.mod` "should contain the same information as the first
 name="Test1"
 path="mod/test1"
 version="1.0"
-supported_version="1.19.*"
+supported_version="1.20.*"
 tags={
 	"Alternative History"
 }
@@ -102,7 +102,7 @@ tags={
 # mod/test1/descriptor.mod  (mod-specific, inside the mod folder, no path)
 name="Test1"
 version="1.0"
-supported_version="1.19.*"
+supported_version="1.20.*"
 tags={
 	"Alternative History"
 }
@@ -152,7 +152,7 @@ When the game is loading with this mod active in the English language, the only 
 
 The loading tips walkthrough names the wrong file and the wrong place.
 
-- The vanilla file is `localisation/english/loading_tips_l_english.yml`, with a lowercase L in `_l_`. The page writes `loading_tips_I_english.yml` (capital I) and `loading_tips_L_english.yml` (capital L). Use the vanilla spelling: all 2,091 language files in vanilla use lowercase `_l_`.
+- The vanilla file is `localisation/english/loading_tips_l_english.yml`, with a lowercase L in `_l_`. The page writes `loading_tips_I_english.yml` (capital I) and `loading_tips_L_english.yml` (capital L). Use the vanilla spelling: 2,161 of the 2,163 `.yml` files in vanilla use lowercase `_l_` (the others are `languages.yml` and `french/career_profile_zelosissimo.yml`).
 - The file sits in the `english` subfolder. The page's tree puts the copy directly in `localisation/`, which is a different path and so, by the same-name-same-place rule on the [Modding](modding.md#loading-files) page, a second file instead of a replacement. The rule holds: the same file at the folder root, `localisation/loading_tips_l_english.yml`, was loaded as a second file next to the vanilla one, and text.log logged the shared key as a duplicate ("Duplicate localization found, key: LOADING_TIP_0" for both files) with error.log adding "The game has loc key collisions". The vanilla value was the one used for `LOADING_TIP_0`, and the other vanilla tips stayed. The duplicate key was seen in one placement only, and only English loading tips were tested.
 - Vanilla defines 163 tips, `LOADING_TIP_0` to `LOADING_TIP_162`, written without a version number (`LOADING_TIP_0: "text"`). A mod file that only defines `LOADING_TIP_0` leaves the other 162 tips in place. The page's result "the only quote shown will be Test1 mod" needs a file that replaces the vanilla one at the same relative path (`localisation/english/loading_tips_l_english.yml`) and defines nothing else. The replacement rule holds. A mod file at `localisation/english/loading_tips_l_english.yml` with only `LOADING_TIP_0` ("Test1 mod") replaced the vanilla file whole: the log showed "Test1 mod" for tip 0 and the bare keys `LOADING_TIP_1` and `LOADING_TIP_2` for the next two, where the control showed vanilla text for all three.
 
@@ -173,9 +173,9 @@ Depending on what your mod is supposed to do, you may want to visit some of thes
 - [Idea modding](idea_modding.md) - How to add/edit National Ideas
 - [Event modding](event_modding.md) - How to add/edit an Event
 
-## Common folder index for 1.19.4.1
+## Common folder index for 1.20.3
 
-`GAME\common\` holds 81 folders and 13 loose files in 1.19.4.1. Each folder is read for the entries named in its row; a file's name inside a folder rarely matters (see the exceptions in the [Modding](modding.md#notes) notes). "Files" counts every file under the folder in vanilla, documentation included. "Doc" names the game's own documentation for that folder: 28 of the 81 folders have one, some only in a subfolder. Open it before writing entries.
+`GAME\common\` holds 81 folders and 13 loose files in 1.20.3. Each folder is read for the entries named in its row; a file's name inside a folder rarely matters (see the exceptions in the [Modding](modding.md#notes) notes). "Files" counts every file under the folder in vanilla, documentation included. "Doc" names the game's own documentation for that folder: 28 of the 81 folders have one, some only in a subfolder. Open it before writing entries.
 
 The links to Collection modding, Game rule modding, Intelligence operation modding, Map mode modding, Occupation and resistance modding, Peace conference modding, Raid modding, Script constant modding and Special project modding point to pages that the live wiki does not have.
 
@@ -189,7 +189,7 @@ The links to Collection modding, Game rule modding, Intelligence operation moddi
 | `ai_focuses` | 8 | AI focus presets that weight research per focus name | [AI focuses](ai_focuses.md) | none |
 | `ai_navy` | 26 | Goal-based naval AI: fleets, goals and taskforce roles (subfolders `fleet`, `goals`, `taskforce`) | none | `_documentation.md`, `taskforce/_documentation.md` |
 | `ai_strategy` | 51 | AI strategy entries that weight AI behaviour (alliances, wars, unit roles, areas) | [AI modding](ai_modding.md#ai-strategies) | `_documentation.md` |
-| `ai_strategy_plans` | 128 | Per-country AI strategy plans | [AI modding](ai_modding.md#ai-strategy-plans) | none |
+| `ai_strategy_plans` | 130 | Per-country AI strategy plans | [AI modding](ai_modding.md#ai-strategy-plans) | none |
 | `ai_templates` | 16 | Target division templates the AI upgrades toward, by role | [AI modding](ai_modding.md#ai-templates) | `_documentation.md` |
 | `autonomous_states` | 21 | Autonomy states (`autonomy_state`) | [Autonomy state modding](autonomy_state_modding.md) | none |
 | `bookmarks` | 2 | Start-date bookmarks and their country entries | [Bookmark modding](bookmark_modding.md) | none |
@@ -206,7 +206,7 @@ The links to Collection modding, Game rule modding, Intelligence operation moddi
 | `defines` | 3 | Lua defines (`NDefines`) | [Defines](defines.md) | none |
 | `difficulty_settings` | 1 | Custom difficulty settings: a modifier with a multiplier for listed countries | [Bookmark modding](bookmark_modding.md#difficulty-settings) | none |
 | `doctrines` | 27 | Doctrine folders, tracks, grand doctrines and subdoctrines (four subfolders) | [Doctrine modding](doctrine_modding.md) | `_documentation.md`, `folders/_documentation.md`, `grand_doctrines/_documentation.md`, `subdoctrines/_documentation.md`, `tracks/_documentation.md` |
-| `dynamic_modifiers` | 11 | Dynamic modifiers (modifiers driven by variables) | [Modifiers](modifiers.md#dynamic-modifiers) | none |
+| `dynamic_modifiers` | 12 | Dynamic modifiers (modifiers driven by variables) | [Modifiers](modifiers.md#dynamic-modifiers) | none |
 | `equipment_groups` | 2 | Named groups of equipment types, used by MIO categories and equipment bonuses | [Equipment modding](equipment_modding.md) | `_documentation.md` |
 | `factions` | 30 | Faction goals, icons, member upgrades and rules (four subfolders) | [Faction modding](faction_modding.md) | `_documentation.md` |
 | `focus_inlay_windows` | 7 | Inlay windows shown inside a focus tree | [National focus modding](national_focus_modding.md#inlay-window) | `documentation.md` |
@@ -214,7 +214,7 @@ The links to Collection modding, Game rule modding, Intelligence operation moddi
 | `game_rules` | 1 | Game rule definitions and their options | [Game rule modding](game_rule_modding.md), [Bookmark modding](bookmark_modding.md#game-rules) | none |
 | `generation` | 1 | `idea_generation`: trait conditions for generated advisors, chiefs and theorists (mostly empty in vanilla) | none | none |
 | `idea_tags` | 1 | Idea categories (slots) and slot ledgers | [Idea modding](idea_modding.md#other-idea-categories) | none |
-| `ideas` | 213 | Ideas, national spirits, laws and advisor ideas | [Idea modding](idea_modding.md) | none |
+| `ideas` | 214 | Ideas, national spirits, laws and advisor ideas | [Idea modding](idea_modding.md) | none |
 | `ideologies` | 1 | Ideology groups, ideologies and party names | [Ideology modding](ideology_modding.md) | none |
 | `intelligence_agencies` | 1 | Intelligence agency names and logos | [Intelligence agency modding](intelligence_agency_modding.md) | none |
 | `intelligence_agency_upgrades` | 2 | Agency upgrade branches and upgrades | [Intelligence agency modding](intelligence_agency_modding.md) | `_documentation.md` |
@@ -225,13 +225,13 @@ The links to Collection modding, Game rule modding, Intelligence operation moddi
 | `modifiers` | 5 | Static modifiers, event modifiers and balance-of-power modifiers | [Modifiers](modifiers.md#static-modifiers) | none |
 | `mtth` | 1 | MTTH variables read as `mtth:name` | [Data structures](data_structures.md#mtth-variables) | none |
 | `names` | 1 | Random name pools per tag: characters, aces, callsigns and operation names | [Country creation](country_creation.md#character-names) | none |
-| `national_focus` | 81 | Focus trees, shared and joint focuses, titlebar styles, search filters | [National focus modding](national_focus_modding.md) | none |
+| `national_focus` | 82 | Focus trees, shared and joint focuses, titlebar styles, search filters | [National focus modding](national_focus_modding.md) | none |
 | `occupation_laws` | 1 | Occupation laws | [Occupation and resistance modding](occupation_and_resistance_modding.md) | none |
-| `on_actions` | 18 | On-action hooks (`on_actions = { }`) | [On actions](on_actions.md) | `_documentation.md` |
+| `on_actions` | 19 | On-action hooks (`on_actions = { }`) | [On actions](on_actions.md) | `_documentation.md` |
 | `operation_phases` | 17 | Phases of intelligence operations | [Intelligence operation modding](intelligence_operation_modding.md) | `_documentation.md` |
 | `operation_tokens` | 2 | Tokens that operations require or grant | [Intelligence operation modding](intelligence_operation_modding.md) | `_documentation.md` |
 | `operations` | 7 | Intelligence operations | [Intelligence operation modding](intelligence_operation_modding.md) | `_documentation.md` |
-| `opinion_modifiers` | 13 | Opinion modifiers | [Modifiers](modifiers.md#opinion-modifiers) | none |
+| `opinion_modifiers` | 14 | Opinion modifiers | [Modifiers](modifiers.md#opinion-modifiers) | none |
 | `peace_conference` | 37 | Peace conference actions, categories, cost modifiers and AI desires | [Peace conference modding](peace_conference_modding.md) | `ai_peace/_documentation.md`, `cost_modifiers/_documentation.md` |
 | `profile_backgrounds` | 1 | Unlockable career profile backgrounds | none | none |
 | `profile_pictures` | 1 | Unlockable career profile pictures | none | none |
@@ -245,8 +245,8 @@ The links to Collection modding, Game rule modding, Intelligence operation moddi
 | `script_constants` | 5 | Script constants (`constant:group.name`) | [Script constant modding](script_constant_modding.md) | `documentation.md` |
 | `scripted_diplomatic_actions` | 1 | Scripted diplomatic actions (vanilla ships only a commented template) | [Scripted GUI modding](scripted_gui_modding.md) | none |
 | `scripted_effects` | 52 | Scripted effects | [Effects](effects.md#scripted-effects) | none |
-| `scripted_guis` | 20 | Scripted GUI definitions | [Scripted GUI modding](scripted_gui_modding.md) | `_documentation.md` |
-| `scripted_localisation` | 42 | Scripted localisation (`defined_text`) | [Localisation](localisation.md#scripted-localisation) | none |
+| `scripted_guis` | 21 | Scripted GUI definitions | [Scripted GUI modding](scripted_gui_modding.md) | `_documentation.md` |
+| `scripted_localisation` | 43 | Scripted localisation (`defined_text`) | [Localisation](localisation.md#scripted-localisation) | none |
 | `scripted_triggers` | 55 | Scripted triggers | [Triggers](triggers.md#scripted-triggers) | none |
 | `special_projects` | 17 | Special projects, project tags, prototype rewards and specialisations (four subfolders) | [Special project modding](special_project_modding.md) | `special_projects_documentation.md`, `projects/documentation.md`, `prototype_rewards/documentation.md`, `specialization/documentation.md` |
 | `state_category` | 13 | State categories (building slots per category) | [State modding](state_modding.md#state-categories) | none |
@@ -260,7 +260,7 @@ The links to Collection modding, Game rule modding, Intelligence operation moddi
 | `unit_leader` | 13 | Unit leader traits and skill-level definitions | [Character modding](character_modding.md#unit-leader-traits) | none |
 | `unit_medals` | 1 | Unit medals and the unit modifiers they grant | none | none |
 | `unit_tags` | 1 | Sub-unit categories (`sub_unit_categories`) | [Unit modding](unit_modding.md#unit-categories) | none |
-| `units` | 297 | One file per sub-unit; subfolders `equipment`, `critical_parts`, `names*`, `unit_modifiers`, `codenames_operatives` | [Unit modding](unit_modding.md), [Equipment modding](equipment_modding.md), [Division modding](division_modding.md) | `equipment/_documentation.md` |
+| `units` | 298 | One file per sub-unit; subfolders `equipment`, `critical_parts`, `names*`, `unit_modifiers`, `codenames_operatives` | [Unit modding](unit_modding.md), [Equipment modding](equipment_modding.md), [Division modding](division_modding.md) | `equipment/_documentation.md` |
 | `wargoals` | 1 | Wargoal types (`wargoal_types`) | none | none |
 
 Loose files directly in `common/`, 13 in total.
@@ -268,7 +268,7 @@ Loose files directly in `common/`, 13 in total.
 | File | Holds |
 | --- | --- |
 | `acclimatation.txt` | Acclimatisation rules (units adapt to cold and hot climates; `gain_when` static modifiers) |
-| `achievements.txt` | Achievement definitions (8,288 lines); see [Achievement modding](achievement_modding.md) |
+| `achievements.txt` | Achievement definitions (8,578 lines); see [Achievement modding](achievement_modding.md) |
 | `ai_attitudes.txt` | Attitudes the AI can take toward another nation (`antagonize`, `annex`, `weaken`, `coalition`, ...) |
 | `ai_personalities.txt` | AI personalities (vanilla: one empty `ai_balanced`) |
 | `alerts.txt` | Alert definitions with a category `HIGH`, `MEDIUM` or `LOW` |

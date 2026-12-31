@@ -116,17 +116,17 @@ BHR_support_neutrals = {
 
 Without `reversed = yes`, this would make every ![Neutrality](media/ai_modding_25696e0a81__img2.png)non-aligned country support BHR. Due to that argument, the strategy is reversed: instead, BHR supports every ![Neutrality](media/ai_modding_25696e0a81__img2.png)non-aligned country.
 
-Facts about `common/ai_strategy/` in 1.19.4.1.
+Facts about `common/ai_strategy/`.
 
-- 968 strategy blocks in 50 files: `default.txt`, `doctrines.txt`, `operatives_default.txt`, `generic_operation_strats.txt`, three `*_operation_strats.txt` files and one file per country. Keys at the top of a block: `enable` (968), `allowed` (841), `abort_when_not_enabled` (608), `abort` (367), `reversed` (9), `enable_reverse` (4), and `ai_strategy` (2684 entries in all).
+- 1016 strategy blocks in 50 files: `default.txt`, `doctrines.txt`, `operatives_default.txt`, `generic_operation_strats.txt`, three `*_operation_strats.txt` files and one file per country. Keys at the top of a block: `enable` (1016), `allowed` (892), `abort_when_not_enabled` (649), `abort` (374), `reversed` (8), `enable_reverse` (4), and `ai_strategy` (2846 entries in all).
 - The documentation asks for either `abort` or `abort_when_not_enabled` in every block, and says to write `abort = { always = no }` for a strategy that should never end. It calls `allowed` a first-step filter that should avoid expensive triggers.
-- Entry keys vanilla uses besides `type`, `id` and `value`: `target` (149), `ratio` (134), `state` and `states`, `area`, `tag`, `strategic_region`, `ordertype`, `execution_type`, `priority`, `execute_order`, `manual_attack`, `target_country` (21), `mission`, `mission_target`, `operation`, `operation_target`, `equipment_type`, `seller`, `num_operatives`, `country_trigger`, `state_trigger`, `order_id`, `subtract_invasions_from_need` and `subtract_fronts_from_need`.
+- Entry keys vanilla uses besides `type`, `id` and `value`: `target` (183), `ratio` (139), `state` and `states`, `area`, `tag`, `strategic_region`, `ordertype`, `execution_type`, `priority`, `execute_order`, `manual_attack`, `target_country` (21), `mission`, `mission_target`, `operation`, `operation_target`, `equipment_type`, `seller`, `num_operatives`, `country_trigger`, `state_trigger`, `order_id`, `subtract_invasions_from_need` and `subtract_fronts_from_need`.
 - `add_ai_strategy` is a country effect with the same block as an entry: `add_ai_strategy = { type = contain id = "SOV" value = -800 }` (`common/scripted_effects/00_scripted_effects.txt`).
 - The `BHR_*` strategy names on this page (`BHR_invade_qatar`, `BHR_support_neutrals`) and `BHR_ai_behavior` are invented examples. Real ids follow `<TAG>_ai_behavior`, see the game rule notes on [Bookmark modding](bookmark_modding.md#game-rules-1).
 
 ### Types
 
-The file named in the next paragraph, `common/ai_strategy/documentation.info`, does not exist in 1.19.4.1. The folder holds `common/ai_strategy/_documentation.md`, headed "updated 2024-11", with 105 strategy tokens in seven groups (diplomacy, fronts and armies, navies, intelligence, production and resources, airforce, raids). This page's tables list 73 of them. The block `ai-types-missing` after the tables lists the 32 it lacks (1.19.4.1 added `stockpile_fuel`), and `ai-types-vanilla-only` adds the 6 types that vanilla uses without the documentation listing them.
+The file named in the next paragraph, `common/ai_strategy/documentation.info`, does not exist. The folder holds `common/ai_strategy/_documentation.md`, headed "updated 2024-11", with 106 strategy tokens in seven groups (diplomacy, fronts and armies, navies, intelligence, production and resources, airforce, raids). This page's tables list 73 of them. The further table after them lists the 33 it lacks (`building_level_target` is new in 1.20.3), and the one after that adds the 6 types that vanilla uses without the documentation listing them.
 
 This list may be outdated. A list of every AI strategy can be found within base game's `/Hearts of Iron IV/common/ai_strategy/documentation.info` file.
 
@@ -1016,7 +1016,7 @@ ai_strategy = {
 }
 ```
 
-The 32 strategy tokens of the documentation's list that no table above names. `id` is the target unless stated. "Used" counts strategy entries in vanilla `ai_strategy/` and `ai_strategy_plans/` (a lower bound). Cells marked (unverified) have no description in the documentation.
+The 33 strategy tokens of the documentation's list that no table above names. `id` is the target unless stated. "Used" counts strategy entries in vanilla `ai_strategy/` and `ai_strategy_plans/` (a lower bound). Cells marked (unverified) have no description in the documentation.
 
 | Type | Parameters | Meaning and value | Used |
 | --- | --- | --- | --- |
@@ -1026,23 +1026,24 @@ The 32 strategy tokens of the documentation's list that no table above names. `i
 | `convoy_raiding_target` | `id` = country, `value` | Importance of convoy raiding against that country, percentage 0 to 100. Vanilla (`ENG.txt`, `JAP.txt`) instead writes a strategic region id as `id` (for example 18, the English Channel) and `value = 150`; comments there say the values sum per naval base and the objective asserts past 150 | 7 |
 | `naval_blockade` | `target_country`, `id` = strategic region, `value` | Blockade importance, percentage 0 to 100. In the doc examples but not in its token list | 0 |
 | `coast_defense` | `id` = strategic region, `value` | Coast defense importance, percentage 0 to 100. In the doc examples but not in its token list | 0 |
-| `equipment_production_surplus_management` | `id` = equipment type, `value` | Weight of what to produce once all normal needs are met. Very high values can disturb the normal need calculation. Vanilla: `infantry_equipment` 10, `support_equipment` 5 | 6 |
+| `equipment_production_surplus_management` | `id` = equipment type, `value` | Weight of what to produce once all normal needs are met. Very high values can disturb the normal need calculation. Vanilla: `infantry_equipment` 10, `support_equipment` and `artillery_equipment` 5 | 6 |
 | `equipment_market_spend_factories` | `value` | Factor on the define `NAI.EQUIPMENT_MARKET_MAX_CIVS_FOR_PURCHASES_RATIO` (0.1): 20 gives a factor of 1.2 | 3 |
-| `equipment_market_for_sale_threshold` | `id` = equipment, `value` | Units of surplus needed before the AI offers the equipment for sale (absolute number) | 32 |
+| `equipment_market_for_sale_threshold` | `id` = equipment, `value` | Units of surplus needed before the AI offers the equipment for sale (absolute number) | 37 |
 | `equipment_market_for_sale_factor` | `id` = equipment, `value` | Factor on `NAI.EQUIPMENT_MARKET_BASE_MARKET_RATIO` (0.2): 50 gives 1.5 | 8 |
 | `equipment_market_max_for_sale` | `id` = equipment, `value` | Most units put on the market; a value of 0 is ignored | 1 |
 | `equipment_market_min_for_sale` | `id` = equipment, `value` | Smallest lot on offer, kept in multiples; overrides `EQUIPMENT_MARKET_DEFAULT_CIC_CHUNK_FOR_SALE` (150) | 2 |
-| `equipment_market_buying_threshold` | `id` = equipment archetype, `value` | Absolute units: 50 means buy 50 more than needed, -20 means buy only when the deficit exceeds 20 | 5 |
+| `equipment_market_buying_threshold` | `id` = equipment archetype, `value` | Absolute units: 50 means buy 50 more than needed, -20 means buy only when the deficit exceeds 20 | 20 |
 | `equipment_market_buy` | `equipment_type` and or `seller`, `value` | Part of the score of what to buy; at least one of the two keys. Related define `EQUIPMENT_MARKET_SCORE_FACTOR_AI_STRAT_WEIGHT` (50) | 4 |
 | `equipment_market_trade_desire` | `id` = trade partner, `value` | Raises acceptance and desire to trade with that country | 13 |
 | `research_tech` | `id` = technology, `value` | Forces research as soon as possible; any positive value | 0 |
-| `air_xp_spend_priority`, `navy_xp_spend_priority` | `id`, `value` | Same ids as `land_xp_spend_priority`: `division_template`, `unlock_doctrine`, `equipment_variant`, `upgrade_xp_cutoff`, and `army_spirit`, `air_spirit` or `navy_spirit` matching the category | 1 and 2 |
+| `air_xp_spend_priority`, `navy_xp_spend_priority` | `id`, `value` | Same ids as `land_xp_spend_priority`: `division_template`, `unlock_doctrine`, `equipment_variant`, `upgrade_xp_cutoff`, and `army_spirit`, `air_spirit` or `navy_spirit` matching the category | 3 and 2 |
 | `raid_target_country` | `id` = country, `value` | Percentage change of the raid chance toward that country: 200 is +200 percent | 1 |
 | `stockpile_fuel` | `start_below`, `stop_above`; both optional and both percentages of the AI's wanted max fuel; no `id`, `target` or `value` | Fuel saving mode: the AI pauses fuel-hungry operations until its reserves recover. `start_below` switches the mode on under that fuel level, `stop_above` keeps it on until fuel climbs above that level. More in the note below the table | 0 |
-| `save_equipment` | `id` = equipment type, `value` | No description; vanilla writes `transport_plane_equipment` 10 and `support_equipment` 100 in `GER.txt`. Probably keeps stock back (unverified) | 9 |
+| `save_equipment` | `id` = equipment type, `value` | No description; vanilla writes for example `transport_plane_equipment` 10 and `support_equipment` 100 in `GER.txt` and `infantry_equipment` 501 or 1001 in the China files. Probably keeps stock back (unverified) | 9 |
 | `template_prio` | `id`, `value` | No description; ids are unit or role tokens (`medium_armor` 21, `light_armor` 19, `cavalry` 17, `motorized` 16, `heavy_armor` 14, `paratroopers` 14, `infantry` 14 and others), values mostly -100 to 100 (10 entries use 111 to 200, and `militia` in `SWI.txt` uses 100000) | 143 |
-| `ai_wanted_divisions_factor` | `value` | No description; vanilla writes 100 and 1000 in `CHI.txt` | 6 |
+| `ai_wanted_divisions_factor` | `value` | No description, and vanilla values range from -30 to 1000 (100 and 1000 in `CHI.txt`, 240 in `HUN.txt`, fractions such as 0.15 in `SOV.txt`) | 8 |
 | `occupation_policy`, `influence`, `activate_crypto`, `decrypt_target` | `id` = country | Listed without description; each has a readable variable `ai_strategy_<type>@<country>` | 0 |
+| `building_level_target` | `id` = building, `target` = state id (province id for a province building), `value` = level | Builds up to that level there. All missing levels are queued at once ahead of other construction, and values of several active strategies for the same building and target are added | 34 |
 | `build_airplane`, `build_ship` | | Listed without description. The unit ratio text says the game itself sets `build_airplane` values from `unit_ratio`, so do not script it | 0 |
 | `convoy_efficiency_to_cancel_trades`, `min_convoy_efficiency_factor_for_war_support_hit`, `fuel_buffer`, `wanted_supply_trucks`, `wanted_supply_trains` | `value` | Listed without description; the page already covers `min_wanted_supply_trucks` and `min_wanted_supply_trains` | 0 |
 
@@ -1050,15 +1051,15 @@ Notes on rows of the table above:
 
 - `stockpile_fuel`: while the mode is on, the fuel budget of air and naval missions is throttled and land attack plans are stood down, plans already executing included. Army fuel use itself is not throttled, so units already moving, exercising or in combat keep burning fuel. `stop_above` must be above `start_below`; an inverted pair, a `start_below` without `stop_above` and a block with neither are errors on load. `stop_above` alone adds no trigger and only replaces the default recovery threshold, the define `NAI.FUEL_RATIO_TO_EXIST_FUEL_SAVING_MODE` (0.6, so 60 percent). Wanted max fuel follows the country's maximum army, navy and air fuel use (the `WANTED_MAX_FUEL_BUFFER_IN_DAYS_FOR_*` defines, 60 days each), can be scaled with `fuel_buffer`, and is capped at the real fuel capacity, so a `stop_above` near 100 asks for a nearly full stockpile. Several active blocks do not add up: the strictest value of each threshold wins. `front_control` with `execute_order = yes` and fronts the AI considers desperate override it, faction attack pings do not. Doc example: `start_below = 30`, `stop_above = 80`
 
-All 32 tokens (and `naval_blockade`, `coast_defense`) are also standalone strings in the 1.19.4.1 `hoi4.exe`. (unverified) read-only grep, no test.
+All 33 tokens (and `naval_blockade`, `coast_defense`) are also standalone strings in the 1.20.3 `hoi4.exe`. (unverified) read-only grep, no test.
 
-Types that vanilla uses but the 1.19.4.1 token list does not contain. Meaning of `recruit_scientist` and `naval_invasion_support_priority` is read from the ids, not stated in a game file (unverified).
+Types that vanilla uses but the token list does not contain. Meaning of `recruit_scientist` and `naval_invasion_support_priority` is read from the ids, not stated in a game file (unverified).
 
 | Type | Seen as | Used |
 | --- | --- | --- |
 | `spent_faction_initiative_priority` | `id` = `program`, `unlock_doctrine_sharing` or `unlock_faction_commander`, `value`. Ids and meaning are in `common/factions/_documentation.md`; see the end of [Faction modding](faction_modding.md) | 9 |
 | `become_head_of_crypto`, `become_head_of_counter_intel`, `become_head_of_operations` | `value` only; the same shape as `become_spymaster`, listed in `common/factions/_documentation.md` | 2, 1, 1 |
-| `recruit_scientist` | `id = specialization_land` or `specialization_nuclear`, `value = 100`, in `default.txt`. Probably weighs which scientist specialization to recruit | 4 |
+| `recruit_scientist` | `id = specialization_land`, `specialization_nuclear`, `specialization_naval` or `specialization_air`, `value = 100`, in `default.txt`. Probably weighs which scientist specialization to recruit | 4 |
 | `naval_invasion_support_priority` | `id` = strategic region number (the comment says "Central Mediterranean" for 29), `value = 200` for five regions and 25 and then -100 for region 84, in `ENG.txt`. Probably raises where invasion support goes | 7 |
 
 Three fixes to the tables above.
@@ -1110,13 +1111,13 @@ Strategies that take an AI area key: `area_priority`, `front_control`, `front_un
 
 AI focuses, defined within `/Hearts of Iron IV/common/ai_focuses/*.txt` files, are used to tell the game which technology categories and focuses the AI should pick depending on its currently-pursued focuses.
 
-`common/ai_focuses/` files do not choose national focuses. In 1.19.3 each block holds only `research = { <technology category> = <weight> }`. National focus lists belong to strategy plans (`ai_national_focuses`, `focus_factors`) below. The nine focus ids, their `ai_focus_<x>_factor` modifiers and the file format are on [AI focuses](ai_focuses.md).
+`common/ai_focuses/` files do not choose national focuses. Each block holds only `research = { <technology category> = <weight> }`. National focus lists belong to strategy plans (`ai_national_focuses`, `focus_factors`) below. The nine focus ids, their `ai_focus_<x>_factor` modifiers and the file format are on [AI focuses](ai_focuses.md).
 
 ## AI peace
 
-This section is partly outdated for 1.19.4.1. The checked reference is [Peace conference modding](peace_conference_modding.md). What differs:
+This section is partly outdated. The checked reference is [Peace conference modding](peace_conference_modding.md). What differs:
 
-- The "Pre-1.12" folder `common/ai_peace/` does not exist in 1.19.4.1. The only peace AI folder is `common/peace_conference/ai_peace/` (16 files: `00_misc.txt`, `yalta.txt`, `warlords.txt` and country files). The old action blocks `annex`, `puppet_all` and `puppet_state` have no counterpart: entries now have exactly `peace_action_type`, `enable` and `ai_desire`.
+- The "Pre-1.12" folder `common/ai_peace/` does not exist. The only peace AI folder is `common/peace_conference/ai_peace/` (17 files: `00_misc.txt`, `yalta.txt`, `warlords.txt` and country files). The old action blocks `annex`, `puppet_all` and `puppet_state` have no counterpart: entries now have exactly `peace_action_type`, `enable` and `ai_desire`.
 - The documented action types are `take_states`, `puppet`, `force_government` and `liberate`. `take_navy`, listed above as a fifth type, is not one: no vanilla file uses it as a `peace_action_type`, so give a `take_navy` AI desire no weight.
 - Scopes in an entry, as the documentation states them: `ROOT` is the negotiator, `FROM` the taker (who owns the result), `FROM.FROM` the giver and `FROM.FROM.FROM` the state. The text above calls `FROM` the country that undergoes the action; that reading differs.
 - All active entries for an action are summed and a total of 0 or lower means the AI does not take it; the documentation example also reads `ai_desire = 100` as +100 percent. The -1000 and 1000 meanings stated above are not in the documentation. The scale is discussed on the Peace conference page.
@@ -1297,12 +1298,12 @@ Other blocks that also assign bonuses are `ideas = { ... }` and `traits = { ... 
 
 `weight = { ... }` is a [MTTH block](#mtth-blocks) assigning an overall weight to the plan. This multiplies each factor within the AI strategy plan by the weight before applying them. A weight of 1.25 will turn a focus factor of 4 into 5 before applying it, for instance. This can be used to make the AI follow the strategy plan more strictly in some cases and less strictly in others.
 
-Facts about plans in 1.19.4.1.
+Facts about strategy plans.
 
-- 376 plan blocks in 128 files. Top-level keys and how often they occur: `enable` 376, `abort` 368, `name` 366, `allowed` 366, `ideas` 365, `desc` 364, `weight` 362, `ai_national_focuses` 352, `research` 351, `focus_factors` 252, `traits` 125, `ai_strategy` 61. A plan can repeat a key: `focus_factors` sits in 250 plans and the 61 `ai_strategy` entries sit in 32 plans. No other top-level key occurs, so the key list above is complete.
-- `weight` is a weight block: 361 plans use `modifier` and 359 use `factor`. `research` keys are technology categories such as `artillery` (96 plans), `infantry_tech` (88), `support_tech` (88) and `industry` (87). `traits` lists country leader or advisor trait ids such as `captain_of_industry` (75 plans) and `war_industrialist` (56). `ideas` lists idea ids and spirits.
-- 70 plan files test `is_historical_focus_on = yes` in `enable`, usually together with `has_game_rule` (68 of them). Plan ids and file names follow `<TAG>_historical_strategy_plan` and `<TAG>_alternate_strategy_plan` by habit, nothing requires it.
-- 124 plan files carry an `ai_national_focuses` list; `focus_factors` of 0 bans a focus (`GER_prioritize_economic_growth = 0` in `GER_historical_strategy_plan.txt`).
+- 384 plan blocks in 130 files. Top-level keys and how often they occur: `enable` 384, `name` 374, `allowed` 374, `desc` 372, `abort` 371, `ideas` 365, `weight` 364, `ai_national_focuses` 360, `research` 358, `focus_factors` 256, `traits` 127, `ai_strategy` 61. A plan can repeat a key: `focus_factors` sits in 254 plans and the 61 `ai_strategy` entries sit in 32 plans. No other top-level key occurs, so the key list above is complete.
+- `weight` is a weight block: 363 plans use `modifier` and 364 use `factor`. `research` keys are technology categories such as `artillery` (103 plans), `infantry_tech` (95), `support_tech` (95) and `industry` (94). `traits` lists country leader or advisor trait ids such as `captain_of_industry` (77 plans) and `war_industrialist` (58). `ideas` lists idea ids and spirits.
+- 71 plan files test `is_historical_focus_on = yes` in `enable`, usually together with `has_game_rule` (69 of them). Plan ids and file names follow `<TAG>_historical_strategy_plan` and `<TAG>_alternate_strategy_plan` by habit, nothing requires it.
+- 126 plan files carry an `ai_national_focuses` list; `focus_factors` of 0 bans a focus (`GER_prioritize_economic_growth = 0` in `GER_historical_strategy_plan.txt`).
 
 ### Example
 
@@ -1426,13 +1427,13 @@ In addition, the optional replace-with chain. If the match score is at least 're
 - `replace_with =` Optional: Other target template to replace currently targeted template with. Also affects fielded divisions when upgrading in the field.
 - `target_min_match =` Optional: Match score between the best matching template and the target template defined by 'replace_with' has to be at least this high in order for the switch to happen.
 
-What the 1.19.4.1 documentation and vanilla add for division templates.
+What the documentation and vanilla add for division templates.
 
 - The documentation (headed "updated 2024-08") says the system was reworked in 2023-10 and that some old parameters are being deprecated or renamed. It names two debug commands: `imgui show ai_templates` (targeted templates and best matches) and `imgui show ai_division_production` (divisions wanted per role).
-- Vanilla has 69 role entries and 143 target templates in 15 files. Role-level keys: `role`, `upgrade_prio` (all), `available_for` (58), `blocked_for` (7) and `front_role_override = offence` (2: `mechanized_assault` for GER and `heavy_armor` for SOV; the `front_armor_score` documentation mentions it). No vanilla role entry has a role-level `enable`, though the list above gives one: the only `enable` in vanilla (`templates_JAP.txt`) sits inside a target template. The documentation's role example shows none either. The engine does not accept one at role level: an `enable = { always = no }` block directly next to `role =` logged "Unexpected token: always" with the line inside the block, while an `enable` inside a target template drew no error. The test file was new, not a copy of a vanilla templates file, and the AI's template behaviour was not compared.
-- Target-template keys in vanilla: `upgrade_prio` and `target_template` (143 each), `division_names_group` (54), `custom_icon` (20), `reinforce_prio` and `replace_at_match` (19 each), `replace_with` and `target_min_match` (18 each), `can_upgrade_in_field` (7), `enable` (1).
+- Vanilla has 67 role entries and 143 target templates in 15 files. Role-level keys: `role`, `upgrade_prio` (all), `available_for` (56), `blocked_for` (7) and `front_role_override = offence` (2: `mechanized_assault` for GER and `heavy_armor` for SOV; the `front_armor_score` documentation mentions it). No vanilla role entry has a role-level `enable`, though the list above gives one: the only `enable` in vanilla (`templates_JAP.txt`) sits inside a target template. The documentation's role example shows none either. The engine does not accept one at role level: an `enable = { always = no }` block directly next to `role =` logged "Unexpected token: always" with the line inside the block, while an `enable` inside a target template drew no error. The test file was new, not a copy of a vanilla templates file, and the AI's template behaviour was not compared.
+- Target-template keys in vanilla: `upgrade_prio` and `target_template` (143 each), `division_names_group` (52), `custom_icon` (27), `reinforce_prio` (23), `replace_at_match` (16), `replace_with` and `target_min_match` (15 each), `can_upgrade_in_field` (6), `enable` (1).
 - `target_template` takes `regiments` (143), `support` (142) and `regimental_support` (114): `regimental_support = { anti_air_battery = 1 mot_fire_support = 1 }` in `templates_GER.txt`. The block is in neither the template documentation nor the list above.
-- Role tokens vanilla defines: `armor`, `garrison`, `infantry`, `mountaineers`, `marines`, `paratroopers`, `militias`, `motorized`, `mobile`, `suppression`, `heavy_armor`, `anti_armor`, `mechanized_assault`, `irregular_infantry`, `rangers_role`, `hq_role`, `mega_heavy_breakthrough_role`, `super_heavy_breakthrough_role`. `role_ratio` strategies target these (313 uses).
+- Role tokens vanilla defines: `armor`, `garrison`, `infantry`, `mountaineers`, `marines`, `paratroopers`, `militias`, `motorized`, `mobile`, `suppression`, `heavy_armor`, `mechanized_assault`, `irregular_infantry`, `rangers_role`, `hq_role`, `mega_heavy_breakthrough_role`, `super_heavy_breakthrough_role`. `role_ratio` strategies target these (315 uses).
 - `infantry_1` and `infantry_2` in the example are free block names, as in the documentation's own example. Real vanilla names are like `light_armor_default_ENG` and `medium_armor_2_ENG`.
 - Triggers that read this system: `ai_has_role_template = <role>` (used in `ai_templates/generic.txt`), `ai_has_role_division`, `has_template_ai_majority_unit`.
 
@@ -1562,11 +1563,11 @@ These arguments are used within a design definition:
 - `requirements = { ... }` is a list of modules that the AI *must* have. This follows the same formatting as a specified module slot within a target variant's modules block: `module = tank_flamethrower`, `any_of = { ... }`, etc. However, this is not tied to a specific slot.
 - `allowed_modules = { ... }` is a list of modules that the AI can use after the requirements in the target variant are met. If a module isn't here, it'll never be picked. The modules specified first take priority over the later ones.
 
-What the 1.19.4.1 documentation and vanilla add for equipment designs.
+What the documentation and vanilla add for equipment designs.
 
-- Vanilla has 268 design groups with 822 designs in 22 files: `category = land` 147, `naval` 81 and `air` 40. The documentation notes that naval support began in 1.6.0 and land in 1.11.0; it does not name `air`, which vanilla uses (`generic_planes.txt` and others).
-- `available_for` and `blocked_for`: if `available_for` is empty every country not in `blocked_for` may use the group; if it is not empty only listed countries that are not in `blocked_for` may. So `blocked_for` still applies together with `available_for`, unlike the list above suggests. `generic_planes.txt` writes `blocked_for = {GER ENG USA ITA}` with an empty `available_for = {}`.
-- Design keys the list above lacks: `history = yes` (820 of 822 designs; the documentation says it decides the designer folder the design appears in), `visible = no` (9), `design_team = <id>` (1, `ENG_naval.txt`), and the capitalised `Name = illustrious_class` (1) next to `name` (82). `role_icon_index` appears in 296 designs, all in naval files.
+- Vanilla has 269 design groups with 831 designs in 22 files: `category = land` 147, `naval` 81 and `air` 41. The documentation notes that naval support began in 1.6.0 and land in 1.11.0; it does not name `air`, which vanilla uses (`generic_planes.txt` and others).
+- `available_for` and `blocked_for`: if `available_for` is empty every country not in `blocked_for` may use the group; if it is not empty only listed countries that are not in `blocked_for` may. So `blocked_for` still applies together with `available_for`, unlike the list above suggests. `generic_planes.txt` writes `blocked_for = {GER ENG USA ITA SOV}` with an empty `available_for = {}`.
+- Design keys the list above lacks: `history = yes` (829 of 831 designs; the documentation says it decides the designer folder the design appears in), `visible = no` (9), `design_team = <id>` (1, `ENG_naval.txt`), and the capitalised `Name = illustrious_class` (1) next to `name` (82). `role_icon_index` appears in 296 designs, all in naval files.
 - `allowed_types`, described above, is in neither the documentation nor any vanilla `ai_equipment` file. Do not rely on it. Whether the engine still reads it is unverified.
 - `target_variant` always has `match_value`, `type` and `modules`; `upgrades` appears in 368 designs; `requirements` in 33; `enable` in 255. `upgrade > current` inside a slot block is used 12 times, all in naval files (the form `upgrade = current` that the documentation also shows is never used). A slot written `<slot> = empty` fails the match for any module; `<slot> > empty` fails only an empty slot.
 - `BHR_light_tanks` in the example is an invented group name. Roles are free tokens and also the ids of `role_ratio` strategies; vanilla naval roles include `naval_screen`, `naval_escort`, `naval_submarine`, `naval_carrier`, `naval_cruiser_light`, `naval_cruiser_heavy`, `naval_capital_bb`, `naval_capital_bc`, `naval_mine_layer` and `naval_mine_sweeper`.
@@ -1736,16 +1737,3 @@ Console commands for AI work. Several are marked "Not available in release build
 | `enable_ai`, `disable_ai`, `human_ai` | Switch the AI on or off, or give human countries AI control |
 | `emulate_ai_operative_assignment` | Log what the operative AI would do this tick |
 | `imgui show ai_templates`, `imgui show ai_division_production`, `imgui show ai_navy` | Debug views for templates, wanted divisions and naval goals. |
-
-### Strategy types new in 1.20.3
-
-`building_level_target` makes the AI build a building in one place until it reaches a level. `id` is the building, `target` the state ID, or the province ID for a province building, and `value` the level. All missing levels are queued at once, ahead of other construction, and values of several active strategies for the same building and target are added.
-
-```
-ai_strategy = {
-	type = building_level_target
-	id = infrastructure
-	target = 64
-	value = 5
-}
-```

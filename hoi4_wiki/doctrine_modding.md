@@ -25,9 +25,9 @@ Vocabulary of the doctrine system: a **folder** is a doctrine category, a **gran
 
 The track file is deliberately tiny: the subdoctrine names the track it fits, and the grand doctrine names the tracks it contains.
 
-Vanilla size in 1.19.4.1: 4 folders (`folders/doctrine_folders.txt`), 12 grand doctrines in 4 files, 14 tracks in 4 files, 95 subdoctrines in 13 files under `subdoctrines/air/`, `land/`, `sea/` and `special_forces/`. The wiki says subdoctrine files may sit in any subfolder; the other three kinds are flat in vanilla.
+Vanilla size in 1.20.3: 4 folders (`folders/doctrine_folders.txt`), 12 grand doctrines in 4 files, 14 tracks in 4 files, 95 subdoctrines in 13 files under `subdoctrines/air/`, `land/`, `sea/` and `special_forces/`. The wiki says subdoctrine files may sit in any subfolder; the other three kinds are flat in vanilla.
 
-The doctrine window is built from this data. `interface/doctrines/doctrines_view.gui` has an empty `folders_grid` that the game fills with one `doctrine_folder_tab` per folder, and a `tracks_grid` sized by code from the number of tracks, so a new folder, track, grand doctrine or subdoctrine needs sprites and localisation but no new container window. The `countrydoctrinetreeview.gui` containers that the Technology modding page describes belong to the old tech-based doctrine screen: none of the 552 vanilla technologies uses `doctrine = yes`.
+The doctrine window is built from this data. `interface/doctrines/doctrines_view.gui` has an empty `folders_grid` that the game fills with one `doctrine_folder_tab` per folder, and a `tracks_grid` sized by code from the number of tracks, so a new folder, track, grand doctrine or subdoctrine needs sprites and localisation but no new container window. The `countrydoctrinetreeview.gui` containers that the Technology modding page describes belong to the old tech-based doctrine screen: none of the 553 vanilla technologies uses `doctrine = yes`.
 
 The grand doctrine ids the game uses are `new_mobile_warfare`, `superior_firepower`, `grand_battleplan`, `mass_assault`, `new_fleet_in_being`, `new_convoy_raiding`, `new_base_strike`, `new_strategic_destruction`, `new_battlefield_support`, `new_operational_integrity`, `special_forces_quantity` and `special_forces_quality`. The id `mobile_warfare`, which the effect and trigger documentation use in their examples, is not a vanilla grand doctrine id.
 
@@ -83,7 +83,7 @@ add_doctrine_cost_reduction = {
 }
 ```
 
-`add_doctrine_cost_reduction` appears in 80 vanilla files; `category` is `land_doctrine` in 183 blocks, `air_doctrine` in 121, `naval_doctrine` in 113, `special_forces_doctrine` in 83 and `cat_marines_doctrine` in 3, all names from `technology_categories`. `add_mastery_bonus` appears in 44 files, `add_mastery` in 22, `add_daily_mastery` in 2, `set_sub_doctrine` in 10 and `set_grand_doctrine` in 319 (318 of them under `history/`). The two snippets come from `common/decisions/JAP.txt` and `common/decisions/CZE.txt`.
+`add_doctrine_cost_reduction` appears in 81 vanilla files; `category` is `land_doctrine` in 187 blocks, `air_doctrine` in 122, `naval_doctrine` in 113 and `special_forces_doctrine` in 83, with a few uses of narrower technology categories such as `cat_marines_doctrine` and `cat_mountaineers_doctrine`. `add_mastery_bonus` appears in 45 files, `add_mastery` in 23, `add_daily_mastery` in 2, `set_sub_doctrine` in 10 and `set_grand_doctrine` in 313 (312 of them under `history/`). The two snippets come from `common/decisions/JAP.txt` and `common/decisions/CZE.txt`.
 
 Triggers, all in country scope.
 
@@ -97,7 +97,7 @@ Triggers, all in country scope.
 | `has_mastery` | `{ amount = 200 track = infantry }` | any track of that type has at least that mastery |
 | `has_mastery_level` | `{ amount = 2 sub_doctrine = mobile_infantry }` | that many rewards of the subdoctrine are reached |
 
-Vanilla uses `has_doctrine` in 16 files, `has_mastery_level` in 3, `has_completed_track` in 2 (including `common/achievements.txt`), `has_completed_subdoctrine` and `has_subdoctrine_in_track` in 1 each, and `has_any_grand_doctrine` and `has_mastery` in none.
+Vanilla uses `has_doctrine` in 16 files, `has_mastery_level` in 2, `has_completed_track` in 2 (including `common/achievements.txt`), `has_completed_subdoctrine` and `has_subdoctrine_in_track` in 1 each, and `has_any_grand_doctrine` and `has_mastery` in none.
 
 The documentation also lists the trigger `land_doctrine_level` ("checks researched land doctrine level"). No vanilla file uses it. It no longer follows doctrine progress: `land_doctrine_level` read 0 (above 0 FALSE, below 1 TRUE) for a country at the start, and it stayed 0 after `set_grand_doctrine` and again after `set_sub_doctrine`, although `has_any_grand_doctrine` for land read TRUE. The doctrines were set by effect, not bought with experience or finished track by track, so a nonzero level after real progress is not excluded. The form `land_doctrine_level = 1` was refused as an invalid compare token in an earlier run.
 
@@ -167,6 +167,7 @@ Activation effects are shared by grand doctrines, milestones, subdoctrines and r
 | Tactic | `enable_tactic = tactic_unexpected_thrust` | Tactic ids come from `common/combat_tactics.txt`. |
 | Unit stat bonus | `category_tanks = { max_organisation = 1 }` or `armored_car = { ... }` | The key is a unit category or a sub-unit id. A terrain block may nest inside (`snow = { attack = 0.15 }`). |
 | Equipment bonus | `equipment_bonus = { capital_ship = { naval_range = 0.10 instant = yes } }` | Use this, not the `add_equipment_bonus` effect, because the effect does not remove the bonus when the doctrine changes. The key is an equipment type, archetype or equipment group. |
+| Sub-unit HP | `max_strength = 0.25` or `max_strength_factor = 0.15` | `max_strength` adds flat HP, `max_strength_factor` a percentage. The factor works only in unit stat bonuses (doctrines, technologies, `add_unit_bonus`, unit definitions); inside `equipment_bonus`, equipment, modules, MIO traits and policies or `battalion_mult` it is a load error. |
 | Scripted effect | `effect = { add_tech_bonus = { ... } }` | Any country effect, for example `add_tech_bonus` or `unlock_subunit`. |
 
 Vanilla confirms `snow` inside a unit block and `effect = { unlock_subunit = rangers_support }` in `common/doctrines/subdoctrines/special_forces/special_forces_subdoctrines.txt`, and tactic ids in `common/combat_tactics.txt`. Equipment groups are defined as the [Equipment modding](equipment_modding.md) page and `common/equipment_groups/_documentation.md` describe.
@@ -180,7 +181,7 @@ Vanilla grand doctrines.
 | air | air | 100 | `new_strategic_destruction`, `new_battlefield_support`, `new_operational_integrity` | `fighter_aircraft`, `strike_aircraft`, `medium_aircraft`, `heavy_aircraft` |
 | special_forces | army | 60 | `special_forces_quantity`, `special_forces_quality` | `special_forces_first`, `special_forces_second` |
 
-The vanilla AI weight of a grand doctrine is mostly `base = 1`: `new_mobile_warfare` and `superior_firepower` add `modifier = { factor = 0 is_major = no }`, `new_battlefield_support` and `new_convoy_raiding` add `modifier = { factor = 10 is_major = no }`, and `grand_battleplan` has `base = 2`. Names are plain localisation keys: id `new_mobile_warfare` uses `name = GRAND_DOCTRINE_MOBILE_WARFARE` and `description = GRAND_DOCTRINE_MOBILE_WARFARE_DESC`. Icons are `GFX_doctrine_<x>_medium` sprites in `interface/doctrines/doctrines.gfx`.
+The vanilla AI weight of a grand doctrine is mostly `base = 1`: `new_mobile_warfare` and `superior_firepower` add `modifier = { factor = 0 is_major = no }`, `new_battlefield_support` and `new_convoy_raiding` add `modifier = { factor = 10 is_major = no }`, `mass_assault` adds `modifier = { factor = 100 original_tag = ROM }`, and `grand_battleplan` has `base = 2`. Names are plain localisation keys: id `new_mobile_warfare` uses `name = GRAND_DOCTRINE_MOBILE_WARFARE` and `description = GRAND_DOCTRINE_MOBILE_WARFARE_DESC`. Icons are `GFX_doctrine_<x>_medium` sprites in `interface/doctrines/doctrines.gfx`.
 
 ## Tracks
 
@@ -240,7 +241,7 @@ Reward blocks. Each reward is a block with an optional `mastery = <number>` (mas
 
 What vanilla does.
 
-- 95 subdoctrines; 94 have 5 rewards and `peoples_war` has 4.
+- 95 subdoctrines; 94 have 5 rewards and `peoples_war` has 4. The 1.20.3 file `subdoctrines/sea/navy_submarine_doctrines.txt` is one closing brace short at its end; do not copy it as a template without adding the brace.
 - 44 rewards set `mastery`: 40 use 60 and 4 use 50. The rest use the default 100.
 - `xp_cost` is 100 for 83 subdoctrines, 60 for 8 and 50 for 4.
 - 92 set `available` (all but `tank_destroyer_force`, `field_engineering` and `coastal_defence_fleet`) and 85 set `ai_will_do`; the 10 without it are `battleship_antiair_screen`, `escort_carrier_support`, `broad_naval_support`, `anti_aircraft_cruisers`, `screen_support_focus`, `jeune_ecole`, `patrol_boats`, `submarine_coastal_defense`, `coastal_minelaying` and `long_range_submarines`. 47 set `visible`, usually `has_dlc = "..."` or its negation.
@@ -276,7 +277,7 @@ Country modifiers that touch doctrines.
 | `<subdoctrine id>_mastery_gain_factor` | mastery gain of the tracks that hold that subdoctrine | `guerilla_war_mastery_gain_factor`, `peoples_war_mastery_gain_factor` |
 | `<track id>_track_mastery_gain_factor` | mastery gain of that track | `fighter_aircraft_track_mastery_gain_factor = 0.05`, `operations_track_mastery_gain_factor` |
 
-`common/doctrines/_documentation.md` writes the first mastery form as `[folder_name]_track_mastery_gain_factor` with the example `land_track_mastery_gain_factor`. The modifier documentation and vanilla script disagree with it: the folder form has no `_track` (`land_mastery_gain_factor`, 13 vanilla uses; `land_track_mastery_gain_factor` has none), and `_track_` belongs to track ids. Use the forms in the table. `documentation/modifiers_documentation.md` lists `air land naval special_forces` under `<Doctrine>_mastery_gain_factor` next to every grand doctrine and subdoctrine id, and the 14 track ids under `<Doctrine>_track_mastery_gain_factor`.
+`common/doctrines/_documentation.md` writes the first mastery form as `[folder_name]_track_mastery_gain_factor` with the example `land_track_mastery_gain_factor`. The modifier documentation and vanilla script disagree with it: the folder form has no `_track` (`land_mastery_gain_factor`, 15 vanilla uses; `land_track_mastery_gain_factor` has none), and `_track_` belongs to track ids. Use the forms in the table. `documentation/modifiers_documentation.md` lists `air land naval special_forces` under `<Doctrine>_mastery_gain_factor` next to every grand doctrine and subdoctrine id, and the 14 track ids under `<Doctrine>_track_mastery_gain_factor`.
 
 The documentation says the localisation of the mastery gain modifiers is mapped automatically, so they need no keys of their own.
 

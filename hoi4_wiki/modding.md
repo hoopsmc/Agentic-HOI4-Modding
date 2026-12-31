@@ -30,7 +30,7 @@ Official modding guides made by Paradox on Youtube.
 - **Debug** effectively by enabling [the debug mode](#debug-mode). Do this by adding **-debug** to your launch options in Steam. The launch options are accessed in the menu opened by right-clicking the game and choosing 'Properties..'.
    Alternatively, in Windows it's possible to create a shortcut to the hoi4.exe or dowser.exe file, and then to open the shortcut's properties and append -debug (separated by a space) after the path's end, such as `"C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\hoi4.exe" -debug`.
 
-Vanilla does not follow "UTF-8 without BOM for every text file". All 2,093 localisation `.yml` files start with the byte order mark, as the page says. For script, 235 of 2,224 `common/**/*.txt`, 87 of 128 `events/*.txt` and 942 of 2,058 `history/**/*.txt` also start with one, while none of the 616 `interface/*.gfx` and `*.gui` files do. A BOM in script is therefore tolerated; omit it in new script files. The full table is on [Mod structure](mod_structure.md#general-rules).
+Vanilla does not follow "UTF-8 without BOM for every text file". All 2,163 localisation `.yml` files start with the byte order mark, as the page says. For script, 236 of 2,234 `common/**/*.txt`, 87 of 129 `events/*.txt` and 942 of 2,058 `history/**/*.txt` also start with one, while none of the 615 `interface/*.gfx` and `*.gui` files do. A BOM in script is therefore tolerated; omit it in new script files. The full table is on [Mod structure](mod_structure.md#general-rules).
 
 ## Text editor
 
@@ -226,7 +226,7 @@ In particular, these contents are notable contents of the user directory:
 
 **If there are non-ASCII characters in the path to the user directory, it may not work as intended**. In particular, the game will be unable to open error.log (but will change it regardless) or mods stored there. To circumvent this, either just mods may be moved to a different folder by modifying the `path` in the [user-specific descriptor](#mod-structure) or it's possible to move the entire user directory by editing `/Hearts of Iron IV/launcher-settings.json` and moving the files accordingly.
 
-What the game files say about the user directory in 1.19.4.1.
+What the game files say about the user directory in 1.20.3.
 
 - `launcher-settings.json` sets `gameDataPath` to `%USER_DOCUMENTS%/Paradox Interactive/Hearts of Iron IV` and `ingameSettingsPath` to `pdx_settings.json`. The [Localisation](localisation.md) page says `pdx_settings.txt`, and `hoi4.exe` also contains that name as a string,. For the language the file is `pdx_settings.txt`, and no `pdx_settings.json` existed in the folders checked. Where other settings are stored was not tested. (unverified)
 - Its `gameCachePaths` list names these user-directory entries: `buildings_nudger_markers.txt`, `cache/`, `continue_game.json`, `game rules/`, `map/`, `mod/`, `naval_dist.cache`, `naval_dist_checksum.cache`, `playlists/`, `pops_filestorage.index`, `pops_filestorage/` and `shadercache/`.
@@ -275,9 +275,11 @@ The **checksum**, the 4-character alphanumeric code that can be seen next to the
 
 Load-order and checksum facts that the game files confirm.
 
-- `dlc/` holds 12 DLC folders and `integrated_dlc/` four more (`dlc018`, `dlc020`, `dlc022`, `dlc023`). They hold `gfx/`, `interface/`, `music/`, `portraits/` and `sound/` content (`dlc014` holds wallpapers), a `dlcNNN.dlc` descriptor and `thumbnail.png`. None has `common/`, `events/` or `history/`; `dlc003` ships a zip that was not opened. This supports the page's statement that DLC code lives in the base game behind `has_dlc`.
+- `dlc/` holds 12 DLC folders, one of them empty (`dlc023_man_the_guns`), and `integrated_dlc/` four more (`dlc018`, `dlc020`, `dlc022`, `dlc023`). They hold `gfx/`, `interface/`, `music/`, `portraits/` and `sound/` content (`dlc014` holds wallpapers), a `dlcNNN.dlc` descriptor and `thumbnail.png`. None has `common/`, `events/` or `history/`; `dlc003` ships a zip that was not opened. This supports the page's statement that DLC code lives in the base game behind `has_dlc`.
 - `checksum_manifest.txt` lists the checksummed folders, each with its sub-folders: `common` (`.txt`, `.lua`), `events` (`.txt`), `history` (`.txt`) and `map` (`.txt`, `.map`, `.bmp`, `.csv`). `localisation`, `interface`, `gfx`, `music`, `sound` and `portraits` are not listed, so a mod that only changes those leaves the checksum alone.
 - The manifest has no exclusion lines, and `map/terrain/` holds two `.bmp` files (`Tree_season.bmp`, `Tree_tint.bmp`) that match the `map` plus `.bmp` entry. The page's "other than `map/terrain/`" is therefore not what the manifest says; its 62 `.dds` files are the part that no entry matches. The engine counts `Tree_tint.bmp`: a mod override with its last byte changed changed one of the 91 values in the `dump_checksum` output (slot 3). A byte-identical override also changed five values against no file, so the sum is not a pure content hash of the `.bmp` and its presence counts too. Which category each slot stands for is not known, and the checksum shown on the main menu was not read. The second file, `Tree_season.bmp`, was not overridden, so that it counts is unverified.
+
+The arrow definition file the text below calls `gfx/maparrows/maparrow.txt` is `gfx/maparrows/maparrows.txt`.
 
 ### Folder structure
 
@@ -294,10 +296,10 @@ These folders are common to edit within mods:
 - `/Hearts of Iron IV/sound/`: This folder is used to define sounds that play elsewhere, usually tied to an element of the GUI. This also includes such entries as the division voicelines.
 - `/Hearts of Iron IV/portraits/`: This folder is used to assign sprites as portraits for randomly-generated generic characters.
 
-Other top-level folders in the 1.19.4.1 game folder that the list above omits. For the 81 folders inside `common/` see the index on [Mod structure](mod_structure.md#common-folder-index-for-11941).
+Other top-level folders in the 1.20.3 game folder that the list above omits. For the 81 folders inside `common/` see the index on [Mod structure](mod_structure.md#common-folder-index-for-1203).
 
 - `documentation/` holds the generated reference, each as `.md` and `.html`: effects, triggers, modifiers, dynamic variables, console commands, localisation objects and formatters, script concepts, collection inputs and operators, and math functions. A further 39 documentation files (`.md`) sit inside `common/` folders.
-- `tests/` holds 34 `.txt` files of scripted test bundles. `tests/_documentation.info` says each file is one bundle of `tests = { ... }` and that results go to `logs/tests/` in the user directory.
+- `tests/` holds 35 `.txt` files of scripted test bundles. `tests/_documentation.info` says each file is one bundle of `tests = { ... }` and that results go to `logs/tests/` in the user directory.
 - `script/` holds five Lua files: `autoexec.lua`, `ai_diplomacy.lua`, `diplomacy.lua`, `tweaks.lua` and `utils.lua`. The header of `autoexec.lua` says it runs on app start, once per context created.
 - `country_metadata/00_country_metadata.txt` sets the playthrough-stats and career-profile background per tag, with a `default` entry.
 - `changelog.txt` is four lines long and only points to the forum; it no longer holds patch notes.
@@ -503,11 +505,11 @@ These arguments aren't possible to set within the launcher and can only be added
 - `user_dir` changes the folder where the game stores saves. This prevents loading a save made in base game and mods with a different `user_dir` entry and, vise-versa, prevents saves made in this mod to be loaded in the base game or mods with a different `user_dir` entry.
 - `dependencies` changes the [order in which mods will be loaded](#loading-files), in particular forcing this mod to be loaded after every mod listed in this attribute. This doesn't make this mod require the listed mods to work. Changing the load order will ensure that any [replace_path](#replace_path) within the dependency mod will leave this mod's files untouched and that this mod's files will overwrite the dependency mod's files in case of overlapping filenames. **Necessary for sub-mods to work correctly**.
 
-The descriptor keys, with what the 1.19.4.1 files show about each. The format itself is not defined in any game file.
+The descriptor keys, with what the 1.20.3 files show about each. The format itself is not defined in any game file.
 
 | Key | What the game files show | Tag |
 | --- | --- | --- |
-| `supported_version` | The launcher compares it with the game version, which is `1.19.4.1` (`rawVersion`). It shows "Outdated mods enabled" for a mismatch and "The mod does not have supported_version set." when the key is missing. `hoi4.exe` has "Invalid supported_version in %s", and a value of `abc` wrote "Invalid supported_version in file: mod/igc_g.mod line: 3" to error.log while the mod still loaded. A 1.19 mod writes `"1.19.*"` or `"1.19.4.1"`. | |
+| `supported_version` | The launcher compares it with the game version, which is `1.20.3.0` (`rawVersion`). It shows "Outdated mods enabled" for a mismatch and "The mod does not have supported_version set." when the key is missing. `hoi4.exe` has "Invalid supported_version in %s", and a value of `abc` wrote "Invalid supported_version in file: mod/igc_g.mod line: 3" to error.log while the mod still loaded. A mod for this build writes `"1.20.*"` or `"1.20.3"`. | |
 | `remote_file_id` | The key name is a string in `hoi4.exe`. The page says it links the descriptor to a Workshop or Paradox Mods item. | (unverified) |
 | `replace_path` | The key name is a string in `hoi4.exe`. The game reads it from the user-specific `mod/<name>.mod` file alone: in that file it replaced the vanilla `events/` folder, and in the mod folder's `descriptor.mod` alone it had no effect, so it does not have to be in both files. Only the `events/` folder was tested. The rest of the behaviour is as described in the section below. | |
 | `user_dir` | The key name is a string in `hoi4.exe`. The page says it moves the save folder. | (unverified) |

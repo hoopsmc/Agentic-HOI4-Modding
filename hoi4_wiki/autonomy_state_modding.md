@@ -71,7 +71,8 @@ What the 21 vanilla files in `common/autonomous_states/` actually set, to calibr
 
 Corrections to the game rule table above (the same table is on the [Faction modding](faction_modding.md) page).
 
-- Rule names used in vanilla script (in autonomy `rule` blocks, `set_rule`, `has_rule` or other `rule` blocks): `can_access_market`, `can_be_spymaster`, `can_boost_other_ideologies`, `can_boost_own_ideology`, `can_create_collaboration_government`, `can_create_factions`, `can_declare_war_on_same_ideology`, `can_declare_war_without_wargoal_when_in_war`, `can_decline_call_to_war`, `can_generate_female_aces`, `can_generate_female_country_leaders`, `can_generate_female_unit_leaders`, `can_guarantee_other_ideologies`, `can_join_factions`, `can_join_opposite_factions`, `can_not_declare_war`, `can_only_justify_war_on_threat_country`, `can_puppet`, `can_send_volunteers`, `can_use_kamikaze_pilots`, `contributes_operatives`, `units_deployed_to_overlord`.
+- Rule names used in vanilla script (in autonomy `rule` blocks, `set_rule`, `has_rule` or other `rule` blocks): `can_access_market`, `can_be_spymaster`, `can_boost_other_ideologies`, `can_boost_own_ideology`, `can_create_collaboration_government`, `can_create_factions`, `can_declare_war_on_same_ideology`, `can_decline_call_to_war`, `can_generate_female_aces`, `can_generate_female_country_leaders`, `can_generate_female_unit_leaders`, `can_guarantee_other_ideologies`, `can_join_factions`, `can_join_opposite_factions`, `can_not_declare_war`, `can_only_justify_war_on_threat_country`, `can_puppet`, `can_send_volunteers`, `can_use_kamikaze_pilots`, `contributes_operatives`, `units_deployed_to_overlord`.
+- `can_declare_war_without_wargoal_when_in_war` from the table is used by no vanilla script (its only mention is a commented-out line), though the name is in `hoi4.exe`.
 - Missing from the table: `can_use_underway_replenishment`, set by `set_rule = { can_use_underway_replenishment = yes }` in a naval special project.
 - Not used in any autonomy `rule` block, `set_rule` or `has_rule`, but present as strings in `hoi4.exe`: `can_force_government`, `can_lower_tension`, `can_not_build_buildings`, `can_occupy_non_war`. The first two are keys of the `rules` blocks in `common/ideologies/00_ideologies.txt`, the last two occur in no vanilla script. All four load without a message in an autonomy state's `rule` block, so they are known rule keys, while a made-up name in the same place is reported as "unknown rule". Whether any of them has its effect (blocking construction or occupation, for example) was not tested, because the test states were never given to a country. Treat their effect as unverified. (unverified)
 - `can_join_factions_not_allowed_diplomacy` occurs in no vanilla file; the rule that exists is `can_join_factions` (for example in `common/decisions/FRA.txt`). That the name is also absent from `hoi4.exe` is unverified. The game does not ignore it silently: in an autonomy state's `rule` block it is reported at load as "unknown rule 'can_join_factions_not_allowed_diplomacy'", the same message a made-up name gets, while `can_join_factions = no` in the same place drew none. Do not use the long name.
@@ -236,7 +237,7 @@ Certain [Defines](defines.md) affect the autonomy system in a certain way. These
 - **AUTONOMOUS_TOTAL_SCORE** (5000) The total amount of autonomy points between the country's annexation and independence.
 - **AUTONOMOUS_SPILLOVER** (0.025) The amount that can be saved between levels.
 
-`NDefines.NDiplomacy.AUTONOMY_LEVEL_CHANGE_SANCTUARY = 30` is not in the wiki list: the number of days after an autonomy level change during which neither side can change the level again. The values the wiki gives for the other defines match 1.19.3, for example `AUTONOMOUS_TOTAL_SCORE` 5000 and `AUTONOMOUS_SPILLOVER` 0.025 (both in `NDefines.NCountry`), `AUTONOMY_LEVEL_CHANGE_PP_COST_BASE` 50 and `MASTER_BUILD_AUTONOMY_FACTOR` -0.7 (both in `NDefines.NDiplomacy`).
+`NDefines.NDiplomacy.AUTONOMY_LEVEL_CHANGE_SANCTUARY = 30` is not in the wiki list: the number of days after an autonomy level change during which neither side can change the level again. The values the wiki gives for the other defines match 1.20.3, for example `AUTONOMOUS_TOTAL_SCORE` 5000 and `AUTONOMOUS_SPILLOVER` 0.025 (both in `NDefines.NCountry`), `AUTONOMY_LEVEL_CHANGE_PP_COST_BASE` 50 and `MASTER_BUILD_AUTONOMY_FACTOR` -0.7 (both in `NDefines.NDiplomacy`).
 
 ## Additional notes
 
@@ -274,7 +275,7 @@ Script that reads or changes autonomy, checked against the documentation and van
 
 | Name | Kind | Syntax or note |
 | --- | --- | --- |
-| `set_autonomy` | effect, country scope | `set_autonomy = { target = TAG autonomy_state = autonomy_puppet freedom_level = 0.5 end_wars = yes end_civil_wars = yes }`. The scope is the overlord, `target` the subject; both `end_` switches default to yes |
+| `set_autonomy` | effect, country scope | `set_autonomy = { target = TAG autonomy_state = autonomy_puppet freedom_level = 0.5 end_wars = yes end_civil_wars = yes keep_subjects = no }`. The scope is the overlord, `target` the subject; both `end_` switches default to yes. `keep_subjects = yes` lets the new subject keep its own subjects, which are otherwise released (default no) |
 | `release_autonomy` | effect | `target`, `autonomy_state`, `freedom_level`, plus `release_non_owned_controlled` (default no) and `force_change_controller_for_non_ally_controlled` (default no) |
 | `add_autonomy_ratio`, `add_autonomy_score` | effects | `{ value = 0.05 localization = LOC_KEY }`; ratio adds a share of the freedom score, score adds an exact amount |
 | `puppet` | effect | `puppet = TAG` or `puppet = { target = TAG end_wars = yes end_civil_wars = yes }` |
@@ -290,9 +291,9 @@ Script that reads or changes autonomy, checked against the documentation and van
 
 Trap: the documentation examples write the short name (`has_autonomy_state = puppet`, `compare_autonomy_state > puppet`), but every vanilla use writes the full state id (`autonomy_puppet`, `autonomy_colony`, `autonomy_reichsprotectorate`), which is the `id` of the state file. Use the full id.
 
-Trap: the key for the state inside `set_autonomy` is `autonomy_state` in the documentation and in 500 vanilla `set_autonomy` blocks (34 more in `release_autonomy`). A second spelling, `autonomous_state`, is used in 81 vanilla `set_autonomy` blocks in 24 files, among them `history/countries/ENG - Britain.txt` (11) and `common/decisions/SLO.txt`, and is a string in `hoi4.exe`. Write `autonomy_state`. The other spelling takes effect: `set_autonomy = { target = TIB autonomous_state = autonomy_puppet }` made TIB a puppet of the acting country, with no error line. The test left out `autonomy_state`, so a default puppet state when no state key is read is not ruled out, but no unknown-key error was logged for `autonomous_state`.
+Trap: the key for the state inside `set_autonomy` is `autonomy_state` in the documentation and in 504 vanilla `set_autonomy` blocks (36 more in `release_autonomy`). A second spelling, `autonomous_state`, is used in 82 vanilla `set_autonomy` blocks in 25 files, among them `history/countries/ENG - Britain.txt` (11) and `common/decisions/SLO.txt`, and is a string in `hoi4.exe`. Write `autonomy_state`. The other spelling takes effect: `set_autonomy = { target = TIB autonomous_state = autonomy_puppet }` made TIB a puppet of the acting country, with no error line. The test left out `autonomy_state`, so a default puppet state when no state key is read is not ruled out, but no unknown-key error was logged for `autonomous_state`.
 
-`freedom_level` is a decimal. Vanilla values run from 0 to 1; the most common are 0.5 (62 uses), 0.2 (28), 1 (10) and 0.8 (9).
+`freedom_level` is a decimal. Vanilla values run from 0 to 1; the most common in `set_autonomy` and `release_autonomy` are 0.5 (60 uses), 0.2 (22), 1 and 0.25 (9 each).
 
 ## References
 

@@ -59,7 +59,7 @@ Shapes used by vanilla, with the key path they produce:
 | --- | --- | --- | --- | --- |
 | `country_groups` | `country_groups.txt` | `nordics`, `continental_europe_1936`, `literally_china`, `chinese_warlords`, `islamic_world` | `target` of country iterators; collection input | 10 (`chinese_warlords` unused) |
 | `state_groups` | `state_groups.txt` | `balkans`, `comintern_starting_border`, `mare_nostrum_states`, `pax_romana_states`, `central_powers_border_states`, `bul_black_sea_states`, `bul_aegean_sea_states`, `bul_adriatic_sea_states` | Collection input; `target` of `any_state_of` | 18 |
-| `propaganda` | `propaganda_campaigns.txt` | `SIA` with 11 keys (slot indexes, costs, campaign durations) | Variable values, `days_remove`, event `days`, loc | 71 |
+| `propaganda` | `propaganda_campaigns.txt` | `SIA` with 11 keys (slot indexes, costs, campaign durations) | Variable values, `days_remove`, event `days`, loc | 65 |
 | `sp_complexity` | `special_project_constants.txt` | `small`, `medium`, `large`, `insane`, each with `min` and `max` | Bare `complexity = sp_complexity.large` | 49 |
 | `sp_time` | `special_project_constants.txt` | `prototype` with `short`, `medium`, `long`, `very_long` | Bare `prototype_time = sp_time.prototype.long` | 49 |
 | `sp_scientist_xp_gain` | `special_project_constants.txt` | `low`, `medium`, `high`, `very_high` | `experience = constant:...` | 57 |

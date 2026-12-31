@@ -28,12 +28,12 @@ Every character must be assigned to a country in that country's file in the `/He
 - The character is assigned to a country using [recruit_character](effects.md) in any history file, usually done in the country's corresponding `/Hearts of Iron IV/history/countries/` file. This cannot be placed on the last line of the file.
 - If the character isn't intended to have one of their roles at the start, then the character is created without that role, having it added with any [effect](effects.md) block using [add_country_leader_role](effects.md), [add_corps_commander_role](effects.md), [add_field_marshal_role](effects.md), [add_naval_commander_role](effects.md), or [add_advisor_role](effects.md). Since `add_advisor_role` is limited in what is possible to add and what isn't, instead using `visible = { ... }` with a [flag](data_structures.md) is an alternative for creating advisors.
 
-What vanilla `common/characters/` contains, counted over 5,409 characters in 232 files (parsed with a script, `instance` blocks included).
+What vanilla `common/characters/` contains, counted over 5,470 characters in 232 files (parsed with a script, `instance` blocks included).
 
-- Vanilla uses exactly 11 top-level keys in a character: `name`, `portraits`, `gender`, `advisor`, `country_leader`, `corps_commander`, `field_marshal`, `navy_leader`, `scientist`, `instance` and `allowed_civil_war`. Characters that have each key: `portraits` 4,946, `advisor` 3,732, `name` 3,584, `corps_commander` 624, `country_leader` 558, `instance` 463, `navy_leader` 135, `scientist` 102, `allowed_civil_war` 100, `field_marshal` 99, `gender` 60. The `gender` lines are `female` (40) and `male` (24); none writes `undefined`.
+- Vanilla uses exactly 11 top-level keys in a character: `name`, `portraits`, `gender`, `advisor`, `country_leader`, `corps_commander`, `field_marshal`, `navy_leader`, `scientist`, `instance` and `allowed_civil_war`. Characters that have each key: `portraits` 4,997, `advisor` 3,771, `name` 3,635, `corps_commander` 632, `country_leader` 560, `instance` 473, `navy_leader` 138, `scientist` 106, `allowed_civil_war` 100, `field_marshal` 99, `gender` 60. The `gender` lines are `female` (36) and `male` (24); none writes `undefined`.
 - There are six roles: `country_leader`, `corps_commander`, `field_marshal`, `navy_leader`, `advisor`, `scientist`. There is no air commander role and no operative role in the character files; air appears only as the `air_chief` advisor slot and the `specialization_air` scientist specialization.
 - Operatives are created with `create_operative_leader` (country scope), not in character files. The documentation still runs the operative effects and triggers in character scope (`is_operative`, `has_nationality`, `is_operative_captured`, `capture_operative`, `free_operative`, `kill_operative`, `turn_operative`), so an operative is addressed as a character scope even though the wiki intro says operatives are not characters.
-- A character can hold several roles. 417 characters have an `advisor` role together with at least one of `corps_commander`, `field_marshal` or `navy_leader`; 284 of them have both blocks at the top level and the rest get one through an `instance`. 121 characters define no role block at all.
+- A character can hold several roles. 425 characters have an `advisor` role together with at least one of `corps_commander`, `field_marshal` or `navy_leader`; 290 of them have both blocks at the top level and the rest get one through an `instance`. 123 characters define no role block at all.
 - `allowed_civil_war = { ... }` sits at the top level of 100 characters (116 uses in all) and holds triggers, scripted ones such as `NOR_char_cw_democratic = yes` (`common/characters/NOR.txt`) or plain ones such as `has_government = fascism`. It decides which side of a civil war keeps the character, with a catch for unit leaders. In a fascist civil war started by `start_civil_war` on NOR, the democratic-only prime minister stayed with NOR, and the two fascist-only characters went to the rebel country. Two characters whose `allowed_civil_war` fails on both sides stayed with NOR. The king and Trotskij, who have unit leader roles (navy leader and corps commander), were listed under both NOR and the rebel country. The unit leader roles may be why those two were listed twice, but the logs do not show it, and only one civil war (fascism on NOR) was run.
 - `can_be_captured = no` is documented as an optional character key (default yes). See [Captured generals](#captured-generals) under "Unit leaders".
 
@@ -128,20 +128,20 @@ portraits = {
 }
 ```
 
-Portrait references in vanilla characters, counted over the 7,557 values inside `portraits = { }` blocks of `common/characters/` (`instance` blocks included).
+Portrait references in vanilla characters, counted over the 7,652 values inside `portraits = { }` blocks of `common/characters/` (`instance` blocks included).
 
 | Slot | Values |
 | --- | --- |
-| `army` / `small` | 4,422 |
-| `army` / `large` | 1,212 |
-| `civilian` / `large` | 1,005 |
-| `civilian` / `small` | 850 |
+| `army` / `small` | 4,459 |
+| `army` / `large` | 1,233 |
+| `civilian` / `large` | 1,015 |
+| `civilian` / `small` | 877 |
 | `navy` / `small` | 41 |
 | `navy` / `large` | 27 |
 
-- Prefixes of the values: `GFX_portrait_` 4,157, `GFX_idea_` 3,224 (small portraits reuse idea sprites), `GFX_Portrait_` with a capital P 120, other `GFX_` prefixes 54, direct file paths 2.
-- Sprites declared in `interface/` and `dlc/*/interface/`: 3,724 start with `GFX_portrait_` and 407 with `GFX_Portrait_`, so both casings are in use. 25 character references differ from a declared sprite only in letter case, for example `GFX_portrait_Europe_Generic_1` against a declared `GFX_Portrait_Europe_Generic_1`. Copy the declared name exactly. Portrait lookup is case-sensitive: a name that differs from the declared sprite only in case is treated as missing. Three mod country leaders of the moderatism ideology were promoted for DEN. One with `large = GFX_Portrait_Europe_Generic_1` showed the vanilla texture (a suit with a red tie and a pin). One with `GFX_portrait_Europe_Generic_1` (lower case `p`, declared nowhere) showed a different generic face in a uniform, and one with a sprite that does not exist showed a third generic face. No error.log line named either sprite, so a missing country leader portrait falls back to a generic face without any log line. The 25 vanilla references that differ only in case are expected to fall back the same way, but the vanilla Knud Bach instances were not tested (the DLC could not be turned off without the launcher). Only the politics view was checked, and other sprite uses such as GUI and ideas were not tested.
-- 1,367 of the 7,555 `GFX_` references have no sprite declared anywhere in `interface/` or `dlc/*/interface/` (6,188 do). Vanilla ships these dangling references, so a clean game log does not prove a portrait works.
+- Prefixes of the values: `GFX_portrait_` 4,188, `GFX_idea_` 3,288 (small portraits reuse idea sprites), `GFX_Portrait_` with a capital P 119, other `GFX_` prefixes 54, direct file paths 3.
+- Sprites declared in `interface/`, `dlc/*/interface/` and `integrated_dlc/*/interface/`: 3,860 start with `GFX_portrait_` and 414 with `GFX_Portrait_`, so both casings are in use. 12 character references differ from a declared sprite only in letter case, for example `GFX_portrait_Europe_Generic_1` against a declared `GFX_Portrait_Europe_Generic_1`. Copy the declared name exactly. Portrait lookup is case-sensitive: a name that differs from the declared sprite only in case is treated as missing. Three mod country leaders of the moderatism ideology were promoted for DEN. One with `large = GFX_Portrait_Europe_Generic_1` showed the vanilla texture (a suit with a red tie and a pin). One with `GFX_portrait_Europe_Generic_1` (lower case `p`, declared nowhere) showed a different generic face in a uniform, and one with a sprite that does not exist showed a third generic face. No error.log line named either sprite, so a missing country leader portrait falls back to a generic face without any log line. Vanilla references that differ only in case are expected to fall back the same way, but the vanilla Knud Bach instances were not tested (the DLC could not be turned off without the launcher). Only the politics view was checked, and other sprite uses such as GUI and ideas were not tested.
+- 1,159 of the 7,649 `GFX_` references have no sprite declared in `interface/`, `dlc/*/interface/` or `integrated_dlc/*/interface/` (6,490 do). Vanilla ships these dangling references, so a clean game log does not prove a portrait works.
 
 ### Gender
 
@@ -183,10 +183,10 @@ advisor = {
 }
 ```
 
-What vanilla `advisor` blocks contain, counted over 4,464 blocks (`instance` blocks included).
+What vanilla `advisor` blocks contain, counted over 4,522 blocks (`instance` blocks included).
 
-- Slots used: `political_advisor` 1,861, `high_command` 932, `theorist` 512, `army_chief` 452, `air_chief` 358, `navy_chief` 349. These are the six slots in the table above.
-- Every block has `slot`, `idea_token` and `traits` (4,464 of 4,464), so `idea_token` is not optional in practice. Other keys: `allowed` 4,427, `ai_will_do` 2,923, `cost` 1,926, `available` 1,496, `ledger` 1,455, `visible` 838, `do_effect` 231, `on_add` 190, `on_remove` 172, `name` 75, `can_be_fired` 59, `research_bonus` 15, `removal_cost` 2, `always_show_on_actions_tooltip` 2, `modifier` 1. The wiki page covers `do_effect`, `name` and `research_bonus` only through "everything else is identical to ideas"; `always_show_on_actions_tooltip = yes` (2 blocks in `common/characters/AST.txt`, next to `on_add`) is in neither the wiki nor `documentation/`. It is also a string in `hoi4.exe`, and its effect is unverified.
+- Slots used: `political_advisor` 1,906, `high_command` 937, `theorist` 515, `army_chief` 456, `air_chief` 358, `navy_chief` 350. These are the six slots in the table above.
+- Every block has `slot`, `idea_token` and `traits` (4,522 of 4,522), so `idea_token` is not optional in practice. Other keys: `allowed` 4,484, `ai_will_do` 2,936, `cost` 1,975, `available` 1,537, `ledger` 1,463, `visible` 855, `do_effect` 231, `on_add` 196, `on_remove` 178, `name` 75, `can_be_fired` 63, `research_bonus` 15, `removal_cost` 2, `always_show_on_actions_tooltip` 2, `modifier` 1. The wiki page covers `do_effect`, `name` and `research_bonus` only through "everything else is identical to ideas"; `always_show_on_actions_tooltip = yes` (2 blocks in `common/characters/AST.txt`, next to `on_add`) is in neither the wiki nor `documentation/`. It is also a string in `hoi4.exe`, and its effect is unverified.
 - Advisor-only triggers and effects in the documentation: `has_advisor_role = slot`, `is_hired_as_advisor`, `is_advisor`, `is_political_advisor`, `is_theorist`, `is_army_chief`, `is_navy_chief`, `is_air_chief`, `is_high_command`, `advisor_can_be_fired` (false when the character has no matching advisor role, so test `has_advisor_role` first), and `not_already_hired_except_as = slot` for a character with several advisor roles that must be hired in one only (24 vanilla uses).
 - `set_can_be_fired_in_advisor_role = { character = id slot = political_advisor value = no }` changes the `can_be_fired` flag after the start; `slot` is mandatory if the character has several advisor roles, and the character-scope form omits `character`.
 - `add_advisor_role = { character = id advisor = { slot = air_chief idea_token = x traits = { ... } } activate = yes }` adds a role during play and `activate = yes` hires at once; `deactivate_advisor = idea_token` dismisses. `hoi4.exe` carries the message that an advisor role created through script cannot contain effects or triggers, which matches the wiki text above. The game logs it: an `on_add` block inside the advisor block of `add_advisor_role` was refused with "advisor role created via script cannot contain any effects or triggers. Only database advisor role can.", the role could not be activated afterwards, and the effect did not run (stability unchanged). The tests of whether the advisor was hired are not reliable.
@@ -249,11 +249,11 @@ If a country leader is recruited in the country history file, then they will be 
 - A randomly-generated character is forced to be created prior to recruitment. This can be caused by a different character being fired from their slot as the political party leader (such as if the leader needs to change between start dates) or, in some cases, by `set_politics = { ... }`. It's best to recruit characters before setting the political information for the country.
 - In case of differences between startdates, use the [promote_character](effects.md) effect to ensure the new character becomes leader.
 
-What vanilla `country_leader` blocks contain, counted over 776 blocks (`instance` blocks included).
+What vanilla `country_leader` blocks contain, counted over 782 blocks (`instance` blocks included).
 
-- Keys used: `ideology` 776, `expire` 774, `id` 755, `traits` 543. No vanilla block sets `desc`. The wiki calls `id` a leftover to omit; vanilla still writes it (usually `id = -1`), so it is harmless.
-- `expire` is written as `YYYY.M.D.H` in 738 blocks (for example `1965.1.1.1`) and as `YYYY.M.D` in 36.
-- `ideology` always names a sub-ideology. Vanilla characters use 21 of the 22 types in the table above; `buddhist_socialism` never appears. `common/ideologies/00_ideologies.txt` defines 22 types in 4 groups, which matches the table. Most used: `despotism` 168, `fascism_ideology` 88, `marxism` 81, `conservatism` 79.
+- Keys used: `ideology` 782, `expire` 780, `id` 761, `traits` 551. No vanilla block sets `desc`. The wiki calls `id` a leftover to omit; vanilla still writes it (usually `id = -1`), so it is harmless.
+- `expire` is written as `YYYY.M.D.H` in 744 blocks (for example `1965.1.1.1`) and as `YYYY.M.D` in 36.
+- `ideology` always names a sub-ideology. Vanilla characters use 21 of the 22 types in the table above; `buddhist_socialism` never appears. `common/ideologies/00_ideologies.txt` defines 22 types in 4 groups, which matches the table. Most used: `despotism` 169, `fascism_ideology` 90, `marxism` 82, `conservatism` 79.
 - The two opinion modifiers behind the wiki's "+20" and "+10" are `same_ruling_party` (value 20, shown as "Same Ruling Party") and `similar_ruling_party` (value 10, shown as "Same Ideology"); `different_party_types` is -10 ("Different Ideology"). Which pair of leaders triggers which one differs from the wiki's "same party +20, same ideology group +10". In the diplomacy view as GER, ITA showed +10 both ways with the tooltip "Same Ideology: +10" (GER NSDAP nazism and ITA PNF, both in the fascism group), while FRA, JAP, SOV, ENG and USA showed -10 and POL's tooltip read "Different Ideology: -10". As ENG, FRA and USA showed +20 both ways, and FRA's tooltip read "Same Ruling Party: +20", although ENG (Conservative Party) and FRA (Parti Radical) have different party names and are both democratic. So two democratic countries with different party names got Same Ruling Party +20, and two fascist countries with different parties got only Same Ideology +10. What the engine compares for the two cases was not tested.
 
 ### Unit leaders
@@ -317,17 +317,17 @@ The skill table above is partly out of date. Per-level values live in `common/un
 | `logistics_skill` | 10 | army `supply_consumption_factor` -0.025 |
 | `maneuvering_skill` | 10 | navy `positioning` +0.025 and `naval_retreat_speed` +0.01 |
 | `coordination_skill` | 10 | navy `naval_coordination` 0.01, 0.03, 0.05, 0.07, 0.09, 0.12, 0.14, 0.16, 0.18, 0.20 (not a flat step) |
-| `skill` | 9 (navy, corps commander, field marshal) | none: for those three types every `modifier` block in `leader_skills` is empty (the navy ones are commented out), so overall `skill` only sets the level; the wiki's "+5% hit chance, +2% coordination" for navy `skill` has no counterpart in 1.19.3 |
+| `skill` | 9 (navy, corps commander, field marshal) | none: for those three types every `modifier` block in `leader_skills` is empty (the navy ones are commented out), so overall `skill` only sets the level; the wiki's "+5% hit chance, +2% coordination" for navy `skill` has no counterpart in 1.20.3 |
 
-The navy entries in `leader_planning_skills` and `leader_logistics_skills` carry `naval_hit_chance` and `naval_coordination`, but none of the 165 `navy_leader` blocks sets a planning or logistics skill, so no vanilla character reaches those entries. A script could not set them on a navy leader in a test: a recruited `navy_leader` given `planning_skill = 6` and `logistics_skill = 6` read as not above 0 for both. The triggers may simply not read navy leaders, so the kept value was not seen.
+The navy entries in `leader_planning_skills` and `leader_logistics_skills` carry `naval_hit_chance` and `naval_coordination`, but none of the 168 `navy_leader` blocks sets a planning or logistics skill, so no vanilla character reaches those entries. A script could not set them on a navy leader in a test: a recruited `navy_leader` given `planning_skill = 6` and `logistics_skill = 6` read as not above 0 for both. The triggers may simply not read navy leaders, so the kept value was not seen.
 
 Vanilla characters stay low: `skill` is 1 to 5 for every unit leader type; corps commander and navy `attack_skill`, navy `defense_skill` and navy `coordination_skill` reach 6; navy `maneuvering_skill` reaches 4. The wiki examples with `skill = 10` are above the 9 levels `leader_skills` defines. Above the defined levels, `skill = 9` was kept, but `skill = 10` on a recruited corps commander read as at most 8, so it was neither kept nor capped at 9. The attack, defense, planning and logistics skills of that commander kept 10 (each read above 9 TRUE and above 10 FALSE). The overall value for `skill = 10` was not printed, only that it is not above 8, so a reset to a default is possible.
 
-Vanilla unit leader blocks use only these keys: `skill`, `attack_skill`, `defense_skill`, `traits`, `legacy_id` (704 of 785 corps commanders), `visible`, plus `planning_skill` and `logistics_skill` (army) or `maneuvering_skill` and `coordination_skill` (navy). Counts: 785 `corps_commander`, 135 `field_marshal`, 165 `navy_leader` blocks.
+Vanilla unit leader blocks use only these keys: `skill`, `attack_skill`, `defense_skill`, `traits`, `legacy_id` (707 of 796 corps commanders), `visible`, plus `planning_skill` and `logistics_skill` (army) or `maneuvering_skill` and `coordination_skill` (navy). Counts: 796 `corps_commander`, 135 `field_marshal`, 168 `navy_leader` blocks.
 
 #### Captured generals
 
-Defeated deployed generals can be captured in 1.19.4.1.
+Defeated deployed generals can be captured in 1.20.3.
 
 | Name | Kind and scope | Notes |
 | --- | --- | --- |
@@ -364,14 +364,14 @@ scientist = {
 }
 ```
 
-Scientist roles in 1.19.4.1.
+Scientist roles in 1.20.3.
 
 1. The documented keys of `scientist = { }` are `desc`, `traits`, `skills` and `visible` (trigger, ROOT is the character). Every specialization starts at level 1 and `skills = { specialization_land = 2 }` overrides only those listed.
 2. The wiki says specializations after the first are ignored. The documentation says each listed one overrides its level, and vanilla has one scientist that lists two (`SOV_igor_kurchatov`: `specialization_nuclear = 2` and `specialization_naval = 2`). The game keeps the second entry: a recruited scientist with `specialization_nuclear = 3` and `specialization_naval = 4` read as level 3 in nuclear and level 4 in naval (the level tests were above 2 TRUE and above 3 FALSE for nuclear, above 3 TRUE and above 4 FALSE for naval). The wiki's "ignored" is wrong for this build.
-3. Vanilla has 103 scientist roles; 102 list one specialization and 1 lists two. The four specializations are `specialization_air` (46 entries), `specialization_nuclear` (28), `specialization_naval` (16) and `specialization_land` (14), defined in `common/special_projects/specialization/specializations.txt`.
-4. Scientist traits come from their own database, `common/scientist_traits/00_traits.txt` (21 traits, each a top-level block). All 139 trait references in vanilla scientist roles resolve there, although the character documentation still says the traits come from the country leader database. The folder documentation says scientist traits only affect special projects, so use only modifiers that apply to them.
+3. Vanilla has 107 scientist roles; 106 list one specialization and 1 lists two. The four specializations are `specialization_air` (48 entries), `specialization_nuclear` (29), `specialization_naval` (16) and `specialization_land` (15), defined in `common/special_projects/specialization/specializations.txt`.
+4. Scientist traits come from their own database, `common/scientist_traits/00_traits.txt` (21 traits, each a top-level block). All 145 trait references in vanilla scientist roles resolve there, although the character documentation still says the traits come from the country leader database. The folder documentation says scientist traits only affect special projects, so use only modifiers that apply to them.
 5. Role effects: `add_scientist_role`, `remove_scientist_role`, `add_scientist_trait`, `add_scientist_level`, `add_scientist_xp`, `injure_scientist_for_days`, `generate_scientist_character`; triggers `has_scientist_level`, `has_scientist_specialization`, `is_active_scientist`, `is_scientist_injured`. A role added through `add_scientist_role` cannot carry a `visible` trigger. Vanilla uses `generate_scientist_character` 3 times and `add_scientist_role` never.
-6. The known bug above holds in 1.19.4.1. A mod scientist with `desc = B2_DESC`, localised as "B2 desc visible", was recruited for GER and appeared in the Scientists list as a card with the name only. The hover tooltip of the name and of the portrait showed the name and the skill levels (Aerodynamics and Avionics skill, Inexperienced, 0 / 100). The desc text appeared nowhere. The scientist was not assigned to a facility, so the facility window with an assigned scientist was not checked.
+6. The known bug above was seen in 1.19.4.1. A mod scientist with `desc = B2_DESC`, localised as "B2 desc visible", was recruited for GER and appeared in the Scientists list as a card with the name only. The hover tooltip of the name and of the portrait showed the name and the skill levels (Aerodynamics and Avionics skill, Inexperienced, 0 / 100). The desc text appeared nowhere. The scientist was not assigned to a facility, so the facility window with an assigned scientist was not checked.
 
 ## Full example
 
@@ -462,7 +462,7 @@ my_character = {
 
 Due to its purpose, each instance must have an `allowed` block and the character must have multiple instances to work properly. If the character only has a single pre-determined state, then the instance should be omitted.
 
-Vanilla has 882 `instance` blocks in 463 characters, and every block has an `allowed` trigger. 404 characters have 2 instances (typically a `has_dlc` check and its `NOT`), 52 have 1, 6 have 3 and 1 has 4. The 52 single-instance characters show that one gated instance is valid; the wiki's "must have multiple instances" is not a hard rule. `allowed` starts with `has_dlc` in 457 instances and with `NOT` in 411.
+Vanilla has 902 `instance` blocks in 473 characters, and every block has an `allowed` trigger. 414 characters have 2 instances (typically a `has_dlc` check and its `NOT`), 52 have 1, 6 have 3 and 1 has 4. The 52 single-instance characters show that one gated instance is valid; the wiki's "must have multiple instances" is not a hard rule. `allowed` starts with `has_dlc` in 467 instances and with `NOT` in 421.
 
 ## Using in-game
 
@@ -593,14 +593,14 @@ set_portraits = {
 
 Exact behaviour of the character effects this section names.
 
-- `recruit_character = id` runs in country scope. All 5,612 vanilla uses sit in 257 files under `history/countries/`; none is anywhere else, and `generate_character` (128 uses) is only in `history/general/`. so one character belongs to one country at a time. The documentation sets no timing limit, so treat history-only as a convention. Outside history it works at run time: a `recruit_character` in a scripted effect run from the console put the character into the country, and the game printed a load warning for each such line ("recruit_character should only happen in game/history files in order to be executed only at game start"). Do not recruit in events or focuses without testing.
-- `promote_character` has a country form (`promote_character = id`, or `{ character = id ideology = x }`) and a character form (`promote_character = yes`, `= ideology`, or `{ ideology = x }`). The ideology is mandatory only when the character has several country leader roles. 376 vanilla uses.
-- `add_country_leader_role = { character = id promote_leader = yes country_leader = { ideology = x expire = "1965.1.1.1" traits = { ... } } }` (`character` is optional in character scope). `hoi4.exe` has the messages "Character already has a country leader role for ideology:" and "Character already has a country leader role with this ideology", so adding a second role for an ideology the character already leads for is refused; check with `has_ideology = x` in character scope first. 898 vanilla uses. The refusal is real: a second `add_country_leader_role` for `fascism_ideology` logged "Character already has a country leader role for ideology: Fascism" with the file and line, and the rest of the effect kept running. The number of roles was not read, and an ideology group name (`fascism`) was replaced by `fascism_ideology` in the test.
+- `recruit_character = id` runs in country scope. All 5,673 vanilla uses sit in 257 files under `history/countries/`; none is anywhere else, and `generate_character` (128 uses) is only in `history/general/`. so one character belongs to one country at a time. The documentation sets no timing limit, so treat history-only as a convention. Outside history it works at run time: a `recruit_character` in a scripted effect run from the console put the character into the country, and the game printed a load warning for each such line ("recruit_character should only happen in game/history files in order to be executed only at game start"). Do not recruit in events or focuses without testing.
+- `promote_character` has a country form (`promote_character = id`, or `{ character = id ideology = x }`) and a character form (`promote_character = yes`, `= ideology`, or `{ ideology = x }`). The ideology is mandatory only when the character has several country leader roles. 401 vanilla uses.
+- `add_country_leader_role = { character = id promote_leader = yes country_leader = { ideology = x expire = "1965.1.1.1" traits = { ... } } }` (`character` is optional in character scope). `hoi4.exe` has the messages "Character already has a country leader role for ideology:" and "Character already has a country leader role with this ideology", so adding a second role for an ideology the character already leads for is refused; check with `has_ideology = x` in character scope first. 914 vanilla uses. The refusal is real: a second `add_country_leader_role` for `fascism_ideology` logged "Character already has a country leader role for ideology: Fascism" with the file and line, and the rest of the effect kept running. The number of roles was not read, and an ideology group name (`fascism`) was replaced by `fascism_ideology` in the test.
 - `remove_country_leader_role = { character = id ideology = x }` removes one leader role. 113 vanilla uses.
 - `set_character_name` takes the new name, not a character token. Block form: `set_character_name = { character = id name = KEY_OR_TEXT }` in country scope, with `character` dropped inside a character scope; `name` is a localisation key or a literal. Scalar form in character scope: `set_character_name = KEY`. Vanilla passes keys such as `ITA_benito_mussolini_roman_emperor`. 12 vanilla uses.
 - `kill_country_leader = yes` (country scope) removes the leader completely and makes the next in line the new party and country leader (42 uses). `retire_country_leader` (163 uses) removes the leader from party leadership and also hands over to the next in line. The documentation matches the wiki's kill/retire split for this pair, but its texts for `kill_ideology_leader` (9 uses) and `retire_ideology_leader` (21 uses) are the other way round, so do not rely on the ideology pair. Prefer `promote_character`, `retire_character` and `remove_country_leader_role`, which name the character.
-- `retire_character = id` (country) and `retire = yes` (character) remove the character from the country with all roles; `set_nationality` brings them back. 289 and 41 vanilla uses.
-- `set_portraits = { character = id civilian = { large = GFX_x small = GFX_y } army = { ... } }` (country scope; `character` is dropped in character scope). 53 vanilla uses.
+- `retire_character = id` (country) and `retire = yes` (character) remove the character from the country with all roles; `set_nationality` brings them back. 344 and 42 vanilla uses.
+- `set_portraits = { character = id civilian = { large = GFX_x small = GFX_y } army = { ... } }` (country scope; `character` is dropped in character scope). 55 vanilla uses.
 
 #### Character effects and triggers in the documentation
 
@@ -609,16 +609,16 @@ Documented names this page never lists.
 | Name | Scope | What it does |
 | --- | --- | --- |
 | `add_corps_commander_role`, `add_field_marshal_role`, `add_naval_commander_role` | COUNTRY, CHARACTER | Add a unit leader role: `{ character = id traits = { } skill = 4 attack_skill = 2 defense_skill = 3 ... }` (army: `planning_skill`, `logistics_skill`; navy: `maneuvering_skill`, `coordination_skill`). 85, 25 and 14 vanilla uses. |
-| `remove_unit_leader_role` | COUNTRY, CHARACTER | Removes the unit leader role. The documentation's own example spells it `remove_corps_commander_role`, which no vanilla file uses. 26 uses of the real name. |
-| `promote_leader`, `demote_leader` | CHARACTER | General to field marshal and back. `promote_leader = yes` is also the key that makes a new leader take over inside `add_country_leader_role`, which accounts for most of its 912 vanilla uses. |
-| `create_corps_commander`, `create_field_marshal`, `create_navy_leader`, `create_country_leader` | COUNTRY | Older direct creation. `create_country_leader` takes `name`, `desc`, `picture`, `expire`, `ideology`, `traits`, and adds the role to an existing character with the same token or name. 33, 4, 3 and 176 uses. |
-| `add_country_leader_trait`, `remove_country_leader_trait` | COUNTRY, CHARACTER | `trait_id`, or `{ ideology = x trait = id }` when a character has several leader roles. 269 and 46 uses. |
+| `remove_unit_leader_role` | COUNTRY, CHARACTER | Removes the unit leader role. The documentation's own example spells it `remove_corps_commander_role`, which no vanilla file uses. 28 uses of the real name. |
+| `promote_leader`, `demote_leader` | CHARACTER | General to field marshal and back. `promote_leader = yes` is also the key that makes a new leader take over inside `add_country_leader_role`, which accounts for most of its 929 vanilla uses. |
+| `create_corps_commander`, `create_field_marshal`, `create_navy_leader`, `create_country_leader` | COUNTRY | Older direct creation. `create_country_leader` takes `name`, `desc`, `picture`, `expire`, `ideology`, `traits`, and adds the role to an existing character with the same token or name. 36, 4, 3 and 176 uses. |
+| `add_country_leader_trait`, `remove_country_leader_trait` | COUNTRY, CHARACTER | `trait_id`, or `{ ideology = x trait = id }` when a character has several leader roles. 274 and 46 uses. |
 | `swap_country_leader_traits` | CHARACTER | `{ remove = a add = b ideology = x }`. 84 uses. |
-| `add_unit_leader_trait`, `remove_unit_leader_trait`, `add_timed_unit_leader_trait`, `add_random_trait` | CHARACTER | Unit leader traits; the timed form takes `trait` and `days`; `add_random_trait = { a b c }` picks one. 137, 17 and 9 uses for the first, third and fourth. |
+| `add_unit_leader_trait`, `remove_unit_leader_trait`, `add_timed_unit_leader_trait`, `add_random_trait` | CHARACTER | Unit leader traits; the timed form takes `trait` and `days`; `add_random_trait = { a b c }` picks one. 144, 18 and 9 uses for the first, third and fourth. |
 | `add_trait`, `remove_trait` | COUNTRY, CHARACTER | `{ character = id trait = id slot = x ideology = y }`; `slot` selects the advisor role, `ideology` the country leader role. |
 | `add_skill_level`, `add_attack`, `add_defense`, `add_planning`, `add_logistics`, `add_maneuver`, `add_coordination`, `gain_xp` | CHARACTER | Raise a unit leader skill by the number given; `gain_xp = 5` gives experience and levels the leader up when possible. |
 | `set_country_leader_name`, `set_country_leader_portrait`, `set_country_leader_description`, `set_country_leader_ideology` | COUNTRY | Change the current leader. The first three take `{ ideology = x name = "..." }` (or `portrait`, `desc`), where `ideology` can be left out. No tooltip. |
-| `set_character_flag`, `clr_character_flag`, `modify_character_flag`, `has_character_flag` | CHARACTER | Character flags. `has_character_flag = { flag = x value < n days > n }`; `has_unit_leader_flag` is deprecated for it. 566 uses of `set_character_flag`. |
+| `set_character_flag`, `clr_character_flag`, `modify_character_flag`, `has_character_flag` | CHARACTER | Character flags. `has_character_flag = { flag = x value < n days > n }`; `has_unit_leader_flag` is deprecated for it. 571 uses of `set_character_flag`. |
 | `every_character`, `random_character`, `every_unit_leader`, `every_army_leader`, `every_navy_leader`, `random_unit_leader`, `any_character`, `any_unit_leader` | COUNTRY | Iterate characters; optional `tooltip`, `random_select_amount`, `include_invisible` (default no) and, for the `every_` forms, `display_individual_scopes`. |
 | `is_country_leader`, `is_corps_commander`, `is_field_marshal`, `is_navy_leader`, `is_army_leader`, `is_unit_leader`, `is_character = id`, `has_character = id` | CHARACTER / COUNTRY | Role and identity checks (`has_character` is COUNTRY scope, the rest CHARACTER). |
 | `has_ideology = sub`, `has_ideology_group = group`, `can_be_country_leader`, `has_country_leader`, `has_country_leader_with_trait`, `has_country_leader_ideology` | CHARACTER / COUNTRY | Does the character hold a leader role for that sub-ideology or group; does the country's leader match. `has_country_leader = { character = id ruling_only = yes }`. |
@@ -626,7 +626,7 @@ Documented names this page never lists.
 | `is_assigned`, `is_leading_army`, `is_leading_army_group`, `is_female`, `is_exiled_leader`, `is_promoted_from_unit` | CHARACTER | Further unit leader checks. |
 | `set_faction_leader` | COUNTRY | Makes the scoped country leader of its faction (a country effect, not a character one). |
 
-The documentation lists `promote_officer_to_general`, `party_leader`, `set_leader_name`, `set_leader_portrait`, `replace_unit_leader_trait` and `add_max_trait`, but no vanilla file uses them.
+`promote_officer_to_general` has 1 vanilla use. The documentation also lists `party_leader`, `set_leader_name`, `set_leader_portrait`, `replace_unit_leader_trait` and `add_max_trait`, but no vanilla file uses them.
 
 ### The special case of generate_character
 
@@ -680,7 +680,7 @@ generate_character = { token_base = generic_guy }
 
 **The effect will fail if the "template" does not exist in the history files.** Using the full effect directly mid-game will not work.
 
-`generate_character` in 1.19.4.1.
+`generate_character` in 1.20.3.
 
 - `token_base` is the only mandatory key. The character token is `token_base`; an advisor idea token is `token_base_<idea_token>`, or `token_base_<slot>` when `idea_token` is left out. `name` is optional (a random name when missing), and the rest is written like a character definition.
 - All 128 vanilla uses sit in two files in `history/general/` (`generic_advisors.txt` 53, `spain_shared_advisors.txt` 75), none elsewhere. Vanilla builds its generic ideology advisors this way, for example `token_base = generic_communist_revolutionary` with `advisor = { slot = political_advisor traits = { communist_revolutionary } }` and the portrait `GFX_idea_generic_communist_revolutionary`.
@@ -728,12 +728,12 @@ Additionally, [special modifier types that can be used in ideas](idea_modding.md
 
 Localisation is defined by using the trait's name as a localisation key within any localisation file, with an entry as  `my_trait: "My trait"`.
 
-`command_cap` is not a game key. It appears in no vanilla file, in no documentation and not in `hoi4.exe`, so the wiki's `command_cap = @tier1` line and the example above do nothing useful. Vanilla traits use two keys instead: `command_power = <cost>` (162 traits), which is the command power price of the advisor, and `command_cap_increase = <amount>` (163 traits), which raises the command power cap. Both take values from constants at the top of `common/country_leader/00_traits.txt`: `@tier1_cp_cost`, `@tier2_cp_cost`, `@tier3_cp_cost` (all 0 in 1.19.4.1) and `@tier1_cp_cap_increase`, `@tier2_cp_cap_increase`, `@tier3_cp_cap_increase` (10, 20, 30). That `command_power` is a price is inferred from the vanilla AI weight `command_power < @tier1_cp_cost` giving factor 0. (unverified)
+`command_cap` is not a game key. It appears in no vanilla file, in no documentation and not in `hoi4.exe`, so the wiki's `command_cap = @tier1` line and the example above do nothing useful. Vanilla traits use two keys instead: `command_power = <cost>` (162 traits), which is the command power price of the advisor, and `command_cap_increase = <amount>` (163 traits), which raises the command power cap. Both take values from constants at the top of `common/country_leader/00_traits.txt`: `@tier1_cp_cost`, `@tier2_cp_cost`, `@tier3_cp_cost` (all 0 in 1.20.3) and `@tier1_cp_cap_increase`, `@tier2_cp_cap_increase`, `@tier3_cp_cap_increase` (10, 20, 30). That `command_power` is a price is inferred from the vanilla AI weight `command_power < @tier1_cp_cost` giving factor 0. (unverified)
 
-Country leader traits in vanilla, counted over 2,116 traits in `common/country_leader/00_traits.txt`, `goe_traits.txt`, `taog_traits.txt` and `toa_traits.txt`.
+Country leader traits in vanilla, counted over 2,189 traits in `common/country_leader/00_traits.txt`, `goe_traits.txt`, `taog_traits.txt` and `toa_traits.txt`.
 
-- `random = no` is set on 1,778 traits and `random = yes` on 23. `sprite` is set on 1,553 traits and goes up to 18, matching `noOfFrames = 18` for `GFX_idea_traits_strip` in `interface/ideas.gfx`. `ai_will_do` is on 710 traits.
-- `equipment_bonus` (72), `targeted_modifier` (16), `hidden_modifier` (15) and `custom_modifier_tooltip` (74) appear directly in traits. `research_bonus` and `rule` appear in none, as the wiki says.
+- `random = no` is set on 1,850 traits and `random = yes` on 24. `sprite` is set on 1,611 traits and goes up to 18, matching `noOfFrames = 18` for `GFX_idea_traits_strip` in `interface/ideas.gfx`. `ai_will_do` is on 712 traits.
+- `equipment_bonus` (68), `targeted_modifier` (10), `hidden_modifier` (15) and `custom_modifier_tooltip` (78) appear directly in traits. `research_bonus` and `rule` appear in none, as the wiki says.
 - Ideology booster traits such as `communist_revolutionary`, `democratic_reformer` and `fascist_demagogue` use `random = no`, `sprite = 13` and `<group>_drift = 0.1`. The `_booster` suffix in the [Ideology modding](ideology_modding.md#political-advisor) template is not a vanilla naming convention (0 vanilla uses).
 - Trait ids are exact. `conservative_nationalist` is a country leader trait (defined once in `common/country_leader/00_traits.txt`), but `nationalist` is defined in no country leader, unit leader or scientist trait file and appears in no vanilla script as a trait. What the game does with an undefined trait id in `traits = { }` is unverified; check every id against these folders before use.
 

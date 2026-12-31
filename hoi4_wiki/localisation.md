@@ -32,13 +32,13 @@ In order for a file to work, it must have the following:
   - The optional version number, 0 in this case, may only consist of numeric digits. Anything else such as hyphens or letters will break the rest of the file.
   - The localisation value must be surrounded by a U+022 quotation mark on both sides and must lie strictly on one line. Failing to meet this will break the rest of the file.
 
-What the 1.19.4.1 localisation folder looks like.
+What the 1.20.3 localisation folder looks like.
 
-- There are 2,093 `.yml` files and every one starts with the UTF-8 byte order mark. 2,092 sit in the ten language folders (`english`, `braz_por`, `french`, `german`, `japanese`, `korean`, `polish`, `russian`, `simp_chinese`, `spanish`), and 2,091 of those are named `<name>_l_<language>.yml` for their folder's language. The exception is `french/career_profile_zelosissimo.yml`, a leftover that holds only comments. The 2,093rd file is `localisation/languages.yml`, the table of language names.
+- There are 2,163 `.yml` files and every one starts with the UTF-8 byte order mark. 2,162 sit in the ten language folders (`english`, `braz_por`, `french`, `german`, `japanese`, `korean`, `polish`, `russian`, `simp_chinese`, `spanish`), and 2,161 of those are named `<name>_l_<language>.yml` for their folder's language. The exception is `french/career_profile_zelosissimo.yml`, a leftover that holds only comments. The 2,163rd file is `localisation/languages.yml`, the table of language names.
 - `languages.yml` has one block per language with the same ten entries as the page's list. `l_braz_por` is "Português do Brasil", Brazilian Portuguese.
-- 2,083 files start with the matching `l_<language>:` header on line 1; the other 9 begin with a `# === [LocEditor:...]` comment. No file in a language folder holds two language headers, although the page says one is allowed; `languages.yml` holds ten.
-- There are 1,336,123 key lines. 1,333,745 have no version number (`key: "text"`), 2,099 use `key:0` and 279 use `key:1` to `key:4`. New files can drop the number, as the page says.
-- A key line can end with a `# comment` after the closing quote; 346 English lines do.
+- 2,144 files start with the matching `l_<language>:` header on line 1; 9 begin with a `# === [LocEditor:...]` comment and 9 (the `ttbe_events` translations) indent the header. No file in a language folder holds two language headers, although the page says one is allowed; `languages.yml` holds ten.
+- There are 1,354,955 key lines. 1,352,562 have no version number (`key: "text"`), 2,114 use `key:0` and 279 use `key:1` to `key:4`. New files can drop the number, as the page says.
+- A key line can end with a `# comment` after the closing quote; 352 English lines do.
 - No vanilla language folder has a `replace` subfolder (0 of 10 folders). `hoi4.exe` contains the strings `/replace/`, "Duplicate localization found", "The game has loc key collisions. Check logs/text.log" and "should be in in utf-8-bom encoding", which fit the page's `replace` and `text.log` text. (unverified) (strings in `hoi4.exe`)
 - Duplicate keys. In a test, a key defined in two normal files of one mod was listed in `text.log` once per file ("Duplicate localization found, key: ..." with the file and the value), and the first file by name (`a` before `b`) won. The winner comes from one pair of files only.
 - The `replace` folder. In a test, a key defined again under `localisation/replace/english/`, `localisation/english/replace/` and `localisation/replace/` was overridden by the replace file in all three spellings, with no duplicate line in `text.log`.
@@ -141,8 +141,8 @@ New text colours can be added by expanding the `textcolors = { ... }` array in `
 The colour table checked against the game.
 
 - The global `textcolors` table in `interface/core.gfx` has exactly the 23 one-character keys of the table above: `C L W B G R b g Y H T O`, `0` to `9` and `t`.
-- Fonts can change single letters. 30 `textcolors` blocks exist in three files (`core.gfx` 27, `core_bare_minimum.gfx` 1, `load_screen_font.gfx` 2): the global table plus per-font tables. The `vic_18_black` font redefines `G`, `R`, `Y`, `H` and `T`; there `Y` is black (`0 0 0`).
-- Use in the 208 English files: `§!` 20,262 times, `Y` 12,297, `G` 2,893, `R` 2,298, `H` 1,860, `L` 391, `T` 213, `W` 185, `g` 89, `O` 10, `b` 4, `B` 2, and `0`, `7` and `8` seven times in total. `C`, `t` and the digits `1` to `6` and `9` are never used. `B` is pure blue (`0 0 255`) and nearly unused; vanilla highlights with `Y`, good and bad values with `G` and `R`, headings with `H`.
+- Fonts can change single letters. 31 `textcolors` blocks exist in three files (`core.gfx` 28, `core_bare_minimum.gfx` 1, `load_screen_font.gfx` 2): the global table plus per-font tables. The `vic_18_black` font redefines `G`, `R`, `Y`, `H` and `T`; there `Y` is black (`0 0 0`).
+- Use in the 215 English files: `§!` 20,606 times, `Y` 12,582, `G` 2,924, `R` 2,322, `H` 1,858, `L` 391, `T` 213, `W` 185, `g` 90, `O` 10, `b` 4, `B` 2, `0`, `7` and `8` nine times in total, and `2`, `3` and `t` once each. `C` and the digits `1`, `4`, `5`, `6` and `9` are never used. `B` is pure blue (`0 0 255`) and nearly unused; vanilla highlights with `Y`, good and bad values with `G` and `R`, headings with `H`.
 - A colour letter can come from scripted localisation: `§[GetColorX]text§!`. In `WUW_GER_scripted_loc.txt` the entries are `localization_key = R` and `localization_key = G`; no localisation key named `R` or `G` exists, so the game prints the key text itself, which is the colour letter. Vanilla uses this form 13 times in 5 English files, for example `§[GetColorForCurrentIntegratedPuppetEconomiesValue][?GER_puppet_economies_integrated]§!`.
 - Both error messages in the Errors section below exist in `hoi4.exe`: "Could not find coloring for character '%c'" and "Could not find coloring for character id '%u'". (unverified) (strings in `hoi4.exe`) The first one is logged for an unknown colour letter: `§Z` in an event text wrote "Could not find coloring for character 'Z'" to `error.log`, and the same line appeared again when a loc key holding it was printed with the `log` effect. The event window dropped the code and showed "A red B", and the log route kept the letter and removed the section signs ("A Zred! B"). The two lines have identical text, so a second message was not seen, and which line belongs to which route rests on their time stamps. The "character id" form was not triggered.
 
@@ -198,9 +198,9 @@ Within these examples, the first string depicts the current scope's democratic p
 
 Format letters as vanilla uses them.
 
-- The same letters work on `$KEY|fmt$` placeholders as on `[?var|fmt]`. English vanilla has 353 distinct `$KEY|fmt$` strings and 41 distinct `[?var|fmt]` strings. The commonest `$KEY|fmt$` forms are `|H` (2,896 uses), `|Y` (1,323), `|+=%1` (288) and `|UY` (191). The commonest `[?var|fmt]` forms are `|+0` (145), `|Y0` (82) and `|%` (50).
+- The same letters work on `$KEY|fmt$` placeholders as on `[?var|fmt]`. English vanilla has 362 distinct `$KEY|fmt$` format strings and 42 distinct `[?var|fmt]` ones. The commonest `$KEY|fmt$` forms are `|H` (2,895 uses), `|Y` (1,323), `|+=%1` (290) and `|UY` (191). The commonest `[?var|fmt]` forms are `|+0` (145), `|Y0` (82) and `|%` (50).
 - Any colour letter from the colour table can be a format letter: `H`, `Y`, `R`, `G`, `g`, `W`, `L`, `T` and `O` all occur after the pipe. `H` leads in placeholders, `Y` in `[?var|...]`.
-- A dot in the format string, as in `|.1`, occurs 309 times, `*` 115 times and `^` 69 times, and `%%` occurs as in `$LIMIT|R.0%%$`, so these forms from the table are all in real use.
+- A dot in the format string, as in `|.1`, occurs 311 times, `*` 115 times and `^` 69 times, and `%%` occurs as in `$LIMIT|R.0%%$`, so these forms from the table are all in real use.
 - The letter `U`, not in the table above, occurs 352 times in format codes, mostly as `$COUNTRY|U$` or `$COUNTRY|UY$` at the start of a sentence. It presumably upper-cases the first letter. (unverified) (meaning inferred from the sentence position) In a test, a loc key holding `$igc_b_g148_o|U$` showed an empty string, not the upper-cased text, so the first-letter reading did not show. The same reference without `|U` was not tested, so the empty text may come from the reference and not from the format.
 
 ### Country's flags
@@ -231,10 +231,10 @@ The text icon's name is equal to the text icon with the GFX_ part in the beginni
 
 If the sprite of the text icon is made out of multiple frames, then the specified frame can be used in localisation as `£icon_name|1`, this example being the first frame. Note that `legacy_lazy_load = no` is necessary for multi-framed text icons to work properly. It is also required to make the icon appear on game start without reloading/modifying interface files, so you should include it.
 
-Text icons in 1.19.4.1.
+Text icons in 1.20.3.
 
 - Vanilla defines its text icons in `interface/texticons.gfx`: 473 sprite blocks, most with textures in `gfx/texticons/` (428 written `spriteType`, 45 written `SpriteType`). 472 set `legacy_lazy_load = no` and 260 set `noOfFrames`, the frame count that `£name|N` indexes.
-- Both ways to write the icon occur. English vanilla uses `£army_experience` style 1,580 times and `£GFX_army_experience` style 351 times, and `£name|N` with a frame 150 times. All counts are a `£` followed by letters, digits and underscores. Prefer the short form, as the page's own paragraph describes.
+- Both ways to write the icon occur. English vanilla uses `£army_experience` style 1,587 times and `£GFX_army_experience` style 360 times, and `£name|N` with a frame 150 times. All counts are a `£` followed by letters, digits and underscores. Prefer the short form, as the page's own paragraph describes.
 
 ## Nesting strings
 
@@ -481,9 +481,9 @@ Example:
 custom_effect_tooltip = building_state_modifier|dam
 ```
 
-The formatter list is one short.
+The formatter list is two short.
 
-The game documents eight formatters: `advisor_desc`, `building_state_modifier`, `character_name`, `country_culture`, `country_leader_desc`, `idea_desc`, `idea_name` and `tech_effect`. The list above lacks `country_leader_desc`.
+The game documents nine formatters: `equipment_directories_that_can_use_module` (at the end of the page), `advisor_desc`, `building_state_modifier`, `character_name`, `country_culture`, `country_leader_desc`, `idea_desc`, `idea_name` and `tech_effect`. The list above lacks `country_leader_desc` and the new one.
 
 `country_leader_desc|<character token>` gets the description of a possible country leader, found in the database by ideology. It needs no scope object. `IDEOLOGY` is mandatory and is an ideology group token written `token:fascism`; `INDENT` is optional.
 
@@ -494,7 +494,7 @@ custom_effect_tooltip = {
 }
 ```
 
-Vanilla uses `idea_desc|` 263 times (249 in `common/`, 14 in `events/`), `building_state_modifier|` 27 times and `tech_effect|` 24 times; the other five formatters have no vanilla use. Vanilla passes `INDENT = "    "` as literal spaces; the documentation's `2_SPACES` is not a localisation key in vanilla.
+Vanilla uses `idea_desc|` 325 times (311 in `common/`, 14 in `events/`), `building_state_modifier|` 27 times and `tech_effect|` 24 times; the other six formatters have no vanilla use. Vanilla passes `INDENT = "    "` as literal spaces; the documentation's `2_SPACES` is not a localisation key in vanilla.
 
 ## Contextual Localization
 
@@ -763,7 +763,7 @@ defined_text = {
 Scripted localisation as vanilla writes it.
 
 - The header comment of `00_scripted_localisation.txt` says the `trigger` blocks must be valid for the scope the key is called in, giving Root or From.From as examples. Vanilla calls the entry as `[ROOT.GetImportOrDomesticFilmIndustry]` and also as a bare `[GetReichsWerkeName]`, so write the call with the scope your triggers expect.
-- Vanilla has 1,546 `defined_text` entries in 41 of the 42 files (`WUW_BEL_scripted_loc.txt` holds only the comment template). Entries commented `# Country` expect a country scope.
+- Vanilla has 1,559 `defined_text` entries in 42 of the 43 files (`WUW_BEL_scripted_loc.txt` holds only the comment template). Entries commented `# Country` expect a country scope.
 - `random_list` takes `seed = <scoped variable>` before its weights. The vanilla comment: without a seed the roll is drawn from the country and gives the same result each time. `00_war_propaganda_scripted_loc.txt` uses `seed = num_of_controlled_factories` in its 12 `random_list` blocks.
 - A quoted `localization_key` that is not a key is printed as written, with `[?var]` references resolved: `localization_key = "[?PRC_initialize_five_year_plan_current_civ_factories] / [?PRC_initialize_five_year_plan_goal_civ_factories]"`. No yml entry is needed. `SEA_PRC_scripted_loc.txt` has several.
 

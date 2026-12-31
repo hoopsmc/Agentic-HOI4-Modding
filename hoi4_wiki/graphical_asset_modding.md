@@ -8,15 +8,15 @@ Note that for many assets, such as technology and equipment asset definitions, t
 
 ## Sprite Types
 
-Sprite block kinds in 1.19.4.1, counted over the `.gfx` files of `interface/` (including its subfolders), `gfx/`, `dlc/*/` and `integrated_dlc/*/`. Keywords and keys are not case sensitive in practice: vanilla writes `spriteType` 18551 times and `SpriteType` 11415 times, and both `texturefile` and `textureFile`.
+Sprite block kinds in 1.20.3, counted over the `.gfx` files of `interface/` (including its subfolders), `gfx/`, `dlc/*/` and `integrated_dlc/*/`. Keywords and keys are not case sensitive in practice: vanilla writes `spriteType` about 18,700 times and `SpriteType` about 11,600 times, and both `texturefile` and `textureFile`.
 
 | Keyword | Uses | What it is |
 | --- | --- | --- |
-| `spriteType` / `SpriteType` | 29966 | plain image, described below |
+| `spriteType` / `SpriteType` | 30324 | plain image, described below |
 | `frameAnimatedSpriteType` | 160 | frame sheet played over time |
 | `corneredTileSpriteType` | 160 | stretchable image with fixed borders |
 | `progressbartype` | 106 | progress bar from two textures |
-| `textSpriteType` | 76 | same keys as `spriteType`, used for button sprites such as `GFX_error_log_button` |
+| `textSpriteType` | 77 | same keys as `spriteType`, used for button sprites such as `GFX_error_log_button` |
 | `maskedShieldType` | 13 | flag shield with a mask |
 | `pieChartType` | 5 | keys `name`, `size` (one number) and optionally `colors = { rgb = { 0 0.7 0 } ... }` |
 | `circularProgressBarType` | 4 | keys `name`, `textureFile1`, `textureFile2`, `size`, `rotation`, `amount` |
@@ -99,16 +99,16 @@ Be wary that the maximum file size for a sprite .dds files is around 16MB
 
 Notes on the keys above, checked against all vanilla `spriteTypes` blocks.
 
-- The page spells the transparency key `allwaystransparent`. Vanilla writes `alwaystransparent` (also `alwaysTransparent`) about 3292 times in `.gfx` and `.gui` files, and the extra-`l` spelling only 8 times in `interface/popupwindow.gfx` and `interface/traittree.gfx`. Write `alwaystransparent = yes`. The extra-`l` spelling is accepted in a `spriteType`, though: it drew no error.log line, while an unknown key in the same block was reported as "Unexpected token: <key>" with the file and line. Whether the sprite becomes click-through was not seen.
+- The page spells the transparency key `allwaystransparent`. Vanilla writes `alwaystransparent` (also `alwaysTransparent`) about 3295 times in `.gfx` and `.gui` files, and the extra-`l` spelling only 8 times in `interface/popupwindow.gfx` and `interface/traittree.gfx`. Write `alwaystransparent = yes`. The extra-`l` spelling is accepted in a `spriteType`, though: it drew no error.log line, while an unknown key in the same block was reported as "Unexpected token: <key>" with the file and line. Whether the sprite becomes click-through was not seen.
 - Both spellings exist as token strings in `hoi4.exe`, so the typo is probably also accepted (executable strings only). (unverified) `hoi4.exe`
-- `legacy_lazy_load` is only ever written as `no` in vanilla (4865 uses, no `yes`).
-- Keys vanilla puts on `spriteType` that the page lacks: `clicksound` (23 sprites, the name of a sound effect such as `click_chat`, see [Sound modding](sound_modding.md)), `loadType` (`"INGAME"` 77 times and `"FRONTEND"` 6 times over all sprite kinds), `generate_mip_maps = yes` (4), `framedirectiony = yes` (4), `dx_offset = { x = -0.5 y = -0.5 }` (7) and `masking_texture` (1).
+- `legacy_lazy_load` is only ever written as `no` in vanilla (1743 uses, no `yes`).
+- Keys vanilla puts on `spriteType` that the page lacks: `clicksound` (23 `spriteType` sprites, the name of a sound effect such as `click_chat`, see [Sound modding](sound_modding.md)), `loadType` (`"INGAME"` 77 times and `"FRONTEND"` 6 times over all sprite kinds), `generate_mip_maps = yes` (4), `framedirectiony = yes` (4), `dx_offset = { x = -0.5 y = -0.5 }` (7) and `masking_texture` (1).
 - No game file states what `loadType`, `generate_mip_maps`, `framedirectiony` or `dx_offset` do: no file under `documentation/` names them and no `.gfx` comment explains them.
-- Animation block: vanilla has 6372 `animation` blocks, and each sets the ten keys `animationmaskfile`, `animationtexturefile`, `animationrotation`, `animationlooping`, `animationtime`, `animationdelay`, `animationblendmode`, `animationtype`, `animationrotationoffset` and `animationtexturescale`.
-- `animationblendmode` values in vanilla: `"add"` 6365 times, `"normal"` 4 times, `"overlay"` 3 times. `"multiply"`, which the page lists, is never used.
-- `animationtype` values in vanilla: `"scrolling"` 6318 times, `"rotating"` 25, `"rotating_ccw"` 24, `"pulsing"` 5. `rotating_ccw` is missing from the page.
+- Animation block: vanilla has 6588 `animation` blocks, and each sets the ten keys `animationmaskfile`, `animationtexturefile`, `animationrotation`, `animationlooping`, `animationtime`, `animationdelay`, `animationblendmode`, `animationtype`, `animationrotationoffset` and `animationtexturescale`.
+- `animationblendmode` values in vanilla: `"add"` 6581 times, `"normal"` 4 times, `"overlay"` 3 times. `"multiply"`, which the page lists, is never used.
+- `animationtype` values in vanilla: `"scrolling"` 6534 times, `"rotating"` 25, `"rotating_ccw"` 24, `"pulsing"` 5. `rotating_ccw` is missing from the page.
 - `animationframes` appears in only 3 blocks and holds a list of frame numbers (`animationframes = { 1 2 3 }`), not a frame count as the page says.
-- `effectFile` is written at most once per sprite in vanilla (0 of 14,948 `spriteType` blocks have two). The page says several can be given; that is not shown by any game file.
+- `effectFile` is written at most once per sprite in vanilla (0 of 30,319 `spriteType` blocks have two). The page says several can be given; that is not shown by any game file.
 
 ## frameAnimatedSpriteType
 
@@ -315,16 +315,16 @@ spriteTypes = {
 
 ## Object Types
 
-`objectTypes = { ... }` blocks define 3D and map objects. Vanilla has 97 files with an `objectTypes` block, holding 1409 `pdxmesh`, 175 `pdxparticle`, 8 `arrowType` and 6 `animatedmaptext` entries.
+`objectTypes = { ... }` blocks define 3D and map objects. Vanilla has 97 files with an `objectTypes` block, holding 1411 `pdxmesh`, 175 `pdxparticle`, 8 `arrowType` and 6 `animatedmaptext` entries.
 
 | Block | Found in | Keys |
 | --- | --- | --- |
-| `pdxmesh` | `gfx/entities/*.gfx`, `gfx/models/**/*.gfx`, DLC `gfx/` folders | `name`, `file` (a `.mesh` path from the game root), `scale` (177 of 1409), `cull_distance` (7), repeated `animation = { id = "<state>" type = "<animation name>" }`, repeated `meshsettings`, repeated `variant` |
-| `pdxparticle` | `gfx/entities/particles.gfx` (173), `gfx/particles/WW_particles.gfx` | `name`, `type` (the `name` of a `particle` in a `gfx/particles/**/*.asset`), `scale` |
+| `pdxmesh` | `gfx/entities/*.gfx`, `gfx/models/**/*.gfx`, DLC `gfx/` folders | `name`, `file` (a `.mesh` path from the game root), `scale` (177 of 1411), `cull_distance` (7), repeated `animation = { id = "<state>" type = "<animation name>" }`, repeated `meshsettings`, repeated `variant` |
+| `pdxparticle` | `gfx/entities/particles.gfx` (173), `gfx/particles/WW_particles.gfx` (1), the Man the Guns `gfx/entities/MTG_particles.gfx` (1) | `name`, `type` (the `name` of a `particle` in a `gfx/particles/**/*.asset`), `scale` |
 | `arrowType` | `interface/arrows.gfx` | `name`, `texture`, `normal`, `specular`, `effect` (all 8 set all five) |
 | `animatedmaptext` | `interface/core.gfx` | see the next section |
 
-`meshsettings` keys in vanilla: `name` (the mesh shape name), `index`, `texture_diffuse`, `texture_normal`, `texture_specular` and `shader`. Texture names are relative to the folder of the `.mesh` file. Shader values: `"PdxMeshAdvanced"` 645, `"PdxMeshAdvancedAnim"` 56, `"PdxMeshTrain"` 49, `"PdxMeshAdvancedSnow"` 49. `variant = { weight = 1.0 pdxmesh = "<other mesh>" }` is used 19 times, for cavalry horses.
+`meshsettings` keys in vanilla: `name` (the mesh shape name), `index`, `texture_diffuse`, `texture_normal`, `texture_specular` and `shader`. Texture names are relative to the folder of the `.mesh` file. Shader values: `"PdxMeshAdvanced"` 645, `"PdxMeshAdvancedAnim"` 56, `"PdxMeshTrain"` 49, `"PdxMeshAdvancedSnow"` 51. `variant = { weight = 1.0 pdxmesh = "<other mesh>" }` is used 19 times, for cavalry horses.
 
 The vanilla comment above the `variant` lines calls the feature work in progress and gives two limits: all variants must use the same `.mesh` file, and an entity cannot override `meshsettings`.
 
@@ -393,23 +393,61 @@ objectTypes = {
 
 ## Font Types
 
-Fonts are defined by `bitmapfonts = { ... }` blocks. Vanilla has 44 `bitmapfont` and 139 `bitmapfont_override` entries in 7 files of `interface/`. The font bitmaps themselves are `.fnt` plus `.dds` pairs in `gfx/fonts/` and its `chinese/`, `japanese/` and `korean/` subfolders.
+Vanilla 1.20.3 no longer uses bitmap fonts. Fonts are TrueType and OpenType files, and the description of `bitmapfont`, `bitmapfont_override` and `.fnt` files under this heading is not how the game's own fonts are built.
 
-| File | `bitmapfont` | `bitmapfont_override` | Content |
-| --- | --- | --- | --- |
-| `interface/core.gfx` | 37 | 53 | the main fonts, the global `textcolors`, overrides for `l_japanese` (37) and `l_russian` `l_polish` (16) |
-| `interface/core_chinese.gfx` | 0 | 37 | overrides for `l_simp_chinese` |
-| `interface/core_korean.gfx` | 0 | 37 | overrides for `l_korean` |
-| `interface/chatfonts.gfx` | 2 | 4 | `standard_font`, `chat_input_font` |
-| `interface/load_screen_font.gfx` | 2 | 8 | `loadscreen_header`, `loadscreen_tip` |
-| `interface/fonts.gfx` | 2 | 0 | debug fonts `garamond_12`, `cw_3d_debug` |
-| `interface/core_bare_minimum.gfx` | 1 | 0 | `null_font` |
+A font takes two definitions:
 
-The fonts most used by the base `interface/*.gui` files, counted as `font =` lines: `hoi_18mbs` (1354), `hoi_16mbs` (769), `hoi_36header` (190), `hoi_24header` (138), `hoi_20b` (113), `hoi4_typewriter16` (92), `hoi_20bs` (91), `vic_18` (70), `hoi_18b` (69), `Main_16` (58).
+1. A file list in a `gfx/fonts/*.font` file. `gfx/fonts/truetype_fonts.font` holds 12 of them (`ubuntu_medium`, `eb_garamond`, `typewriter`, `orator`, `tahoma_bold` and others), each with one `group` per set of languages. The files of a group are listed in order, and the `.ttf` and `.otf` files sit in subfolders of `gfx/fonts/`.
+2. A `truetypefont` block inside `bitmapfonts = { ... }` in a `.gfx` file. `.gui` files name this block in `font = "..."`. `fontfiles` names a list from step 1.
 
-The language codes that vanilla puts in `languages = { ... }` are `l_japanese`, `l_simp_chinese`, `l_korean`, `l_russian` and `l_polish`. The game's language list also has `l_english`, `l_braz_por`, `l_french`, `l_german` and `l_spanish`, which vanilla never overrides.
+```text
+# gfx/fonts/<file>.font
+fontfiles = {
+	name = "ubuntu_medium"
+	group = {
+		languages = { "l_english" "l_braz_por" "l_german" "l_french" "l_spanish" "l_polish" "l_russian" }
+		files = { "gfx/fonts/ubuntu/Ubuntu-Medium.ttf" }
+	}
+}
 
-See [Font modding](font_modding.md) for making the bitmaps.
+# interface/<file>.gfx
+bitmapfonts = {
+	truetypefont = {
+		name = "vic_18"
+		fontfiles = "eb_garamond_semibold"
+		size = 14
+		line_height = 18
+		baseline = 13
+		color = 0xffffffff
+		textcolors = { G = { 44 171 50 } }
+		language_override = {
+			languages = { "l_korean" }
+			size = 12
+			hinting = none
+		}
+	}
+}
+```
+
+Shortened from vanilla, which also lists groups for `l_japanese`, `l_simp_chinese` and `l_korean` in every file list.
+
+All 45 vanilla `truetypefont` blocks set `name`, `fontfiles`, `size`, `line_height`, `baseline` and `color`. Optional keys are `language_override` (39 fonts), `textcolors` (30), `hinting` (`native`, `light` or `none`), `border_color`, `outline`, `shadow`, `gradient`, `embolden`, `supersample`, `antialias`, `linear_advances`, `cursor_offset`, `color_pages` and `opacity`. A `language_override` lists `languages` and then the keys that differ for them, such as `size`, `spacing` or an `effects = { ... }` block.
+
+| File | `truetypefont` | Fonts |
+| --- | --- | --- |
+| `interface/core.gfx` | 38 | the main fonts and the global `textcolors` |
+| `interface/chatfonts.gfx` | 2 | `standard_font`, `chat_input_font` |
+| `interface/load_screen_font.gfx` | 2 | `loadscreen_header`, `loadscreen_tip` |
+| `interface/fonts.gfx` | 2 | `garamond_12`, `cw_3d_debug` |
+| `interface/core_bare_minimum.gfx` | 1 | `null_font` |
+
+There is no `interface/core_chinese.gfx` or `interface/core_korean.gfx` any more: language differences sit in `language_override` and in the `group` lists. A mod that overrides fonts for 1.19 with `bitmapfont` blocks or those files needs to be rebuilt.
+
+The fonts most used by the base `interface/*.gui` files, counted as `font =` lines: `hoi_18mbs` (1582), `hoi_16mbs` (894), `hoi_36header` (241), `hoi_24header` (175), `hoi_20b` (167), `hoi_18` (149), `hoi_30` (122), `hoi4_typewriter16` (119), `hoi_20bs` (116), `hoi_18b` (76), `vic_18` (73), `Main_16` (58).
+
+`hoi4.exe` still contains the `bitmapfont` and `bitmapfont_override` keywords. Whether a bitmap font still draws is untested. (unverified) `hoi4.exe`
+
+See [Font modding](font_modding.md) for making bitmap fonts.
 
 ## textcolors
 
@@ -428,6 +466,12 @@ bitmapfonts = {
 **RGB** is the color that the symbol applies. It is integer RGB.
 
 ## bitmapfont
+
+Vanilla has no `bitmapfont` block left; see the note under Font Types above for the `truetypefont` form.
+
+- The global `textcolors` block in `interface/core.gfx` defines 23 symbols: `C L W B G R b g Y H T O`, the digits `0` to `9` and `t`. Colours are integer `{ r g b }`. A `textcolors` block inside one font overrides only the symbols it lists, for that font.
+- `color` and `border_color` are `0xAARRGGBB`, for example `0xffffffff` and `0xc7000000`. `cursor_offset = { 0 4 }` is written as two numbers on one line.
+- `hoi4.exe` has the message "Font '%s' has both path and fontfiles scripted? Will only use fontfiles", and a test font with both keys wrote it to error.log.
 
 A **bitmapfont** entry defines a font used in the game. It follows this format:
 
@@ -466,13 +510,6 @@ bitmapfonts = {
 **textcolors** alters the global textcolors for the font it is nested within.
 
 **cursor_offset** offsets the text cursor for the font. Defines the *x* position and then the *y* position.
-
-Facts about `bitmapfont` keys from the vanilla files.
-
-- The global `textcolors` block in `interface/core.gfx` defines 23 symbols: `C L W B G R b g Y H T O`, the digits `0` to `9` and `t`. Colours are integer `{ r g b }`. A `textcolors` block inside one `bitmapfont` overrides only the symbols it lists, for that font.
-- `color` is `0xAARRGGBB`; vanilla uses values like `0xffffffff` and `0xff7799ff`. `border_color` is set in one font (`Main_14`, `0x00000000`).
-- `cursor_offset = { 0 4 }` is written as two numbers on one line and set on 3 header fonts. The page shows it as two lines.
-- `path` is used in 20 fonts, `fontfiles` in 24. The exe has the message "Font '%s' has both path and fontfiles scripted? Will only use fontfiles", so `fontfiles` wins when both are present. No vanilla font block writes both (0 of 44). The message is real: a test font with both keys drew "Font 'igc_e_font' has both path and fontfiles scripted? Will only use fontfiles" in error.log at load. The claim that `fontfiles` wins rests on that engine message, not on a screenshot of the rendered font.
 
 ## bitmapfont_override
 

@@ -36,9 +36,9 @@ File names in `history/units/` (609 files). The file name is free; the string in
 | `_naval`, `_Naval`, `_Naval_Legacy` | 7, 2, 2 | fleets in countries without the MTG split | plain `set_naval_oob` |
 | `_sea` | 15 | a main OOB with division templates (`CHI_1936_sea.txt`); used by `oob` (8) and `set_oob` (7) | plain `oob` or `set_oob` |
 | other suffixes (`_ncns`, `_lar`, `_LaR`, `_mun`, `_GOE`, `_BBA`, `_nsb_LaR`, ...) | 11 | DLC variants chosen with `set_oob` | their own `has_dlc` gates; `_mun` files only a No Step Back check |
-| event and decision files | the rest | `load_oob` targets such as `unlock_tanks`, `cossack_host`, `Civil_War` | `load_oob = "..."` |
+| event and decision files | the rest | `load_oob` targets such as `unlock_tanks`, `DON_cossack_host`, `SPR_Civil_War` | `load_oob = "..."` |
 
-In country history files vanilla uses these lines: top-level `oob = "TAG_1936"` (192 uses across 110 files), `set_oob` (56 plain, 25 with `_nsb`), `set_naval_oob` (62 `_naval_legacy`, 57 `_naval_mtg`, 7 `_naval`) and `set_air_oob` (95 `_air_legacy`, 95 `_air_bba`). The air and naval pair is chosen like this:
+In country history files vanilla uses these lines: `oob = "TAG_1936"` (165 uses across 110 files), `set_oob` (52 plain `TAG_year`, 25 with `_nsb`), `set_naval_oob` (61 `_naval_legacy`, 56 `_naval_mtg`, 7 `_naval`) and `set_air_oob` (94 `_air_legacy`, 94 `_air_bba`). The air and naval pair is chosen like this:
 
 ```text
 oob = "ARG_1936"
@@ -54,9 +54,9 @@ IF = {
 }
 ```
 
-What the effects do. `set_oob`, `set_naval_oob` and `set_air_oob` register an order of battle to load at game start; each replaces an earlier registration with the same key (no key, `naval`, `air`), so a mod can swap only the air file. `set_keyed_oob = { key = naval name = "ENG_1936_Naval" }` does the same for any key. They are meant for history files. `load_oob` loads a file immediately and is used in decisions, events and focuses (32 vanilla files).
+What the effects do. `set_oob`, `set_naval_oob` and `set_air_oob` register an order of battle to load at game start; each replaces an earlier registration with the same key (no key, `naval`, `air`), so a mod can swap only the air file. `set_keyed_oob = { key = naval name = "ENG_1936_Naval" }` does the same for any key. They are meant for history files. `load_oob` loads a file immediately and is used in decisions, events and focuses (36 vanilla files).
 
-Root keys that vanilla OOB files use: `division_template` (804 blocks), `units` (408 files), `instant_effect` (329), `air_wings` (188), `start_equipment_factor` (22), `create_colonial_division_template` (5).
+Root keys that vanilla OOB files use: `division_template` (804 blocks), `units` (408 blocks), `instant_effect` (329), `air_wings` (188), `start_equipment_factor` (22), `create_colonial_division_template` (5).
 
 ### Division template
 
@@ -204,9 +204,9 @@ Counts over the 5074 divisions in vanilla `units = { }` blocks.
 | `location`, `division_template` | 5074 | Always present. |
 | `division_name` | 3773 | Always `is_name_ordered = yes`; `name_order` in 3694 of them. |
 | `name` | 1245 | Direct name. |
-| `start_experience_factor` | 4500 | |
+| `start_experience_factor` | 4499 | |
 | `start_equipment_factor` | 3744 | |
-| `force_equipment_variants` | 753 | 754 entries: `owner` (754), `version_name` (90), `creator` (38), `amount` (20). |
+| `force_equipment_variants` | 743 | 754 entries: `owner` (754), `version_name` (90), `creator` (38), `amount` (20). |
 | `officer` | 115 | Only `name` (115) and `portraits` (2) seen. |
 | `bonus` | 3 | Integer in the Azad Hind file `CA1.txt` (all 3 uses; no vanilla script loads `CA1`). No documentation describes it, and its meaning is unverified. |
 | `start_manpower_factor` | 0 | No `history/units` division uses it, but 38 files in `common/` and `events/` write it in `create_unit` division strings (213 lines, for example `common/decisions/AFG.txt`). An OOB division accepts it: `start_manpower_factor = 0.5` in a `history/units` division block was accepted with no error.log line and halved the starting manpower. The deployed army manpower of the test country rose by 0.5 thousand for that division, against 1 thousand for a plain division of the same template. |
@@ -245,7 +245,7 @@ The `add_equipment_production = { ... }` has these attributes:
 - `progress = 0.2` is used to assign the current amount of progress towards a single piece of equipment being finished. This is usually changed for expensive equipment, such as battleships.
 - `efficiency = 100` is, with 0 as 0% and 100 as 100%, the production efficiency which the factories should have immediately.
 
-Vanilla `instant_effect` blocks hold `add_equipment_production` 923 times (plus a few `if` wrappers). The effect takes more keys than the page lists: `name` (172 uses; a string shown for the line), `amount` (399; number of items to build, a value or variable) and `industrial_manufacturer` (614; a military industrial organization written as `mio:<token>`). `requested_factories` and `progress` are set in all 923, `efficiency` in 524; vanilla efficiency values are percentages (100 in 420 uses, 50 in 108), while the documentation example shows `0.1`.
+Vanilla `instant_effect` blocks hold `add_equipment_production` 966 times (plus a few `if` wrappers). The effect takes more keys than the page lists: `name` (174 uses; a string shown for the line), `amount` (417; number of items to build, a value or variable) and `industrial_manufacturer` (650; a military industrial organization written as `mio:<token>`). `requested_factories` and `progress` are set in all 966, `efficiency` in 549; vanilla efficiency values are percentages (100 in 426 uses, 50 in 108), while the documentation example shows `0.1`.
 
 ## Adding Air Wings
 
@@ -270,7 +270,7 @@ air_wings = {
 
 The key of each entry in `air_wings` is a state id (453 of 507 entries) or, for carrier-based wings, a quoted ship name (`"HMS Furious" = { ... }`, 54 entries). Carrier wings can also sit in an `air_wings = { }` block inside the `ship` itself (10 ships in the naval files). Each equipment entry holds `owner` and `amount` (1274 of 1274), plus `version_name` (661), `creator` (187) and `create_if_missing` (5). A wing can carry a `name = "..."` string (43) and an optional `ace` block with `modifier`, `name`, `surname`, `callsign`, `is_female` and `portrait` (21 in vanilla); the vanilla comment says the order is important and the ace joins the equipment entry above it.
 
-The equipment ids differ by file family: `_air_legacy` files use ids like `fighter_equipment_0` and `CAS_equipment_1` (the page's list), `_air_bba` files use airframe ids such as `small_plane_airframe_0` (138 uses), `medium_plane_airframe_1` (84) and `small_plane_cas_airframe_0` (47), usually with a `version_name`. Both id families exist in `common/units/equipment/` in 1.19.4.1.
+The equipment ids differ by file family: `_air_legacy` files use ids like `fighter_equipment_0` and `CAS_equipment_1` (the page's list), `_air_bba` files use airframe ids such as `small_plane_airframe_0` (138 uses), `medium_plane_airframe_1` (84) and `small_plane_cas_airframe_0` (47), usually with a `version_name`. Both id families exist in `common/units/equipment/`.
 
 ```text
 air_wings = {
@@ -294,7 +294,7 @@ Counts over the 270 fleets, 692 task forces and 6682 ships in vanilla naval OOBs
 | Level | Keys (count) |
 | --- | --- |
 | `fleet` | `name` (270), `naval_base` (270, a province id), `task_force` (692) |
-| `task_force` | `name`, `location` (692 each), `ship` (6682), `base` (3, a province id; equal to `location` in `AST_1939_naval.txt`) |
+| `task_force` | `name`, `location` (692 each), `ship` (6682), `base` (2, a province id, equal to `location` in both: `AST_1939_naval_legacy.txt` and `USA_1936_naval_legacy.txt`) |
 | `ship` | `definition` (6682), `equipment` (6682), `name` (6427) or `ordered_name` (255), `pride_of_the_fleet` (64), `start_experience_factor` (769), `officer` (16), `air_wings` (10) |
 | ship `equipment` entry | `amount` (6682), `owner` (6682), `version_name` (4289), `creator` (100), `create_if_missing` (3) |
 
@@ -491,7 +491,7 @@ signal_company
 
 ### Aircraft
 
-The list shows the legacy air equipment ids. With By Blood Alone the ids in vanilla air OOBs are the airframe ids (`small_plane_airframe_0` and so on) with a `version_name`; see the air wings notes above. Both families exist as equipment in 1.19.4.1.
+The list shows the legacy air equipment ids. With By Blood Alone the ids in vanilla air OOBs are the airframe ids (`small_plane_airframe_0` and so on) with a `version_name`; see the air wings notes above. Both families exist as equipment.
 
 CV references the carrier variant of the aircraft. All aircraft have a carrier variant unless otherwise specified.
 
@@ -541,7 +541,7 @@ rocket_suicide_equipment_1
 
 ### Ship Categories
 
-These seven values are exactly the `definition` values vanilla naval OOBs use. The ship equipment lists below are checked: every id in the MTG and Non-MTG lists exists in `common/units/equipment/` in 1.19.4.1, and the 36 hull and ship equipment ids that vanilla OOBs use are all valid equipment ids.
+These seven values are exactly the `definition` values vanilla naval OOBs use. The ship equipment lists below are checked: every id in the MTG and Non-MTG lists exists in `common/units/equipment/`, and the 36 hull and ship equipment ids that vanilla OOBs use are all valid equipment ids.
 
 ```text
 battleship
@@ -640,4 +640,4 @@ submarine_4
 1. `NDefines.NMilitary.MAX_DIVISION_BRIGADE_WIDTH = 5`, `NDefines.NMilitary.MAX_DIVISION_BRIGADE_HEIGHT = 5`, `NDefines.NMilitary.MAX_DIVISION_SUPPORT_WIDTH = 1`, and `NDefines.NMilitary.MAX_DIVISION_SUPPORT_HEIGHT = 5` in [Defines](defines.md)
 2. `NDefines.NMilitary.UNIT_EXP_LEVELS = { 0.1, 0.3, 0.75, 0.9 }` in [Defines](defines.md).
 
-Both references still hold in 1.19.3: `MAX_DIVISION_BRIGADE_WIDTH` 5, `MAX_DIVISION_BRIGADE_HEIGHT` 5, `MAX_DIVISION_SUPPORT_WIDTH` 1, `MAX_DIVISION_SUPPORT_HEIGHT` 5 and `UNIT_EXP_LEVELS = { 0.1, 0.3, 0.75, 0.9 }`.
+Both references still hold: `MAX_DIVISION_BRIGADE_WIDTH` 5, `MAX_DIVISION_BRIGADE_HEIGHT` 5, `MAX_DIVISION_SUPPORT_WIDTH` 1, `MAX_DIVISION_SUPPORT_HEIGHT` 5 and `UNIT_EXP_LEVELS = { 0.1, 0.3, 0.75, 0.9 }`.

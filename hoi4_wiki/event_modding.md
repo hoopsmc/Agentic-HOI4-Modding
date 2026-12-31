@@ -16,18 +16,18 @@ A country that doesn't exist may still get events [if fired via an effect](#effe
 
 Each event is contained within a code block corresponding to the event type, such as `country_event` or `news_event`. Within the event, a mandatory line is `id`, corresponding to the event's ID, such as `id = my_event.123`.
 
-Event types in vanilla 1.19.4.1, counted as top-level definitions in `events/*.txt` (128 files, 6,990 events).
+Event types in vanilla 1.20.3, counted as top-level definitions in `events/*.txt` (129 files, 7,168 events).
 
 | Type | Events | Files | Notes |
 | --- | --- | --- | --- |
-| `country_event` | 6,267 | 114 | the default type |
-| `news_event` | 677 | 36 | 596 set `major = yes` |
+| `country_event` | 6,442 | 115 | the default type |
+| `news_event` | 680 | 37 | 599 set `major = yes` |
 | `unit_leader_event` | 33 | 7 | all set `is_triggered_only = yes` |
 | `operative_leader_event` | 7 | 2 | all set `is_triggered_only = yes` |
 | `state_event` | 6 | 4 | all set `is_triggered_only = yes` |
 
-- State events are rare: 6 of 6,990 definitions, fired by 10 effects, and every one of those effects is written `state_event = { id = <id> trigger_for = controller }`.
-- 6,579 events (94%) set `is_triggered_only = yes`, 9 set it to `no`, and 402 leave it out and are therefore automatic events.
+- State events are rare: 6 of 7,168 definitions, fired by 10 effects, and every one of those effects is written `state_event = { id = <id> trigger_for = controller }`.
+- 6,740 events (94%) set `is_triggered_only = yes`, 9 set it to `no`, and 419 leave it out and are therefore automatic events.
 - Effect scopes: `country_event` and `news_event` run in country scope, `state_event` in state or country scope, `unit_leader_event` and `operative_leader_event` in character scope (the event goes to the owner country of the character).
 - `hoi4.exe` contains the message "Event is a leader event and has to be triggered only."; all 40 vanilla leader events (33 `unit_leader_event`, 7 `operative_leader_event`) are triggered only. Always write `is_triggered_only = yes` on them. (unverified) (string in `hoi4.exe`, condition not tested).
 
@@ -39,9 +39,9 @@ Within an event file, all events have to have an ID in the format of `<namespace
 
 Internal IDs are defined for events by assigning an ID to each namespace (IDs are assigned in the order in the code, files being loaded by filename in the character order), with the first-defined namespace being assigned an ID of 10, incrementing it by 1 for each next created namespace, multiplying it by 100000, and adding the integer ID. If the ID after the namespace fails conversion to an integer, then it'll default to 0. For this reason, every event with a non-integer ID will be considered the same event, so **the ID of the event after the namespace must be an integer**.
 
-Event ids in vanilla 1.19.4.1.
+Event ids in vanilla 1.20.3.
 
-- 6,983 of 6,990 events use the plain form `<namespace>.<integer>`. The files hold 436 `add_namespace` lines and none is repeated. The largest numeric part is 2102, so no vanilla id comes near the 100000 limit. 227 ids have leading zeros, such as `namespace.01`.
+- 7,161 of 7,168 events use the plain form `<namespace>.<integer>`. The files hold 460 `add_namespace` lines and none is repeated. The largest numeric part is 2102, so no vanilla id comes near the 100000 limit. 227 ids have leading zeros, such as `namespace.01`.
 - Nested namespace (3 events in 2 namespaces): `events/MUN_Czechoslovakia.txt` declares `add_namespace = MUN_czech.news` and defines `MUN_czech.news.1` and `MUN_czech.news.2`; `events/MUN_Slovakia.txt` declares `MUN_slovakia.news` and defines `MUN_slovakia.news.1`.
 - Non-integer suffix (4 events): `BBA_italy_missiolinis.02_north`, `.03_north`, `.04_south` and `.05_south` in `events/BBA_Italy.txt`. Only `common/decisions/ITA.txt` fires them (8 calls such as `country_event = { id = BBA_italy_missiolinis.03_north hours = 1 }`), and no script in `events/` or `history/` does.
 - Letter case differs from the namespace line in 34 events: 31 events in `events/BBA_Switzerland.txt` use `BBA_switzerland.N` while the file declares `BBA_Switzerland`; 2 events use `taog_news.N` where `TAOG_news` is declared; `NSB_news.200` is declared as `nsb_news`.
@@ -76,10 +76,10 @@ title = {
 
 The game will choose the first localisation key where the conditions are met. In this case, the event title will use the my_event.123.t.a localisation key if the country receiving the event has the tag of ENG, and every other country will have the event title use the my_event.123.t.b localisation key. `trigger` is a [trigger](triggers.md) block, requiring all of the triggers inside to be true by default. The formatting for event descriptions is the same, with `title` changed for `desc`.
 
-Title, desc and options in vanilla 1.19.4.1.
+Title, desc and options in vanilla 1.20.3.
 
-- All 6,803 events that are not hidden have a `title`, a `desc` and at least one `option`.
-- Conditional text is common for `desc` and rare for `title`: 214 events use `desc = { text = ... trigger = ... }` blocks and 19 use `title` blocks.
+- All 6,978 events that are not hidden have a `title`, a `desc` and at least one `option`.
+- Conditional text is common for `desc` and rare for `title`: 218 events use `desc = { text = ... trigger = ... }` blocks and 19 use `title` blocks.
 - `hoi4.exe` contains the log messages "Event is missing a title.", "Event is missing a desc." and "Event has no options.", so a visible event without all three is reported. (unverified) (strings in `hoi4.exe`, conditions not tested).
 
 ### Picture
@@ -123,9 +123,9 @@ defined_text = {
 }
 ```
 
-Picture usage in vanilla 1.19.4.1.
+Picture usage in vanilla 1.20.3.
 
-- 6,791 events set a picture: 6,783 write `picture` and 8 write `Picture`. The value is always a single sprite name or a string. 19 events use the scripted localisation form `picture = "[Name]"`; none uses a block form.
+- 6,966 events set a picture: 6,958 write `picture` and 8 write `Picture`. The value is always a single sprite name or a string. 20 events use the scripted localisation form `picture = "[Name]"`; none uses a block form.
 - The 8 `Picture` events are in `events/BBA_Ethiopia.txt`, `events/BBA_Switzerland.txt` and `events/LaR_France.txt`. Write the key in lowercase.
 
 ### Triggering
@@ -162,14 +162,14 @@ The automatic firing can be disabled by adding `is_triggered_only = yes` into th
 
 `major = yes` is used to make the event fire for every country once any country receives it. **This is done in every news event**, since news events are purely a graphical reskin of country events. In case of overlap with `fire_only_once = yes`, the latter will take priority and remove any effect of the event being major, making it only appear for the country receiving it for the first time. Countries other than the first country receiving it will ignore `trigger = { ... }`. To make only some countries get the event shown while it's still major, `show_major = { ... }` is used as a [trigger](triggers.md) block that makes the event show up only if it's true. If `fire_for_sender = no` is also added, the event will fire for every country that meets `show_major` aside from the country that was intended to receive it.
 
-Triggered-only events and `mean_time_to_happen` in vanilla 1.19.4.1.
+Triggered-only events and `mean_time_to_happen` in vanilla 1.20.3.
 
-- 6,579 of 6,990 events set `is_triggered_only = yes`. Of the 411 that do not, 375 define `mean_time_to_happen`. 377 events define it in total.
-- 301 triggered-only events also carry a `trigger` block, the normal way to gate an event that an effect or an on_action fires.
+- 6,740 of 7,168 events set `is_triggered_only = yes`. Of the 428 that do not, 390 define `mean_time_to_happen`. 392 events define it in total.
+- 310 triggered-only events also carry a `trigger` block, the normal way to gate an event that an effect or an on_action fires.
 - Two vanilla events combine `is_triggered_only = yes` with `mean_time_to_happen = { days = 1 }`: `JUNO_brazil_events.202` (`events/TOA_Brazil.txt`, also `hidden = yes`) and `ww_BEL_event_war.3` (`events/WUW_Belgium.txt`). Effects fire both (`country_event = { id = JUNO_brazil_events.202 months = 48 }` in `events/TOA_Brazil.txt`, and `id = ww_BEL_event_war.3 hours = 6` in `common/on_actions/12_wuw_on_actions.txt`), so a triggered-only event with a leftover timer still fires when it is called.
 - The wiki says the timer has no effect on a triggered-only event, which fits both vanilla events being started by effects. `hoi4.exe` has the message "Event is triggered only, but does not have a 1 base-factor." The wording points at the size of the timer, and both vanilla events use `days = 1`, which is also the shape of the wiki's broken example below. When exactly the message is logged is unknown, so leave `mean_time_to_happen` out of every triggered-only event. (unverified) (wiki claim and a string in `hoi4.exe`).
 
-The wiki says `major = yes` "is done in every news event". In 1.19.4.1 only 596 of 677 vanilla news events set it, and 81 do not (for example `AAT_norway_news.2` in `events/AAT_Norway.txt`).
+The wiki says `major = yes` "is done in every news event". In 1.20.3 only 599 of 680 vanilla news events set it, and 81 do not (for example `AAT_norway_news.2` in `events/AAT_Norway.txt`).
 
 - `major` is not limited to news events: `south_american_events.61` and `.62` (country events in `events/TOA_Generic_Events.txt`) set `major = yes`, and the 6 operative leader events in `events/LaR_agent_events.txt` set `major = no`.
 - `show_major = { ... }` appears in 5 news events (`news.44` to `news.47` and `news.124`, all in `events/NewsEvents.txt`). `fire_for_sender = no` appears in 36 news events in `events/NewsEvents.txt` and `events/WTT_NewsEvents.txt`.
@@ -204,22 +204,22 @@ ai_chance = {
 }
 ```
 
-Options and `ai_chance` in vanilla 1.19.4.1 (11,572 options in `events/`).
+Options and `ai_chance` in vanilla 1.20.3 (11,810 options in `events/`).
 
-- 6,268 options (54%) set `ai_chance` and 3,276 set a `trigger`. No vanilla option uses `original_recipient_only`, and the name is in no file under `events/`, `common/`, `history/` or `documentation/`. The wiki's description stands but is untested. (unverified)
-- The 6,270 `ai_chance` blocks have these top-level keys:
+- 6,333 options (54%) set `ai_chance` and 3,287 set a `trigger`. No vanilla option uses `original_recipient_only`, and the name is in no file under `events/`, `common/`, `history/` or `documentation/`. The wiki's description stands but is untested. (unverified)
+- The 6,335 `ai_chance` blocks have these top-level keys:
 
 | Top-level keys | Blocks |
 | --- | --- |
-| `base` only | 3,151 |
-| `base` and `modifier` | 1,955 |
-| `factor` only | 643 |
-| `factor` and `modifier` | 515 |
+| `base` only | 3,161 |
+| `base` and `modifier` | 2,003 |
+| `factor` only | 648 |
+| `factor` and `modifier` | 517 |
 | `modifier` only | 2 |
 | empty block | 4 |
 
-- No block mixes a top-level `base` with a top-level `factor`, and `base` is never used inside a `modifier`: modifiers inside `ai_chance` use `factor` (4,836 times) and `add` (1,265 times). The most common `base` values are 10 (1,678 blocks), 1 (784) and 0 (607).
-- Prefer `base = N` (81% of vanilla blocks) and put `factor` and `add` inside `modifier` blocks. No file in `documentation/` mentions `ai_chance` at all, and the wiki example that sets `base` and a top-level `factor` together has no vanilla precedent. A lone top-level `factor` without `base` acts as a weight equal to its value. `factor = 0` was never chosen against `base = 1` (0 of 48, like `base = 0`), and `factor = 10` against `base = 1` was chosen 42 of 48 times (like `base = 10`). The 42 of 48 is within chance of the 91 percent that weight 10 against 1 gives.
+- No block mixes a top-level `base` with a top-level `factor`, and `base` is never used inside a `modifier`: modifiers inside `ai_chance` use `factor` (4,861 times) and `add` (1,415 times). The most common `base` values are 10 (1,690 blocks), 1 (804) and 0 (610).
+- Prefer `base = N` (82% of vanilla blocks) and put `factor` and `add` inside `modifier` blocks. No file in `documentation/` mentions `ai_chance` at all, and the wiki example that sets `base` and a top-level `factor` together has no vanilla precedent. A lone top-level `factor` without `base` acts as a weight equal to its value. `factor = 0` was never chosen against `base = 1` (0 of 48, like `base = 0`), and `factor = 10` against `base = 1` was chosen 42 of 48 times (like `base = 10`). The 42 of 48 is within chance of the 91 percent that weight 10 against 1 gives.
 
 ### Additional arguments
 
@@ -233,21 +233,21 @@ Options and `ai_chance` in vanilla 1.19.4.1 (11,572 options in `events/`).
 
 `minor_flavor = yes` marks the event as being a minor flavour event. This does not change its appearance or change its effects, but allows turning off the pop-up within the game's decision menu.
 
-Optional event keys in vanilla 1.19.4.1 (6,990 events).
+Optional event keys in vanilla 1.20.3 (7,168 events).
 
 | Key | Events | Notes |
 | --- | --- | --- |
-| `immediate` | 961 | about 14% of all events |
-| `hidden = yes` | 185 | 2 more write `Hidden = yes` (`events/USA.txt`); 54 events write `hidden = no` |
-| `fire_only_once` | 1,398 | 1,162 `yes`, 236 `no` |
+| `immediate` | 967 | about 13% of all events |
+| `hidden = yes` | 188 | 2 more write `Hidden = yes` (`events/USA.txt`); 55 events write `hidden = no` |
+| `fire_only_once` | 1,434 | 1,198 `yes`, 236 `no` |
 | `after` | 8 | `bftb_turkey.134`, `germany.55`, `MUN_czech.1034`, `MUN_the_fall_of_the_republic.3`, `SEA_japan_foreign_policy.60` and `.67`, `SEA_japan_popup_events.22` and `.29` |
 | `timeout_days` | 6 | `AAT_Sweden.28`, `.29` and `.30` use 6; `MUN_czech_skoda_priority.1` uses 30; `MUN_czech.1` uses 1; `MUN_czech.1017` uses 7 |
-| `minor_flavor = yes` | 6 | all in `events/AcePilots.txt` |
+| `minor_flavor = yes` | 12 | 6 in `events/AcePilots.txt`, 6 `BA_romania_flavour` events |
 
-- Of the 187 hidden events, 116 have no `option` and 71 have one or more (2 of those have several).
+- Of the 190 hidden events, 119 have no `option` and 71 have one or more (2 of those have several).
 - `timeout_days` is rare and no game documentation file describes it. The define `NDefines.NGame.EVENT_TIMEOUT_DEFAULT = 13` is commented as the default number of days before an event times out if not scripted. What the game does when the timeout expires is not documented. The wiki says the first option is picked, and that held: when a `timeout_days = 2` event ran out unanswered for the player, the first option in the file ran two game days after the event fired. `ai_chance` did not change which option ran, because the first option ran in an event whose second option had `ai_chance = 1000`. The log does not show whether the popup closed.
 - `NDefines.NCountry.EVENT_PROCESS_OFFSET = 20` is commented "Events are checked every X day per country or state", which matches the 20 day trigger check described above.
-- No game documentation file explains `after` or `minor_flavor`. Vanilla writes `minor_flavor = yes` in 6 events (all in `events/AcePilots.txt`) and `after = { ... }` 8 times in 4 files. What `minor_flavor` does is unverified. The `after` block runs once, after the chosen option's effects, and can see the flags the option set: in the test the option's effect ran, then `after` ran once and read the option's flag as set.
+- No game documentation file explains `after` or `minor_flavor`. Vanilla writes `minor_flavor = yes` in 12 events (2 files) and `after = { ... }` 8 times in 4 files. What `minor_flavor` does is unverified. The `after` block runs once, after the chosen option's effects, and can see the flags the option set: in the test the option's effect ran, then `after` ran once and read the option's flag as set.
 
 ## Effect
 
@@ -302,7 +302,7 @@ Delay arguments of the event-firing effects, from `documentation/effects_documen
 | `unit_leader_event` | character | `id`, the delay arguments, `random`, `tooltip` |
 | `operative_leader_event` | character | the same as `unit_leader_event`, plus `originator`, `recipient`, `set_root`, `set_from`, `set_from_from` |
 
-- Vanilla calls across `events/`, `common/` and `history/`: `country_event` is written in block form 7,473 times and as `country_event = <id>` 1,505 times; `news_event` 712 block and 13 short; `unit_leader_event` 32 block and 6 short; `state_event` 10; `operative_leader_event` 7, all with `set_from_from`. Inside `country_event` blocks: `hours` 3,724, `days` 2,636, `random_hours` 799, `random_days` 782, `random` 118, `months` 28.
+- Vanilla calls across `events/`, `common/` and `history/`: `country_event` is written in block form 7,627 times and as `country_event = <id>` 1,567 times; `news_event` 715 block and 13 short; `unit_leader_event` 32 block and 6 short; `state_event` 10; `operative_leader_event` 7, all with `set_from_from`. Inside `country_event` blocks: `hours` 3,803, `days` 2,691, `random_hours` 800, `random_days` 788, `random` 118, `months` 28.
 - There is no effect that cancels, disables or lists a pending delayed event: no effect or trigger in `documentation/effects_documentation.md` or `documentation/triggers_documentation.md` has such a name.
 - To make a pending call harmless, give the target event a `trigger` that tests a flag and clear the flag when the call should lapse. (unverified) The wiki says an event's `trigger` is checked when the delayed event is about to fire, and that held: a delayed triggered-only event was checked against its trigger when it fired, not when it was called. A flag set after the call let the event fire, and an event whose flag was never set did not fire. The case of a flag removed before the event fires was not run.
 
@@ -966,7 +966,7 @@ country_event = {
 }
 ```
 
-Vanilla fires events from country history files in 10 files (`BRA`, `CHL`, `CZE`, `FIN`, `ITA`, `RAJ`, `ROM`, `SOV`, `SWI` and `USA` in `history/countries/`), 20 calls in total, and every call carries a delay (`days` or `months`, in some with `random_days` or `random_hours`). No vanilla history file fires an event without a delay.
+Vanilla fires events from country history files in 10 files (`BRA`, `CHL`, `CZE`, `FIN`, `ITA`, `RAJ`, `ROM`, `SOV`, `SWI` and `USA` in `history/countries/`), 26 calls in total, and every call carries a delay (`days` or `months`, in some with `random_days` or `random_hours`). No vanilla history file fires an event without a delay.
 
 ## Notes and references
 

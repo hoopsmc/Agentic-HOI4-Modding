@@ -74,12 +74,12 @@ If the `texturefile` within the sprite is incorrect, the idea will be invisible 
 
 It is also possible to make the picture depend on the `graphical_culture_2d` of the country, defined in the `/Hearts of Iron IV/common/countries/*.txt` file. This is done by appending the name after the picture's name, separated by an underscore. For example, a sprite with the name of `GFX_idea_my_picture_middle_eastern_2d` in its definition will show up instead of `GFX_idea_my_picture` for countries that have the `middle_eastern_2d` 2D graphical culture.
 
-How vanilla fills `picture`, counted over the 6,515 ideas in the 213 files of `common/ideas/`.
+How vanilla fills `picture`, counted over the 6,695 ideas in the 214 files of `common/ideas/`.
 
-- 6,110 ideas set `picture`. 6,088 of them give the bare name (`picture = new_economic_policy`), and 6,046 of those match a declared sprite named `GFX_idea_<value>` (here `GFX_idea_new_economic_policy` in `interface/ideas.gfx`). What matters is that a sprite with that full name is declared in some loaded `.gfx` file; vanilla also declares idea sprites in `dlc/*/interface/*.gfx`.
+- 6,219 ideas set `picture`. 6,197 of them give the bare name (`picture = new_economic_policy`), and 6,156 of those match a declared sprite named `GFX_idea_<value>` (here `GFX_idea_new_economic_policy` in `interface/ideas.gfx`). What matters is that a sprite with that full name is declared in some loaded `.gfx` file; vanilla also declares idea sprites in `dlc/*/interface/*.gfx`.
 - 22 vanilla ideas write a full name (`picture = GFX_idea_...`). For 15 of them a sprite called `GFX_idea_<idea id>` also exists, so the name fallback would find a sprite anyway. The other 7 only work if the engine accepts a full sprite name. Whether it does is unverified, so write the bare name.
-- 405 ideas set no `picture`. 272 of them have a sprite called `GFX_idea_<idea id>`, and 119 of the rest are in `hidden_ideas`, which never show.
-- 385 ideas set a bare `picture` that has its own sprite and also have a sprite named after the idea id. The files do not show which of the two the game displays.
+- 476 ideas set no `picture`. 277 of them have a sprite called `GFX_idea_<idea id>`, and 185 of the rest are in `hidden_ideas`, which never show.
+- 396 ideas set a bare `picture` that has its own sprite and also have a sprite named after the idea id. The files do not show which of the two the game displays.
 - `GFX_idea_unknown` is declared in `interface/countrydiplomacyview.gfx` (texture `gfx/interface/ideas/idea_unknown.dds`) and is the placeholder icon several vanilla GUI files use. That the engine falls back to it for an idea with no usable sprite is unverified.
 - Culture variants exist in vanilla: 160 sprites end in `_2d`, all for `generic_*` pictures, 20 for each of `asian_2d`, `commonwealth_2d`, `eastern_european_2d`, `middle_eastern_2d`, `sami_2d`, `southamerican_2d`, `western_european_2d` and 19 for `african_2d`. The same eight values are the `graphical_culture_2d` values in `common/countries/`; one sprite uses `middle_african_2d`, which no country uses.
 
@@ -111,20 +111,20 @@ add_timed_idea = {
 
 In order for a country to start with the idea, the file in `/Hearts of Iron IV/history/countries/` for that country serves as an effect block that decides the starting historical information. Using [add_ideas](effects.md), usually in the expanded form to assign multiple ideas at once, in there will enforce it starting with the idea. In order for the idea to show up in country selection, the [bookmark is edited](bookmark_modding.md) to include the idea within its `ideas = { ... }` block for the country's entry.
 
-Idea effects and triggers in 1.19.4.1. All of them run in country scope.
+Idea effects and triggers. All of them run in country scope.
 
 | Name | Kind | Syntax and notes |
 | --- | --- | --- |
-| `add_ideas`, `remove_ideas` | effect | `add_ideas = id` or `add_ideas = { id_a id_b }`. Vanilla writes `add_ideas` 2,899 times as a single value and 473 times as a block. |
-| `swap_ideas` | effect | `swap_ideas = { remove_idea = a add_idea = b }`. The documentation also lists optional `days` (duration of the new idea) and `add_days` (change to that duration), but all 2,294 vanilla uses have only the two required keys. The documentation's syntax line says `swap_idea`; no vanilla file uses that spelling. |
-| `add_timed_idea` | effect | `add_timed_idea = { idea = id days = 30 }`. `years`, `months` and `days` can be combined, at least one is required, and each accepts a variable. Vanilla: 1,730 uses with `days`, 4 with `months`. |
-| `modify_timed_idea` | effect | `modify_timed_idea = { idea = id days = 60 }` lengthens the timer; a negative value shortens it. Same `years`, `months`, `days` keys. 16 vanilla uses. |
-| `remove_ideas_with_trait` | effect | `remove_ideas_with_trait = trait_id`. 1 vanilla use (`events/ElectionEvents.txt`). |
-| `show_ideas_tooltip` | effect | `show_ideas_tooltip = id` prints an idea's tooltip inside an effect tooltip; vanilla uses it for advisor ideas in focus rewards. 1,232 vanilla uses. |
-| `has_idea` | trigger | `has_idea = id`. 7,414 vanilla uses. |
-| `has_idea_with_trait` | trigger | `has_idea_with_trait = trait_id`. 326 vanilla uses. |
+| `add_ideas`, `remove_ideas` | effect | `add_ideas = id` or `add_ideas = { id_a id_b }`. Vanilla writes `add_ideas` 2,986 times as a single value and 479 times as a block. |
+| `swap_ideas` | effect | `swap_ideas = { remove_idea = a add_idea = b }`. The documentation also lists optional `days` (duration of the new idea) and `add_days` (change to that duration), but of 2,333 vanilla uses only one adds `days`. The documentation's syntax line says `swap_idea`; no vanilla file uses that spelling. |
+| `add_timed_idea` | effect | `add_timed_idea = { idea = id days = 30 }`. `years`, `months` and `days` can be combined, at least one is required, and each accepts a variable. Vanilla: 1,784 uses with `days`, 4 with `months`. |
+| `modify_timed_idea` | effect | `modify_timed_idea = { idea = id days = 60 }` lengthens the timer; a negative value shortens it. Same `years`, `months`, `days` keys. 29 vanilla uses. |
+| `remove_ideas_with_trait` | effect | `remove_ideas_with_trait = trait_id`. 3 vanilla uses. |
+| `show_ideas_tooltip` | effect | `show_ideas_tooltip = id` prints an idea's tooltip inside an effect tooltip; vanilla uses it for advisor ideas in focus rewards. 1,280 vanilla uses. |
+| `has_idea` | trigger | `has_idea = id`. 7,558 vanilla uses. |
+| `has_idea_with_trait` | trigger | `has_idea_with_trait = trait_id`. 329 vanilla uses. |
 | `has_allowed_idea_with_traits` | trigger | `{ idea = trait_id characters = yes }`, with optional `limit` and `ignore`. 15 vanilla uses, all in `common/ideas/zzz_generic.txt` and `history/general/generic_advisors.txt`. `has_available_idea_with_traits` is documented the same way but unused in vanilla. |
-| `amount_taken_ideas` | trigger | `{ amount < 3 slots = { political_advisor } }`, with optional `categories = { military_staff }`. Does not count national spirits, hidden ideas or categories with `law = yes`. 137 vanilla uses. |
+| `amount_taken_ideas` | trigger | `{ amount < 3 slots = { political_advisor } }`, with optional `categories = { military_staff }`. Does not count national spirits, hidden ideas or categories with `law = yes`. 140 vanilla uses. |
 
 ### Modifiers
 
@@ -214,19 +214,19 @@ The following game rules exist as possible options:
 | contributes_operatives | Contributes Operatives to Spy Master: Yes | Only has an effect for subjects. |
 | units_deployed_to_overlord | Control over deployed units go to overlord | Only has an effect for subjects. |
 
-What vanilla puts inside idea blocks, counted over 4,611 `modifier` blocks and 6,515 ideas in `common/ideas/`.
+What vanilla puts inside idea blocks, counted over 4,773 `modifier` blocks and 6,695 ideas in `common/ideas/`.
 
-- Every key in a vanilla `modifier` block is a numeric modifier except two: `custom_modifier_tooltip = LOC_KEY` (183 uses) adds an extra tooltip line from a localisation key, and `hidden_modifier = { ... }` (2 uses, `common/ideas/czechoslovakia.txt` and `italy.txt`) wraps modifiers that apply without being listed. `custom_modifier_tooltip` is the only non-numeric scalar.
-- `research_bonus` is never inside `modifier` (0 of 4,611 blocks). It is an idea-level key: 1,086 ideas use it, with 37 different technology category names. `equipment_bonus` is also idea-level (653 blocks in 637 ideas); `instant = yes` appears 945 times inside it.
-- `targeted_modifier` (481 uses) holds `tag = TAG` (479 blocks) and numeric modifiers; the only other non-numeric key is `custom_modifier_tooltip` (3 blocks).
+- Every key in a vanilla `modifier` block is a numeric modifier except two: `custom_modifier_tooltip = LOC_KEY` (190 uses) adds an extra tooltip line from a localisation key, and `hidden_modifier = { ... }` (2 uses, `common/ideas/czechoslovakia.txt` and `italy.txt`) wraps modifiers that apply without being listed. `custom_modifier_tooltip` is the only non-numeric scalar.
+- `research_bonus` is never inside `modifier` (0 of 4,773 blocks). It is an idea-level key: 1,101 ideas use it, with 37 different technology category names. `equipment_bonus` is also idea-level (663 blocks in 647 ideas); `instant = yes` appears 948 times inside it.
+- `targeted_modifier` (491 uses) holds `tag = TAG` (489 blocks) and numeric modifiers; the only other non-numeric key is `custom_modifier_tooltip` (3 blocks).
 
 The `rule` table above, checked against vanilla and the game files.
 
-- 47 vanilla ideas use a `rule` block. They use 8 rule names: `can_send_volunteers` (20 entries), `can_access_market` (8), `can_create_factions` (6), `can_decline_call_to_war` (6), `can_join_factions` (4), `can_join_opposite_factions` (3), `can_boost_other_ideologies` (2), `can_guarantee_other_ideologies` (1). One block also has `desc`, which is a description key, not a rule.
+- 48 vanilla ideas use a `rule` block. They use 8 rule names: `can_send_volunteers` (20 entries), `can_access_market` (9), `can_create_factions` (6), `can_decline_call_to_war` (6), `can_join_factions` (4), `can_join_opposite_factions` (3), `can_boost_other_ideologies` (2), `can_guarantee_other_ideologies` (1). One block also has `desc`, which is a description key, not a rule.
 - `can_join_factions_not_allowed_diplomacy` is in no vanilla script, so do not rely on it. (unverified) The idea loader reports it: in an idea's `rule` block it drew "unknown rule 'can_join_factions_not_allowed_diplomacy'", the same message as a made-up name.
 - `can_declare_war_without_wargoal_when_in_war`, `can_not_build_buildings` and `can_occupy_non_war` are in `hoi4.exe` (unverified) but in no active vanilla script (the first appears once, in a commented-out line in `common/national_focus/uruguay.txt`). All three load without an "unknown rule" line in an idea's `rule` block, so they are known rule keys. Whether they have their effect as idea rules was not read: the `has_rule` readouts failed in that run, and no error is not proof that a rule works.
-- The same names can be set at runtime. `set_rule = { desc = LOC_KEY can_not_declare_war = yes }` adds a rule to the country in scope and overrides the other sources, `clear_rule = { can_not_declare_war = yes }` removes a rule that `set_rule` added, and `has_rule = can_puppet` tests one. Vanilla: `set_rule` 502 uses, `clear_rule` 2, `has_rule` 68.
-- `add_relation_rule_override` sets a rule for one target country (`target = TAG`) or for every country a named trigger matches (`trigger = name`), with an optional `usage_desc`. The documentation says only `can_send_volunteer` (sic) and `can_access_market` are supported there. 47 vanilla uses.
+- The same names can be set at runtime. `set_rule = { desc = LOC_KEY can_not_declare_war = yes }` adds a rule to the country in scope and overrides the other sources, `clear_rule = { can_not_declare_war = yes }` removes a rule that `set_rule` added, and `has_rule = can_puppet` tests one. Vanilla: `set_rule` 521 uses, `clear_rule` 2, `has_rule` 69.
+- `add_relation_rule_override` sets a rule for one target country (`target = TAG`) or for every country a named trigger matches (`trigger = name`), with an optional `usage_desc`. The documentation says only `can_send_volunteer` (sic) and `can_access_market` are supported there. 49 vanilla uses.
 - The table is not the full list of rule names: ideologies use a `rules` block (`can_force_government`, `can_puppet`, `can_lower_tension`, `can_host_government_in_exile`) and one special project uses `set_rule = { can_use_underway_replenishment = yes }`.
 
 ### Effects
@@ -332,7 +332,7 @@ Non-spirit ideas can use everything that can be within spirits, however there ar
 
 Hidden idea are exactly the same as regular spirits in every aspect in regards to creation, except for the fact that they have to be defined within the `hidden_ideas` idea category instead of using `country`. This will ensure that the idea will be hidden and not show up in the spirit container. However, it can still make sense to create localisation for them: If a hidden idea cancels automatically, the pop-up will show up, and hovering over certain elements (Such as the stability counter or research speed) will show each idea that modifies it.
 
-`hidden_ideas` is a category in `common/idea_tags/00_idea.txt` with `hidden = yes`, `cost = 0`, `removal_cost = -1` and `ledger = hidden`. Vanilla has 291 ideas in 28 `hidden_ideas` blocks; 171 of them still set a `picture`, which is never shown.
+`hidden_ideas` is a category in `common/idea_tags/00_idea.txt` with `hidden = yes`, `cost = 0`, `removal_cost = -1` and `ledger = hidden`. Vanilla has 358 ideas in 30 `hidden_ideas` blocks; 172 of them still set a `picture`, which is never shown.
 
 ### Idea category arguments
 
@@ -357,7 +357,7 @@ ideas = {
 }
 ```
 
-In vanilla, `designer = yes` always sits on the category block, never on an idea: 161 category blocks in 51 files, 0 ideas. `law = yes` is on 4 category blocks (`economy` twice, `trade_laws`, `mobilization_laws`) and `use_list_view = yes` on 3.
+In vanilla, `designer = yes` always sits on the category block, never on an idea: 160 category blocks in 51 files, 0 ideas. `law = yes` is on 4 category blocks (`economy` twice, `trade_laws`, `mobilization_laws`) and `use_list_view = yes` on 3.
 
 ### Additional arguments
 
@@ -391,18 +391,18 @@ The default `cost` and `removal_cost` come from the idea's category, so they are
 | `army_spirit`, `navy_spirit` | 35 | -1 |
 | `division_command_spirit`, `naval_command_spirit`, `air_force_academy_spirit`, `air_force_spirit`, `air_force_command_spirit` | 50 | -1 |
 
-An idea's own `cost` or `removal_cost` replaces the default. 3,730 of the 3,767 vanilla ideas that set `removal_cost` write `-1` (not removable by hand) and the other 37 write `10`, all in the `industrial_concern` and manufacturer slots.
+An idea's own `cost` or `removal_cost` replaces the default. 3,802 of the 3,839 vanilla ideas that set `removal_cost` write `-1` (not removable by hand) and the other 37 write `10`, all in the `industrial_concern` and manufacturer slots.
 
 Vanilla use of idea keys, including three the page does not list (`ai_will_do`, `default`, `cancel_if_invalid`).
 
 | Key | Vanilla use |
 | --- | --- |
-| `ai_will_do` | 1,052 ideas with 1,055 blocks (three ideas write it twice): laws, advisors, designers and officer corps spirits. Body is `factor = n` alone (857) or `base = n` alone (63), and the other 135 blocks add `modifier` blocks. |
+| `ai_will_do` | 1,055 ideas with 1,058 blocks (three ideas write it twice): laws, advisors, designers and officer corps spirits. Body is `factor = n` alone (860) or `base = n` alone (63), and the other 135 blocks add `modifier` blocks. |
 | `default = yes` | 5 ideas: `civilian_economy`, `export_focus`, `volunteer_only`, `ETH_chitet_law`, `ETH_chitet_law_peace_time`. What it does is not stated in the files. It does not refill an empty slot, see the note below the table. Any other engine effect of `default = yes` is unverified. |
 | `cancel_if_invalid = no` | 31 laws in `economy`, `trade_laws` and `mobilization_laws`; the value is always `no`. Its exact effect is not stated in the files. (unverified) In a test, a law with `cancel_if_invalid = no` stayed after its condition failed, while the same law with the default was removed within a day (both present right after the flag was set, only the `no` law at day 1 and day 2). Only the first two days were read, and a stand-in country was used. |
 | `level` | 11 ideas, all in `mobilization_laws`, with values 1 to 7. |
 | `ledger` | 475 ideas. All 234 `high_command` and all 145 `theorist` ideas set it, because those two slots are `invalid` in `slot_ledgers`; the officer corps spirits set it too. Values used: `army`, `navy`, `air`. |
-| `traits` | 2,013 ideas. 2,009 are in the advisor, chief, theorist, designer and industrial concern slots; 4 are national spirits (`george_v`, `ENG_george_vi`, `HOL_wilhelmina`, `SWE_gustaf_v_idea`). |
+| `traits` | 2,025 ideas. 2,021 are in the advisor, chief, theorist, designer and industrial concern slots; 4 are national spirits (`george_v`, `ENG_george_vi`, `HOL_wilhelmina`, `SWE_gustaf_v_idea`). |
 
 `default = yes` does not refill an empty slot. GER started with the economy law `partial_economic_mobilisation`, the console `add_ideas war_economy` replaced it ("Added 1 ideas"), and the effect `remove_ideas = war_economy` then removed it and left no economy law, so the politics view showed "Click to add Economy Law" even though `civilian_economy` has `default = yes`. The console `remove_ideas war_economy` printed "Removed 0 ideas" and the law stayed.
 
@@ -541,12 +541,12 @@ Additionally, this also means that there have to be ideas defined within charact
 
 The documented modifiers behind this section.
 
-- The documentation calls the modifier `<IdeaGroup>_cost_factor` (country category, number). Its 25 valid group names are `academy_spirit`, `air_chief`, `air_force_academy_spirit`, `air_force_command_spirit`, `air_force_spirit`, `aircraft_manufacturer`, `army_chief`, `army_spirit`, `country`, `division_command_spirit`, `economy`, `hidden_ideas`, `high_command`, `industrial_concern`, `materiel_manufacturer`, `mobilization_laws`, `naval_academy_spirit`, `naval_command_spirit`, `naval_manufacturer`, `navy_chief`, `navy_spirit`, `political_advisor`, `tank_manufacturer`, `theorist` and `trade_laws`. Vanilla uses it for the 14 law, advisor, chief, theorist, designer and concern slots, for example `political_advisor_cost_factor` (174 uses), `economy_cost_factor` (158), `mobilization_laws_cost_factor` (146) and `theorist_cost_factor` (10). It never uses the `country_`, `hidden_ideas_` or spirit-category forms.
-- `<IdeaCategory>_category_type_cost_factor` is a separate documented modifier for the three category types `army_spirit`, `navy_spirit` and `air_spirit`. The wiki does not mention it. Vanilla uses `navy_spirit_` in 6 files and `army_spirit_` and `air_spirit_` in 2.
+- The documentation calls the modifier `<IdeaGroup>_cost_factor` (country category, number). Its 25 valid group names are `academy_spirit`, `air_chief`, `air_force_academy_spirit`, `air_force_command_spirit`, `air_force_spirit`, `aircraft_manufacturer`, `army_chief`, `army_spirit`, `country`, `division_command_spirit`, `economy`, `hidden_ideas`, `high_command`, `industrial_concern`, `materiel_manufacturer`, `mobilization_laws`, `naval_academy_spirit`, `naval_command_spirit`, `naval_manufacturer`, `navy_chief`, `navy_spirit`, `political_advisor`, `tank_manufacturer`, `theorist` and `trade_laws`. Vanilla uses it for the 14 law, advisor, chief, theorist, designer and concern slots, for example `political_advisor_cost_factor` (178 uses), `economy_cost_factor` (159), `mobilization_laws_cost_factor` (147) and `theorist_cost_factor` (12). It never uses the `country_`, `hidden_ideas_` or spirit-category forms.
+- `<IdeaCategory>_category_type_cost_factor` is a separate documented modifier for the three category types `army_spirit`, `navy_spirit` and `air_spirit`. The wiki does not mention it. Vanilla uses `navy_spirit_` in 7 files and `army_spirit_` and `air_spirit_` in 2.
 - `disabled_ideas` is a documented boolean country modifier with no description. Vanilla has one use, `disabled_ideas = 1` inside an idea in `common/ideas/spain_republic.txt`. What it disables is not stated. (unverified) It does not switch off another national spirit: with an idea carrying `disabled_ideas = 1` added next to a +0.5 `political_power_gain` spirit, the modifier read 0.5 while both were present, 0.5 after the disabling idea was removed, and 0 once both were gone. No error.log line named `disabled_ideas`. Only one other spirit in the country category was read, through one modifier. What it does to other idea types (laws, advisors) was not tested.
 
 ## Notes
 
 **^** **a:** Depends on the value in the `/Hearts of Iron IV/common/idea_tags/*.txt` file, which is always 150 in base game
 
-Footnote a is out of date: the default price depends on the category and is not 150 everywhere in 1.19.3. See the default table under "Additional arguments".
+Footnote a is out of date: the default price depends on the category and is not 150 everywhere. See the default table under "Additional arguments".

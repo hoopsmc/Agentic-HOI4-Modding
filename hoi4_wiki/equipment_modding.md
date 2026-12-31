@@ -114,7 +114,7 @@ equipments = {
 }
 ```
 
-### Equipment keys in 1.19.4.1
+### Equipment keys in 1.20.3
 
 Two statements in the templates above are out of date, and both templates leave out keys that vanilla uses.
 
@@ -144,6 +144,8 @@ Keys vanilla uses that the templates do not show. Counts are blocks in `common/u
 | `modifier_stat` | 4 | Support ships: `modifier = naval_repair_support`, `value = 100`, `type = naval_support`. |
 | `offensive_weapons` | 5 | `no` on convoys and carriers; the vanilla comment calls it a hidden combat behaviour stat. |
 | `alias`, `substitute`, `family`, `supply_truck`, `upgrade_window_override` | 2, 1, 9, 2, 1 | Single-purpose keys: hull aliases (`alias = destroyer`), a plane that replaces another on carriers, a tank family label, a truck flag on motorised equipment, an upgrade window override on one cruiser hull. |
+| `scaled_by_reliability` | on tank chassis | A block of stats, for example `scaled_by_reliability = { max_strength = 0.5 }`. The documentation does not describe it. (unverified) |
+| `module_add_stats_multiplier` | on tank chassis | A block of stat names and factors, such as `soft_attack = -0.05`; by its name it scales what modules add. (unverified) |
 | `naval_dominance_factor`, `naval_weather_penalty_factor` | 50, 7 | Ship hull stats, for example `naval_dominance_factor = 20` on `ship_hull_light`. |
 | `fuel_consumption` | 156 | Land and air stat, for example `fuel_consumption = 2.4` on `mechanized.txt`. |
 
@@ -189,7 +191,7 @@ Notes on rows of the table above:
 - strat_bomber
 - suicide
 
-#### Equipment type values in 1.19.4.1
+#### Equipment type values in 1.20.3
 
 The three lists above are partly obsolete. `heavy_tank_chassis`, `light_tank_chassis` and `medium_tank_chassis` are archetype ids, not types (tank chassis have `type = armor`), `support_equipment` is the equipment id and the type is `support`, `strat_bomber` is `strategic_bomber`, and `naval_transport` does not exist. The valid values are the 38 entries of `script_enum_equipment_category`; every `type` that vanilla equipment uses is in it.
 
@@ -269,7 +271,7 @@ hardness = { set = 0.5 } # additional stats new type of equipment would get
 
 #### Designer windows, variants and modules
 
-Where the designer windows and variants really live in 1.19.3.
+Where the designer windows and variants really live in 1.20.3.
 
 **Variants are duplicated archetypes.** The wiki's `<equipment_archetype>_my_variant = { archetype = ... type = { ... } for_each = { ... } }` sits inside a root block `duplicate_archetypes = { }`, in a file that is evaluated after the files that define the archetypes. Vanilla keeps them in `x_tank_chassis.txt` (21 duplicates) and `x_plane_airframes.txt` (13). The attributes `alias`, `type`, `variant_name` and `derived_variant_name` are not copied from the archetype, so each duplicate sets its own `type`. `for_each` sets stats on every generated equipment; planes may instead map names with `variant_name = { <equipment> = <loc key> }`. Plane duplicates also use `only_duplicate_archetype`, `substitute`, `ai_type` and `forbid_mission_type`.
 
@@ -294,7 +296,7 @@ The wiki says new variants must be listed in "script_enums"; the file is `common
 
 **Icons and models per equipment (graphic_db).** `gfx/interface/equipmentdesigner/graphic_db/*.txt` (vanilla: `00_tank_icons.txt`, `00_plane_icons.txt`, `00_hq_icons.txt`) maps an equipment type or archetype to icons and 3D models. Root keys are `default`, a continent name or a country tag; under them each key is an equipment type or archetype holding `pool` blocks. A `pool` may hold `limit` (trigger), `weight` (sort order, default 1), `icons` (GFX names), `models` (entity names) and three filters: `sub_units`, `ideologies` and `cultures` (graphical culture keys from `common/graphicalculturetype.txt`); an empty filter is unrestricted, and every filter that is set must match. Country beats continent beats `default`, type beats archetype, and later definitions beat earlier ones when weights tie.
 
-**Module files.** Modules are defined in `common/units/equipment/modules/` (vanilla: `00_tank_modules.txt`, `00_ship_modules.txt`, `00_plane_modules.txt`), inside `equipment_modules = { }`: 316 modules. Keys they use: `category` and `abbreviation` (312 each), `add_stats` (311), `sfx` (280), `multiply_stats` (207), `can_convert_from` (168), `xp_cost` (153), `dismantle_cost_ic` (129), `parent` (114), `build_cost_resources` (66), `critical_parts` (54), `add_equipment_type` (47), `gfx` (42), `mission_type_stats` (33), `allow_mission_type` (30), `gui_category` (28), `add_average_stats` (28), `allow_equipment_type` (23), `allowed_module_categories` (11), `forbid_module_categories` (10), `forbid_equipment_type` and `forbid_equipment_type_exact_match` (4 and 6). Technologies unlock modules with `enable_equipment_modules`.
+**Module files.** Modules are defined in `common/units/equipment/modules/` (vanilla: `00_tank_modules.txt`, `00_ship_modules.txt`, `00_plane_modules.txt`), inside `equipment_modules = { }`: 312 modules. Keys they use: `category` and `abbreviation` (312 each), `add_stats` (311), `sfx` (280), `multiply_stats` (207), `can_convert_from` (168), `xp_cost` (153), `dismantle_cost_ic` (129), `parent` (114), `build_cost_resources` (66), `critical_parts` (54), `add_equipment_type` (47), `gfx` (42), `mission_type_stats` (33), `allow_mission_type` (30), `gui_category` (28), `add_average_stats` (28), `allow_equipment_type` (23), `allowed_module_categories` (11), `forbid_module_categories` (10), `forbid_equipment_type` and `forbid_equipment_type_exact_match` (4 and 6), and, on a few modules, `forbid_equipment_type_exact_match_for_category`, `dismantle_cost_resources`, `manpower` and `mega_carrier = yes`. Technologies unlock modules with `enable_equipment_modules`.
 
 ## Stats
 
@@ -321,7 +323,7 @@ Note that the default *maximum_speed* is 4, so you don't need to include it when
 
 ### Valid equipment stat names
 
-The stat names that equipment, `equipment_bonus` and military industrial organizations accept are the 78 entries of `script_enum_equipment_stat`.
+The stat names that equipment, `equipment_bonus` and military industrial organizations accept are among the 79 entries of `script_enum_equipment_stat`. One of them, `max_strength_factor`, works only for sub-unit bonuses: the enum comment rules it out for equipment definitions, modules, `equipment_bonus`, MIOs and railway guns.
 
 ```text
 default_morale defense breakthrough hardness soft_attack hard_attack recon entrenchment
@@ -340,10 +342,10 @@ railway_gun_hours_between_redistribution max_organisation max_strength maximum_s
 armor_value ap_attack reliability reliability_factor weight thrust fuel_consumption
 fuel_consumption_factor strategic_attack carrier_size submarine_carrier_size
 carrier_surface_detection carrier_sub_detection acclimatization_hot_climate_gain_factor
-acclimatization_cold_climate_gain_factor night_penalty build_cost_ic naval_weather_penalty_factor
+acclimatization_cold_climate_gain_factor night_penalty build_cost_ic naval_weather_penalty_factor max_strength_factor
 ```
 
-The enum's own comment says stats owned by the battalion rather than the equipment do not work with military industrial organizations: `default_morale`, `recon`, `initiative`, `casualty_trickleback`, the supply consumption and suppression stats, `experience_loss_factor`, `equipment_capture_factor`, `railway_gun_attack`, `max_organisation`, `max_strength` and the two acclimatization factors. `entrenchment` only works for tanks with dozer blades, not infantry. No vanilla equipment block sets `entrenchment` or `recon`, although the Stats and Modifiers sections below list them for equipment. `lend_lease_cost`, `manpower`, `can_license` and `is_convertable` are not in the enum but are ordinary equipment keys.
+The enum's own comment says stats owned by the battalion rather than the equipment do not work with military industrial organizations: `default_morale`, `recon`, `initiative`, `casualty_trickleback`, the supply consumption and suppression stats, `experience_loss_factor`, `equipment_capture_factor`, `railway_gun_attack`, `max_organisation`, `max_strength`, `night_penalty` and the two acclimatization factors. `railway_gun_attack_range_index_in_define` works only in an equipment definition, not in `equipment_bonus`. `entrenchment` only works for tanks with dozer blades, not infantry. No vanilla equipment block sets `entrenchment` or `recon`, although the Stats and Modifiers sections below list them for equipment. `lend_lease_cost`, `manpower`, `can_license` and `is_convertable` are not in the enum but are ordinary equipment keys.
 
 ## Modifiers
 
@@ -398,7 +400,7 @@ recon = 1                       # Reconnaissance - Increases the chance that thi
 
 ### Navy-specific
 
-Four stat names in the list below do not exist in 1.19.4.1: `fire_range`, `shore_bombardment`, `evasion` and `port_capacity_usage`. None is set in any vanilla equipment or unit file, none is in the game documentation or in `script_enum_equipment_stat`, and `hoi4.exe` holds no script token with these exact names (only the longer `shore_bombardment_bonus` and `shore_bombardment_collateral_damage_factor` exist). The word `evasion` survives only in the comments of the defines `COMBAT_EVASION_TO_HIT_CHANCE` and `COMBAT_EVASION_TO_HIT_CHANCE_TORPEDO_MULT` in `common/defines/00_defines.lua`. The wiki already marks the first three OBSOLETE; treat all four as dead and do not write them. `search_and_destroy_coordination` and `convoy_raiding_coordination` are valid stats (in the enum), but no vanilla equipment block sets them. Real naval hull stats that the list omits include `naval_dominance_factor` (50 blocks), `naval_weather_penalty_factor` (7), `lg_attack`, `hg_attack` and the armour piercing pair (see the enum above).
+Four stat names in the list below do not exist in 1.20.3: `fire_range`, `shore_bombardment`, `evasion` and `port_capacity_usage`. None is set in any vanilla equipment or unit file, none is in the game documentation or in `script_enum_equipment_stat`, and `hoi4.exe` holds no script token with these exact names (only the longer `shore_bombardment_bonus` and `shore_bombardment_collateral_damage_factor` exist). The word `evasion` survives only in the comments of the defines `COMBAT_EVASION_TO_HIT_CHANCE` and `COMBAT_EVASION_TO_HIT_CHANCE_TORPEDO_MULT` in `common/defines/00_defines.lua`. The wiki already marks the first three OBSOLETE; treat all four as dead and do not write them. `search_and_destroy_coordination` and `convoy_raiding_coordination` are valid stats (in the enum), but no vanilla equipment block sets them. Real naval hull stats that the list omits include `naval_dominance_factor` (50 blocks), `naval_weather_penalty_factor` (7), `lg_attack`, `hg_attack` and the armour piercing pair (see the enum above).
 
 ```text
 naval_speed = 28                        # Max Speed - maximum speed in kilometres per hour of the ship, higher means faster in combat and contributes to evasion

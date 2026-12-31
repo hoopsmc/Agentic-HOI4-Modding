@@ -1,8 +1,8 @@
 # Effects
 
-How this page lines up with the 1.19.3 documentation.
+How this page lines up with the 1.20.3 documentation.
 
-- `documentation/effects_documentation.md` documents 553 effects. The wiki text names 532 of them; the other 21 are described on this page: `for_each_loop`, `for_loop_effect`, `while_loop_effect`, `random_scope_in_array`, `get_highest_scored_country`, `get_sorted_scored_countries` and `print_variables` (under "Arrays"), `randomize_variable` and `randomize_temp_variable` (under "Variables"), `clear_rule`, `set_relation_rule` and `ai_message` (under "Country scope > General"), `add_scaled_political_power` (under "Mana"), `capture_by`, `release_captured_generals_from`, `release_from_captivity`, `set_leader_name`, `set_leader_description` and `set_leader_portrait` (under "Unit leaders"), `boost_planning` (under "Combat") and `add_region_efficiency` (under "Other scopes").
+- `documentation/effects_documentation.md` documents 554 effects. The wiki text names all but 22; 21 of those are described on this page: `for_each_loop`, `for_loop_effect`, `while_loop_effect`, `random_scope_in_array`, `get_highest_scored_country`, `get_sorted_scored_countries` and `print_variables` (under "Arrays"), `randomize_variable` and `randomize_temp_variable` (under "Variables"), `clear_rule`, `set_relation_rule` and `ai_message` (under "Country scope > General"), `add_scaled_political_power` (under "Mana"), `capture_by`, `release_captured_generals_from`, `release_from_captivity`, `set_leader_name`, `set_leader_description` and `set_leader_portrait` (under "Unit leaders"), `boost_planning` (under "Combat") and `add_region_efficiency` (under "Other scopes"). The 22nd, `store_ref`, is at the end of the page.
 - Every effect row in the scope sections sits under a scope that the documentation also supports. For the effects below the documentation names one more scope than the page shows. Treat the extra scope as documented but unproven: vanilla runs `remove_unit_leader_role` and `set_portraits` inside character scope, for example `GER_karl_donitz = { remove_unit_leader_role = yes }`.
 
 | Effect | Where the page shows it | Scopes in the documentation |
@@ -194,7 +194,7 @@ Optional keys of the `every_*` and `random_*` effect scopes. Besides `limit`, th
 | `display_individual_scopes = yes` | `every_*` only | Default `no`: the block's effects are shown once in the tooltip. `yes` shows them once per matching scope. |
 | `include_invisible = yes` | `every_unit_leader`, `every_army_leader`, `every_navy_leader`, `every_character`, `every_scientist`, `every_active_scientist`, `every_military_industrial_organization`, and `random_unit_leader`, `random_army_leader`, `random_navy_leader`, `random_military_industrial_organization` | Default `no`. The documentation gives no further detail. |
 
-Usage in vanilla: `random_select_amount` in 32 files, `display_individual_scopes` in 13 files and `include_invisible` in 1 file (`common/national_focus/finland.txt`, inside `every_army_leader`).
+Usage in vanilla: `random_select_amount` in 33 files, `display_individual_scopes` in 13 files and `include_invisible` in 1 file (`common/national_focus/finland.txt`, inside `every_army_leader`).
 
 ```text
 every_other_country = {
@@ -205,9 +205,11 @@ every_other_country = {
 }
 ```
 
+The documentation limits `every_country_with_original_tag` and `global_every_army_leader` to country scope, although the table says "Always usable".
+
 `every_country_with_original_tag` and `random_country_with_original_tag` need `original_tag_to_check`. `random_state` and the other `random_*state` scopes take `prioritize = { <state id> ... }`.
 
-**The "Version Added" column.** The column is the wiki's claim. No installed file records when an effect was added (`changelog.txt` only links to the forum), and the documentation names no versions. No effect was added or removed in 1.19.4.
+**The "Version Added" column.** The column is the wiki's claim. No installed file records when an effect was added (`changelog.txt` only links to the forum), and the documentation names no versions. 1.20.3 added one documented effect, `store_ref`, and removed none.
 
 - Rows with no usable version: the cell is blank for `random_country_with_original_tag`, `add_state_resistance_compliance_modifier`, `remove_state_resistance_compliance_modifier`, `effect_tooltip` and `promote_officer_to_general`. It says `???` for `add_unit_bonus`, `career_profile_step_missiolini`, `get_highest_scored_country_temp`, `get_sorted_scored_countries_temp`, `get_supply_vehicles` and `get_supply_vehicles_temp`. In the `set_technology` and `create_operative_leader` rows, other wiki text has slipped into the column.
 
@@ -600,7 +602,7 @@ Notes for the "Any scope" effects above.
 - The dynamic modifier effects also run in special project scope. `days` may be a variable, and `remove_dynamic_modifier` takes the same optional `scope` key as `add_dynamic_modifier`; it must match the value used when the modifier was added.
 - The folder named in the notes of `add_state_resistance_compliance_modifier` and `remove_state_resistance_compliance_modifier` is wrong. The files are `common/resistance_compliance_modifiers/resistance_modifiers.txt` and `common/resistance_compliance_modifiers/compliance_modifiers.txt`. A modifier must carry `is_dynamic = yes` to be added or removed by these effects, and this works only for state resistance and state compliance modifiers.
 - `custom_override_tooltip` accepts a plain localisation key or a block for `tooltip`; the block holds `localization_key` plus named replacements, as for `custom_effect_tooltip`.
-- `not_tooltip` (in the `custom_override_tooltip` row) is not in the effects documentation, which lists only `tooltip`. The trigger documentation does describe it for the trigger `custom_override_tooltip`. No vanilla script uses it. The string exists once in `hoi4.exe`. The effect form does not accept it: `not_tooltip` inside the effect `custom_override_tooltip` logged "Invalid effect 'not_tooltip'", and the block still ended.
+- `not_tooltip` (in the `custom_override_tooltip` row) is not in the effects documentation, which lists only `tooltip`. The trigger documentation does describe it for the trigger `custom_override_tooltip`. No vanilla script uses it. The effect form does not accept it: `not_tooltip` inside the effect `custom_override_tooltip` logged "Invalid effect 'not_tooltip'", and the block still ended.
 
 ### Border wars
 
@@ -678,6 +680,7 @@ finalize_border_war = {
 | `combat_width = <int>` | top level | Combat width of the border war. |
 | `minimum_duration_in_days = <int>` | top level | Minimum duration of the fight. |
 | `leader_score = { base = <n> modifier = { ... } }` | inside `attacker` | Scores candidate commanders to pick the leader. |
+| `overlord_fights = no` | inside `attacker` or `defender` | New in 1.20.3. A subject that controls the state fights the war itself instead of handing it to its overlord. Default `yes`; no vanilla script sets it. |
 
 Vanilla sets all three: `minimum_duration_in_days` in 6 files and `leader_score` in 7 files, for example `common/decisions/IRQ.txt`, which also sets `combat_width = 180`.
 
@@ -934,7 +937,7 @@ Loop, scorer and variable-dump effects. The full rows are in [Data structures](d
 
 - Setting the `break` temp variable to a non-zero value ends the loop.
 - With the default `compare = less_than` the loop stops before `end`; use `compare = less_than_or_equals` to include it.
-- Vanilla uses `for_each_loop` (4 files), `for_loop_effect` (9), `while_loop_effect` (21), `random_scope_in_array` (2), `get_highest_scored_country` (2, with `var = GLOBAL.<name>`) and `print_variables` (1, in `common/scripted_effects/00_scripted_effects.txt`). `get_sorted_scored_countries` is not used in vanilla script.
+- Vanilla uses `for_each_loop` (4 files), `for_loop_effect` (9), `while_loop_effect` (22), `random_scope_in_array` (2), `get_highest_scored_country` (2, with `var = GLOBAL.<name>`) and `print_variables` (1, in `common/scripted_effects/00_scripted_effects.txt`). `get_sorted_scored_countries` is not used in vanilla script.
 
 ```text
 for_each_loop = {
@@ -1106,7 +1109,7 @@ Keys of `country_event`, `news_event`, `state_event`, `unit_leader_event` and `o
 
 - `random_hours` and `random_days` can be used together; their results are added too.
 - `trigger_for` belongs to `state_event` only: one of `controller`, `owner`, `occupied`, `from`, `prev`, `root` or a tag. `operative_leader_event` also takes `originator`, `recipient`, `set_from`, `set_from_from` and `set_root`.
-- Vanilla uses `months` inside event effects in 7 files (for example `events/AAT_Sweden.txt`) and `random_hours` in 92 files.
+- Vanilla uses `months` inside event effects in 14 files (for example `events/AAT_Sweden.txt`) and `random_hours` in 93 files.
 
 ```text
 country_event = { id = AAT_Sweden.9 months = 26 random_days = 70 }
@@ -1589,8 +1592,8 @@ set_autonomy = {
 `set_autonomy`, `puppet` and `release_autonomy`.
 
 - The documentation names the key `autonomy_state` and gives `end_wars` and `end_civil_wars` a default of `yes`. The `set_autonomy` row says `autonomous_state` and says `end_wars` defaults to no.
-- Vanilla accepts both key names. Within a few lines of `set_autonomy = {` it writes `autonomy_state` on 522 lines and `autonomous_state` on 83 (for example `common/decisions/JAP.txt`). Prefer `autonomy_state`.
-- `keep_subjects` is not in the documentation; vanilla uses it twice in `common/national_focus/australia_taog.txt`.
+- Vanilla accepts both key names. Within a few lines of `set_autonomy = {` Inside `set_autonomy` blocks it writes `autonomy_state` 504 times and `autonomous_state` 82 times (for example `common/decisions/JAP.txt`). Prefer `autonomy_state`.
+- `keep_subjects = yes` (default `no`, documented since 1.20.3) lets the new subject keep its own subjects instead of releasing them. Vanilla uses it twice in `common/national_focus/australia_taog.txt`.
 - `release_autonomy` has two more keys, both default `no`: `release_non_owned_controlled = yes` also releases states you only control, and `force_change_controller_for_non_ally_controlled = yes` changes the controller of states that neither you nor your allies control.
 - Vanilla uses the first key in 3 files and the second once (`common/national_focus/indonesia.txt`).
 - The `puppet` row writes the folder as `commmon/autonomous_states/`; it is `common/autonomous_states/`.
@@ -2025,9 +2028,9 @@ add_days_remove  = {
 }
 ```
 
-The note on `activate_targeted_decision` ("Only works on missions; regular decisions targeted this way become visible but do not activate") does not match 1.19.3. The documentation says the effect activates targeted decisions "or mission", ignoring the normal trigger conditions, the cooldown and fire-only-once, and that it cannot activate one that is already active in the interface. Its `target` may be a country tag or a state.
+The note on `activate_targeted_decision` ("Only works on missions; regular decisions targeted this way become visible but do not activate") does not match the documentation. The documentation says the effect activates targeted decisions "or mission", ignoring the normal trigger conditions, the cooldown and fire-only-once, and that it cannot activate one that is already active in the interface. Its `target` may be a country tag or a state.
 
-Vanilla passes 63 distinct decisions to the effect, and 44 of them have no `days_mission_timeout`, so they are not missions. One example is `BUL_aircraft_agreements` in `common/decisions/BUL.txt`, which has `allowed = { always = no }` with the comment "Activated from effect".
+Vanilla passes 65 distinct decisions to the effect, and 46 of them have no `days_mission_timeout`, so they are not missions. One example is `BUL_aircraft_agreements` in `common/decisions/BUL.txt`, which has `allowed = { always = no }` with the comment "Activated from effect".
 
 The `unlock_decision_category_tooltip` row names the folder `common/decisions/catergories/`. The folder is `common/decisions/categories/`.
 
@@ -2156,7 +2159,7 @@ remove_ideas = {
 }
 ```
 
-`swap_ideas` also takes `days = <n>` (the duration of the new idea) and `add_days = <n>` (added to or subtracted from the duration). The documentation's syntax line calls the effect `swap_idea`; the name is `swap_ideas`. No vanilla script uses either key.
+`swap_ideas` also takes `days = <n>` (the duration of the new idea) and `add_days = <n>` (added to or subtracted from the duration). The documentation's syntax line calls the effect `swap_idea`; the name is `swap_ideas`. Vanilla passes `days` once, in `common/national_focus/romania_ttbe.txt`, and `add_days` never.
 
 ### Units
 
@@ -3056,8 +3059,8 @@ add_naval_commander_role = {
 
 Keys of `create_corps_commander`, `create_field_marshal` and `create_navy_leader`.
 
-- The documentation entries are one-line stubs and do not call the effects deprecated, and vanilla script still uses them (33, 4 and 3 blocks in 14, 1 and 3 files). The "Deprecated" note in the `create_corps_commander` row comes from the wiki.
-- Vanilla gives the portrait as `gfx = GFX_...` (24 blocks) or `portrait_path = "..."` (7 blocks), never as `picture`.
+- The documentation entries are one-line stubs and do not call the effects deprecated, and vanilla script still uses them (36, 4 and 3 blocks in 17, 1 and 3 files). The "Deprecated" note in the `create_corps_commander` row comes from the wiki.
+- Vanilla gives the portrait as `gfx = GFX_...` (26 blocks) or `portrait_path = "..."` (7 blocks), never as `picture`.
 - The numeric leader id is written `id = <n>` in vanilla (9 `create_corps_commander` blocks, for example `id = 600` in `common/national_focus/china_shared.txt`), not `legacy_id`. `legacy_id` is not used in the vanilla blocks of these three effects (it appears in character definitions and `add_*_role` blocks) and occurs once as a string in `hoi4.exe`. `remove_unit_leader = <id>` takes that id.
 
 `release_captured_generals_from` (scope: country). Makes the scoped country release the generals it holds from the given country; `province` limits it to generals held in that province, otherwise all are released.
@@ -3437,7 +3440,7 @@ set_keyed_oob = {
 
 "Only within history files" is documented for the order of battle effects: `set_oob`, `set_air_oob`, `set_naval_oob` and `set_keyed_oob` are "only intended to be used within history files". The documentation does not say this for `recruit_character` (it says "must be in country scope") or `generate_character` (its example runs inside `every_country`).
 
-Vanilla uses `recruit_character` in 257 history files and `generate_character` only in 3 files under `history/general/`; no vanilla file uses `set_keyed_oob`.
+Vanilla uses `recruit_character` in 257 history files and `generate_character` only in 2 files under `history/general/`; no vanilla file uses `set_keyed_oob`.
 
 ### Variable
 
@@ -4200,7 +4203,7 @@ set_can_be_fired_in_advisor_role = {
 
 The `set_portraits` row labels its keys "Army scope" and "Character scope". The keys are portrait groups, each holding `small` and `large`, in the same shape as `portraits = { }` in a character file; the documentation's example uses `army` and `civilian`. `character = <token>` is only needed outside character scope.
 
-Of 53 vanilla `set_portraits` blocks in 23 files, 36 use `civilian`, 27 use `army` and none uses `navy`, although vanilla character files use `navy` in 13 files. Whether `set_portraits` accepts `navy` is not documented. (unverified) for whether `navy` is accepted.
+Of 55 vanilla `set_portraits` blocks in 24 files, 36 use `civilian`, 27 use `army` and none uses `navy`, although vanilla character files use `navy` in 13 files. Whether `set_portraits` accepts `navy` is not documented. (unverified) for whether `navy` is accepted.
 
 ```text
 JAP_kozo_sasaki = {
@@ -4361,7 +4364,7 @@ add_temporary_buff_to_units = {
 }
 ```
 
-`add_temporary_buff_to_units` is not an effect in 1.19.4.1. It is absent from `documentation/effects_documentation.md`, from all vanilla script and from the strings of `hoi4.exe`; so are its keys `combat_offense` and `combat_breakthrough`. Several other keys in its row (`org_damage_multiplier`, `str_damage_multiplier`, `war_support_reduction_on_damage`) are modifier names. Do not use the row or its example; `add_timed_unit_leader_trait` above is the documented way to give a leader a time-limited bonus. The engine rejects the effect: `add_temporary_buff_to_units = { combat_offense = 0.1 }` logged "Invalid effect 'add_temporary_buff_to_units'" and "Unknown effect-type" at load, and the surrounding block still ended.
+`add_temporary_buff_to_units` is not an effect in 1.20.3. It is absent from `documentation/effects_documentation.md`, from all vanilla script and from the strings of `hoi4.exe`; so are its keys `combat_offense` and `combat_breakthrough`. Several other keys in its row (`org_damage_multiplier`, `str_damage_multiplier`, `war_support_reduction_on_damage`) are modifier names. Do not use the row or its example; `add_timed_unit_leader_trait` above is the documented way to give a leader a time-limited bonus. The engine rejects the effect: `add_temporary_buff_to_units = { combat_offense = 0.1 }` logged "Invalid effect 'add_temporary_buff_to_units'" and "Unknown effect-type" at load, and the surrounding block still ended.
 
 `boost_planning` (scope: CHARACTER). The documentation says it boosts the planning of the units that belong to the army group or navy of the unit leader. It lists no keys, and no vanilla script uses it. (unverified) for the argument layout. `every_army_leader = { boost_planning = yes }` produced no error.
 
@@ -4461,7 +4464,7 @@ Division scope effects.
 
 - `change_division_template` is documented as `change_division_template = "My Template Name"`. Vanilla uses only the block form of the example above, `change_division_template = { division_template = "..." }`, in 4 files, for example `common/national_focus/sweden.txt`.
 - `set_unit_organization = <0 to 1>` is described as "set unit organization to current * value". Vanilla runs it on enemy divisions with `0.50` in `common/scripted_effects/00_scripted_effects.txt` (`SF_PARA_combat_effect`).
-- `promote_officer_to_general = yes`: the value is ignored. No vanilla script uses it.
+- `promote_officer_to_general = yes`: the value is ignored. Vanilla uses it once, in `common/national_focus/romania_ttbe.txt`.
 - `reseed_division_commander` is marked as a debug and testing effect, and `add_random_valid_trait_from_unit` works only when the division scope is the root scope. No vanilla script uses either.
 - `destroy_unit = yes` is used in the `division_effects` of raid outcomes (10 uses in 2 files, `common/raids/land_infiltration_custom.txt` and `common/raids/naval_commando_raids.txt`).
 

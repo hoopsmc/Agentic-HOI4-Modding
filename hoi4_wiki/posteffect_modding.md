@@ -137,7 +137,7 @@ posteffect_volume = {
 
 Vanilla volume.
 
-Three vanilla volumes name values that no `posteffect_values` block defines: `south_Asia` uses `posteffect_values_night_winter = blue`, and `japan` and `australia` use `posteffect_values_day_winter = winter_values`. Vanilla ships these dangling references. An unknown name is tolerated, but what it falls back to is not stated, so use only names you have defined. A volume with `posteffect_values_day = b9_missing_values` logged "Could not find post effect values for 'b9_missing_values'" at game start, and the game kept running. The exe message "No posteffect_values_day scripted for %s" did not appear. The line names the missing values but not the volume. The camera was not moved over the volume and no screenshot was taken, so the default grade was not seen. The console command `reload posteffectvolumes` exists: it replied "posteffectvolumes reloaded!" and logged the same missing-values line again.
+Three vanilla volumes name values that no `posteffect_values` block defines: `south_Asia` uses `posteffect_values_night_winter = blue`, and `japan` and `australia` use `posteffect_values_day_winter = winter_values`. Vanilla ships these dangling references. An unknown name is tolerated, but what it falls back to is not stated, so use only names you have defined. A volume with `posteffect_values_day = b9_missing_values` logged "Could not find post effect values for 'b9_missing_values'" at game start, and the game kept running. The exe message "No posteffect_values_day scripted for %s" did not appear. The line names the missing values but not the volume. The camera was not moved over the volume and no screenshot was taken, so the default grade was not seen. `reload posteffectvolumes` logged the same missing-values line again.
 
 ### Height Volume
 
@@ -184,4 +184,4 @@ You can reload posteffects by using `reload posteffectvolumes` in the console.
 
 The console commands named above are booleans that the documentation marks as unavailable in a release build: `PostEffectVolumes.Enabled` and `PostEffectVolumes.Draw`. A third command, `PostEffectVolumes.Default <posteffect_values name>`, "toggles default posteffect values" and is not mentioned by the page.
 
-The first lines of `gfx/posteffect_volumes.txt` are comments that list `##reload posteffectvolumes`, `#PostEffectVolumes.Enabled` and `#PostEffectVolumes.Draw`. A `reload posteffectvolumes` command is not in the console documentation, which lists only `PostEffectVolumes.Default`, `.Draw` and `.Enabled` (all "not available in release build"). (unverified) that the reload command exists.
+The first lines of `gfx/posteffect_volumes.txt` are comments that list `##reload posteffectvolumes`, `#PostEffectVolumes.Enabled` and `#PostEffectVolumes.Draw`. `reload posteffectvolumes` works although the console documentation does not list it: it replied "posteffectvolumes reloaded!".

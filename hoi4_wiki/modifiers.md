@@ -39,9 +39,9 @@ Note that **modifiers do not support if statements**. The closest replica possib
 Precision, variables and reading a modifier total.
 
 - Every modifier value accepts up to 3 decimal places. The decimal places shown in the game's modifier documentation (and in the "dp" columns of the tables below) are display only.
-- A modifier written in an idea, trait or decision never takes a variable. `common/ideas/` holds 13,444 modifier assignments (12,547 in `modifier` blocks and 897 in `targeted_modifier` blocks) and none of them is a variable name or a constant.
-- Outside dynamic modifiers the only non-numeric modifier values in vanilla are `@constant` references: 72 in `common/country_leader/00_traits.txt`, 65 in `common/decisions/` and 5 in `common/military_industrial_organization/`.
-- In `common/dynamic_modifiers/` 4,249 of 5,092 modifier assignments (83 percent) are variable names, so variable values are a dynamic modifier feature.
+- A modifier written in an idea, trait or decision never takes a variable. `common/ideas/` holds 13,923 modifier assignments (13,007 in `modifier` blocks and 916 in `targeted_modifier` blocks, AI weight blocks not counted) and none of them is a variable name or a constant.
+- Outside dynamic modifiers, non-numeric modifier values in vanilla are `@constant` references, for example 73 in `common/country_leader/00_traits.txt`, 65 in `common/decisions/` and 5 in `common/military_industrial_organization/`.
+- In `common/dynamic_modifiers/` 4,356 of 5,225 modifier assignments (83 percent) are variable names, so variable values are a dynamic modifier feature.
 - `modifier@token` reads a total in country, state and military industrial organization scope (for example `modifier@military_industrial_organization_research_bonus`), and a state can be addressed by id as `123.modifier@local_manpower`. In unit leader scope use `leader_modifier@token`, `unit_modifier@token` or `sum_unit_terrain_modifier@token`.
 - `leader_modifier@wounded_chance_factor` is read in `common/on_actions/00_on_actions.txt`.
 - Console: `list_modifiers <scope>` lists the modifiers of the selected country, state or unit leader, and `loc_check_modifiers` checks modifiers for missing localisation.
@@ -63,7 +63,7 @@ Custom modifiers now support dynamic commands (anything within square brackets).
 
 Vanilla use of the tooltip helpers.
 
-- `custom_modifier_tooltip` appears 371 times in 54 files (ideas, country leader traits, decisions, dynamic modifiers, continuous focuses, faction rules, occupation laws, unit leader and scientist traits, balance of power). `hidden_modifier` appears 20 times in 5 files (ideas, country leader traits, continuous focuses, ideologies).
+- `custom_modifier_tooltip` appears 388 times in 56 files (ideas, country leader traits, decisions, dynamic modifiers, continuous focuses, faction rules, occupation laws, unit leader and scientist traits, balance of power). `hidden_modifier` appears 20 times in 5 files (ideas, country leader traits, continuous focuses, ideologies).
 - Dynamic commands in the tooltip text are confirmed: `GER_motor_and_mech_attack_tt: "[GetMotorMechAttack]"` in `localisation/english/wuw_ideas_l_english.yml` is the `custom_modifier_tooltip` of `GER_blitzkrieg_modifier`.
 
 ## Dynamic modifiers
@@ -85,10 +85,10 @@ Dynamic modifiers can also be added to special projects, and the refresh effect 
 
 - `add_dynamic_modifier`, `remove_dynamic_modifier` and `force_update_dynamic_modifier` work in state, country, character (unit leader) and special project scope. The text above names only the first three.
 - The header of `common/dynamic_modifiers/0_dynamic_modifiers.txt` says the same ("countries, states, unit leaders or special projects") and says dynamic modifiers are updated daily unless `force_update_dynamic_modifier` forces it.
-- `force_update_dynamic_modifier = yes` refreshes the scope's dynamic modifiers at once. Vanilla calls it three times: twice in `common/national_focus/congo_shared.txt` and once in `common/scripted_effects/PHI_scripted_effects.txt`.
+- `force_update_dynamic_modifier = yes` refreshes the scope's dynamic modifiers at once. Vanilla calls it four times, in `common/national_focus/congo_shared.txt` and the PHI and ROM scripted effects files.
 - Adding a dynamic modifier that is already present refreshes it ("updates the cooldown if exists"), which matters for timed modifiers.
 - `has_dynamic_modifier` tests for one in state, country and character scope. It takes either `has_dynamic_modifier = name` or a block with `modifier` and an optional `scope`.
-- Vanilla defines 679 dynamic modifiers in 11 files under `common/dynamic_modifiers/`.
+- Vanilla defines 696 dynamic modifiers in 12 files under `common/dynamic_modifiers/`.
 - The console documentation lists no command that reloads dynamic modifier definitions. That fits the restart claim above but does not prove it. (unverified)
 
 ### Arguments
@@ -104,8 +104,8 @@ What vanilla puts inside a dynamic modifier.
 
 - The header of `common/dynamic_modifiers/0_dynamic_modifiers.txt` lists four optional keys and nothing else: `icon` (shown in GUIs only when given), `enable`, `remove_trigger` and `attacker_modifier`. Everything else in the block is a modifier.
 - `attacker_modifier = yes` is used once in vanilla, by `unplanned_offensive` in `0_dynamic_modifiers.txt` (with `army_attack_factor = -0.9` and `army_speed_factor = -0.75`).
-- A value can be a plain number or a variable name: `max_fuel = var_max_fuel` (header example), a scope-prefixed variable such as `global.HABSBURG_army_war_stability_factor` (`common/dynamic_modifiers/HABSBURG_dynamic_modifiers.txt`), or `temporary_state_resource_oil = sabotaged_oil` (`0_dynamic_modifiers.txt`). 843 of the 5,092 assignments are plain numbers.
-- `custom_modifier_tooltip` is used inside dynamic modifiers in 8 files.
+- A value can be a plain number or a variable name: `max_fuel = var_max_fuel` (header example), a scope-prefixed variable such as `global.HABSBURG_army_war_stability_factor` (`common/dynamic_modifiers/HABSBURG_dynamic_modifiers.txt`), or `temporary_state_resource_oil = sabotaged_oil` (`0_dynamic_modifiers.txt`). 869 of the 5,225 assignments are plain numbers.
+- `custom_modifier_tooltip` is used inside dynamic modifiers in 9 files.
 
 ### Example
 
@@ -169,7 +169,7 @@ Parameters of the effect, and what `scope` really does.
 - Vanilla uses `scope` to restrict who a state modifier applies to. `GER_blitzkrieg_modifier` is added in `every_state` with `scope = GER` in `common/decisions/GER.txt`, and its values are constants. `scope = THIS.owner` is used the same way in `common/decisions/CHL.txt`.
 - The variables are read off the `scope` country, as the wiki text above claims. With the variable at 0.1 for GER, 0.3 for ENG and 0.5 for NEP, a state owned by GER that got the modifier with `scope = ENG` read ENG's 0.3, and a state with `scope = GER` read GER's 0.1. A state modifier added with no `scope` read 0, not its owner's variable. A country modifier with no `scope` read the country's own variable (NEP 0.5). The values were identical when read at once and two days later. The engine also wrote "Token ... is a dynamic token, this can cause OOS", a multiplayer warning.
 - `remove_dynamic_modifier` and `has_dynamic_modifier` need the same `scope` that `add_dynamic_modifier` used. One id can be bound to two scopes on the same state at once. After `add_dynamic_modifier` with `scope = GER` and again with `scope = ENG` on one state, `has_dynamic_modifier` with each scope read TRUE, the second add did not replace the first, and the console tooltip listed both bindings. The tooltip text is from OCR, and one state was used.
-- Vanilla has 1,552 `add_dynamic_modifier` calls (1,217 in `common/`, 147 in `events/`, 188 in `history/`). 175 pass `days` (168 positive numbers and 7 use the variable `duration`) and 142 pass `scope`. No call passes a negative `days`, and `remove_dynamic_modifier` appears 730 times. What a zero or negative `days` does is not shown.
+- Vanilla has 1,575 `add_dynamic_modifier` calls (1,236 in `common/`, 149 in `events/`, 190 in `history/`). 181 pass `days` (174 positive numbers and 7 use the variable `duration`) and 142 pass `scope`. No call passes a negative `days`, and `remove_dynamic_modifier` appears 737 times. What a zero or negative `days` does is not shown.
 - The usual timed form in vanilla:
 
 ```text
@@ -254,7 +254,7 @@ remove_relation_modifier, which works similarly, can remove them.
 Relation modifiers in vanilla and their trigger.
 
 - 18 relation modifiers are defined in `common/modifiers/00_static_modifiers.txt` (every entry with a `valid_relation_trigger`), for example `ROM_license_german_equipment`, `free_license` and `SOV_soviet_chinese_relations`. `ROM_license_german_equipment` sets `license_purchase_cost`, `ai_license_acceptance`, `license_production_speed` and `license_tech_difference_speed`.
-- `add_relation_modifier` is called 55 times in vanilla, `remove_relation_modifier` and `has_relation_modifier` 4 times each.
+- `add_relation_modifier` is called 61 times in vanilla, `remove_relation_modifier` and `has_relation_modifier` 4 times each.
 - `has_relation_modifier = { target = TAG modifier = name }` is the trigger. Effects and trigger run in country scope.
 
 ### Province modifiers
@@ -437,8 +437,8 @@ The [localisation](localisation.md) is created in any `/Hearts of Iron IV/locali
 What vanilla actually uses.
 
 - The header of `common/opinion_modifiers/00_opinion_modifiers.txt` lists `value`, `min_trust`, `max_trust`, `decay`, `months`/`years`/`days` and `trade`, and no other keys.
-- 811 opinion modifiers are defined in 13 files, with 794 distinct ids, so 17 ids are defined twice. Key use: `value` 811, `months` 258, `trade` 58, `years` 55, `decay` 41, and `days`, `min_trust` and `max_trust` once each.
-- `target = yes` appears once, on the second `guarantee` entry (`value = 35`, in `00_opinion_modifiers.txt`) next to a plain `guarantee` with `value = 0`. It is not in the header. What it does is not shown. (unverified)
+- 815 opinion modifiers are defined in 14 files, with 798 distinct ids, so 17 entries reuse an id. Key use: `value` 815, `months` 259, `trade` 60, `years` 55, `decay` 43, and `days`, `min_trust` and `max_trust` once each.
+- `target = yes` appears once, on one of the three `guarantee` entries (`value = 35`, in `00_opinion_modifiers.txt`). It is not in the header. What it does is not shown. (unverified)
 - Vanilla examples of the bounds: `justifying_war_goal = { value = -10 min_trust = -10 days = 10 decay = 1 }` and `improve_relation = { value = 0 months = 0 decay = 3 max_trust = 100 }`.
 - The localisation key is the modifier id, for example `holds_our_cores:` in `localisation/english/diplomacy_l_english.yml`.
 
@@ -520,18 +520,18 @@ ideas = {
 }
 ```
 
-Vanilla calls: `add_opinion_modifier` 2,266, `reverse_add_opinion_modifier` 89, `remove_opinion_modifier` 151 and `has_opinion_modifier` 98. All four run in country scope.
+Vanilla calls: `add_opinion_modifier` 2,277, `reverse_add_opinion_modifier` 94, `remove_opinion_modifier` 155 and `has_opinion_modifier` 101. All four run in country scope.
 
 ## List of modifiers
 
-The tables below are incomplete for 1.19.3. The game documents 722 plain modifiers and 38 template families (`production_speed_<Building>_factor` and similar). 167 of the 722 are never named on this page; the tables under each section add them.
+The tables below are incomplete for 1.20.3. The game documents 722 plain modifiers and 38 template families (`production_speed_<Building>_factor` and similar). 167 of the 722 are never named on this page; the tables under each section add them.
 
 The list of modifiers may be outdated. A complete, but unsorted, list of modifiers can be found in `/Hearts of Iron IV/documentation/modifiers_documentation.html` or `/Hearts of Iron IV/documentation/modifiers_documentation.md`.
 
 ### How the added tables read
 
 - Modifier, Categories and Format come from the game documentation. `dp` is the number of decimals the tooltip shows; any value accepts up to 3 decimals.
-- Meaning is the in-game wording from `localisation/english/modifiers_l_english.yml` and the MIO and effect strings, paraphrased. The text file changed in 1.19.4.1 and the old text is gone, so a reworded single row would not show. A word-overlap check of the meaning column against the new file found no row that contradicts it. (unverified)
+- Meaning is the in-game wording from `localisation/english/modifiers_l_english.yml` and the MIO and effect strings, paraphrased. The wording was written from an older build and a reworded single row would not show. (unverified)
 - A meaning that starts with `~` is a guess from the name and its vanilla use. (unverified)
 - An empty meaning means the name is self-explanatory. `(not described in the docs)` means there is no in-game text and no clear vanilla use.
 - "Unused in vanilla" means no `key = value` use in `common/`, `events/` or `history/`.
@@ -543,13 +543,13 @@ The documentation lists these as template entries; each pattern stands for one m
 
 | Pattern | Categories | Format | What fills the slot |
 | --- | --- | --- | --- |
-| `<Building>_max_level_terrain_limit`<br>`state_<Building>_max_level_terrain_limit` | country<br>state | 0 dp | Two forms: a building token (54 tokens, for example `bunker`) or a building plus a terrain (770 tokens, for example `bunker_hills`). |
-| `production_cost_<Building>_factor`<br>`production_speed_<Building>_factor`<br>`repair_speed_<Building>_factor` | country | 2 dp | 55 building tokens, listed below the table. |
-| `state_production_speed_<Building>_factor`<br>`state_repair_speed_<Building>_factor` | state | 2 dp | The same 55 building tokens. |
+| `<Building>_max_level_terrain_limit`<br>`state_<Building>_max_level_terrain_limit` | country<br>state | 0 dp | Two forms: a building token (55 tokens, for example `bunker`) or a building plus a terrain (784 tokens, for example `bunker_hills`). |
+| `production_cost_<Building>_factor`<br>`production_speed_<Building>_factor`<br>`repair_speed_<Building>_factor` | country | 2 dp | 56 building tokens, listed below the table. |
+| `state_production_speed_<Building>_factor`<br>`state_repair_speed_<Building>_factor` | state | 2 dp | The same 56 building tokens. |
 | `country_resource_<Resource>`<br>`country_resource_cost_<Resource>`<br>`local_resources_<Resource>_factor` | country | 0 dp | 7 resources: `aluminium`, `chromium`, `coal`, `oil`, `rubber`, `steel`, `tungsten`. |
 | `state_resource_<Resource>`<br>`state_resource_cost_<Resource>`<br>`temporary_state_resource_<Resource>`<br>`state_resources_<Resource>_factor` | state | 0 dp | The same 7 resources. |
-| `experience_gain_<Unit>_combat_factor`<br>`experience_gain_<Unit>_mission_factor`<br>`experience_gain_<Unit>_training_factor` | naval, country | 0 dp | 157 unit tokens: sub-units, ships and aircraft (for example `infantry`, `armored_car`, `destroyer`, `fighter`). The documentation lists three variants (combat, mission, training); the wiki tables name only combat and training. |
-| `unit_<Unit>_design_cost_factor` | naval, country, army | 2 dp | The same 157 unit tokens. |
+| `experience_gain_<Unit>_combat_factor`<br>`experience_gain_<Unit>_mission_factor`<br>`experience_gain_<Unit>_training_factor` | naval, country | 0 dp | 158 unit tokens: sub-units, ships and aircraft (for example `infantry`, `armored_car`, `destroyer`, `fighter`). The documentation lists three variants (combat, mission, training); the wiki tables name only combat and training. |
+| `unit_<Unit>_design_cost_factor` | naval, country, army | 2 dp | The same 158 unit tokens. |
 | `<Equipment>_design_cost_factor` | country | 0 dp | 195 equipment, chassis and airframe tokens (for example `infantry_equipment`, `light_tank_chassis`, `medium_plane_fighter_airframe_2`). |
 | `module_<EquipmentModule>_design_cost_factor` | naval, country, army | 2 dp | 312 equipment module tokens (for example `engine_1_1x`, `armor_plate_large`). |
 | `production_cost_max_<NavalEquipment>` | naval | 0 dp | 9 tokens: `convoy`, `floating_harbor_equipment`, `repair_ship_hull`, `ship_hull_carrier`, `ship_hull_cruiser`, `ship_hull_heavy`, `ship_hull_light`, `ship_hull_submarine`, `support_ship_hull`. |
@@ -559,10 +559,10 @@ The documentation lists these as template entries; each pattern stands for one m
 | `<IdeaGroup>_cost_factor` | country | 0 dp | 25 idea groups (for example `economy`, `army_chief`, `hidden_ideas`, `army_spirit`). |
 | `<IdeaCategory>_category_type_cost_factor` | country | 0 dp | `air_spirit`, `army_spirit`, `navy_spirit`. |
 | `<Ideology>_acceptance`<br>`<Ideology>_drift`<br>`<Ideology>_drift_from_guarantees` | politics | 0 dp, 2 dp, 2 dp | `communism`, `democratic`, `fascism`, `neutrality`. |
-| `<Operation>_cost`<br>`<Operation>_outcome`<br>`<Operation>_risk` | intelligence_agency | 0 dp | 41, 39 and 42 slot values: operation ids from `common/operations/` (for example `operation_infiltrate_civilian`, `bruneval_raid`, `FRA_coup_in_indochina`) plus the generic tokens `operation`, `operation_coup`, `operation_infiltrate`, `operation_steal_tech` and `target_sabotage`. The three sets differ slightly: `_cost` has no `operation_steal_tech`, and `_outcome` and `_risk` have no `operation_coup`. Which of them vanilla operations read is in the note below the table. |
+| `<Operation>_cost`<br>`<Operation>_outcome`<br>`<Operation>_risk` | intelligence_agency | 0 dp | 42, 40 and 43 slot values: operation ids from `common/operations/` (for example `operation_infiltrate_civilian`, `bruneval_raid`, `FRA_coup_in_indochina`) plus generic tokens. The three sets differ slightly: of the generic ones `_cost` has `operation`, `operation_coup`, `operation_infiltrate` and `target_sabotage`, `_outcome` has `operation_steal_tech`, and `_risk` has `operation`, `operation_infiltrate`, `operation_steal_tech` and `target_sabotage`. Which of them vanilla operations read is in the note below the table. |
 | `<SpecialProject>_speed_factor` | country, state | 0 dp | 66 tokens: the `sp_*` projects and `specialization_air`, `specialization_land`, `specialization_naval`, `specialization_nuclear`. |
 | `<Trait>_xp_gain_factor` | naval, country, army | 2 dp | For 29 unit leader traits whose token already starts with `trait_` (for example `trait_cautious`, giving `trait_cautious_xp_gain_factor`). |
-| `trait_<Trait>_xp_gain_factor` | naval, country, army | 2 dp | For 165 traits whose token has no `trait_` prefix (for example `BALTIC_anti_bolshevik`). |
+| `trait_<Trait>_xp_gain_factor` | naval, country, army | 2 dp | For 167 traits whose token has no `trait_` prefix (for example `BALTIC_anti_bolshevik`). |
 | `<CombatTactic>_preferred_weight_factor` | country | 2 dp | 56 tokens: `nullCombatTactic` and the `tactic_*` combat tactics. The documentation text calls it a naval weight. |
 | `<ModifierStat>_factor`<br>`<ModifierStatValue>_value_factor` | country, state | 0 dp | Only `naval_general_support` and `naval_repair_support`, the support-ratio static modifiers in `common/modifiers/00_static_modifiers.txt`. (not described in the docs) |
 
@@ -570,13 +570,13 @@ Notes on rows of the table above:
 
 - `<Operation>_cost`, `<Operation>_outcome`, `<Operation>_risk`: An operation only reacts to a modifier it names in its own `cost_modifiers`, `outcome_modifiers` or `risk_modifiers` list (`common/operations/_documentation.md`). Vanilla operations name only `operation_cost`, `operation_infiltrate_cost`, `operation_coup_cost`, `target_sabotage_cost`, `operation_outcome`, `operation_infiltrate_outcome`, `operation_steal_tech_outcome`, `boost_resistance_factor`, `target_sabotage_factor`, `operation_risk`, `operation_infiltrate_risk`, `operation_steal_tech_risk` and `target_sabotage_risk`, so per-operation names such as `bruneval_raid_cost` are valid but no vanilla operation reads them in `common/operations/`.
 
-The 55 building tokens:
+The 56 building tokens:
 
 ```text
 air_base, air_facility, anti_air_building, arms_factory, bunker, canal_kiel, canal_panama,
 cataract_dam_mountain, coastal_bunker, commercial_nuclear_reactor, dam, dam_mountain, dockyard,
 energy_infrastructure, fuel_silo, industrial_complex, industrial_infrastructure,
-infrastructure, land_facility, landmark_berlin_reichstag, landmark_berlin_volkshalle,
+infrastructure, land_facility, landmark_arcul_de_triumf, landmark_berlin_reichstag, landmark_berlin_volkshalle,
 landmark_big_ben, landmark_bojnice_castle, landmark_colosseum, landmark_cristo_redentor,
 landmark_eiffel_tower, landmark_forbidden_city, landmark_great_wall_section,
 landmark_hagia_sophia, landmark_hakko_ichiu, landmark_hofburg_palace, landmark_kremlin,
@@ -592,12 +592,12 @@ supply_node, synthetic_refinery
 Corrections to the rows below.
 
 - Resources: there are 7, and `coal` exists for every resource pattern.
-- Buildings: `production_speed_<building>_factor`, `repair_speed_<building>_factor`, `production_cost_<building>_factor` and the `state_` variants take 55 tokens, including `air_facility`, `land_facility`, `naval_facility`, `nuclear_facility`, `energy_infrastructure`, `supply_node` and the landmarks.
+- Buildings: `production_speed_<building>_factor`, `repair_speed_<building>_factor`, `production_cost_<building>_factor` and the `state_` variants take 56 tokens, including `air_facility`, `land_facility`, `naval_facility`, `nuclear_facility`, `energy_infrastructure`, `supply_node` and the landmarks.
 - Tracks: `<doctrine track>_track_mastery_gain_factor` also accepts `special_forces_first` and `special_forces_second`.
 - Mastery: `<land/air/naval>_mastery_gain_factor` also accepts `special_forces`, every grand doctrine and every sub-doctrine.
 - Technology cost: `<doctrine category>_cost_factor` is the `<Technology>_cost_factor` family and takes any of the 39 `cat_*` technology categories, not only doctrines.
 
-**The "Version added" column.** The column is the wiki's claim. No installed file records when a modifier was added (`changelog.txt` only links to the forum), and the documentation names no versions. No modifier was added or removed in 1.19.4.
+**The "Version added" column.** The column is the wiki's claim. No installed file records when a modifier was added (`changelog.txt` only links to the forum), and the documentation names no versions. The 1.20.3 documentation still counts 722 plain names and 38 template families.
 
 - Rows with no usable version: the cell is blank for `land`, `state_bunker_max_level_terrain_limit` and `state_coastal_bunker_max_level_terrain_limit`, says `Unknown` for the `production_cost_` row and `???` for the three `modifier_army_sub_unit_` rows. In the `idea` row, other wiki text has slipped into the column.
 
@@ -724,7 +724,7 @@ Documented modifiers this section does not list (7). Format and meaning columns 
 | `peace_score_ratio_transferred_to_overlord` | peace | 2 dp | Share of a puppet's peace score that goes to its overlord |
 | `peace_score_ratio_transferred_to_players` | peace | 2 dp | Share of AI countries' peace score that goes to human players |
 
-The table says `annex_cost_factor` and `puppet_cost_factor` are "partially deprecated". In 1.19.4.1 both are still documented (`annex_cost_factor`: categories peace, aggressive; `puppet_cost_factor`: peace, defensive) and the in-game text still reads "Changes the cost of annexing a country" and "Changes the cost of puppeting a country".
+The table says `annex_cost_factor` and `puppet_cost_factor` are "partially deprecated". In 1.20.3 both are still documented (`annex_cost_factor`: categories peace, aggressive; `puppet_cost_factor`: peace, defensive) and the in-game text still reads "Changes the cost of annexing a country" and "Changes the cost of puppeting a country".
 
 - Vanilla still sets them: `annex_cost_factor` 22 times in 12 files and `puppet_cost_factor` 21 times in 6 files (country leader traits, balance of power, dynamic modifiers, ideas).
 - `common/peace_conference/cost_modifiers/` is a separate system. Each entry has a `peace_action_type`, an `enable` trigger and a `cost_multiplier` greater than 0, and all active multipliers are multiplied together.
@@ -825,7 +825,7 @@ Documented modifiers this section does not list (15). Format and meaning columns
 | `license_light_tank_eq_tech_difference_speed_factor` | country | 0 dp |  |
 | `license_naval_purchase_cost` | country | 0 dp |  |
 
-The two `license_purchase_cost_factor` rows name a modifier that is not in 1.19.4.1. The name is absent from the modifier documentation. A read-only search of `hoi4.exe` finds no string either. (unverified) The game rejects it: in an idea's `modifier` block it drew "Unknown modifier: license_purchase_cost_factor", and read back by name it gave 0.
+The two `license_purchase_cost_factor` rows name a modifier that is not in 1.20.3. The name is absent from the modifier documentation. A read-only search of `hoi4.exe` finds no string either. (unverified) The game rejects it: in an idea's `modifier` block it drew "Unknown modifier: license_purchase_cost_factor", and read back by name it gave 0.
 
 The documented names are `license_purchase_cost` (all licences), `license_air_purchase_cost`, `license_armor_purchase_cost`, `license_infantry_purchase_cost` and `license_naval_purchase_cost` (by category), and `license_<archetype>_eq_cost_factor`, `license_<archetype>_eq_production_speed_factor` and `license_<archetype>_eq_tech_difference_speed_factor` for `anti_tank`, `artillery`, `infantry` and `light_tank`. Production speed is `license_production_speed` and `license_tech_difference_speed`.
 
@@ -1231,7 +1231,7 @@ Land combat-related country-scoped modifiers:
 | experience_gain_<unit type>_combat_factor | Modifies the experience gain in combat for the unit type. | `experience_gain_artillery_combat_factor = 0.3` | Percentual. | Units are defined in `/Hearts of Iron IV/common/units/*.txt` files. | 1.11 |
 | experience_gain_<unit type>_training_factor | Modifies the experience gain in training for the unit type. | `experience_gain_destroyer_training_factor = 0.3` | Percentual. | Units are defined in `/Hearts of Iron IV/common/units/*.txt` files. | 1.11 |
 
-The `modifier_army_sub_unit_<unit type>_*` rows say any defined battalion works. In 1.19.3 only the modifiers listed in `sub_unit_modifiers = { ... }` in `common/units/unit_modifiers/unit_modifiers.txt` exist, and the documentation names exactly those 54. To get one for a mod battalion, add its names to that block.
+The `modifier_army_sub_unit_<unit type>_*` rows say any defined battalion works. In 1.20.3 only the modifiers listed in `sub_unit_modifiers = { ... }` in `common/units/unit_modifiers/unit_modifiers.txt` exist, and the documentation names exactly those 54. To get one for a mod battalion, add its names to that block.
 
 The stats are `_attack_factor`, `_defence_factor`, `_speed_factor`, `_max_org_factor` and `_org_recovery_cap_factor`. The file marks the speed and max organisation modifiers of `armored_car_recon`, `light_tank_recon` and `blackshirt_assault_battalion` "Cannot be applied to support battalions". Two entries use a sub-unit category instead of a sub-unit: `category_special_forces` (max organisation only) and `category_rocket_artillery` (attack only). All 54 rows: categories `army`, format 2 dp.
 
