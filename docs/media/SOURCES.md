@@ -20,7 +20,6 @@ Every picture here comes from a real tool run or a real game capture. None is a 
 | `gallery/zin-giant-wide.webp` | Still of a giant beside a walled town | ZIN, captured in Hearts of Iron IV | December 2026 |
 | `gallery/zin-giant.webp` | Still of the same giant, cropped | ZIN, captured in Hearts of Iron IV | December 2026 |
 | `gallery/zin-riders.webp` | Still of an armoured knight, cropped | ZIN, captured in Hearts of Iron IV | December 2026 |
-| `gallery/zin-tower.webp` | Still of a robed tower figure on the coast, cropped | ZIN, captured in Hearts of Iron IV | December 2026 |
 | `gallery/dragon.webp` | Render of the dragon model, one frame of the 3D workflow film | Made with the kit's 3D workflow, rendered in Blender | December 2026 |
 | `gallery/lancer.webp` | Render of the lancer model, one frame of the 3D workflow film | Made with the kit's 3D workflow, rendered in Blender | December 2026 |
 | `gallery/fort.webp` | Render of the factory, fort and lighthouse model, one frame of the 3D workflow film | Made with the kit's 3D workflow, rendered in Blender | December 2026 |

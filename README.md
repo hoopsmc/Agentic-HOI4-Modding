@@ -98,9 +98,9 @@ Models made for [Hearts of Iron IV](docs/3d-units.md), from infantry to ships. P
   </tr>
   <tr><th colspan="3">Buildings and landmarks</th></tr>
   <tr>
-    <td width="33%" valign="top"><img width="100%" src="docs/media/gallery/zin-tower.webp" alt="Dark tower in the game"><br><b>Dark tower</b><br>ZIN. A robed colossus on the coast.</td>
     <td width="33%" valign="top"><img width="100%" src="docs/media/gallery/fort.webp" alt="Factory, fort and lighthouse, rendered model"><br><b>Fort and lights</b> <sub>Render</sub><br>A factory, a fort, a lighthouse.</td>
     <td width="33%" valign="top"><img width="100%" src="docs/media/gallery/monument.webp" alt="Monument, rendered model"><br><b>Monument</b> <sub>Render</sub><br>An obelisk guarded by lions.</td>
+    <td></td>
   </tr>
   <tr><th colspan="3">Siege engines</th></tr>
   <tr>
