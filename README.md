@@ -5,7 +5,7 @@
 <h1 align="center">Agentic HOI4 Modding</h1>
 
 <p align="center">
-  Tools, skills, specialist agents, an <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/tree/main/hoi4_wiki">offline wiki</a> and project instructions that let your coding agent build <em>Hearts of Iron IV</em> mods.
+  Tools, skills, specialist agents, an <a href="https://github.com/hoopsmc/Agentic-HOI4-Modding/tree/main/hoi4_wiki">offline wiki</a> and project instructions that let your coding agent build mods for <em>Hearts of Iron IV</em> (HOI4), Paradox's World War II strategy game.
 </p>
 
 <p align="center">
@@ -58,12 +58,12 @@ This kit gives the agent its instructions, checks and reference pages. Two loops
 
 ## Who uses it
 
-Read on 31 December 2026.
+Numbers for the kit and the tools it works with, read on 31 December 2026.
 
 - [HOI4 Agentic Setup](https://github.com/hoopsmc/HOI4-Mod-Setup/releases), which installs this kit: 2,351 installer downloads since 13 October, without update checks.
 - [`hoi4-agent-tools` on npm](https://www.npmjs.com/package/hoi4-agent-tools): 8,022 downloads from 1 to 30 December. npm counts automated installs too.
-- [patis-hoi4-agora-addon](https://github.com/negabols1-cyber/patis-hoi4-agora-addon), a mod with a 170-focus tree for Syria, has the kit in its repository.
-- [Shelter](https://github.com/IT-Shelter-Labs/shelter), a voice assistant for Windows, Linux and Android, connects to HOI4 through [Live Tools](https://github.com/hoopsmc/HOI4-Live-Tools).
+- [patis-hoi4-agora-addon](https://github.com/negabols1-cyber/patis-hoi4-agora-addon), a mod with a 170-focus tree for Syria, keeps the kit's skills and agents in its repository.
+- [Shelter](https://github.com/IT-Shelter-Labs/shelter), a voice assistant for Windows, Linux and Android, can connect to HOI4 through [Live Tools](https://github.com/hoopsmc/HOI4-Live-Tools).
 - [HOI_BattleOfAgents](https://github.com/Jianqu0817/HOI_BattleOfAgents) lets language models play countries against each other. It checks its Windows controls with a pinned version of [Live Tools](https://github.com/hoopsmc/HOI4-Live-Tools).
 
 ## Built with these tools
