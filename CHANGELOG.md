@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Pin `hoi4-imagegen` v1.1.0 (was v1.0.3).
 - The image skill and the art helpers follow hoi4-imagegen 1.1.0: every generation names its maker in `made_by`, and the tool compares it with the reviewer, so nobody approves their own picture.
 - The art guidance now says the same as hoi4-imagegen about each kind of picture: focus icons and spirits are emblems, a company's icon is its logo, and report and news events are period photographs.
 - The localisation check no longer lists a decision's, category's or idea's `_desc` text as unused. The game looks those up by itself, and a chat could have deleted working texts.

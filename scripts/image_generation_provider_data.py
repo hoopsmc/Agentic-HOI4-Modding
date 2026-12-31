@@ -12,17 +12,17 @@ from coding_environment_data import MCP_ROUTE_CLIENTS  # noqa: E402
 ALL_CLIENTS = list(MCP_ROUTE_CLIENTS)
 
 IMAGEGEN_REPOSITORY = "hoopsmc/hoi4-imagegen-mcp"
-IMAGEGEN_VERSION = "1.0.3"
+IMAGEGEN_VERSION = "1.1.0"
 IMAGEGEN_INSTALL_ROOT = ".tools/image_generation/hoi4-imagegen"
 IMAGEGEN_COMPONENT_ID = "imagegen.hoi4_imagegen"
-# Published v1.0.3 release assets (SHA256SUMS of the release, sizes from the GitHub release).
+# Published v1.1.0 release assets (SHA256SUMS of the release, sizes from the GitHub release).
 # HOI4 Agentic Setup downloads only the URL it derives from the version and target, and checks size and hash first.
 IMAGEGEN_RELEASE_ASSETS = {
-    "x86_64-pc-windows-msvc": ("zip", 21624656, "139c78abdac15e6b8e9e4dd0bae0e942b89162209764e5181a8388d2ba8e9e23"),
-    "aarch64-apple-darwin": ("tar.gz", 21635801, "09305174d6f0f195f62603037bf00cf96595156448e95dfeb5f49cefb03062ef"),
-    "x86_64-apple-darwin": ("tar.gz", 23686160, "6bd1f5b24261ffcc3f6ba82d13c10d854bdd74d9e19d1bd42ad6cebbccf86294"),
-    "x86_64-unknown-linux-gnu": ("tar.gz", 26056110, "786478381b47ab074bd59e952532c41e867420c13130e23617f055241310f39d"),
-    "aarch64-unknown-linux-gnu": ("tar.gz", 25099349, "6a5232333fc8ac57a16f7eb1b112349aeda2b882783e7dd33625271fcb5fed4b"),
+    "x86_64-pc-windows-msvc": ("zip", 21669646, "9af3e860a7eede5acbdf5e815836f50f6024552e7692848d9620ddae7afcad5d"),
+    "aarch64-apple-darwin": ("tar.gz", 21681794, "ea566349e79fc4c19d0d589a8397be0114ea801262f5f8bf37bdb9ac0f9f1d62"),
+    "x86_64-apple-darwin": ("tar.gz", 23700617, "60148d7aff68dbdbb9d64e4bca0abd6b99702e35ae29384defe3b5a87ddb9f43"),
+    "x86_64-unknown-linux-gnu": ("tar.gz", 26129453, "ccb7968eec09895aeb10544dc811647973ec61e9f87b881c89abc30f21dc9fa8"),
+    "aarch64-unknown-linux-gnu": ("tar.gz", 25173274, "787697e7369b88ef07ffad5e3066712c61b50b8a4acbc193be35126b97a48bf4"),
 }
 IMAGEGEN_CREDENTIAL_FIELDS = [
     {"id": "openai_api_key", "display_name": "OpenAI API key", "environment_name": "OPENAI_API_KEY"},
