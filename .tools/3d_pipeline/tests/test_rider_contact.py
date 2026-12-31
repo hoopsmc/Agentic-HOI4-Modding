@@ -103,7 +103,7 @@ class RiderContactTests(unittest.TestCase):
         code, output = self.run_check({"idle": STILL, "attack": STILL, "death": STILL},
                                       {"idle": STILL, "attack": seat(a=(0, 0.01, 0), b=(0, 0, 0)), "death": fall})
         self.assertEqual(code, 0, output)
-        self.assertIn("OK rider on horse", output)
+        self.assertIn("OK rider on horse: seat, penetration, ground and landing within", output)
 
     def test_a_rider_lifted_off_or_sunk_into_the_horse_fails(self):
         code, output = self.run_check({"idle": STILL, "attack": STILL},
@@ -113,6 +113,26 @@ class RiderContactTests(unittest.TestCase):
         code, output = self.run_check({"idle": STILL, "attack": STILL},
                                       {"idle": STILL, "attack": seat(a=(0, -0.4, 0), b=(0, 0, 0))})
         self.assertEqual((code, self.rules(output)), (1, {"RIDER-THROUGH-MOUNT"}), output)
+
+    def held(self, height: float):
+        """The rider `height` from the saddle in every clip, the idle too."""
+
+        keys = [{"Hips": ((0, height, 0), 0)}] * 3
+        return self.run_check({"idle": STILL, "attack": STILL}, {"idle": keys, "attack": keys})
+
+    def test_a_rider_that_floats_in_every_clip_fails(self):
+        code, output = self.held(0.5)
+        self.assertEqual((code, self.rules(output)), (1, {"RIDER-SEAT-GAP"}), output)
+        self.assertIn("clip=horse_idle time=0.000s object=rider depth=0.5000", output)
+
+    def test_a_rider_sunk_in_every_clip_fails_and_a_shallow_seat_only_warns(self):
+        code, output = self.held(-0.8)
+        self.assertEqual((code, self.rules(output)), (1, {"RIDER-SEAT-SUNK"}), output)
+        self.assertIn("depth=0.8000 (53.3% of rider height)", output)
+        code, output = self.held(-0.2)
+        self.assertEqual(code, 0, output)
+        self.assertIn("WARNING RIDER-SEAT-SUNK clip=horse_idle", output)
+        self.assertIn("OK rider on horse: seat, penetration and ground within", output)
 
     def test_a_fall_that_ends_in_the_air_or_in_the_ground_fails(self):
         for height, rule in ((-1.0, "RIDER-NOT-LANDED"), (-2.5, "RIDER-BELOW-GROUND")):

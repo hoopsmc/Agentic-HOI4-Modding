@@ -103,6 +103,7 @@ Each gate is defined once in the guide:
 - **Mounted contact**: before a mounted unit's review, run `check_rider_contact.py <mount>.mesh <rider>.mesh --rider-scale <rider entity scale>`.
   It samples between keys and names the clip, time and depth where the rider leaves the saddle, enters the mount or the
   ground, or ends a fall in the air.
+  It also fails an idle seat that floats or is sunk, since every clip is measured against it; read a `WARNING` by looking at the seat.
 - **Independent visual review**: a unit is finished only after `review_unit.py`
   renders every clip and a reviewer with a fresh context, given only the
   sheets and `config/visual_review_prompt.md`, finds no defect. Never pass the

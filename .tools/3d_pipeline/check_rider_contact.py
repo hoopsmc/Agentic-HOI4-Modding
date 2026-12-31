@@ -11,15 +11,19 @@ times per key, interpolating each bone's local rotation and translation before t
 is fine on every key can still cut the floor or leave the saddle between two.
 
 The first sample of the idle clip is the intended seat: what the legs overlap there and the gap under the seat there are
-allowed. Errors, with `--tolerance` as a share of the rider's height:
+allowed in every clip. That pose is therefore checked itself, and its numbers are printed. Its seat depth is how far the
+mount's surface above the seat vertices lies over them (the median). Errors, with `--tolerance` as a share of the rider's
+height:
 
+- RIDER-SEAT-GAP: in the intended seat the rider floats: the gap under the seat is over the tolerance.
+- RIDER-SEAT-SUNK: in the intended seat the rider's seat depth is over 20% of its height. Over 10% is a WARNING.
 - RIDER-OFF-SADDLE: the seat (the lowest vertices of the seat bone) is farther from the mount than in the intended seat.
   Not applied to a fall unless `--fall-seated`.
 - RIDER-THROUGH-MOUNT: a rider vertex is deeper inside the mount than in the intended seat.
 - RIDER-BELOW-GROUND: a rider vertex is below the mount's resting ground.
 - RIDER-NOT-LANDED: a fall ends with the rider touching neither the ground nor the mount.
 
-One line per finding: clip, first time it fails, the rider, the worst depth and when. Exit 1 on any finding.
+One line per finding: clip, first time it fails, the rider, the worst depth and when. Exit 1 on any error.
 """
 
 from __future__ import annotations
@@ -29,7 +33,7 @@ import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List, Optional, Sequence
+from typing import List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -42,6 +46,7 @@ from tripo.clip_check import InsideTest
 SEAT_SAMPLES = 48
 BODY_SAMPLES = 1200
 NEAREST = 64  # triangles measured exactly around each point that is deep inside the mount
+SEAT_WARNING, SEAT_ERROR = 0.1, 0.2  # seat depth of the intended seat, as a share of the rider's height
 
 
 @dataclass
@@ -155,6 +160,26 @@ class _Pair:
             return 0.0
         return _distance(rider[self.seat], corners)
 
+    def seat_depth(self, horse: np.ndarray, rider: np.ndarray) -> float:
+        """How far below the mount's surface above it the seat is: the median over the seat vertices, 0 with nothing above.
+
+        Measured straight up, because the distance to the nearest surface stops growing near the middle of the mount's body.
+        A surface above the rider's head counts only for a vertex inside the mount, so a canopy does not."""
+
+        points = rider[self.seat]
+        a, b, c = horse[self.surface].transpose(1, 0, 2)
+        det = (b[:, 2] - c[:, 2]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (a[:, 2] - c[:, 2])
+        upright = np.abs(det) <= 1e-12  # seen edge on from above
+        a, b, c, det = a[~upright], b[~upright], c[~upright], det[~upright]
+        x, z = points[:, 0, None] - c[:, 0], points[:, 2, None] - c[:, 2]
+        u = ((b[:, 2] - c[:, 2]) * x + (c[:, 0] - b[:, 0]) * z) / det
+        v = ((c[:, 2] - a[:, 2]) * x + (a[:, 0] - c[:, 0]) * z) / det
+        height = u * a[:, 1] + v * b[:, 1] + (1 - u - v) * c[:, 1]
+        above = height - points[:, 1, None]
+        hit = (u >= -1e-9) & (v >= -1e-9) & (u + v <= 1 + 1e-9) & (above > 0)
+        hit &= (height < rider[self.solid, 1].max()) | self._inside(horse, points)[:, None]
+        return float(np.median(np.where(hit, above, 0.0).max(axis=1, initial=0.0)))
+
     def inside_depth(self, horse: np.ndarray, rider: np.ndarray, known: Optional[np.ndarray] = None) -> np.ndarray:
         """Each sampled rider vertex's depth inside the mount, 0 outside.
 
@@ -188,7 +213,9 @@ class _Pair:
 
 
 def check(mount_path: Path, rider_path: Path, *, node: str = "Saddle_Node", rider_scale: float = 1.0, seat_bone: Optional[str] = None,
-          falls: Sequence[str] = ("death",), fall_seated: bool = False, tolerance: float = 0.03, steps: int = 4) -> List[Finding]:
+          falls: Sequence[str] = ("death",), fall_seated: bool = False, tolerance: float = 0.03, steps: int = 4) -> Tuple[List[Finding], bool]:
+    """The findings, and whether a fall's landing was checked."""
+
     pair = _Pair(Path(mount_path), Path(rider_path), node, rider_scale, seat_bone)
     mount_clips, rider_clips = _clips(Path(mount_path)), _clips(Path(rider_path))
     if not mount_clips or not rider_clips:
@@ -207,6 +234,18 @@ def check(mount_path: Path, rider_path: Path, *, node: str = "Saddle_Node", ride
     seated_gap, seated_depth = pair.seat_gap(horse, rider), pair.inside_depth(horse, rider)
     allowed = tolerance * pair.height
     findings: List[Finding] = []
+    seat_name, rider_name = mount_clips[seat_role].stem, Path(rider_path).stem
+    sunk = pair.seat_depth(horse, rider)
+    print(f"NOTE intended seat, first pose of {seat_name}: gap {100 * seated_gap / pair.height:.1f}%, seat depth "
+          f"{100 * sunk / pair.height:.1f}%, deepest overlap {100 * float(seated_depth.max()) / pair.height:.1f}% of rider height")
+    if seated_gap > allowed:
+        findings.append(Finding("RIDER-SEAT-GAP", seat_name, rider_name, 0.0, seated_gap, seated_gap / pair.height, 0.0))
+    if sunk > SEAT_ERROR * pair.height:
+        findings.append(Finding("RIDER-SEAT-SUNK", seat_name, rider_name, 0.0, sunk, sunk / pair.height, 0.0))
+    elif sunk > SEAT_WARNING * pair.height:
+        print(f"WARNING RIDER-SEAT-SUNK clip={seat_name} object={rider_name} depth={sunk:.4f} "
+              f"({100 * sunk / pair.height:.1f}% of rider height): look at the seat, every clip is measured against it")
+    landing = False
     for role, mount_anim in mount_clips.items():
         rider_anim = rider_clips.get(role) or rider_clips.get("idle")
         if rider_anim is None:
@@ -236,10 +275,11 @@ def check(mount_path: Path, rider_path: Path, *, node: str = "Saddle_Node", ride
                 note("RIDER-OFF-SADDLE", seconds, pair.seat_gap(horse, rider) - seated_gap)
             note("RIDER-THROUGH-MOUNT", seconds, float((pair.inside_depth(horse, rider, seated_depth) - seated_depth).max()))
         if falling:
+            landing = True
             note("RIDER-NOT-LANDED", seconds, pair.resting_gap(horse, rider))
         findings.extend(Finding(rule, mount_anim.stem, Path(rider_path).stem,
                                 first, worst, worst / pair.height, when) for rule, (first, worst, when) in over.items())
-    return findings
+    return findings, landing
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
@@ -257,7 +297,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if args.rider_scale <= 0 or args.steps < 1 or args.tolerance < 0:
         parser.error("--rider-scale must be positive, --steps at least 1 and --tolerance not negative")
     try:
-        findings = check(args.mount, args.rider, node=args.node, rider_scale=args.rider_scale, seat_bone=args.seat_bone,
+        findings, landing = check(args.mount, args.rider, node=args.node, rider_scale=args.rider_scale, seat_bone=args.seat_bone,
                          falls=args.fall or ("death",), fall_seated=args.fall_seated, tolerance=args.tolerance, steps=args.steps)
     except (OSError, pdx_binary.PdxFormatError) as error:
         print(f"ERROR cannot read: {error}")
@@ -265,7 +305,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     for finding in findings:
         print(finding.line())
     if not findings:
-        print(f"OK {args.rider.stem} on {args.mount.stem}: seat, penetration, ground and landing within {100 * args.tolerance:g}% of rider height, {args.steps} samples per key")
+        checked = "seat, penetration, ground and landing" if landing else "seat, penetration and ground"
+        print(f"OK {args.rider.stem} on {args.mount.stem}: {checked} within {100 * args.tolerance:g}% of rider height, {args.steps} samples per key")
     return 1 if findings else 0
 
 
