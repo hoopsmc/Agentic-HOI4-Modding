@@ -2,7 +2,7 @@
 
 Part of the [hoi4-project-rules](../SKILL.md) skill. `CLAUDE.md` summarizes section 4. Read before implementing any new mechanic, and before replying to a user's problem report.
 
-In this file `GAME` is the vanilla Hearts of Iron IV folder, `WORKSHOP` the Workshop content folder and `PREFIX` the mod's script prefix. `CLAUDE.md` names all three.
+In this file `GAME` is the vanilla Hearts of Iron IV folder, `WORKSHOP` the Workshop content folder and `PREFIX` the mod's script prefix. `CLAUDE.md` shows `WORKSHOP` in the path of its approved reference mods and `PREFIX` in its file names. `GAME` is `steamapps/common/Hearts of Iron IV` in the Steam library that holds the game, which need not be the library of `WORKSHOP`.
 
 ## 4. HOI4 Modding Rules Summary
 

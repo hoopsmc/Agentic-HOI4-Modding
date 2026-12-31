@@ -150,6 +150,11 @@ class LocalisationAudit(AuditCase):
 			"\tfixture_decision = {", "\tfixture_unnamed_decision = {\n\t}\n\tfixture_decision = {")
 		self.assert_rule("LOC-IMPLICIT", {DECISIONS: decisions})
 
+	def test_text_the_game_looks_up_by_itself_is_not_dead(self) -> None:
+		rows = self.report({EXTRA_LOCALISATION: BOM + "l_english:\n fixture_decision_desc: \"Used by the game\"\n fixture_leftover: \"Used by nothing\"\n"})
+		dead = [row["message"] for row in rows if row["rule"] == "LOC-DEAD-KEY" and row["path"] == EXTRA_LOCALISATION]
+		self.assertEqual(dead, ["key fixture_leftover is referenced nowhere"])
+
 
 class AssetWiringAudit(AuditCase):
 	script = ASSET_AUDIT
