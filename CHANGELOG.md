@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The kit's Claude Code hooks stay quiet in a clone of a mod, where Git has left out `.tools/`: no error and no blocked tool call, and one line at session start says to open the folder in HOI4 Agentic Setup.
 - The offline wiki's Defines page no longer quotes values. It says where the installed game holds each define and how to override it, because the old tables had many outdated values and names. "Defines additions", "List of modifiers" (a second copy of Modifiers) and "Mods" are gone, so the wiki has 61 pages.
 - The wiki and the skills name what HOI4 1.20.3 added, such as `any_war_participation`, `is_deployed`, the `building_level_target` AI strategy and the state collection operators `is_core_of` and `is_not_core_of`.
 - All 61 wiki pages carry a review on 1.20.3, and each review says what was re-checked and what was not. The largest correction: vanilla fonts are TrueType now, so the old bitmap font instructions are marked as the old system.

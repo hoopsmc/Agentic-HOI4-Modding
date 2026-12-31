@@ -133,6 +133,8 @@ The [3D workflow](docs/3d-setup.md) uses Tripo or Meshy to make the model, then 
 2. Select your coding client and the workflows you need. Check the project details and finish [Setup](https://github.com/hoopsmc/HOI4-Mod-Setup).
 3. Open the mod in Claude Code, Codex, Cursor, GitHub Copilot or [another supported client](docs/runtimes.md).
 
+After cloning a mod that uses the kit, open its folder in [HOI4 Agentic Setup](https://github.com/hoopsmc/HOI4-Mod-Setup): `.tools/` is not in Git, and the kit's hooks stay off until it is installed.
+
 The [first-run guide](docs/first-run.md) covers requirements and how to check your installation. If Windows or macOS warns about the publisher, see the [first launch guide](https://github.com/hoopsmc/HOI4-Mod-Setup/blob/main/docs/RUN_ANYWAY.md).
 
 ## Inside your mod

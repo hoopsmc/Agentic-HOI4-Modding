@@ -23,7 +23,7 @@ def hook_paths() -> set[str]:
         for group in groups
         for hook in group["hooks"]
     ]
-    return {path for command in commands for path in re.findall(r"\$\{CLAUDE_PROJECT_DIR\}/([^\"\s]+)", command)}
+    return {path for command in commands for path in re.findall(r"\$d/(\.tools/[A-Za-z0-9_./-]+)", command)}
 
 
 def copy_step(document: str, start: str) -> str:

@@ -226,15 +226,15 @@ def main():
     assert settings["$schema"] == "https://json.schemastore.org/claude-code-settings.json"
     # The shipped Claude Code settings regenerate projections after an edit and refuse edits to generated files.
     hooks = [hook["command"] for group in settings["hooks"]["PostToolUse"] for hook in group["hooks"]]
-    assert any(".tools/py.sh" in command and ".tools/sync/generators.py\" --hook" in command for command in hooks), hooks
+    assert any(".tools/py.sh" in command and ".tools/sync/generators.py --hook" in command for command in hooks), hooks
     # The completion gate runs at every stop, session start and user message; without docs/mod/ledger.json it does nothing.
     for event, mode in (("Stop", "stop"), ("SessionStart", "session-start"), ("UserPromptSubmit", "prompt")):
         commands = [hook["command"] for group in settings["hooks"][event] for hook in group["hooks"]]
-        assert any(".tools/check.py\" gate --hook " + mode in command for command in commands), (event, commands)
+        assert any(".tools/check.py gate --hook " + mode in command for command in commands), (event, commands)
     # A helper never starts on a higher model than the user's chat (D-170): one hook records the chat's model, one refuses a higher start.
     for event, mode in (("SessionStart", "session-start"), ("PreToolUse", "pre-tool")):
         commands = [hook["command"] for group in settings["hooks"][event] for hook in group["hooks"]]
-        assert any(".tools/check.py\" model-ceiling --hook " + mode in command for command in commands), (event, commands)
+        assert any(".tools/check.py model-ceiling --hook " + mode in command for command in commands), (event, commands)
     assert settings["hooks"]["PreToolUse"][0]["matcher"] == "Agent|Task|Bash|PowerShell"
     for denied in ("Edit(/AGENTS.md)", "Edit(/.agents/skills/**)", "Edit(/.codex/agents/**)", "Edit(/.claude/agent-map.md)"):
         assert denied in settings["permissions"]["deny"], denied
