@@ -66,13 +66,13 @@ esac
 		path.chmod(path.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
 		self.windows = True
 
-	def run_py_sh(self):
+	def run_py_sh(self, *arguments):
 		# PATH holds only the stand-ins (py.sh needs no other program), so no real Python can be found.
 		environment = {"PATH": str(self.bin), "SYSTEMROOT": os.environ.get("SYSTEMROOT", "")}
 		if self.windows:
 			environment["OS"] = "Windows_NT"
 		script = (self.root / ".tools" / "py.sh").as_posix()
-		return subprocess.run([SH, script, "-B", "check.py", "quick"], env=environment, capture_output=True, text=True,
+		return subprocess.run([SH, script, *(arguments or ("-B", "check.py", "quick"))], env=environment, capture_output=True, text=True,
 			timeout=60)
 
 	def test_the_windows_default_without_packages_is_passed_over(self):
@@ -86,6 +86,20 @@ esac
 		self.stand_in(self.bin / "python3.12", "python3.12")
 		result = self.run_py_sh()
 		self.assertIn("RAN python3.12", result.stdout)
+
+	def test_hooks_without_any_python_stay_quiet(self):
+		start = self.run_py_sh("-B", "/mod/.tools/check.py", "gate", "--hook", "session-start")
+		self.assertEqual((start.returncode, start.stderr), (0, ""))
+		self.assertIn("Install Python 3.13".lower(), start.stdout.lower())
+		for arguments in (
+			("-B", "/mod/.tools/check.py", "model-ceiling", "--hook", "session-start"),
+			("-B", "/mod/.tools/check.py", "gate", "--hook", "stop"),
+			("-B", "/mod/.tools/sync/generators.py", "--hook"),
+			("-B", "/mod/.tools/learn/learn.py", "--root", "/my mod", "hook", "pre-tool"),
+		):
+			result = self.run_py_sh(*arguments)
+			self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "", ""), arguments)
+		self.assertEqual(self.run_py_sh().returncode, 127)
 
 	def test_the_mods_own_venv_comes_first(self):
 		venv = self.root / ".tools" / ".venv" / "bin" / "python"

@@ -1178,7 +1178,8 @@
         "path": ".claude",
         "include": [
           "settings.json",
-          "agent-map.md"
+          "agent-map.md",
+          "rules/hoi4-kit.md"
         ],
         "exclude": [
           "settings.local.json"
