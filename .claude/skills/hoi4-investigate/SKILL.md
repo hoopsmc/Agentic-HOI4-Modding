@@ -7,7 +7,7 @@ description: Use when something in a HOI4 mod is broken (bug, regression, crash,
 
 Find the real cause of a defect from source before changing anything. This skill is static: it reads the mod, vanilla, the game's documentation and the reference tools, and it never launches the game. Live testing stays with `hoi4-live-playtest`, which runs as the recorded in-game testing answer says, and `hoi4-debug-playtest`, which runs only when the user names it.
 
-Evidence tags: `[game-tested 1.19.3]` (observed in the running game), `[vanilla-confirmed 1.19.3]` (the installed vanilla script shows it), `[docs]` (the game's own documentation states it) and `[unverified]` (plausible, not confirmed).
+Evidence tags: `[game-tested <version>]` (observed in the running game), `[vanilla-confirmed <version>]` (the installed vanilla script shows it), `[docs]` (the game's own documentation states it) and `[unverified]` (plausible, not confirmed).
 
 ## 1. Root cause before any edit
 

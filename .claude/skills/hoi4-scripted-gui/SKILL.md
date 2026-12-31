@@ -27,8 +27,8 @@ The installed `common/scripted_guis/_documentation.md` is the authority for cont
 
 - Verify the scope and the variables of each context, and clear pointers to targets that can disappear.
 - In a scripted GUI definition, `weight` and `ignore_lower_weights` sit beside `ai_will_do`, not inside it. [docs]
-- Use `parent_window_name` for the parent window, because the documentation's `parent_window_window` is a slip. [docs] [unverified] (executable string)
-- Font overrides for Chinese and Korean live in `core_chinese.gfx` and `core_korean.gfx`, not `code_chinese.gfx`. [vanilla-confirmed 1.19.3]
+- Use `parent_window_name` for the parent window, because the documentation's `parent_window_window` is a slip. [docs] [vanilla-confirmed 1.20.3] (the executable holds `parent_window_name`, not the other)
+- Font overrides for Chinese and Korean live in `interface/core.gfx` (also `chatfonts.gfx` and `load_screen_font.gfx`); there is no separate Chinese or Korean `.gfx` file. [vanilla-confirmed 1.20.3]
 - After a game patch, diff each overridden vanilla `.gui` ([engine behaviour](references/engine-behaviour.md) section 7).
 
 ## Target picture first

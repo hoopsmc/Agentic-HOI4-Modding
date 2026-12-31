@@ -1,6 +1,6 @@
 ---
 name: hoi4-project-rules
-description: Use when you need the full text of a project rule CLAUDE.md summarizes (coding style, completion proof, MCP use, subagents, specs, checks or git), not for a content task.
+description: Use when you need a full project rule CLAUDE.md summarizes (coding style, previews, lessons, completion proof, MCP, subagents, specs, checks, git), not for a content task.
 ---
 
 # HOI4 Project Rules

@@ -12,5 +12,5 @@ The planner should not be deployed again for the same feature until its previous
 
 Audit subagents should use this skill when they find shallow design. They may include a compact improvement handoff in their audit. If the gap is broad enough to require new design, they should recommend `hoi4_improvement_loop_planner` or write a bounded plan if the parent explicitly asked for that kind of audit output.
 
-Patch-capable subagents are active by default for small, file-specific improvements inside the current task scope. Examples include varied costs, clearer dynamic localisation, safer AI weights, missing trigger tooltips, small helper calls, cleanup hooks, route-aware icon references, and obvious formable requirement fixes. They should not expand a whole mechanic through a small patch. For broad expansions, they should write a plan handoff and leave implementation to the main agent.
+Small, file-specific improvements go to patch-capable subagents, which write a plan handoff for anything broader (`hoi4-subagents/references/active-small-patches.md`).
 

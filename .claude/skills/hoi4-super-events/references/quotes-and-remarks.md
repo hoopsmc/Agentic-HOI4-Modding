@@ -12,7 +12,7 @@ Do not misattribute quotes.
 
 Do not use a quote unless it fits the specific event.
 
-Use the repository web research workflow from `AGENTS.md` to find and verify real quotes.
+Find and verify real quotes with the web search and fetch tools of the session.
 
 Prefer quotes that can be checked against a reliable source. Primary sources are best. If a primary source is not available, use reputable quote collections, archives, books, speeches, scripture references, or other traceable sources.
 
@@ -49,7 +49,7 @@ If attribution is uncertain, mark it uncertain or choose another quote.
 
 ## 10. Quote research workflow
 
-Use the repository web research workflow from `AGENTS.md` for quote research.
+Use the web search and fetch tools of the session for quote research.
 
 Search for quotes by combining the event's core themes with terms such as:
 
@@ -95,7 +95,7 @@ The button text (`.a`) can be a meaningful remark or cultural reference.
 
 This is separate from the main quote (`.q`).
 
-Use the repository web research workflow from `AGENTS.md` to find and verify cultural references.
+Find and verify cultural references with the web search and fetch tools of the session.
 
 Good cultural remark sources can include:
 

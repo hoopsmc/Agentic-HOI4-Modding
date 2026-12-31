@@ -16,7 +16,7 @@ python .claude/skills/hoi4-save-inspection/scripts/save_inspect.py <command> <sa
 ## 1. Boundaries
 
 - The inspector never modifies a save. Never copy saves into Git; they are large and personal.
-- Never edit the user's HOI4 `settings.txt` or launch the game. Live play, saving, and console commands belong to the user, or to `hoi4-debug-playtest` when the user explicitly invokes it.
+- Never edit the user's HOI4 `settings.txt` or launch the game. Launching, saving and console commands belong to the user, to `hoi4-live-playtest` as the recorded in-game testing answer allows, or to `hoi4-debug-playtest` when the user explicitly invokes it.
 - When the project instructions forbid asking for logs, a save is still different: when runtime state would decide a question that source reading cannot, you may offer one concrete save request (which moment, which save name) instead of guessing. Never make a save a precondition for fixing a clear source defect.
 - Save evidence proves the state of that save only. Record its file name, in-game date, game version, and the commands you ran. Do not generalise one save into coverage of other countries, dates, or branches.
 - Save evidence complements, and never replaces, the HOI4 MCP evidence and audits that the project instructions require for the same surface.
@@ -43,7 +43,7 @@ Paths use `/` with glob segments: `countries/GER/variables`, `countries/*/flags`
 
 Performance: a full-size text save is hundreds of megabytes. Always pass `--in` when you can; blocks outside it are skipped by a fast brace scan. For many questions against one save, write `flatten --in <area>` once to a file in your scratch directory and search that file.
 
-Layout: Jomini's HOI4 save model confirms `countries = { TAG = { variables = { ... } } }`. Confirm the other container names (flags, arrays, states, global data) with `keys` on the first real save of a session, pass them to `footprint --containers`, and record confirmed names in this skill so later runs start from facts.
+Layout, seen in a 1.20.3 text save: `countries/<TAG>` holds `flags`, `variables`, `politics` and `focus`, `states/<id>` holds `flags` and `variables`, and global flags and variables are the top-level `flags` and `variables`. Check any other container, arrays included, with `keys` before relying on its name.
 
 ## 4. Recipes
 
@@ -74,7 +74,7 @@ The console command `savecheck` writes `Test_01`, reloads it, and writes `Test_0
 
 ### 4.4 What does the AI actually do?
 
-Have the user run `observe` from a fresh start to a target date and save. Then tally outcomes across all countries: `find SAVE "<system>_" --in countries` or `flatten --in countries --match "<prefix>"`. Count which decisions, routes, events, and states the AI reached. Hand these counts to `hoi4_ai_probability_auditor` as live observations beside its HOI4 MCP scenarios, and compare them with the intended weights. One observer run is a sample, not a distribution; say how many runs back a conclusion.
+Get a save of a run from a fresh start to a target date with `observe` (a hands-off run of `hoi4-live-playtest` when the testing answer allows it, otherwise the user runs it). Then tally outcomes across all countries: `find SAVE "<system>_" --in countries` or `flatten --in countries --match "<prefix>"`. Count which decisions, routes, events, and states the AI reached. Hand these counts to `hoi4_ai_probability_auditor` as live observations beside its HOI4 MCP scenarios, and compare them with the intended weights. One observer run is a sample, not a distribution; say how many runs back a conclusion.
 
 ### 4.5 Is script state leaking?
 

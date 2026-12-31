@@ -1,6 +1,6 @@
 ---
 name: hoi4-script-extender
-description: Use for `hse_` names, `hse/insertions` files, or wishes beyond normal script in a mod that uses the HOI4 Script Extender.
+description: Use for `hse_` names, `hse/insertions` files, or a wish normal script cannot do, such as map changes during play, through the HOI4 Script Extender.
 ---
 
 # HOI4 Script Extender

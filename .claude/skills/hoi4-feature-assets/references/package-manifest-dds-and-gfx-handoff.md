@@ -62,7 +62,7 @@ Use `not_needed`, `planned`, `sourced`, `generated`, `processed`, `converted`, `
 
 ## 24. DDS conversion
 
-Assets made or imported through `hoi4-imagegen` get their DDS (TGA for flags) from `hoi4.image_install`; do not convert them by hand. Final PNG art outside the 40 families must be converted to DDS using the repository's standard DDS conversion workflow.
+Assets made or imported through `hoi4-imagegen` get their DDS (TGA for flags) from `hoi4.image_install`; do not convert them by hand. Final PNG art outside its families must be converted to DDS using the repository's standard DDS conversion workflow.
 
 Use the bundled deterministic converter:
 
@@ -134,5 +134,5 @@ If an asset cannot be created or processed cleanly, mark it as blocked.
 
 Record the asset name, reason blocked, what was attempted, what is needed from the user, and whether implementation can continue without it.
 
-Do not invent a substitute asset unless the user explicitly approves it. A "substitute and report" answer to the fallback question of the upfront consultation is that approval.
+Do not invent a substitute asset unless the user explicitly approves it. A "substitute and report" answer to the fallback question of the upfront consultation (`hoi4-feature-planning`) is that approval.
 

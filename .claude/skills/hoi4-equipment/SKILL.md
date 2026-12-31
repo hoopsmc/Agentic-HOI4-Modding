@@ -1,6 +1,6 @@
 ---
 name: hoi4-equipment
-description: Use when creating, changing or scripting HOI4 equipment, archetypes, variants, bonuses, modular designs, stockpile or production effects, or when equipment or a bonus silently does nothing.
+description: Use when creating, changing or scripting HOI4 equipment, variants, modular designs, MIOs, special projects, stockpile or production effects, or when equipment or a bonus silently does nothing.
 ---
 
 # Hearts of Iron IV Equipment
@@ -78,13 +78,9 @@ Military industrial organisations and special projects are in `references/mios-a
 
 ## Repository conventions that apply
 
-- Indent with tabs, never use `<=` or `>=`, put tuning numbers in `common/script_constants/`, and reuse the project's dynamic scripted effects library (`common/scripted_effects/<prefix>_dynamic_effects.txt`, named in `CLAUDE.md`) before writing new dynamic helpers.
-- Localisation is UTF-8 with BOM, keys have no `:0`, and player-facing text describes the current world, not history.
-- Every new equipment type, archetype, or category that can be named in `equipment_bonus` or a military industrial organization must be added to `script_enum_equipment_bonus_type` in `common/script_enums.txt` in the same change.
-  The repository file replaces the vanilla file of the same path, so it carries the vanilla list plus additions; after a game update, re-merge any new vanilla entries.
-- A new concrete equipment type, sub-unit, special project, or doctrine must also follow the test-country registration rule in `CLAUDE.md` (package-owned idempotent setup effect and hidden-idea carrier).
-- When a new mechanic is added, document it in a `docs/` markdown file with its icons and the `.gfx` file that references them.
-- Read manpower through `manpower_k`, never the plain `manpower` variable, which overflows.
+Coding style, constants, the dynamic effects library, localisation, documentation and on-action permission follow `CLAUDE.md` sections 1, 2 and 4.
+
+- Every new equipment type, archetype or category that can be named in `equipment_bonus` or a military industrial organization goes into `script_enum_equipment_bonus_type` in `common/script_enums.txt` in the same change. The mod file replaces the vanilla file of the same path, so it carries the vanilla list plus additions; re-merge new vanilla entries after a game update.
 
 ## Validation
 

@@ -106,6 +106,6 @@ research/
 matrices/
 ```
 
-The goal prompt inside the package must still be 3500-4000 characters.
+The goal prompt inside the package must still be under 4000 characters.
 The extracted zip should be placed in `docs/specs/<feature_slug>/` when it is the source spec pack. If the zip contains only subagent plans, follow-up handoffs, or audits, place it under `docs/plans/<feature_slug>/`.
 

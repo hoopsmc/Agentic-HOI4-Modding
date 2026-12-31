@@ -7,7 +7,7 @@ description: Use when writing, fixing or auditing HOI4 localisation, covering .y
 
 This skill covers `localisation/**/*.yml`, `common/scripted_localisation/*.txt` and the `$KEY$`, `[...]`, `§` and `£` codes in text. `hoi4-events`, `hoi4-decisions-missions`, `hoi4-ideas-modifiers` and `hoi4-characters-leaders` own which keys their objects need.
 
-`GAME` is the installed game folder named in `CLAUDE.md` (build 1.19.4.2). `[vanilla-confirmed 1.19.4.2]` means counted or read in the installed game. `[docs]` means only a document says it (the game's `documentation/` or the wiki snapshot written for 1.19.4.1). `[game-tested 1.19.4.1]` is a test the wiki page records, not re-run. Installed files beat the wiki.
+`GAME` is the installed game folder named in `CLAUDE.md` (1.20.3 build 9926). `[vanilla-confirmed 1.19.4.2]` means counted or read in the installed game. `[docs]` means only a document says it (the game's `documentation/` or the wiki snapshot written for 1.19.4.1). `[game-tested 1.19.4.1]` is a test the wiki page records, not re-run. Installed files beat the wiki.
 
 Write first with `hoi4.localisation_write`, the default for every new or changed file under `localisation/`: it validates the file as it writes. A hand edit (a script or shell heredoc included) goes in `docs/mod/hand-edits.md` as `- <path>: <reason>`, and `python -B .tools/check.py quick` reports a file that is neither tool-written nor listed (`WRITE-BYPASS`).
 
@@ -26,9 +26,9 @@ Write first with `hoi4.localisation_write`, the default for every new or changed
 
 ## Checklist
 
-1. Name files `localisation/<language>/<name>_l_<language>.yml` and make line 1 the header `l_<language>:`, because a name without the language is not loaded. [docs] In vanilla 2,091 of 2,092 language-folder files carry their folder's language and 2,083 have the header on line 1. [vanilla-confirmed 1.19.4.2]
-2. Save UTF-8 with BOM and LF line endings, as all 2,093 vanilla `.yml` files are. [vanilla-confirmed 1.19.4.2] A test file without the BOM logged "Missing UTF8 BOM" in `error.log` and its keys showed as raw names. [game-tested 1.19.4.1]
-3. Write `key: "text"` on one line with no version number (kit rule). The game ignores the number [docs], yet vanilla English has it on 2,378 of 130,098 lines, indents one space on 119,128 and not at all on 4,787. [vanilla-confirmed 1.19.4.2] See open point 1.
+1. Name files `localisation/<language>/<name>_l_<language>.yml` and make line 1 the header `l_<language>:`, because a name without the language is not loaded. [docs] In vanilla 2,161 of 2,162 language-folder files carry their folder's language. [vanilla-confirmed 1.20.3]
+2. Save UTF-8 with BOM and LF line endings, as all 2,163 vanilla `.yml` files are. [vanilla-confirmed 1.20.3] A test file without the BOM logged "Missing UTF8 BOM" in `error.log` and its keys showed as raw names. [game-tested 1.19.4.1]
+3. Write `key: "text"` on one line with no version number (kit rule). The game ignores the number [docs], yet vanilla English has it on 2,393 of 131,896 lines, indents one space on 119,695 and not at all on 4,792. [vanilla-confirmed 1.20.3] See open point 1.
 4. Use only letters, digits, `_`, `.` and `-` in keys, as vanilla does. [vanilla-confirmed 1.19.4.2] Any other character breaks the rest of the file. [docs]
 5. Write line breaks as `\n`, inner quotes as `\"` and comments with `#` at a line start or after the closing quote. Vanilla English has `\n` 12,287 times, `\"` 52, `\t` 16 and no other escape, plus 2,462 comment lines and 346 trailing comments. [vanilla-confirmed 1.19.4.2]
 6. Define each key once. In a test the first of two files by name won and `text.log` listed "Duplicate localization found". [game-tested 1.19.4.1] Vanilla English repeats no key. [vanilla-confirmed 1.19.4.2]
@@ -44,7 +44,7 @@ Write first with `hoi4.localisation_write`, the default for every new or changed
 16. Bind tooltip parts with `custom_effect_tooltip = { localization_key = KEY PARAM = value }`, which fills `$PARAM$` in KEY with a key, a string or another bound object. Eight formatters such as `idea_desc|x` and `country_leader_desc|x` work in the same places (`loc_formatter_documentation.md`). `custom_trigger_tooltip` is an alias of `custom_override_tooltip`. [docs]
 17. Colour with `§Xtext§!` and close every span. [docs] X is one of 23 letters in the global `textcolors` of `interface/core.gfx` (`C L W B G R b g Y H T O`, `0` to `9`, `t`), and vanilla uses `§Y` 12,297 times, then `G`, `R`, `H` and `L`. [vanilla-confirmed 1.19.4.2] An unknown letter logs "Could not find coloring for character". [game-tested 1.19.4.1] A scripted localisation can return a letter for `§[GetColorX]` (13 vanilla uses). [vanilla-confirmed 1.19.4.2]
 18. Show icons with `£name`, which pulls sprite `GFX_name`, or `£name|N` for frame N. `£GFX_name` also works. Vanilla has 1,580 `£name` against 351 `£GFX_name`. [vanilla-confirmed 1.19.4.2] `@TAG` shows a flag. [docs]
-19. Define scripted localisation in `common/scripted_localisation/<name>.txt` as below. All 1,546 vanilla entries use only `name` and `text`, and a `text` only `trigger`, `localization_key` (with a z) and `random_list`. None of the 42 files has a BOM. [vanilla-confirmed 1.19.4.2]
+19. Define scripted localisation in `common/scripted_localisation/<name>.txt` as below. All 1,564 vanilla entries use only `name` and `text`, and a `text` only `trigger`, `localization_key` (with a z) and `random_list`. None of the 43 files has a BOM. [vanilla-confirmed 1.20.3]
 ```
 defined_text = {
 	name = GetMyText
@@ -52,10 +52,10 @@ defined_text = {
 	text = { localization_key = default_text }
 }
 ```
-20. The first `text` whose trigger passes wins, so put a trigger-less default last (all 829 vanilla ones are). Triggers must suit the scope the key is called in. Call it as `[GetMyText]` or `[ROOT.GetMyText]`. [vanilla-confirmed 1.19.4.2]
+20. The first `text` whose trigger passes wins, so put a trigger-less default last (all 841 vanilla ones are). Triggers must suit the scope the key is called in. Call it as `[GetMyText]` or `[ROOT.GetMyText]`. [vanilla-confirmed 1.19.4.2]
 21. Put a formatted number in a real `.yml` key and name that key (kit rule, `hoi4-events`). Vanilla has 27 quoted bracket strings and none has a `|format`. [vanilla-confirmed 1.19.4.2]
 22. Give a `random_list` a `seed = <scoped variable>`, or the roll repeats. The vanilla header says so and seeds 12 of 22 blocks. [vanilla-confirmed 1.19.4.2]
-23. Never write `§` or `£` in scripted localisation (kit rule, checked by `script-rules`). None of the 42 vanilla files has one. [vanilla-confirmed 1.19.4.2]
+23. Never write `§` or `£` in scripted localisation (kit rule, checked by `script-rules`). None of the 43 vanilla files has one. [vanilla-confirmed 1.20.3]
 24. Vanilla ships ten languages: `l_english`, `l_braz_por`, `l_french`, `l_german`, `l_polish`, `l_russian`, `l_spanish`, `l_japanese`, `l_simp_chinese`, `l_korean`. A translation is another file with that language's name and header. Vanilla has every English key in all ten and some languages add their own. [vanilla-confirmed 1.19.4.2] The fall-back for a key missing in the chosen language is not known. [unverified]
 
 ## Silent failures
@@ -71,13 +71,13 @@ defined_text = {
 
 `hoi4.localisation_inspect` with `mode` `audit` lists keys the mod uses that no language defines, keys missing from a supported language, keys defined twice and file problems; `mode` `key` shows where one key is defined. `hoi4.localisation_write` adds keys (`mode: add`, `entries`) or repairs files (`mode: fix`: BOM, broken quotes, missing languages); call it with `apply: false` first to read the diff. Run the audit once per feature before you set `passes`.
 
-Run `python -B .tools/check.py quick --paths localisation/english/x.yml` or `full --only localisation script-rules asset-wiring`. The `localisation` check reads BOM, header, `key: "value"` shape, `:0` suffixes, duplicates, undefined keys that script names, flags and variables in displayed requirements and the implicit keys above. `--calibrate` shows how well each rule fits vanilla. `script-rules` checks `§` and `£` in scripted localisation, and `asset-wiring` resolves `£name` to `GFX_name`.
+Run `python -B .tools/check.py quick --paths localisation/english/x.yml` or `full --only localisation script-rules asset-wiring`. The `localisation` check reads BOM, header, `key: "value"` shape, `:0` suffixes, duplicates, undefined keys that script names, flags and variables in displayed requirements and the implicit keys above. `python -B .tools/audits/audit_localisation_static.py --calibrate` shows how well each rule fits vanilla and can run for over ten minutes. `script-rules` checks `§` and `£` in scripted localisation, and `asset-wiring` resolves `£name` to `GFX_name`.
 
 It does not prove what the player sees, that a `[...]` command suits its scope, that `§` letters pair up, that scripted localisation triggers pass, other languages, `localisation/english/` subfolders, `localisation/replace/` (only `localisation/english/replace/` is read, to resolve keys) or prose quality (`hoi4-localisation-auditor`). Its achievement rule matches 0 of 586 vanilla ids, so doubt those findings. In game the `loc_check` console commands list missing keys ([checking localisation](../../../hoi4_wiki/localisation.md#checking-localisation)). [docs]
 
 ## Unverified or open points
 
-1. `CLAUDE.md` section 2 says no leading space before a key, but the shipped `hoi4ms_super_events_l_english.yml` and most of vanilla use one. That unindented keys load is inferred from vanilla, not tested. The maintainer should pick a style.
+1. Keys are written without a leading space (`CLAUDE.md` section 2), while most vanilla lines have one. That unindented keys load is inferred from vanilla, not tested.
 2. The `localisation` check assumes `<id>.t` and `.d` when an event has no `title` or `desc`. Vanilla never omits them.
 3. What a scripted localisation shows when no `text` passes, and which of two `defined_text` entries with one name wins (vanilla repeats 7 names), are unknown.
 4. Key case sensitivity, a mod key that repeats a vanilla key outside `replace`, and the crash the wiki ties to a missing header are untested.

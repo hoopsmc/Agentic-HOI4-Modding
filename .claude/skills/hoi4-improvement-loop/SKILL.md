@@ -71,11 +71,11 @@ A second loop pass is justified when the main agent has implemented the previous
 
 ## Stop condition and anti-bloat rule
 
-The improvement loop is not infinite. Its job is to improve the event until the design is deep, connected, replayable, and clean enough to finish. If another expansion would add noise, bloat, repeated mechanics, unnecessary darkness, duplicate routes, or more maintenance burden than gameplay value, the loop should say so clearly.
+The improvement loop is not infinite. Its job is to improve the feature until the design is deep, connected, replayable, and clean enough to finish. If another expansion would add noise, bloat, repeated mechanics, unnecessary darkness, duplicate routes, or more maintenance burden than gameplay value, the loop should say so clearly.
 
 The planner should recommend stopping expansion when all of these are true:
 
-- the event has no known simplifications, fallbacks, or shallow placeholder content
+- the feature has no known simplifications, fallbacks, or shallow placeholder content
 - the implemented mechanics match the accepted specs and plans
 - player choices have real consequences and replay value
 - AI behavior exists for systems that AI countries can use
@@ -101,6 +101,10 @@ When an addendum affects any supported focus, event-chain, technology/doctrine, 
 - `hoi4-feature-assets` owns visual assets, animated sprites, animated portraits, source rules, DDS outputs, manifests, contact sheets, and sprite handoffs.
 - `hoi4-text-audio-research` owns sourced quotes, cultural remarks, slogans, title-like references, audio source checks, license checks, attribution notes, and copyright-risk notes. The owning implementation skill handles wiring and alignment with any explicitly scoped repository surfaces.
 - `hoi4-subagents` explains when to use a planner subagent, a patch-capable system subagent, an asset worker, a read-only auditor, or other subagents.
+
+## Design document and wiki
+
+Read the mod's game design document through `docs/mod/brief.md` or the project's own instructions before an addendum. An accepted addendum that changes a campaign loop, a goal or the interaction between systems revises it first (`hoi4-new-mod/references/creative-brief.md`, Expansion). In a mod with a ledger the accepted work gets a row (`hoi4-new-mod`). Name the affected wiki pages or why none change (`hoi4-mod-wiki`).
 
 ## Specs and plans folders
 

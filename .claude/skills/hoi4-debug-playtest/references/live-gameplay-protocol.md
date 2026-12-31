@@ -38,7 +38,7 @@ if = { limit = { <the trigger> } log = "PROBE_<NAME>_TRUE" } else = { log = "PRO
 
 Then search the fresh part of `game.log` for `PROBE_<NAME>_`. Use a new name per probe so old lines never answer. The log read-back was proven live on macOS on 2026-12-04.
 
-Command names to get right: `acclimatization` (not `acclimization`), `reload_textures`, `update_loc <tag>`, and `addfunds`, which defaults to 700. [docs]
+Command names to get right: `acclimatization` (not `acclimization`), `reload_textures`, `update_loc <tag>`, and `AddFunds`, which adds 700 to each military industrial organisation by default. [docs]
 
 ### 10.4 Checkpoint policy
 

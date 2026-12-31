@@ -13,6 +13,8 @@ Reference files, read when the task needs them: `references/naval-air-oob.md` (f
 
 This file is a router. It keeps the five-layer mental model, the repository conventions, the silent-failure list and the validation checklist, which apply to every task. Open the reference for your phase from the map below before you write script, and read the existing reference files named above when the task touches their topics.
 
+Write one division template, division, fleet or air wing block of a `history/units/` file with `hoi4.oob_write` (`apply: false` returns the diff first and it reports template combat width).
+
 Rules that always apply (full text in the references named):
 
 - An order of battle does nothing until a country registers it: `set_oob`, `set_naval_oob`, `set_air_oob` or `set_keyed_oob` in country history, or `load_oob` at runtime on a country that owns at least one state. `oob =` is a history argument and cannot sit inside `if`, and reloading the same file duplicates divisions and templates. See [Templates, OOBs and loading](references/templates-oobs-and-loading.md).
@@ -20,7 +22,7 @@ Rules that always apply (full text in the references named):
 - `location` is a province id for divisions, fleets and task forces, and a state id for air wings.
 - Man the Guns (navy) and By Blood Alone (air) are incompatible with the legacy systems, so split OOB files by DLC and never mix legacy and DLC equipment names in one file. See `references/naval-air-oob.md`.
 - A new sub-unit also needs its unlock path, localisation, sprites and, for targetable modifiers, an entry in `unit_modifiers.txt`. See [Sub-unit definitions](references/sub-unit-definitions.md).
-- Read manpower through the `_k` variables, guard `create_unit` and template edits with `has_template`, and do not launch the game. See [Runtime effects, manpower and AI](references/runtime-manpower-and-ai.md).
+- Read manpower through the `_k` variables, guard `create_unit` and template edits with `has_template`, and do not launch the game without the recorded permission. See [Runtime effects, manpower and AI](references/runtime-manpower-and-ai.md).
 
 ## Reference map
 
@@ -54,15 +56,12 @@ Five layers, each defined in a different place:
 
 ## Repository conventions
 
-These follow the project rules in `CLAUDE.md`, which remain the authority:
+Coding style, constants, the dynamic effects library, localisation, documentation and on-action permission follow `CLAUDE.md` sections 1, 2 and 4.
 
-- Tabs for indentation, lowercase snake_case, no `<=` or `>=` (use `check_variable` with `compare`), no magic numbers: tuning values (division caps, manpower amounts, equipment amounts, experience factors) go in `common/script_constants/` and are read as `constant:category.key`; where a field rejects constants (some duration and amount fields), copy the constant to a variable and pass the variable.
-- Reuse the project's dynamic scripted effects library (`common/scripted_effects/<prefix>_dynamic_effects.txt`, named in `CLAUDE.md`) before writing bespoke logic; document new dynamic effects in its documentation file as `CLAUDE.md` requires in the same change. Use `meta_effect` where an effect rejects variables (equipment type names, template names).
-- Loops over all divisions use `every_country_division` in a bounded country scope; do not add world-wide `on_daily`, `on_weekly` or `on_monthly` iteration without explicit permission.
+- Use `meta_effect` where an effect rejects variables (equipment type names, template names).
+- Loops over all divisions use `every_country_division` in a bounded country scope.
 - A new equipment type, archetype or category also needs `common/script_enums.txt` (`script_enum_equipment_bonus_type`).
-- When the project keeps a test country or debug setup, a new land sub-unit, concrete equipment type or similar package registers its setup there in the same change.
-- Document each new script file with an overview comment at the top, a docs file for the mechanic, and keep localisation, sprites and `.gfx` registration in the same change.
-- Never launch the game for testing; the user performs live validation.
+- Launch the game to test only as the recorded in-game testing answer allows (`hoi4-live-playtest`); otherwise the user validates live.
 
 ## Common mistakes and silent failures
 

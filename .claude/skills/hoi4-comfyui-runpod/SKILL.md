@@ -5,7 +5,7 @@ description: Use when HOI4 portraits are made on RunPod, real people from a phot
 
 # RunPod ComfyUI portrait route
 
-Read `hoi4-portrait-production` and `.codex/portrait_pipeline.toml` first. Use this route for portraits in the HOI4 style when `provider = "runpod"`, or when the user asks for RunPod in the chat. The agent runs it itself through `hoi4-imagegen comfy batch`, which makes a whole list on one Pod, terminates the Pod at the end and reads back that it is gone.
+Read `hoi4-portrait-production` and `.codex/portrait_pipeline.toml` first. Use this route for portraits in the HOI4 style when `provider = "runpod"`, or when the user asks for RunPod in the chat. The agent runs it itself through `hoi4-imagegen comfy batch`, which makes a whole list on one Pod, terminates the Pod at the end and reads back that it is gone. `hoi4-imagegen` below is the command-line tool beside the MCP server: HOI4 Agentic Setup puts it in `.tools/image_generation/hoi4-imagegen/<release folder>/` and not on `PATH`, so call it by that path.
 
 RunPod costs the user money, so:
 

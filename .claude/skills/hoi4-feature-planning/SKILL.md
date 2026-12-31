@@ -1,17 +1,17 @@
 ---
 name: hoi4-feature-planning
-description: Use when expanding a Hearts of Iron IV mod feature idea into a deep, implementation-ready specification covering focus trees, decisions, AI, achievements and asset prompts, before coding.
+description: Use before coding to expand a HOI4 feature idea into a deep, implementation-ready specification with focus trees, decisions, AI, achievements and asset prompts.
 ---
 
 # HOI4 Feature Planning
-
-Record the reader need, affected wiki IDs or reason unaffected, governing sources, disclosure and illustration needs in acceptance (`hoi4-mod-wiki`). For new mechanics require a neutral reference article, a linked description of the tutorial and a separate interactive lesson covering purpose, prerequisite, action, success and recovery.
 
 Use this skill to design or expand features for a Hearts of Iron IV mod.
 
 This skill creates feature specifications. It does not implement code. Implementation belongs to the owning implementation skill for the surface being designed, such as `hoi4-events` for event content, `hoi4-focus-trees` for focus trees, `hoi4-decisions-missions` for decisions and missions, and repository-specific implementation rules for other systems. Visual asset generation and processing belongs to `hoi4-feature-assets`. Animated sprite planning, frame-sheet requirements, animated portrait packages, and animation handoff details belong to `hoi4-frame-animation` when motion is needed. Quote, remark, and audio research belongs to `hoi4-text-audio-research`.
 
 Read the mod's game design document (GDD) via `docs/mod/brief.md` or the project's own instructions. For a new mod or meaningful expansion, use [hoi4-new-mod](../hoi4-new-mod/SKILL.md) to write or revise it before specifying features. Cite the affected section, pillar and ledger ID where present. Show how the choice changes another system and what stays compatible. Keep a standalone fix local unless it changes the design.
+
+Record the reader need, affected wiki IDs or reason unaffected, governing sources, disclosure and illustration needs in acceptance (`hoi4-mod-wiki`). For new mechanics require a neutral reference article, a linked description of the tutorial and a separate interactive lesson covering purpose, prerequisite, action, success and recovery.
 
 The accepted specification governs feature behavior. If it conflicts with the campaign design, resolve the difference against decisions and canon before building. Update both affected sources when the design changes. Plans, prompts, manifests, audits, and handoffs may refine or report it, but an accepted design change must be promoted into the relevant spec or explicitly queued/rejected with a reason. Keep implementation prompts context-complete: pass stable feature identifiers, exact spec/plan paths, file ownership, outputs, dependencies, named MCP evidence requirements, known blockers, and forbidden simplifications instead of relying on inherited chat context.
 

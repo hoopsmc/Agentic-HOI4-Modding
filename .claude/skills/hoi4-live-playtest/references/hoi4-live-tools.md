@@ -11,7 +11,7 @@ Live testing runs as the user decided. Use this provider when the recorded in-ga
 ## Before the first call
 
 1. Confirm the server is connected: the `hoi4_*` tools are listed. If not, the user installs it with HOI4 Agentic Setup or `python install.py` from the release (see `references/setup.md`); tell them and stop the live part. Do not script the desktop yourself.
-2. Call `hoi4_status` once. It reports the process, window, playset, session mode (`test` or `campaign`), lock holder, recent saves, screen, date and open popups. Everything that follows starts from it.
+2. Call `hoi4_status` once. It reports the process, window, playset, session mode (`test`, `play` or `campaign`), lock holder, recent saves, screen, date and open popups. Everything that follows starts from it.
 3. Check the playset: the mod under test must be enabled. The game reads mods only at launch, so a changed playset needs a restart.
 4. Take the desktop lock for a multi-step run: `hoi4_lock action=acquire purpose=<short text>`; release it when you finish or fail. If another holder has it, wait or report; never break a live holder's lock.
 
@@ -81,7 +81,7 @@ For a longer campaign (advance, brief, act, journal), `hoi4_advance` and `hoi4_j
 - Input goes to the game window only. Never send keys or clicks to other windows or steal focus.
 - The server writes only `hoi4live_*` saves, never deletes anything and never edits `settings.txt`. It changes the playset only through `hoi4_telemetry enable|disable|restore`.
 - Do not quit the game unless the task calls for it (`hoi4_shutdown confirm=true`).
-- `test` mode allows console commands, events and effects; `campaign` mode refuses them.
+- `test` mode allows console commands, events and effects; `play` and `campaign` mode refuse them.
 
 ## Failures
 
@@ -175,10 +175,10 @@ Codex's default tool timeout (60 seconds) is too short for loading a save or ste
 
 ## How agents use it
 
-- Live testing stays user-owned unless the user asks for it; the `hoi4-live-playtest` skill enforces that.
+- Live testing runs only as the recorded in-game testing answer allows or when the user asks (`hoi4-live-playtest`).
 - All agents on one desktop share a lock (`hoi4_live_desktop.lock` in the system temporary folder). A run holds it with `hoi4_lock`, and every acting tool refuses to type outside the game window.
 - The server writes only `hoi4live_*` saves, never deletes anything, and changes the playset only through `hoi4_telemetry enable|disable|restore`, which backs up `dlc_load.json` first.
-- With test mode on, as set up above, every session is a testing session unless a campaign is started: console commands, events and effects are open, and in a campaign a test tool marks the run instead of being refused. In 1.4.2, `test` mode allows them and `campaign` mode, the default, refuses them.
+- With test mode on, as set up above, every session is a testing session unless a campaign is started: console commands, events and effects are open. A campaign refuses the test tools and sends nothing.
 
 ## Settings
 
@@ -193,7 +193,7 @@ Defaults need no file. To change something (game folder, console key, OCR langua
 | Symptom | Cause and fix |
 | --- | --- |
 | The client does not list `hoi4-live` | Restart the client. Run `python install.py status` to see the registrations; `python install.py register` writes them again. |
-| `install.py` stops with exit code 3 | The installed server did not answer. Run `hoi4-live doctor` (1.4.2: `app/hoi4-live-tools.cmd selftest`, macOS `app/hoi4-live-tools selftest`, from the install folder) and read the first line that fails. |
+| `install.py` stops with exit code 3 | The installed server did not answer. Run `hoi4-live doctor` and read the first line that fails. |
 | `install.py` stops with exit code 4 | The server is installed, but a client entry could not be written or a `hoi4-live` entry of another program exists. The message names the file; fix or remove that entry and run `python install.py register`. |
 | `install.py` stops with exit code 5 | The native files could not be downloaded, checked against `SHA256SUMS.txt` or started, and no package was replaced. Run the install again. `hoi4-live doctor` names the cause on an existing install. |
 | The pip step fails | The machine could not reach PyPI, or a proxy blocks it. Retry on a network that allows `pip install numpy`. |

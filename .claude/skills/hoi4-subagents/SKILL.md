@@ -26,6 +26,7 @@ Quick routing. The full roster, with model tiers and each role's boundaries, is 
 - audits with small patches: `hoi4_focus_tree_auditor`, `hoi4_decision_mission_auditor`, `hoi4_country_package_auditor`, `hoi4_localisation_auditor`, `hoi4_scripted_system_architect`, and `hoi4_event_ui_worker` for an event-owned UI only
 - read-only audits: `hoi4_feature_completion_auditor` for completeness and player enjoyment, `hoi4_ai_probability_auditor` for weights
 - tables: `hoi4_spreadsheet_doc_worker`
+- skills: `hoi4_skill_maintainer`
 
 How to work:
 

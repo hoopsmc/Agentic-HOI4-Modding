@@ -75,7 +75,7 @@ Use this skill with `hoi4-feature-assets`.
 
 `hoi4-feature-assets` owns source mode, reference folders, DDS conversion, manifests, final asset placement, and sprite handoffs. This skill owns frame planning, per-frame generation discipline, anchor normalization, sheet construction, GIF previews, contact sheets, and HOI4 animation QA.
 
-Use the image generator for generated frame art. If the image generator is unavailable, stop and report the blocker. Do not invent another image generation route.
+Use the image generator for generated frame art. If the image generator is unavailable, stop and report the blocker. Do not invent another image generation route. The `anim_*` families of `hoi4-imagegen` derive their frames from one still: use them only when the user asks for that vanilla-style glow, scroll or spin, never for motion with real states.
 
 Read [generated source art and review](../hoi4-feature-assets/references/generation-and-review.md) before seed or frame production. Use its model preference only when the actual tool exposes selection. After accepting a seed, use that seed or a neighbouring accepted frame as each edit target, name the exact motion-state delta, and preserve subject, camera, palette, canvas, anchor, and alpha. Record each frame's input candidate and repair lineage. Compare every accepted frame with the seed to detect accumulated drift and loop discontinuity. Each frame still needs its own real visual state.
 

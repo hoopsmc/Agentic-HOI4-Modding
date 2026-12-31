@@ -86,7 +86,7 @@ A decision or mission task is complete only when:
 - faction, league, bloc, or coalition decisions include goals, membership rules, AI behavior, rewards, and success or failure states
 - special mechanics have visible UI or tooltip presentation
 - every mechanic surface meets the [content and interaction budget](../../hoi4-scripted-gui/SKILL.md#content-and-interaction-budget), including ordinary categories and attached displays
-- scripted GUI work meets the [active MCP preview and comparison workflow](../../hoi4-scripted-gui/SKILL.md#required-mcp-visual-review-and-optional-rewrite) and [visual and usability review](../../hoi4-scripted-gui/references/visual-review.md), including intermediate preview evidence
+- scripted GUI work meets the [active MCP preview and comparison workflow](../../hoi4-scripted-gui/SKILL.md#build-with-previews) and [visual and usability review](../../hoi4-scripted-gui/references/visual-review.md), including intermediate preview evidence
 - gameplay-changing GUI controls have action-integrity evidence from the decision owner
 - visible values explain basic cause and effect without revealing hidden future surprises
 - AI decisions respect route validity and avoid impossible actions

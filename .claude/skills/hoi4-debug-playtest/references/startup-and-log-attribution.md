@@ -46,7 +46,7 @@ Do not choose a log directory only because it exists. Confirm freshness by compa
 Primary files:
 
 - `error.log` for script, content, GUI, asset, and localisation errors
-- `exceptions.log` and crash folders when the game crashes
+- `exception.txt` in the newest folder under `crashes/` (beside `logs/`) when the game crashes, read as `hoi4-investigate` section 6 says
 - `game.log` for intentional debug output and runtime breadcrumbs
 - `setup.log` when startup or content loading fails
 - `text.log` for duplicate loc keys

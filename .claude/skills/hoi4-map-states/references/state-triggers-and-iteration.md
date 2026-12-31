@@ -50,6 +50,7 @@ Other ways to hold a state set:
 - Arrays of state ids with `for_each_loop` (value variable holds the id) or `for_each_scope_loop` (changes scope to each element), and `random_scope_in_array`.
 - A bare `any_of` over an array leaves the current element in `v`, which vanilla reads as `var:v`, while the documentation names only `value` and `index`. [vanilla-confirmed 1.19.4.1]
 - Collections: `collection_size = { input = game:all_states value > 42 }` and operators such as `owned_states` and `controlled_states` (`script_collection_input.md`, `script_collection_operator.md`). Collections may contain duplicates.
+- `game:all_majors` is the input for all existing major powers, and the operators `is_core_of = ROOT` and `is_not_core_of = ROOT` filter a state collection by core. [docs] new in 1.20
 - The key that carries the collection differs per consumer: `collection_size` takes `input =`, other collection triggers take `collection =`, and some consumers take `named_collection =`. [docs] [vanilla-confirmed 1.19.4.1]
 - Inside `operators` the filter key is `limit`, not the `trigger` shown in the operator documentation example (194 of 194 vanilla filters use `limit`). [vanilla-confirmed 1.19.4.1]
 - `faction_members` is empty for a country that has no faction, so use `country_and_all_subjects` to mean a country and its subjects. [docs]
@@ -57,5 +58,5 @@ Other ways to hold a state set:
 
 Loop cap: `GAME/common/defines/00_defines.lua` sets `MAX_EFFECT_ITERATION = 1000` ("maximum allowed iteration for loop effects"). Vanilla has 1,081 states, so `for_loop_effect` or `while_loop_effect` over state ids from 1 to the last id stops before finishing. Use a scope iterator for sweeps, or batch the ids across several runs with a stored cursor. The defines comment names loop effects only; no cap is documented for scope iterators.
 
-Whole-world iteration (`every_state`, `every_country`, and any `on_daily`, `on_weekly`, `on_monthly` that fans out over all countries) is expensive. In this repository it needs explicit permission; narrow the scope to the owner, an array, or a tag-specific on action.
+Whole-world iteration (`every_state`, `every_country`, and any `on_daily`, `on_weekly`, `on_monthly` that fans out over all countries) is expensive. It needs explicit permission; narrow the scope to the owner, an array, or a tag-specific on action.
 

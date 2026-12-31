@@ -33,8 +33,8 @@ Before finishing, confirm:
 3. The matching reference folder from section 4 was inspected before generation, sourcing, processing, or wiring.
 4. Every generated, sourced, or provided asset has a source PNG.
 5. Every final asset has a processed PNG preview.
-6. Every final asset has a DDS output.
-7. DDS files use 32 bit unsigned BGRB 8.8.8.8.
+6. Every final asset has a DDS output (flags: TGA).
+7. DDS files use 32 bit unsigned BGRA 8.8.8.8.
 8. DDS files are moved into the correct mod folders.
 9. A `gfx_handoff.md` exists for every asset that needs a sprite definition, and the main agent has enough information to wire it.
 10. The asset manifest exists.

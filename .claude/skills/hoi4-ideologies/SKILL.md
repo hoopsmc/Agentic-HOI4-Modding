@@ -8,7 +8,7 @@ description: Use when defining or auditing HOI4 ideologies in common/ideologies,
 Scope: `common/ideologies/` definitions, groups and sub-ideologies (types), party names and popularities, ideology rules and the script hooks that read them.
 The leader role and a character's `ideology` belong to `hoi4-characters-leaders`. Ideas, advisor traits and idea `rule` blocks belong to `hoi4-ideas-modifiers`. Political routes belong to `hoi4-focus-trees`.
 
-`GAME` is the installed game (1.19.4.2). `WIKI` is `hoi4_wiki/` at the kit root (written for 1.19.4.1).
+`GAME` is the installed game (1.20.3 build 9926). `WIKI` is `hoi4_wiki/` at the kit root (written for 1.19.4.1).
 Tags: `[vanilla-confirmed 1.19.4.2]` was read in `GAME`. `[docs]` comes from installed documentation or the wiki. `[game-tested 1.19.4.1]` repeats a launch the wiki records (no game was launched for this skill). `[unverified]` has no source.
 
 ## Source map
@@ -37,7 +37,7 @@ Leader side: [country leader role](../hoi4-characters-leaders/references/country
 9. `color = { r g b }` sits on the group with 0 to 255 values (`democratic` is 0 0 255). The wiki allows a type `color`, and no vanilla type sets one. [vanilla-confirmed 1.19.4.2] [docs]
 10. `modifiers` takes country modifiers, every vanilla key is in `modifiers_documentation.md`, and `hidden_modifier = { }` wraps a hidden one. The wiki's `take_states_cost_factor` is not a modifier. [vanilla-confirmed 1.19.4.2]
 11. `dynamic_faction_names` lists localisation keys (vanilla `FACTION_NAME_*` in `factions_l_english.yml`). [vanilla-confirmed 1.19.4.2]
-12. `set_popularities` takes group keys only and must total exactly 100, and an unlisted group becomes 0. All 412 literal blocks in `history/` total 100, every country file has one, and they list only the four vanilla groups, so a new group starts at 0 everywhere. [vanilla-confirmed 1.19.4.2] [docs]
+12. `set_popularities` takes group keys only and must total exactly 100, and an unlisted group becomes 0. All 413 literal blocks in `history/` total 100, every country file has one, and they list only the four vanilla groups, so a new group starts at 0 everywhere. [vanilla-confirmed 1.20.3] [docs]
 13. `set_politics` keys in vanilla are `ruling_party` (a group), `elections_allowed`, `election_frequency` (months), `last_election` (a date string), and `name` with `long_name` as party loc keys. The documentation omits the date and frequency keys. [vanilla-confirmed 1.19.4.2] [docs]
 14. `add_popularity = { ideology = <group> popularity = <fraction> }` is a country effect with vanilla values such as 0.05 and 0.1. [vanilla-confirmed 1.19.4.2]
 15. Party names have no generic key. Vanilla writes `<TAG>_<group>_party` and `_party_long`, or passes keys to `set_party_name = { ideology = <group> name = KEY long_name = KEY }`. [vanilla-confirmed 1.19.4.2]
@@ -45,7 +45,7 @@ Leader side: [country leader role](../hoi4-characters-leaders/references/country
 17. Rule names are used at runtime: vanilla Italy tests `has_rule = can_only_justify_war_on_threat_country` and then runs `set_rule = { can_only_justify_war_on_threat_country = no }`. `clear_rule` undoes it. [vanilla-confirmed 1.19.4.2]
 18. Localisation: `<group>` (adjective), `<group>_noun`, `<group>_desc`. A type has `<type>` and `<type>_desc` only. `modifiers_l_english.yml` holds `<group>_drift`, `<group>_acceptance` and `<group>_drift_from_guarantees`. Files are UTF-8 with BOM, header `l_english:`. Country names use `<TAG>_<group>` with `_ADJ` and `_DEF`, and `<TAG>_<type>` exists too (`ARG_marxism`). [vanilla-confirmed 1.19.4.2]
 19. Icons are `GFX_ideology_<group>_group`, `GFX_ideology_anarchism` (the only type icon) and `GFX_ideology_unknown`, uncompressed DDS, about 66 px, in `gfx/interface/ideologies/`. A mod needs its own `interface/*.gfx` entries. The country form `GFX_ideology_<TAG>_<group>_group` worked in the politics view. [vanilla-confirmed 1.19.4.2] [game-tested 1.19.4.1]
-20. Flags are `gfx/flags/`, `medium/` and `small/` files named `<TAG>_<group>.tga` with `<TAG>.tga` as fallback, uncompressed 32-bit, and 300 of 362 vanilla tags have all four group flags. [vanilla-confirmed 1.19.4.2] [docs]
+20. Flags are `gfx/flags/`, `medium/` and `small/` files named `<TAG>_<group>.tga` with `<TAG>.tga` as fallback, uncompressed 32-bit, and 302 of 364 vanilla tags have all four group flags. [vanilla-confirmed 1.20.3] [docs]
 21. Generated leaders draw portraits from `portraits/*.txt` blocks `political = { <group> = { male = { ... } } }`, keyed by the four vanilla groups, so add one per new group. [vanilla-confirmed 1.19.4.2] [docs]
 22. Vanilla booster advisors exist for three groups only (`communist_revolutionary`, `democratic_reformer`, `fascist_demagogue`, each with `<group>_drift = 0.1`), built by `generate_character` in `generic_advisors.txt`. `neutrality` has none. [vanilla-confirmed 1.19.4.2]
 23. Vanilla scripts hard-code the four groups: `has_government = fascism` and the like are in `common/modifiers/00_static_modifiers.txt`, `common/autonomous_states/`, `common/on_actions/` and `common/factions/goals/`, and bookmarks use four `ideology` values. A new group matches none of them. [vanilla-confirmed 1.19.4.2]
@@ -65,8 +65,8 @@ Leader side: [country leader role](../hoi4-characters-leaders/references/country
 
 ## Validation
 
-- `.tools/check.py localisation` parses `.yml` and checks tag names. It hard-codes the four groups when accepting `<TAG>_<group>` for `TAG`, so define plain `TAG`, `TAG_ADJ` and `TAG_DEF` too. It has no rule for `common/ideologies/`, so `<group>`, `_noun`, `_desc`, drift, party and faction-name keys are not proved. [docs] (`audit_localisation_static.py`)
-- `.tools/check.py asset-wiring` proves a `spriteType` points at an existing file. It has no rule for implicit `GFX_ideology_*` names, and a flag passes when any `<TAG>.tga` or `<TAG>_<suffix>.tga` exists, so a missing flag for your group is not caught. [docs] (`audit_asset_wiring_static.py`)
+- The `localisation` check of `python -B .tools/check.py quick` parses `.yml` and checks tag names. It hard-codes the four groups when accepting `<TAG>_<group>` for `TAG`, so define plain `TAG`, `TAG_ADJ` and `TAG_DEF` too. It has no rule for `common/ideologies/`, so `<group>`, `_noun`, `_desc`, drift, party and faction-name keys are not proved. [docs] (`audit_localisation_static.py`)
+- Its `asset-wiring` check proves a `spriteType` points at an existing file. It has no rule for implicit `GFX_ideology_*` names, and a flag passes when any `<TAG>.tga` or `<TAG>_<suffix>.tga` exists, so a missing flag for your group is not caught. [docs] (`audit_asset_wiring_static.py`)
 - `hoi4.script_validate` checks effect and trigger bodies under a scope, and a true result covers only its `checksPerformed`. Its file mode lists events, decisions, focuses, scripted helpers and on-actions, not `common/ideologies/` or `history/countries/`, and it does not prove argument meaning such as group versus type. [docs] ([MCP integration](../../../docs/systems/hoi4_agent_tools_mcp_integration.md))
 - Load errors and the politics screen need a game launch (`hoi4-debug-playtest`, `hoi4-live-playtest`). [docs]
 

@@ -1,6 +1,6 @@
 ---
 name: hoi4-new-mod
-description: Use for a whole new mod or any big request, such as a new nation, a focus tree or an event chain, to write the brief, scope, canon and feature ledger and build to the completion gate.
+description: Use for a new mod, an expansion or any big request (a nation, focus tree or event chain), to write its design document, scope, canon and feature ledger and build to the completion gate.
 ---
 
 # HOI4 New Mod

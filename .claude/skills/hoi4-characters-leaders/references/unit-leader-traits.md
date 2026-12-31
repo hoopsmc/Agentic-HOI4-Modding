@@ -75,6 +75,7 @@ Additional keys seen in vanilla `00_traits.txt` and the wiki: `slot`, `specialis
 ## Assignment and experience
 
 - The trait tree: `gui_row` places the trait; `parent`/`any_parent`/`all_parents` draw the required links; `mutually_exclusive` must be declared on both traits.
+- In combatant scope, `is_fighting_in_strategic_region = <id>` tests the region of the battle. [docs] new in 1.20
 - `cost` is the experience needed to assign the trait; `gain_xp` decides which combat situations grant experience toward it (combatant scope, for example `has_combat_modifier = amphibious_attack`, `temperature < -15`, `dig_in > 10`, or `check_expr` with `num_armored` against `num_units`); `gain_xp = { always = no }` makes a trait non-gainable.
 - `gain_xp_leader` is the leader-scope alternative; `trait_xp_factor = { other_trait = 1 }` multiplies experience gained toward other traits (0.1 gives 10 percent more).
 - `prerequisites` must hold for the trait to be selectable; add `custom_prerequisite_tooltip` if a trigger inside has no tooltip.
