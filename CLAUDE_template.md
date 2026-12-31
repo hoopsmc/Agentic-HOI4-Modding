@@ -170,7 +170,6 @@ Always:
 - Launch Hearts of Iron IV only as the user's recorded in-game testing answer allows, or when they ask, through `hoi4-live-playtest`. `hoi4-debug-playtest` needs the user to name it.
 - When the user reports an issue, assume the game was reloaded. Do not ask for logs or tell the user to run in-game validation. Read a supplied save with `hoi4-save-inspection`.
 - Treat an error found after your changes as caused by them. Add temporary debug `log` lines if the cause is unclear, and remove them when fixed.
-- Write content as if it always existed, with no update-history wording such as "now reworked".
 - Reducing requested functionality needs the user's approval. Source review and local checks do not.
 
 All 22 items: `mechanic-checklist.md`.
@@ -227,6 +226,7 @@ Default route: `hoi4-imagegen`. Start with `hoi4.image_families { family }`, the
 - Save a lesson only when the user corrects you or states a standing preference, an error happens twice, a failing check passes after a fix, an assumption is wrong, or a feature is done. Nothing to save is normal.
 - Route: a personal preference `user`, this mod `project`, all modders `kit`, research `findings` (`--source`), progress nowhere. Say so, then `python .tools/learn/learn.py note --scope <route> --evidence "<what failed, what fixed it>" "<rule>"`. A testable rule adds `--check`, `--bad`, `--good`. Facts: `--kind fact` plus evidence tag.
 - Only the parent writes lessons. Never edit a kit skill in a mod: tag the lesson `--skill <name>`.
+- A finished kind of piece becomes or improves the mod's own skill (`skill-maintenance.md`).
 - Run `learn.py findings <topic>` before research. Never save to the client's own memory.
 
 Full text: `skill-maintenance.md`.

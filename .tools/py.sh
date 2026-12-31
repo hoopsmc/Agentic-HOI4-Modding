@@ -12,7 +12,8 @@
 # (py -3.13 and down, python3.13 and down), then python3 and python, and the bare `py -3` last, because it picks
 # the newest Python, which may have no packages. The first found is never taken just because it is first.
 # When none passes, the first Python 3.9 or newer still runs (so `check.py setup` can install the packages), and a
-# message on stderr names what it lacks and the fix. Exits 127 with a message when no Python 3.9 or newer is found.
+# message on stderr names what it lacks and the fix. Exits 127 with a message when no Python 3.9 or newer is found,
+# except for a Claude Code hook: it ends quietly, and the session-start hook says once what is missing.
 
 case "$0" in */*) dir=${0%/*} ;; *) dir=. ;; esac
 here=$(CDPATH= cd -- "$dir" && pwd)
@@ -57,5 +58,12 @@ if [ -n "$fallback" ]; then
   echo "py.sh: no Python here has the kit's packages, so $program $flag runs without them:$skipped fix: run \`$program $flag -B .tools/check.py setup\` (it installs them), or \`$program $flag -m pip install -r .tools/requirements.txt\`." >&2
   exec "$program" $flag "$@"
 fi
+# A hook that cannot run must not put an error beside every command of the chat. One line at session start says it.
+case " $* " in
+  *" gate --hook session-start "*)
+    echo "HOI4 kit: no Python 3.9 or newer was found, so the kit's checks and hooks are off. Tell the user once to install Python 3.13 (or open this mod in HOI4 Agentic Setup, which does it) and to start a new chat."
+    exit 0 ;;
+  *" --hook "*|*"/learn.py --root "*" hook "*) exit 0 ;;
+esac
 echo "No Python 3.9 or newer was found (tried the mod's .tools/.venv, py, python3.x, python3 and python). Install Python 3.13, then rerun: python $*" >&2
 exit 127

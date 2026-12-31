@@ -154,7 +154,23 @@ def check_projections(module, agents, profiles, runtime_keys):
                     assert "mode: subagent" in frontmatter, agent.name
 
 
+def test_rules_reach_a_mod_with_its_own_claude_md():
+    """Setup leaves a mod's own CLAUDE.md alone (L-028), so the kit's rules also ship as a file Claude Code always loads."""
+    path = ".claude/rules/hoi4-kit.md"
+    text = (ROOT / path).read_text(encoding="utf-8")
+    assert not text.startswith("---"), "frontmatter with paths would load the rules only for some files"
+    assert "[MOD_" not in text, "Setup fills placeholders only in the instruction template"
+    skills = set(re.findall(r"`(hoi4-[a-z-]+)`", text))
+    assert "hoi4-new-mod" in skills and all((ROOT / ".claude" / "skills" / name / "SKILL.md").is_file() for name in skills), skills
+    heading = re.search(r'a section "([^"]+)"', text)
+    assert heading and heading.group(1) in (ROOT / "CLAUDE_template.md").read_text(encoding="utf-8")
+    manifest = json.loads((ROOT / "hoi4-mod-setup.manifest.json").read_text(encoding="utf-8"))
+    runtime = next(component for component in manifest["components"] if component["id"] == "runtime.claude")
+    assert "rules/hoi4-kit.md" in runtime["source"]["include"]
+
+
 def main():
+    test_rules_reach_a_mod_with_its_own_claude_md()
     module = load_module()
     agents = module.load_agents()
     names = {agent.name for agent in agents}

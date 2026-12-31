@@ -66,3 +66,13 @@ Usage record (once per finished task):
 - `--tool` for each tool used, `--failed-check RULE` for each kit check rule that failed, and `--retries`, `--turns`, `--tool-calls` or `--duration-s` when you know them.
 - Add `--missing-capability` only when the user wanted something no tool or skill does. Then add `--note` with one generic sentence about the missing feature. The note holds no names, paths, file names, links or mod content, and no word of the mod's own name. The tool drops a note that breaks this and says so. Show the user the sentence before it is shared, then run the command again with `--note-shown`. Leave the note out when they do not want it.
 - The first time, the command prints one paragraph and writes nothing. Ask the user once with exactly that paragraph, then run `python -B .tools/usage.py consent yes` or `consent no`. Do not ask again, and never turn it on yourself. When the user asks, `usage.py off` stops sharing and empties the outbox, and `usage.py reset` deletes this id's records and makes a new id.
+
+## Leave the mod clean
+
+Part of being done, for a small job too:
+
+- Delete what you replaced: the old script, sprite entry, picture, localisation key and document of a thing that now exists in a new form. Search for its names first. Nothing of the mod may still use them.
+- Delete your folder in `.tmp/`, test saves, debug `log` lines and captures no evidence row names.
+- Close what you started: the game, preview servers, helpers and background commands. Never close what the user or another chat started.
+- Merge or remove branches and worktrees made for this job. Look at one before you remove it: unmerged work in it is reported, not deleted.
+- Never delete a file you did not make and cannot explain. Name it in the report.

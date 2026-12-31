@@ -33,6 +33,18 @@ Rules:
 
 Skill files must keep valid frontmatter, because a skill with missing or invalid `name` or `description` frontmatter is skipped by the runtime instead of being reported as broken. Keep `name` kebab-case and matching the containing directory or file name, and keep `description` a complete sentence that names when the skill applies.
 
+## A finished piece teaches the next one
+
+The kit's skills say how a boss, an event chain or a window is made in any mod. How it is made well in this mod is known only after the first one is finished. When a piece is done, was seen in the game or its render, and the mod will get more of its kind, write that down as a skill of the mod:
+
+1. Folder `.claude/skills/<mod prefix>-<kind>/SKILL.md`, for example `ihb-harbor-events`. Never use the `hoi4-` prefix: those skills belong to the kit, and an update replaces them. A kind that already has its skill gets that skill improved, not a second one.
+2. The description says in the user's words when it applies ("Use when adding or changing a harbor event").
+3. The text holds the finished piece as the example with its file paths, the order of work, the names and numbers that proved right with the reason, each fault that cost time with its fix, and how the piece is checked in the game. It links to the kit skill for the general rules and does not repeat them.
+4. Let the next piece prove it: give a fresh helper the skill and the order, nothing more. Whatever it had to ask or got wrong goes into the skill.
+5. Run `python .tools/sync/generators.py`, so other clients get it too, and commit it with the piece.
+
+A single rule stays a lesson (below). A one-off piece gets no skill.
+
 ## Learning: what to save and where
 
 Every session starts with the learned items printed by `python -B .tools/check.py gate --next` (and by the Claude Code SessionStart hook): the user's preferences, then this mod's lessons, each with an id. Keep them without being reminded. `python .tools/learn/learn.py digest --skill <skill>` also prints the items tagged for one skill, and a parent pastes that output into every subagent brief.

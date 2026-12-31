@@ -52,5 +52,7 @@ A feature of a later phase may start early when nothing it needs is missing. Set
 - Include [player enjoyment](../../hoi4-feature-planning/SKILL.md#player-enjoyment) in the group's existing `hoi4_feature_completion_auditor` review. Compare the intended choice with what the player can actually do and see. Apply the same review yourself in a solo client.
 - Return the specific obstacle and its cause to the responsible builder or designer. Fix a one-line fault yourself. Recheck the affected path after repair.
 - Set `passes` with the evidence, commit each feature on its own, and go on until the ledger is done.
+- Before the next piece of the same kind, put what this one taught into the mod's own skill and name that skill in the next brief (`hoi4-project-rules`, `skill-maintenance.md`, A finished piece teaches the next one).
+- Clean up what the group left behind (`completion-proof.md`, Leave the mod clean).
 
 Without subagents in the client, build the features one after the other in the order `gate --next` gives.
