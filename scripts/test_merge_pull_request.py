@@ -53,8 +53,8 @@ class MergePullRequest(unittest.TestCase):
     def test_main_moves_once_and_its_manifest_fits_the_files(self) -> None:
         self.git("checkout", "-q", self.base)
         other = self.commit("main", other="from someone else")
-        final = merger.merge(self.root, self.pull, evidence)
-        self.assertEqual((self.on("main"), self.on("change")), (final, final), "both in one push, so the pull request counts as merged")
+        final = merger.merge(self.root, self.pull, evidence, pause=0)
+        self.assertEqual((self.on("main"), self.on("change")), (final, final), "the branch follows, so the pull request counts as merged")
         squashed = self.git("rev-parse", f"{final}^")
         self.assertEqual(self.git("show", f"{final}:{merger.MANIFEST}"), f"{squashed} 2")
         self.assertEqual(self.git("rev-parse", f"{squashed}^"), other, "squashed on today's main, the other change stays")
@@ -64,11 +64,11 @@ class MergePullRequest(unittest.TestCase):
         self.git("checkout", "-q", self.base)
         other = self.commit("main", tool="3")
         with self.assertRaises(SystemExit):
-            merger.merge(self.root, self.pull, evidence)
+            merger.merge(self.root, self.pull, evidence, pause=0)
         self.assertEqual(self.on("main"), other)
         self.git("push", "-q", "--force", "origin", f"{self.base}:refs/heads/main", f"{self.base}:refs/heads/change")
         with self.assertRaises(SystemExit):
-            merger.merge(self.root, self.pull, evidence)
+            merger.merge(self.root, self.pull, evidence, pause=0)
         self.assertEqual(self.on("main"), self.base)
 
     def test_only_an_open_pull_request_with_green_checks_is_merged(self) -> None:

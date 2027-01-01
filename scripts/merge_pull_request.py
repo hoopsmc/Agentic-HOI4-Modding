@@ -4,7 +4,7 @@ Usage: python scripts/merge_pull_request.py <number>
 
 A merge on GitHub puts the files on main first, and the publish workflow refreshes the manifest about 40 seconds later. HOI4
 Agentic Setup refuses an install in between. This makes two commits beside main (the squashed pull request, then the
-manifest evidence for it) and moves main to them in one push. The pull request's branch moves in the same push, which is how
+manifest evidence for it) and moves main to them in one push. The pull request's branch moves there right after, which is how
 GitHub sees that it is merged. Nothing moves when a check is not green, when main or the branch moved, or on a conflict.
 """
 from __future__ import annotations
@@ -14,6 +14,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,7 +48,7 @@ def write_evidence(tree: Path, revision: str) -> None:
     run(tree, sys.executable, "-B", "scripts/validate_published_manifests.py", "--release")
 
 
-def merge(root: Path, pull: dict, evidence=write_evidence) -> str:
+def merge(root: Path, pull: dict, evidence=write_evidence, pause: float = 15) -> str:
     branch, head = pull["headRefName"], pull["headRefOid"]
     run(root, "git", "fetch", "--quiet", "origin", "refs/heads/main", f"refs/heads/{branch}")
     main = run(root, "git", "ls-remote", "origin", "refs/heads/main").split()[0]
@@ -62,8 +63,15 @@ def merge(root: Path, pull: dict, evidence=write_evidence) -> str:
             final = run(work, "git", "rev-parse", "HEAD")
         finally:
             run(root, "git", "worktree", "remove", "--force", str(work))
-    run(root, "git", "push", "--quiet", "--atomic", f"--force-with-lease=refs/heads/main:{main}",
-        f"--force-with-lease=refs/heads/{branch}:{head}", "origin", f"{final}:refs/heads/main", f"{final}:refs/heads/{branch}")
+    if run(root, "git", "ls-remote", "origin", f"refs/heads/{branch}").split()[:1] != [head]:
+        raise SystemExit(f"Nothing was merged: {branch} moved while its checks were read.")
+    # Both commits reach main in this one push. The branch follows once GitHub has read main: moved together, GitHub can see
+    # the branch first and then shows the pull request as closed instead of merged.
+    run(root, "git", "push", "--quiet", f"--force-with-lease=refs/heads/main:{main}", "origin", f"{final}:refs/heads/main")
+    time.sleep(pause)
+    moved = subprocess.run(["git", "push", "--quiet", f"--force-with-lease=refs/heads/{branch}:{head}", "origin", f"{final}:refs/heads/{branch}"], cwd=root)
+    if moved.returncode:
+        print(f"main has the change, but {branch} moved meanwhile: close the pull request by hand", file=sys.stderr)
     return final
 
 
