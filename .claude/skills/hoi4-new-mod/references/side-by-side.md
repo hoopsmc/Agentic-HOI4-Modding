@@ -19,6 +19,8 @@ Pictures can start as soon as the style is agreed: one process makes them beside
 
 `python -B .tools/check.py gate --next` lists every feature that can start now. Start a builder for each of them in one message, as many as the client runs at once, and the next one when a builder returns. Do not wait for a whole group.
 
+**Many pieces of one kind: one first, then the rest.** For ten events, six bosses or a set of windows, finish a single one completely before the others start: built, checked, looked at in its render (and in the game when the in-game answer allows it), and worth playing by [player enjoyment](../../hoi4-feature-planning/SKILL.md#player-enjoyment). Repair it until it is good, and write down what it taught (section 4). Then hand out all the others at once, each brief with that piece as the example and with what must differ, so that the set does not become one piece with changed names. A fault in the first costs one repair, the same fault in all of them costs ten. Features of different kinds do not wait for this.
+
 Give each builder a brief that stands alone:
 
 - the affected `hoi4-mod-wiki` articles, sources and illustrations to edit or a reason for no impact. Give one builder each shared page and merge dependencies before the release review
@@ -54,5 +56,12 @@ A feature of a later phase may start early when nothing it needs is missing. Set
 - Set `passes` with the evidence, commit each feature on its own, and go on until the ledger is done.
 - Before the next piece of the same kind, put what this one taught into the mod's own skill and name that skill in the next brief (`hoi4-project-rules`, `skill-maintenance.md`, A finished piece teaches the next one).
 - Clean up what the group left behind (`completion-proof.md`, Leave the mod clean).
+
+## 5. One chat leads the mod
+
+- The chat that builds the ledger leads: it alone writes the common base and the shared files, joins the parts and sets `passes`. More hands are helpers of this chat, not more chats.
+- A second chat takes only a request that shares no file with a running part. It looks at `git status` and the ledger first, leaves changed files it did not make alone, and commits only its own paths (`hoi4-shared-git-commit`).
+- Keep builders in the mod's folder. A Git worktree of an installed mod has no `.tools/`, because Git leaves that folder out, so neither the hooks nor the checks run there.
+- When a long chat gets slow or forgets, hand over instead of pushing on: commit what is finished, append to `progress.md` what is done, what is half done in which files and what comes next, and wait for the helpers that still run. A new chat in the same folder reads that by itself and continues with `python -B .tools/check.py gate --take-over`.
 
 Without subagents in the client, build the features one after the other in the order `gate --next` gives.
