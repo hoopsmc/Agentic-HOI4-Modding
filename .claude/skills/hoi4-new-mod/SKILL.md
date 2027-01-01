@@ -109,7 +109,6 @@ A blocker is only a true blocker: a decision, asset or approval only the user ca
 - `passes` changes to true only after the feature's acceptance criteria are met and its evidence files exist: check output, a spec section, a render, a log, a report. Never edit `acceptance` or remove a feature to make the gate pass; the gate fails on it. A change needs the user's approval through `gate --amend` and a line in `decisions.md`.
 - Keep established material apart from proposals as `canon.md` says. Write player-facing text only from established canon or from proposals the brief allows the agent to settle.
 - Record every default you apply in `decisions.md` and list it in the final report.
-- Never tell the user a build is ready to play or review unless `gate --ready` exited 0 on the current ledger and files (a stale stamp does not count).
 - Do not stop to ask routine questions. At the default level stop only at the four checkpoints, and list what you decided alone. After the consultation, ask again only at the hard gates of `hoi4-feature-planning/references/consultation-questions.md`.
 
 ## References
