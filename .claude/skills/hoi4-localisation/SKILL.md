@@ -58,6 +58,10 @@ defined_text = {
 23. Never write `§` or `£` in scripted localisation (kit rule, checked by `script-rules`). None of the 43 vanilla files has one. [vanilla-confirmed 1.20.3]
 24. Vanilla ships ten languages: `l_english`, `l_braz_por`, `l_french`, `l_german`, `l_polish`, `l_russian`, `l_spanish`, `l_japanese`, `l_simp_chinese`, `l_korean`. A translation is another file with that language's name and header. Vanilla has every English key in all ten and some languages add their own. [vanilla-confirmed 1.19.4.2] The fall-back for a key missing in the chosen language is not known. [unverified]
 
+## Repeated texts
+
+After each larger batch of texts run `python -B .tools/audits/repeated_texts.py --since <commit before the batch>` (or `--paths <the new files>`). It lists titles, sentences and openings that the batch shares with itself or with the rest of the mod, worst first; without those options it reads the whole mod. It only informs: it judges no text and fails nothing. Rewrite what is not meant to repeat. Put a meant repeat (a catchphrase, a ritual line, requirement lines worded alike) into `docs/mod/repeated-texts-allowed.txt`, one text or `*` pattern per line with its `# reason`, or `key:<pattern>` for a family of keys. `--top N` shows more, `--json FILE` writes every entry with keys and lines, `--language german` reads another language.
+
 ## Silent failures
 
 - A raw key in game means an undefined key, an unloaded file (wrong name, no BOM, an earlier parse error) or an object reading another key (`name =`). [docs]

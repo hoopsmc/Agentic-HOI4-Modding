@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- New report `.tools/audits/repeated_texts.py`: the titles, sentences and openings a mod's texts use more than once, over the whole mod or only for a new batch. It only informs. The localisation skill says when to run it and where wanted repeats go.
+
 ## package-2026-12-31
 
 - Pin HOI4 Agent Tools 4.26.0 (was 4.25.0), measured on Windows, Linux and macOS by the pin workflow. The package includes all 48 routes the kit uses.
