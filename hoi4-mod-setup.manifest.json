@@ -1,7 +1,7 @@
 {
   "schema_version": "7.0.0",
   "manifest_id": "agentic-hoi4-modding",
-  "generated_for_revision": "fe735893c43b9f303f88a2ae44c081f29ce7f26f",
+  "generated_for_revision": "aedec39c425cc3817d949bd7876636400141a3ce",
   "repository": {
     "provider": "github",
     "owner": "hoopsmc",
@@ -438,8 +438,8 @@
         },
         {
           "path": ".tools/lib/usage_record.py",
-          "sha256": "50b97ade4f2837121675f61879614d1c6d678db081429de5f374b83c7e8ae925",
-          "size": 28091
+          "sha256": "b7c90cb164f117c2d2b21fec6371f3e5dea74879e6afc54f4971f40b2aeb2110",
+          "size": 28063
         },
         {
           "path": ".tools/preview/frame.py",
@@ -448,8 +448,8 @@
         },
         {
           "path": ".tools/preview/imagegen_page.py",
-          "sha256": "4e47ed51f94eb4e340b8ea9f1ae514f1cfc13948732cd9a96c6c80c2ec4a2853",
-          "size": 28055
+          "sha256": "f8872c1726e8af7d504755d4f1a8f89ea080a436c705cae9263b9904a20dd5ee",
+          "size": 28040
         },
         {
           "path": ".tools/preview/island.py",
@@ -945,6 +945,11 @@
           "path": ".tools/tests/test_no_benchmark_leak.py",
           "sha256": "a725e3f16247933a3ccf8b4170c435d727c311043a976aefc9c4bf0b04fa4f94",
           "size": 1811
+        },
+        {
+          "path": ".tools/tests/test_oldest_python.py",
+          "sha256": "f4091c8aad7743f27ebda96fb24e67411ac6650bd1b2fac49289ba51e6957daf",
+          "size": 1130
         },
         {
           "path": ".tools/tests/test_picture_guard.py",
