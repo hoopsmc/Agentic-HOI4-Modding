@@ -4,7 +4,7 @@ Usage: python scripts/merge_pull_request.py <number>
 
 A merge on GitHub puts the files on main first, and the publish workflow refreshes the manifest about 40 seconds later. HOI4
 Agentic Setup refuses an install in between. This makes two commits beside main (the squashed pull request, then the
-manifest evidence for it) and moves main to them in one push. The pull request's branch moves there right after, which is how
+manifest evidence for it) and moves main to them in one push. The pull request's branch moves there just before, which is how
 GitHub sees that it is merged. Nothing moves when a check is not green, when main or the branch moved, or on a conflict.
 """
 from __future__ import annotations
@@ -63,15 +63,15 @@ def merge(root: Path, pull: dict, evidence=write_evidence, pause: float = 15) ->
             final = run(work, "git", "rev-parse", "HEAD")
         finally:
             run(root, "git", "worktree", "remove", "--force", str(work))
-    if run(root, "git", "ls-remote", "origin", f"refs/heads/{branch}").split()[:1] != [head]:
-        raise SystemExit(f"Nothing was merged: {branch} moved while its checks were read.")
-    # Both commits reach main in this one push. The branch follows once GitHub has read main: moved together, GitHub can see
-    # the branch first and then shows the pull request as closed instead of merged.
-    run(root, "git", "push", "--quiet", f"--force-with-lease=refs/heads/main:{main}", "origin", f"{final}:refs/heads/main")
+    # The branch goes first and waits until GitHub has read it: a pull request counts as merged when main reaches its newest
+    # commit. Moved together or after main, it has nothing left to merge and GitHub shows it as closed.
+    run(root, "git", "push", "--quiet", f"--force-with-lease=refs/heads/{branch}:{head}", "origin", f"{final}:refs/heads/{branch}")
     time.sleep(pause)
-    moved = subprocess.run(["git", "push", "--quiet", f"--force-with-lease=refs/heads/{branch}:{head}", "origin", f"{final}:refs/heads/{branch}"], cwd=root)
-    if moved.returncode:
-        print(f"main has the change, but {branch} moved meanwhile: close the pull request by hand", file=sys.stderr)
+    try:
+        run(root, "git", "push", "--quiet", f"--force-with-lease=refs/heads/main:{main}", "origin", f"{final}:refs/heads/main")
+    except SystemExit:
+        run(root, "git", "push", "--quiet", "--force", "origin", f"{head}:refs/heads/{branch}")
+        raise
     return final
 
 
