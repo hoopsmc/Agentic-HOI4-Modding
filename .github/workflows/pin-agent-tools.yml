@@ -27,6 +27,10 @@ on:
         description: Also run the macOS jobs of Validate and the MCP check (they wait in the shared macOS queue)
         type: boolean
         default: false
+      attempt:
+        description: Set by the workflow when it starts itself again because main moved during the checks
+        type: string
+        default: "1"
 
 concurrency:
   group: pin-agent-tools
@@ -243,6 +247,8 @@ jobs:
       BASE: ${{ needs.resolve.outputs.base }}
       BRANCH: ${{ needs.apply.outputs.branch }}
       VERSION: ${{ needs.resolve.outputs.version }}
+      ATTEMPT: ${{ inputs.attempt || '1' }}
+      MACOS: ${{ inputs.include_macos || 'false' }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -256,7 +262,15 @@ jobs:
           git fetch origin "refs/heads/$BRANCH"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python -B scripts/move_checked_commit.py --target main --base "$BASE" --sha "$SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+          code=0
+          python -B scripts/move_checked_commit.py --target main --base "$BASE" --sha "$SHA" | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          if [ "$code" = 3 ] && [ "$ATTEMPT" -lt 3 ]; then
+            git push origin --delete "$BRANCH"
+            gh workflow run pin-agent-tools.yml --ref main -f version="$VERSION" -f include_macos="$MACOS" -f attempt="$((ATTEMPT + 1))"
+            echo "Started again on the new main (attempt $((ATTEMPT + 1)) of 3)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          [ "$code" = 0 ] || exit "$code"
           git push origin --delete "$BRANCH"
           gh workflow run publish-hoi4-mod-setup-manifest.yml --ref main
           echo "Pinned HOI4 Agent Tools $VERSION on main at $SHA." >> "$GITHUB_STEP_SUMMARY"

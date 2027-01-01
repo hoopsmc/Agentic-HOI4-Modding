@@ -4,7 +4,7 @@ Usage: python scripts/move_checked_commit.py --target main --base <commit the ru
 
 The branch moves when it still stands at the base. After every push the publish workflow commits one more line to main, the
 manifest's `generated_for_revision`. When that line is all that came in, the checked commit is joined to it with exactly the
-checked files. Anything else that came in was not part of the checks, so nothing moves and the run has to start again.
+checked files. Anything else that came in was not part of the checks, so nothing moves and the exit code is 3: the workflow starts itself again.
 """
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ import re
 import subprocess
 from pathlib import Path
 
+MOVED = 3
 MANIFEST = "hoi4-mod-setup.manifest.json"
 MARKER = re.compile(r'^[+-]\s*"generated_for_revision": "[0-9a-f]{40}",?$')
 
@@ -35,8 +36,8 @@ def move(root: Path, target: str, base: str, sha: str) -> int:
     git(root, "merge-base", "--is-ancestor", base, sha)
     if now != base:
         if not only_the_marker(root, base, now):
-            print(f"{target} moved from {base} to {now} during the run. Nothing changed. Start the workflow again.")
-            return 1
+            print(f"{target} moved from {base} to {now} during the run. Nothing changed.")
+            return MOVED
         tree = git(root, "rev-parse", f"{sha}^{{tree}}")
         sha = git(root, "commit-tree", tree, "-p", now, "-p", sha, "-m", "Join the checked pin and the refreshed manifest marker")
     git(root, "push", "origin", f"{sha}:refs/heads/{target}")

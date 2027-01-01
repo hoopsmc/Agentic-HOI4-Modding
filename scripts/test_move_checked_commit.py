@@ -62,7 +62,7 @@ class MoveCheckedCommit(unittest.TestCase):
             mover.git(self.root, "checkout", "-q", self.base)
             other = self.commit("3" * 40, version, extra)
             mover.git(self.root, "push", "-q", "--force", "origin", f"{other}:refs/heads/main")
-            self.assertEqual(self.moved(), (1, other))
+            self.assertEqual(self.moved(), (mover.MOVED, other))
 
 
 if __name__ == "__main__":
