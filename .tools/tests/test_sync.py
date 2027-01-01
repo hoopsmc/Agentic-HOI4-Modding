@@ -208,6 +208,10 @@ class SourcePackageMirror(unittest.TestCase):
 	def test_round_trip(self):
 		with tempfile.TemporaryDirectory() as folder:
 			mod = Mod(folder, source_package=True)
+			mod.write("CLAUDE.md", "@AGENTS.md\n")
+			mod.write("AGENTS.md", "# Contributors\n")
+			self.assertEqual(mod.run().returncode, 0)
+			self.assertEqual(mod.read("AGENTS.md"), "# Contributors\n")
 			skills = [sys.executable, "-B", str(mod.path(".tools/sync/sync_skills.py")), "--root", str(mod.root)]
 			nothing = subprocess.run(skills + ["--check"], capture_output=True, text=True)
 			self.assertEqual(nothing.returncode, 0)

@@ -150,9 +150,15 @@ def load_registry(root: Path) -> List[Entry]:
     entries: List[Entry] = []
     for row in rows:
         try:
+            outputs = tuple(row.get("outputs", ()))
+            # The source kit imports its contributor guide. Installed mods project theirs.
+            if (row["id"] == "instructions" and (root / "CLAUDE_template.md").is_file()
+                    and (root / "CLAUDE.md").is_file()
+                    and (root / "CLAUDE.md").read_text(encoding="utf-8-sig").strip() == "@AGENTS.md"):
+                outputs = tuple(name for name in outputs if name != "AGENTS.md")
             entry = Entry(
                 id=row["id"], label=row.get("label", row["id"]), script=row["script"], kind=row.get("kind", "generate"),
-                sources=tuple(row.get("sources", ())), inputs=tuple(row["inputs"]), outputs=tuple(row.get("outputs", ())),
+                sources=tuple(row.get("sources", ())), inputs=tuple(row["inputs"]), outputs=outputs,
                 needs=tuple(row.get("needs", ())), item_args=tuple(row.get("item_args", ())),
                 interpreter=tuple(row.get("interpreter", ())), check_args=tuple(row.get("check_args", ("--check",))),
                 root_args=tuple(row.get("root_args", ("--root", "{root}"))),
