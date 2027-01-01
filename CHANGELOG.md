@@ -6,6 +6,7 @@
 - One chat leads a mod: the kit says what a second chat may take, why builders stay in the mod's folder, and how a long chat hands over to a new one.
 - When HOI4 Agent Tools does not know the mod's folder, a mod with its own `CLAUDE.md` is now led to the fix, and never to another mod's `workspaceId`.
 - A check that fails only on errors from before is reported as that: what the new work caused, what was there already, and an offer to repair it.
+- A handful of separate small events or decisions no longer counts as a big request with a plan and a ledger, and a small request in a mod without a wiki does not start one.
 - The docs page and the picture guide name all 57 picture kinds of hoi4-imagegen.
 
 ## package-2026-12-31

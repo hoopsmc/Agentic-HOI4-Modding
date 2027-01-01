@@ -26,7 +26,7 @@ Each ledger feature that needs a deep design still gets its own spec through `ho
 Decide this before building, from the request and the mod's files, and never from the model, the wording or the mod:
 
 - **Big:** the request adds something new that has parts on two or more surfaces (map, country, history, ideas, characters, focus tree, events, decisions, units, technology, art, localisation, interface), such as a nation, a focus tree with its rewards, an event chain with its pictures and effects, or a mechanic with its decisions and screens; or you expect to build more than about five features, or to need more than one sitting.
-- **Small:** it changes something that exists or adds one self-contained thing on one surface: a fix, a rebalance, a rename, one event, one decision, one idea, one localisation block, one icon.
+- **Small:** it changes something that exists or adds one self-contained thing on one surface: a fix, a rebalance, a rename, one event, one decision, one idea, one localisation block, one icon. Its text, picture and hook are no further surfaces. Up to about ten separate pieces of one kind are small too: one first, then the rest (`references/side-by-side.md`, section 2).
 
 A change to the campaign loop, goals or interactions between systems counts as big even on one surface. Scale this workflow to the request. A small one in a mod without a `docs/mod/ledger.json` needs no brief, ledger or gate: do it directly with the owning skill. In a mod that has a ledger, a small request still gets its row (next section). Record the size and the reason in `docs/mod/decisions.md` for a big request, and say it in one line for a small one. When a small request grows past the line while you work, stop and treat it as big.
 
@@ -115,7 +115,7 @@ A blocker is only a true blocker: a decision, asset or approval only the user ca
 ## References
 
 - `references/how-thorough.md`: the first question, the package a very thorough country covers, and the plan as pictures.
-- `references/side-by-side.md`: the common base, the brief of a builder, what each part needs first, and joining the parts.
+- `references/side-by-side.md`: common base, builder's brief, what each part needs first, joining, one leading chat.
 - `references/identity.md`: what makes the mod its own: research by four helpers at minute 0, directions, the signature mechanic, the look sheet and the swap test. Read it before the first message.
 - `references/planning-round.md`: research, creative directions, the choice, the vision, how effort scales, and the three autonomy levels (checkpoints, the default, interactive and autonomous).
 - `references/creative-brief.md`: the living GDD, feature handoff and expansion example.
