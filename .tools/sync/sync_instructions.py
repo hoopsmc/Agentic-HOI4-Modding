@@ -73,6 +73,9 @@ def main(argv: Optional[List[str]] = None) -> int:
             continue
         handled += 1
         text = source.read_text(encoding="utf-8").replace("\r\n", "\n")
+        # A contributor import points in the opposite direction. Never project it over its source.
+        if pair["source"] == "CLAUDE.md" and text.strip() == "@AGENTS.md":
+            continue
         for canonical, _, sources in replacements:
             if (sources is None or pair["source"] in sources) and canonical not in text:
                 print(f"UNUSED: {pair['source']} no longer contains the replacement phrase starting {canonical[:60]!r}; update {CONFIG_NAME}.")

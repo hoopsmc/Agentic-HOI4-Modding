@@ -17,7 +17,7 @@ An installed mod needs `.agents/skills` when it has a `.codex/`, `.gemini/`,
 `.kilo/`, `.devin/`, or `.agents/agents/` folder, and each client-specific mirror
 (`.qoder/skills`, `.grok/skills`, `.kiro/skills`, `.qwen/skills`) when it has
 that client's folder; `--check` reports a missing required mirror. The source
-package (`CLAUDE_template.md` without `CLAUDE.md`) tracks only the canonical
+package (templates with an optional contributor guide) tracks only the canonical
 library, because HOI4 Agentic Setup builds the mirrors at install, so there only
 mirrors that already exist are refreshed.
 
@@ -72,7 +72,10 @@ def canonical_skills(canonical: Path, names: Optional[List[str]]) -> List[Path]:
 
 
 def is_source_package(root: Path) -> bool:
-    return (root / "CLAUDE_template.md").is_file() and not (root / "CLAUDE.md").is_file()
+    guide = root / "CLAUDE.md"
+    return (root / "CLAUDE_template.md").is_file() and (
+        not guide.is_file() or guide.read_text(encoding="utf-8-sig").strip() == "@AGENTS.md"
+    )
 
 
 def required_targets(root: Path) -> List[str]:

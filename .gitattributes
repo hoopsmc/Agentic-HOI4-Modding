@@ -2,3 +2,6 @@
 .tools/py.sh text eol=lf
 .tools/3d_pipeline/meshy_runtime/** text eol=lf
 .tools/quality_baseline.json text eol=lf
+
+/AGENTS.md export-ignore
+/CLAUDE.md export-ignore
