@@ -1,7 +1,7 @@
 {
   "schema_version": "7.0.0",
   "manifest_id": "agentic-hoi4-modding",
-  "generated_for_revision": "16e48758d91fd5eb09c73237e910e09351583644",
+  "generated_for_revision": "339b78e84703c4a4dc83ec7c0166c14678315cca",
   "repository": {
     "provider": "github",
     "owner": "hoopsmc",
@@ -825,8 +825,8 @@
         },
         {
           "path": ".tools/sync/generators.py",
-          "sha256": "cd55933e69f7b794465df655aa6b3ca9c6c5ff31251d630e3ca5b1598b55a614",
-          "size": 21937
+          "sha256": "8982b6810d4ce36bd75f5efcc79fc2c69a0c836a9630348196e308bdec9e40bd",
+          "size": 22385
         },
         {
           "path": ".tools/sync/instruction_projection.json",
@@ -845,13 +845,13 @@
         },
         {
           "path": ".tools/sync/sync_instructions.py",
-          "sha256": "32673ca0eb47398d6c67b91c630cdf10c4fddb2ca736cc35930efb32be7ad514",
-          "size": 4230
+          "sha256": "7e511c6a084007d5d45780026940f96e5750baa75637d6779dfb04bf62e5de06",
+          "size": 4425
         },
         {
           "path": ".tools/sync/sync_skills.py",
-          "sha256": "d72493cc23c738c905d3653bb0cf3cf36f1b607c71e58c6cacc7981c9cc757b8",
-          "size": 9375
+          "sha256": "d5edb6d3521f79a3869e9419e69ea4caee329db8e17c27c9b938ed55494a369e",
+          "size": 9476
         },
         {
           "path": ".tools/tests/fixtures/audits/README.md",
@@ -1230,8 +1230,8 @@
         },
         {
           "path": ".tools/tests/test_sync.py",
-          "sha256": "6434d3de4b82f79f34e1c0e6cb21ebbca43c8f307cd907af79250863a1485ffe",
-          "size": 33404
+          "sha256": "663124d060ed85aaa78ce7cd7c8493916669917a3251929240ad14f3030d59f4",
+          "size": 33600
         },
         {
           "path": ".tools/tests/test_task_budget.py",
