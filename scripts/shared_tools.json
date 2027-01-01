@@ -75,7 +75,7 @@
   },
   ".tools/lib/usage_record.py": {
    "repository": "hoopsmc/hoi4-factory",
-   "sha256": "50b97ade4f2837121675f61879614d1c6d678db081429de5f374b83c7e8ae925",
+   "sha256": "b7c90cb164f117c2d2b21fec6371f3e5dea74879e6afc54f4971f40b2aeb2110",
    "upstream": "improvement/lib/usage_record.py"
   },
   ".tools/requirements-dev.txt": {

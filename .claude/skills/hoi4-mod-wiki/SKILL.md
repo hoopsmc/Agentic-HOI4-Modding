@@ -5,7 +5,7 @@ description: Start or maintain an illustrated player wiki for a mod on setup, fe
 
 # Mod wiki
 
-For engine syntax use the kit's separate `hoi4_wiki` reference through MCP. For the mod itself, maintain a portable player guide and searchable agent reference together. Hosting is optional.
+For engine syntax use the kit's separate `hoi4_wiki` reference through MCP. For the mod itself, maintain a portable player guide and searchable agent reference together. Hosting is optional. In a mod without a wiki a small request (`hoi4-new-mod`, Big or small) does not start one: say in one line that there is no article to update and that you can start the wiki.
 
 ## Reference style
 

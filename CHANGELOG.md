@@ -3,6 +3,15 @@
 ## Unreleased
 
 - New report `.tools/audits/repeated_texts.py`: the titles, sentences and openings a mod's texts use more than once, over the whole mod or only for a new batch. It only informs. The localisation skill says when to run it and where wanted repeats go.
+- For a set of pieces of one kind, such as ten events, the agent finishes one completely, looks at it and repairs it, and only then hands out the others with that one as the example.
+- One chat leads a mod: the kit says what a second chat may take, why builders stay in the mod's folder, and how a long chat hands over to a new one.
+- When HOI4 Agent Tools does not know the mod's folder, a mod with its own `CLAUDE.md` is now led to the fix, and never to another mod's `workspaceId`.
+- A check that fails only on errors from before is reported as that: what the new work caused, what was there already, and an offer to repair it.
+- A handful of separate small events or decisions no longer counts as a big request with a plan and a ledger, and a small request in a mod without a wiki does not start one.
+- HOI4 Agentic Setup no longer refuses an install for about 40 seconds after each change to the kit (#295).
+- The usage record and the picture page work on Python 3.9 again, and a check keeps it that way (#345).
+- A new release of HOI4 Agent Tools, hoi4-imagegen or HOI4 Live Tools reaches the kit also when the kit changed during its checks: the pin workflow starts itself again.
+- The docs page and the picture guide name all 57 picture kinds of hoi4-imagegen.
 
 ## package-2026-12-31
 

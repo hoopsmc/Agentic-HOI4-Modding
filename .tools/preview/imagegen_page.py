@@ -416,8 +416,8 @@ def write_page(root: Path, names: Sequence[str]) -> Path:
 		"<p id='empty'>No candidate with this status.</p><div id='zoom'><img alt=''></div>"
 	)
 	target = store / PAGE
-	target.write_text(frame.page("Image batches", PAGE, body, store=store, header=header, extra_style=EXTRA_STYLE,
-		extra_script=SCRIPT), encoding="utf-8", newline="\n")
+	target.write_bytes(frame.page("Image batches", PAGE, body, store=store, header=header, extra_style=EXTRA_STYLE,
+		extra_script=SCRIPT).encode("utf-8"))
 	listing = store / COPIES
 	listing.mkdir(parents=True, exist_ok=True)
 	(listing / "batches.json").write_bytes((json.dumps(list(names)) + "\n").encode("utf-8"))
