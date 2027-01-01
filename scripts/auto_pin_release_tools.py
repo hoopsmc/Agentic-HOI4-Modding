@@ -126,8 +126,14 @@ def pin_live_tools(root: Path, wanted: str) -> str | None:
     name = f"hoi4-live-tools-{new}.zip"
     size, digest = checked(found, name)
     url = f"https://github.com/{OWNER}/HOI4-Live-Tools/releases/download/v{new}/{name}"
+    native = []
+    for system, target in re.findall(r'^    "(\w+)": \("([a-z0-9_-]+)", "[0-9a-f]{64}", \d+\),$', (root / LIVE).read_text(encoding="utf-8"), re.MULTILINE):
+        bytes_, sha256 = checked(found, f"hoi4-live-native-{new}-{target}.tar.gz")
+        native.append((rf'^    "{system}": \("{target}", "[0-9a-f]{{64}}", \d+\),$', f'    "{system}": ("{target}", "{sha256}", {bytes_}),'))
+    if not native:
+        raise SystemExit(f"{LIVE} names no native runtime")
     edit(root, LIVE, [(r'^RELEASE_VERSION = ".*"$', f'RELEASE_VERSION = "{new}"'), (r'^RELEASE_URL = ".*"$', f'RELEASE_URL = "{url}"'),
-        (r'^RELEASE_SHA256 = ".*"$', f'RELEASE_SHA256 = "{digest}"'), (r"^RELEASE_SIZE = \d+$", f"RELEASE_SIZE = {size}")])
+        (r'^RELEASE_SHA256 = ".*"$', f'RELEASE_SHA256 = "{digest}"'), (r"^RELEASE_SIZE = \d+$", f"RELEASE_SIZE = {size}"), *native])
     old_url = f"https://github.com/{OWNER}/HOI4-Live-Tools/releases/download/v{old}/hoi4-live-tools-{old}.zip"
     text = (root / MANIFEST).read_text(encoding="utf-8")
     block = re.search(rf'"release_version": "{re.escape(old)}",\s*"release_url": "{re.escape(old_url)}",\s*"release_sha256": "[0-9a-f]{{64}}",\s*"release_size": \d+', text)

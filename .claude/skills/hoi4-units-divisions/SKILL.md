@@ -1,6 +1,6 @@
 ---
 name: hoi4-units-divisions
-description: Use when creating or changing Hearts of Iron IV sub-units, division templates, orders of battle (land, naval, air), division names, unit spawning and removal, manpower and sub-unit stats.
+description: Use when creating or changing HOI4 sub-units, division templates, orders of battle (land, naval, air), division names, unit spawning and removal, manpower and sub-unit stats.
 ---
 
 # HOI4 Units, Divisions and Orders of Battle

@@ -1,6 +1,6 @@
 ---
 name: xlsx
-description: Create, edit, analyze, validate, or recalculate mod-maintained XLSX, XLSM, CSV, and TSV files while preserving workbook structure, formulas, formatting, and declared source-of-truth ownership.
+description: Create, edit, analyze, validate, or recalculate mod-maintained XLSX, XLSM, CSV, and TSV files and keep their structure, formulas and formatting.
 ---
 
 # Spreadsheet workflow

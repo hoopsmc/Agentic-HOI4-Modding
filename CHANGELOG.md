@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## package-2027-01-01
+
+- New report `.tools/audits/repeated_texts.py`: the titles, sentences and openings a mod's texts use more than once, over the whole mod or only for a new batch. It only informs. The localisation skill says when to run it and where wanted repeats go.
+- HOI4 Live Tools on x64 Linux: the kit's script installs its native reader, checked against a pinned size and SHA-256, so the agent can read your running game there.
+- The playset report says when one mod's copied file undoes another mod's changes, definition by definition, and lists copied base-game files that change nothing. It also records the parent files your submod carries, so after the parent's update it names exactly the ones to merge again.
+- New: a talk chat (`hoi4-talk`) sorts wishes from questions and ideas, hands the task to the builder with its urgency kept, and answers progress questions. In Claude Code a correction or preference saved in one chat reaches the other running chats at their next step.
+- New skill `hoi4-results-panel` with `.tools/results_panel/`: finished 3D units, portraits, icon sets, windows and pictures on one page of your mod, each beside its reference, with a 3D model you can turn and play. It says when something has not been seen in the game yet.
 - For a set of pieces of one kind, such as ten events, the agent finishes one completely, looks at it and repairs it, and only then hands out the others with that one as the example.
 - One chat leads a mod: the kit says what a second chat may take, why builders stay in the mod's folder, and how a long chat hands over to a new one.
 - When HOI4 Agent Tools does not know the mod's folder, a mod with its own `CLAUDE.md` is now led to the fix, and never to another mod's `workspaceId`.

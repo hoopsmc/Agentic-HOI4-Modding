@@ -47,6 +47,8 @@ def agent_tools(_folder: Path) -> tuple[str, Path]:
 
 def live_tools(_folder: Path) -> tuple[str, Path]:
     script = load(".tools/mcp/bootstrap_hoi4_live_tools.py")
+    if sys.platform == "linux":  # only the native reader, which waits for the game it is pointed at
+        return script.RELEASE_VERSION, script.installed_prefix() / "native" / "hoi4-live-native"
     return script.RELEASE_VERSION, script.installed_prefix() / "app" / ("hoi4-live-tools.cmd" if WINDOWS else "hoi4-live-tools")
 
 
@@ -73,7 +75,8 @@ def imagegen(folder: Path) -> tuple[str, Path]:
 
 def ask(command: Path, folder: Path) -> tuple[str, int]:
     """The version the server reports and how many tools it lists."""
-    server = subprocess.Popen([str(command)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf-8", cwd=folder)
+    connect = ["--connect", str(command.parents[1] / "run" / "current")] if command.name == "hoi4-live-native" else []
+    server = subprocess.Popen([str(command), *connect], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf-8", cwd=folder)
     assert server.stdin and server.stdout
     timer = threading.Timer(TIMEOUT_SECONDS, server.kill)
     timer.start()

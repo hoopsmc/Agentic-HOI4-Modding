@@ -36,7 +36,12 @@ jobs:
           python .tools/sync/generators.py --check
           python .tools/wiki/verify_wiki_snapshot.py --quiet
           python scripts/check_release_package.py
+      # scripts/merge_pull_request.py brings the evidence along, and a second commit would say nothing new.
+      - name: See whether the manifest already describes these files
+        id: manifest
+        run: if python scripts/validate_published_manifests.py --release; then echo "exact=true" >> "$GITHUB_OUTPUT"; fi
       - name: Regenerate exact-revision evidence
+        if: steps.manifest.outputs.exact != 'true'
         run: >-
           python scripts/generate_manifest_evidence.py
           --manifest hoi4-mod-setup.manifest.json

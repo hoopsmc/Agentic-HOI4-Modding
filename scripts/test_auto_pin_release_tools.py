@@ -28,7 +28,8 @@ class AutoPinReleaseTools(unittest.TestCase):
         def fetch(url: str) -> bytes:
             if not url.startswith("https://api.github.com/"):
                 return url.rsplit("/", 1)[1].encode()
-            names = [f"hoi4-live-tools-{version}.zip"] + [f"hoi4-imagegen-v{version}-{triple}.{kind}" for triple in (
+            names = [f"hoi4-live-tools-{version}.zip"] + [f"hoi4-live-native-{version}-{system}.tar.gz" for system in (
+                "macos-arm64", "windows-x86_64", "linux-x86_64")] + [f"hoi4-imagegen-v{version}-{triple}.{kind}" for triple in (
                 "x86_64-pc-windows-msvc", "aarch64-apple-darwin", "x86_64-apple-darwin", "x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu") for kind in ("zip", "tar.gz")]
             assets = [{"name": name, "size": len(name), "browser_download_url": f"https://example.invalid/{name}",
                 "digest": digest or "sha256:" + hashlib.sha256(name.encode()).hexdigest()} for name in names]
@@ -50,6 +51,9 @@ class AutoPinReleaseTools(unittest.TestCase):
         parameters = next(rule for rule in workflow["validation"] if rule["id"] == "live.bootstrap")["parameters"]
         self.assertEqual((parameters["release_version"], parameters["release_size"], parameters["release_sha256"]),
             ("99.0.0", len(name), hashlib.sha256(name.encode()).hexdigest()))
+        for system in ("macos-arm64", "windows-x86_64", "linux-x86_64"):
+            native = f"hoi4-live-native-99.0.0-{system}.tar.gz"
+            self.assertIn(f'("{system}", "{hashlib.sha256(native.encode()).hexdigest()}", {len(native)})', self.texts()[pin.LIVE])
         self.assertIn("Pin HOI4 Live Tools 99.0.0", self.texts()["CHANGELOG.md"])
 
     def test_an_older_or_the_same_release_changes_nothing(self) -> None:

@@ -1,6 +1,6 @@
 ---
 name: hoi4-mtth
-description: Define and use HOI4 MTTH variables safely (base/modifiers, file-scoped constants, and mtth:entry usage in set_variable/set_temp_variable) with guidance for minimizing ai_will_do clutter.
+description: Define and use HOI4 MTTH variables safely (base/modifiers, file-scoped constants, and mtth:entry usage in set_variable/set_temp_variable).
 ---
 
 # HOI4 MTTH Variables

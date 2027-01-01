@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install the pinned HOI4 Live Tools release for the current Windows or macOS user.
+"""Install the pinned HOI4 Live Tools release for the current Windows, macOS or Linux user.
 
 HOI4 Agentic Setup runs this script (``--quiet``) when the HOI4 Live Tools workflow is selected. It downloads the release
 archive named below and the native runtime archive for this system, checks their size and SHA-256 against the pinned
@@ -7,7 +7,7 @@ values, extracts the release into a private temporary folder (no absolute paths,
 members), runs that folder's ``install.py`` with the same Python and the checked runtime archive, and removes the
 temporary folder. ``install.py`` creates ``%LOCALAPPDATA%\\hoi4-live-tools`` on Windows or
 ``~/Library/Application Support/hoi4-live-tools`` on macOS (program, private Python environment, native runtime,
-artifacts), starts the installed server once to confirm it lists its tools, and registers it in the user configuration
+artifacts), or ``~/.local/share/hoi4-live-tools`` on Linux x64 (program and native runtime, which only reads the game), starts the installed server once to confirm it lists its tools, and registers it in the user configuration
 of every coding client it finds. When the pinned version is already installed, the installed copy's ``install.py`` runs
 again instead (it repairs the environment and the registrations without downloading the release archive).
 
@@ -26,6 +26,7 @@ import argparse
 import hashlib
 import json
 import os
+import platform
 from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
@@ -45,6 +46,7 @@ RELEASE_SIZE = 9158888
 # here like the ZIP, because install.py alone would only compare it with the release's own checksum file.
 NATIVE_ARCHIVES = {
     "darwin": ("macos-arm64", "c92bed157a7da650d17b6a8e0984aa45c587443e7b300963bf69fe0b7874dfaa", 17100310),
+    "linux": ("linux-x86_64", "34d08297dfa02f82cc33c5ea09bbd2959d570fcfcfc1794c780be92fa3cb789a", 19768881),
     "win32": ("windows-x86_64", "d2e7878342deda3c733f668883a6aa464664b4eb60178a4a0b7aa02b92b9affd", 12400193),
 }
 ARCHIVE_TOP = f"hoi4-live-tools-{RELEASE_VERSION}"
@@ -85,7 +87,7 @@ def local_app_data() -> Path:
     return Path(base) if base else Path.home() / "AppData" / "Local"
 
 
-SUPPORTED_PLATFORMS = ("win32", "darwin")
+SUPPORTED_PLATFORMS = ("win32", "darwin", "linux")
 
 
 def installed_prefix() -> Path:
@@ -94,6 +96,8 @@ def installed_prefix() -> Path:
         return Path(override)
     if sys.platform == "darwin":
         return Path.home() / "Library" / "Application Support" / "hoi4-live-tools"
+    if sys.platform == "linux":  # the same rule as default_prefix in the release's install.py
+        return Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share") / "hoi4-live-tools"
     return local_app_data() / "hoi4-live-tools"
 
 
@@ -256,7 +260,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--register", choices=("auto", "none"), default="auto", help="register detected user clients, or install runtime only")
     args = parser.parse_args(argv)
     if sys.platform not in SUPPORTED_PLATFORMS:
-        print("HOI4 Live Tools installs on Windows and macOS only.", file=sys.stderr)
+        print("HOI4 Live Tools installs on Windows, macOS and Linux only.", file=sys.stderr)
+        return 2
+    if sys.platform == "linux" and platform.machine() != "x86_64":
+        print("HOI4 Live Tools on Linux needs an x86_64 computer.", file=sys.stderr)
         return 2
     if sys.version_info < (3, 9):
         print(f"HOI4 Live Tools needs Python 3.9 or newer; this is {sys.version.split()[0]}.", file=sys.stderr)

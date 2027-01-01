@@ -1,6 +1,6 @@
 ---
 name: hoi4-diplomacy-war
-description: Use when scripting Hearts of Iron IV diplomacy, factions, subjects, wargoals, war, peace conferences, guarantees, access, opinions, annexation, intelligence operations or state transfers.
+description: Use when scripting HOI4 diplomacy, factions, subjects, wargoals, war, peace conferences, guarantees, access, opinions, annexation, intelligence operations or state transfers.
 ---
 
 # HOI4 Diplomacy and War

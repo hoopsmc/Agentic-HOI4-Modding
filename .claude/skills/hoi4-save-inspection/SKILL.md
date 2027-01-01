@@ -1,6 +1,6 @@
 ---
 name: hoi4-save-inspection
-description: Use when the user supplies or names a Hearts of Iron IV save, or when runtime state would settle what source reading cannot, with a read-only inspector for plain-text saves.
+description: Use when the user supplies or names a HOI4 save, or when runtime state would settle what source reading cannot.
 ---
 
 # HOI4 Save Inspection

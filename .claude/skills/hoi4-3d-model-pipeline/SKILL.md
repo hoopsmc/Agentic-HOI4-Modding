@@ -1,6 +1,6 @@
 ---
 name: hoi4-3d-model-pipeline
-description: Create, rig, animate, convert, export, or repair custom Hearts of Iron IV 3D models and wire them with the game's own counters and sounds, with bespoke counter art as an optional upgrade.
+description: Create, rig, animate, convert, export, or repair custom HOI4 3D models and wire them with the game's own counters and sounds.
 ---
 
 # HOI4 3D Model Pipeline

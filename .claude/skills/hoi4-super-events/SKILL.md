@@ -1,6 +1,6 @@
 ---
 name: hoi4-super-events
-description: Use when designing, researching, wiring or documenting Hearts of Iron IV super-events and their localisation, sourced quote, audio and image handoffs, slots and registration.
+description: Use when designing, researching, wiring or documenting HOI4 super-events and their localisation, sourced quote, audio and image handoffs, slots and registration.
 ---
 
 # HOI4 Super-Events

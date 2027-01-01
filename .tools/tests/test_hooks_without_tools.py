@@ -60,7 +60,7 @@ class HooksInAClone(unittest.TestCase):
 
 	def check_installed(self, shell: str):
 		(self.root / ".tools" / "learn").mkdir(parents=True)
-		for name in ("py.sh", "learn/hook.sh"):
+		for name in ("py.sh", "learn/hook.sh", "learn/news.sh"):
 			(self.root / ".tools" / name).write_text(STAND_IN, encoding="utf-8", newline="\n")
 		for event, command in hooks():
 			result = self.run_hook(shell, command)

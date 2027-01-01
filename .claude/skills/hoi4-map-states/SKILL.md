@@ -1,6 +1,6 @@
 ---
 name: hoi4-map-states
-description: Use when creating, editing or auditing Hearts of Iron IV map and state data, including map files, history/states, strategic regions, buildings, victory points, supply, state scripting, map MCP tools.
+description: Use when creating, editing or auditing HOI4 map and state data, including map files, history/states, strategic regions, buildings, victory points, supply and state scripting.
 ---
 
 # HOI4 Map and States

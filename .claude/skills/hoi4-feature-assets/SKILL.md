@@ -1,6 +1,6 @@
 ---
 name: hoi4-feature-assets
-description: Use when a Hearts of Iron IV mod needs final visual assets such as icons, event images, flags, portraits, UI art or animations, including sourcing, DDS conversion, placement and wiring.
+description: Use when a HOI4 mod needs final visual assets such as icons, event images, flags, portraits, UI art or animations, including sourcing, DDS conversion, placement and wiring.
 ---
 
 # HOI4 Feature Assets

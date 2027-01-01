@@ -1,6 +1,6 @@
 ---
 name: hoi4-focus-trees
-description: Use when designing, implementing, auditing or fixing Hearts of Iron IV national focus trees, including routes, branches, prerequisites, layout, rewards, ideas, AI and localisation.
+description: Use when designing, implementing, auditing or fixing HOI4 national focus trees, including routes, branches, prerequisites, layout, rewards, ideas, AI and localisation.
 ---
 
 # HOI4 Focus Trees

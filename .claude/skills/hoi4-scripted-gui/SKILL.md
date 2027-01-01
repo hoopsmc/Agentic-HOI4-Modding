@@ -1,6 +1,6 @@
 ---
 name: hoi4-scripted-gui
-description: Design, implement, repair, or review Hearts of Iron IV scripted GUI layouts using reference images, native controls, and active MCP live previews throughout construction.
+description: Design, implement, repair, or review HOI4 scripted GUI layouts using reference images, native controls, and active MCP live previews throughout construction.
 ---
 
 # HOI4 Scripted GUI

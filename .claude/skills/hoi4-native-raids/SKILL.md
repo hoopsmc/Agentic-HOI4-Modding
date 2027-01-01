@@ -1,6 +1,6 @@
 ---
 name: hoi4-native-raids
-description: Use when implementing or auditing native Hearts of Iron IV raid types, especially outcome scope, target validation, dispatch, and native costs.
+description: Use when implementing or auditing native HOI4 raid types, especially outcome scope, target validation, dispatch, and native costs.
 ---
 
 # HOI4 Native Raids

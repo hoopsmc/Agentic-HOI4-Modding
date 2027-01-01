@@ -49,7 +49,7 @@ jobs:
       - name: hoi4-imagegen from the archive the manifest names
         run: python scripts/probe_pinned_tools.py imagegen
       - name: HOI4 Live Tools as HOI4 Agentic Setup installs it
-        if: ${{ !cancelled() && runner.os != 'Linux' }}
+        if: ${{ !cancelled() }}
         run: |
           python .tools/mcp/bootstrap_hoi4_live_tools.py --quiet --register none
           python scripts/probe_pinned_tools.py live-tools

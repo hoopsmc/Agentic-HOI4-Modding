@@ -54,9 +54,9 @@ class PlaysetReportTest(unittest.TestCase):
 		path.parent.mkdir(parents=True, exist_ok=True)
 		path.write_bytes(text.encode("utf-8"))
 
-	def run_tool(self, *mods):
+	def run_tool(self, *mods, extra=()):
 		out = self.base / "report.json"
-		args = [sys.executable, "-B", str(TOOL), "--game", str(self.games), "--subject", "Subject", "--baseline", "--json", str(out)]
+		args = [sys.executable, "-B", str(TOOL), "--game", str(self.games), "--subject", "Subject", "--baseline", "--json", str(out), *extra]
 		for mod in mods:
 			args += ["--mod", str(self.base / mod)]
 		done = subprocess.run(args, capture_output=True, text=True, timeout=120)
@@ -117,6 +117,28 @@ class PlaysetReportTest(unittest.TestCase):
 	def test_loading_the_subject_first_lets_replace_path_remove_its_events(self):
 		report = self.run_tool("subject", "parent")
 		self.assertIn("events/s_events.txt (from Subject)", report["replace_path_removed"]["Parent"])
+
+	def test_a_copied_vanilla_file_that_undoes_another_mod_is_named(self):
+		ideas = "ideas = {\n\tcountry = {\n\t\tcoal = { cost = %s }\n\t\tsteel = { cost = %s }\n\t\tiron = { cost = %s }\n\t}\n}\n"
+		self.put(self.games, "common/ideas/00_ideas.txt", ideas % (1, 1, 1))
+		self.put(self.base / "other", "descriptor.mod", 'name = "Other"\nversion = "1.0"\n')
+		self.put(self.base / "other", "common/ideas/00_ideas.txt", ideas % (5, 5, 1))
+		self.put(self.base / "subject", "common/ideas/00_ideas.txt", ideas % (1, 7, 7))
+		report = self.run_tool("other", "subject")
+		self.assertEqual(report["lost_changes"]["common/ideas/00_ideas.txt"],
+			{"Other": {"reverted": ["ideas/country/coal"], "both_changed": ["ideas/country/steel"]}})
+		self.assertEqual(report["untouched_copies"], {"Subject": ["events/Generic.txt"]})
+
+	def test_after_a_parent_update_only_the_files_to_merge_again_are_named(self):
+		record = self.base / "parents.json"
+		path = "common/country_tags/00_countries.txt"
+		self.put(self.base / "subject", path, 'RUS = "countries/Russia.txt"\n')
+		self.run_tool("parent", "subject", extra=("--record", str(record)))
+		self.assertEqual(list(json.loads(record.read_text(encoding="utf-8"))["Parent"]["files"]), [path])
+		self.put(self.base / "parent", path, 'RUS = "countries/Russia.txt"\nPOL = "countries/Poland.txt"\n')
+		self.put(self.base / "parent", "events/Parent.txt", "add_namespace = changed\n")
+		change = self.run_tool("parent", "subject", extra=("--since", str(record)))["parent_changes"]["Parent"]
+		self.assertEqual((change["changed"], change["added"], change["removed"]), ([path], [], []))
 
 
 if __name__ == "__main__":

@@ -20,6 +20,13 @@ Report:
    `dynamic_modifier`, `state`). With `--baseline`, ids already unresolved with the subject on the base game and the parents its
    `dependencies` name are listed apart, because those are the subject's own gaps, not the playset's.
 
+4. lost_changes: where two mods carry the same file, the definitions an earlier mod changed or added and the winning file does
+   not carry. `reverted` means the winner still has the base game's text, so a copied vanilla file undoes the other mod without
+   a word. `both_changed` needs a merge by hand. `untouched_copies` lists files of a subject that equal the base game's: delete
+   them, they can only undo other mods.
+5. parents: with `--record <file>`, the version and the hash of every parent file the subjects also carry are saved there. With
+   `--since <file>`, `parent_changes` lists what changed since, which are the files to merge again after a parent's update.
+
 usage: python -B .tools/audits/playset_report.py --game <dir> --mod <dir> [--mod <dir> ...] --subject <mod name> [--baseline] --json out.json
 """
 
@@ -84,6 +91,87 @@ def effective(sources: List[Source]) -> Tuple[Dict[str, Tuple[str, Path]], Dict[
 			providers[rel].append((source.name, path))
 			winner[rel] = (source.name, path)
 	return winner, providers, removed
+
+
+def text_hash(path: Path) -> str:
+	"""Hash without line ends, so a copy saved on another system still counts as the same."""
+	return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+CONTAINERS = {"ideas", "technologies", "ideologies", "focus_tree", "guiTypes", "spriteTypes", "objectTypes", "state", "characters"}
+
+
+def entries(path: Path) -> Dict[str, object]:
+	"""Each definition of a script file under a name that two versions of the file share, without line numbers."""
+	found: Dict[str, object] = {}
+
+	def plain(value: object) -> object:
+		return [(k, op, plain(v)) for k, op, v, _ in value] if isinstance(value, list) else value
+
+	def walk(items: List[clausewitz.Node], prefix: str, depth: int) -> None:
+		for key, _, value, _ in items:
+			if key is None:
+				continue
+			if isinstance(value, list) and (key in CONTAINERS or prefix == "ideas/") and depth < 3:
+				walk(value, f"{prefix}{key}/", depth + 1)
+				continue
+			ident = next((v for k, _, v, _ in children(value) if k in ("id", "name") and isinstance(v, str)), None)
+			name = f"{prefix}{key}" + (f" {ident}" if ident else "")
+			number = 2
+			while name in found:
+				name, number = f"{name.split(' #')[0]} #{number}", number + 1
+			found[name] = plain(value)
+
+	walk(nodes(path), "", 0)
+	return found
+
+
+def lost_changes(rel: str, provs: List[Tuple[str, Path]]) -> Dict[str, Dict[str, List[str]]]:
+	"""Per earlier mod, what it changed in this file and the winning file does not carry."""
+	if len(provs) < 3 or provs[0][0] != "base game" or not rel.endswith((".txt", ".gui", ".gfx")):
+		return {}
+	hashes = [text_hash(path) for _, path in provs]
+	try:
+		base, last = entries(provs[0][1]), entries(provs[-1][1])
+		out: Dict[str, Dict[str, List[str]]] = {}
+		for (source, path), digest in list(zip(provs, hashes))[1:-1]:
+			if digest in (hashes[0], hashes[-1]):
+				continue
+			mine = entries(path)
+			changed = [name for name in {**base, **mine} if mine.get(name) != base.get(name) and last.get(name) != mine.get(name)]
+			lost = {"reverted": [n for n in changed if last.get(n) == base.get(n)], "both_changed": [n for n in changed if last.get(n) != base.get(n)]}
+			if changed:
+				out[source] = {kind: names for kind, names in lost.items() if names}
+		return out
+	except RecursionError:
+		return {}
+
+
+def parents(sources: List[Source], subjects: List[str]) -> Dict[str, Dict[str, object]]:
+	"""Version and hashes of the files that a subject carries too, for each mod that is not a subject."""
+	carried = {rel for s in sources if s.name in subjects for rel in files_of(s.root)}
+	out: Dict[str, Dict[str, object]] = {}
+	for source in sources[1:]:
+		if source.name in subjects:
+			continue
+		text = read(source.root / "descriptor.mod") if (source.root / "descriptor.mod").is_file() else ""
+		version = re.search(r'^\s*version\s*=\s*"([^"]*)"', text, re.M)
+		out[source.name] = {"version": version.group(1) if version else "",
+			"files": {rel: text_hash(path) for rel, path in sorted(files_of(source.root).items()) if rel in carried}}
+	return out
+
+
+def parent_changes(old: Dict[str, Dict[str, object]], new: Dict[str, Dict[str, object]]) -> Dict[str, Dict[str, object]]:
+	out: Dict[str, Dict[str, object]] = {}
+	for name, now in new.items():
+		before = old.get(name)
+		if before is None:
+			out[name] = {"not_recorded": True}
+			continue
+		was, files = before["files"], now["files"]
+		out[name] = {"version": [before["version"], now["version"]], "changed": [f for f in files if f in was and was[f] != files[f]],
+			"added": [f for f in files if f not in was], "removed": [f for f in was if f not in files]}
+	return out
 
 
 def read(path: Path) -> str:
@@ -309,6 +397,31 @@ def references(root: Path, known: Dict[str, Set[str]], documented: Optional[Set[
 	return out
 
 
+def unresolved(subject: str, sources: List[Source], game: Path, known: Dict[str, Set[str]], effective_ids: Dict[str, Set[str]], baseline: bool) -> Dict[str, Dict[str, object]]:
+	"""What the subject names and the playset does not define, apart from what it already misses without the other mods."""
+	root = next(s.root for s in sources if s.name == subject)
+	refs = references(root, known, builtins(game))
+	base_ids: Dict[str, Set[str]] = {}
+	if baseline:
+		# the subject on the base game plus the parents its descriptor names in `dependencies`
+		me = next(s for s in sources if s.name == subject)
+		bw, _, _ = effective([s for s in sources if s is sources[0] or s is me or s.name in me.depends])
+		bd = definitions(bw)
+		base_ids = {kind: set(ids) for kind, ids in bd.items()}
+		base_ids["scripted_call"] = base_ids.get("scripted_effect", set()) | base_ids.get("scripted_trigger", set())
+	miss: Dict[str, Dict[str, object]] = {}
+	for kind, ids in refs.items():
+		gone = {i: sites for i, sites in ids.items() if i not in effective_ids.get(kind, set())}
+		if not gone:
+			continue
+		own_gap = {i for i in gone if baseline and i not in base_ids.get(kind, set())}
+		miss[kind] = {
+			"playset_breaks": {i: {"uses": len(s), "first": s[:3]} for i, s in sorted(gone.items()) if i not in own_gap},
+			"already_missing_on_base_game": sorted(own_gap),
+		}
+	return miss
+
+
 def main() -> int:
 	ap = argparse.ArgumentParser()
 	ap.add_argument("--game", type=Path, required=True)
@@ -316,6 +429,8 @@ def main() -> int:
 	ap.add_argument("--subject", action="append", default=[])
 	ap.add_argument("--baseline", action="store_true")
 	ap.add_argument("--json", type=Path, required=True)
+	ap.add_argument("--record", type=Path)
+	ap.add_argument("--since", type=Path)
 	a = ap.parse_args()
 	sources = [Source("base game", a.game, [])]
 	for root in a.mod:
@@ -331,6 +446,9 @@ def main() -> int:
 		digest = hashlib.sha256(win_path.read_bytes()).hexdigest()
 		losers = [{"source": s, "identical": hashlib.sha256(p.read_bytes()).hexdigest() == digest} for s, p in provs[:-1]]
 		files.append({"path": rel, "winner": win_source, "losers": losers})
+	lost = {rel: found for rel, provs in sorted(providers.items()) if rel in winner for found in [lost_changes(rel, provs)] if found}
+	untouched = {subject: sorted(rel for rel, provs in providers.items() if provs and provs[0][0] == "base game"
+		for name, path in provs[1:] if name == subject and text_hash(path) == text_hash(provs[0][1])) for subject in a.subject}
 	overlaps = {kind: {i: srcs for i, srcs in ids.items() if len({s for s, _ in srcs}) > 1}
 		for kind, ids in defs.items()}
 	overlaps = {k: v for k, v in overlaps.items() if v}
@@ -342,36 +460,24 @@ def main() -> int:
 		for kind, ids in definitions({rel: ("x", p) for rel, p in files_of(root).items()}).items():
 			known[kind] |= set(ids)
 	report = {"order": [s.name for s in sources], "files": files,
-		"replace_path_removed": {k: v for k, v in removed.items()}, "definition_overlaps": overlaps, "unresolved": {}}
+		"replace_path_removed": {k: v for k, v in removed.items()}, "definition_overlaps": overlaps, "lost_changes": lost,
+		"untouched_copies": {name: paths for name, paths in untouched.items() if paths}, "unresolved": {}}
+	if a.since:
+		report["parent_changes"] = parent_changes(json.loads(a.since.read_text(encoding="utf-8")), parents(sources, a.subject))
+	if a.record:
+		a.record.parent.mkdir(parents=True, exist_ok=True)
+		a.record.write_bytes((json.dumps(parents(sources, a.subject), indent=1) + "\n").encode("utf-8"))
 	effective_ids = {kind: set(ids) for kind, ids in defs.items()}
 	effective_ids["scripted_call"] = effective_ids.get("scripted_effect", set()) | effective_ids.get("scripted_trigger", set())
 	for subject in a.subject:
-		root = next(s.root for s in sources if s.name == subject)
-		refs = references(root, known, builtins(a.game))
-		base_ids: Dict[str, Set[str]] = {}
-		if a.baseline:
-			# the subject on the base game plus the parents its descriptor names in `dependencies`
-			me = next(s for s in sources if s.name == subject)
-			bw, _, _ = effective([s for s in sources if s is sources[0] or s is me or s.name in me.depends])
-			bd = definitions(bw)
-			base_ids = {kind: set(ids) for kind, ids in bd.items()}
-			base_ids["scripted_call"] = base_ids.get("scripted_effect", set()) | base_ids.get("scripted_trigger", set())
-		miss: Dict[str, Dict[str, object]] = {}
-		for kind, ids in refs.items():
-			gone = {i: sites for i, sites in ids.items() if i not in effective_ids.get(kind, set())}
-			if not gone:
-				continue
-			own_gap = {i for i in gone if a.baseline and i not in base_ids.get(kind, set())}
-			miss[kind] = {
-				"playset_breaks": {i: {"uses": len(s), "first": s[:3]} for i, s in sorted(gone.items()) if i not in own_gap},
-				"already_missing_on_base_game": sorted(own_gap),
-			}
-		report["unresolved"][subject] = miss
+		report["unresolved"][subject] = unresolved(subject, sources, a.game, known, effective_ids, a.baseline)
 	a.json.parent.mkdir(parents=True, exist_ok=True)
 	a.json.write_bytes((json.dumps(report, indent=1, sort_keys=True)).encode("utf-8"))
 	summary = {k: len(v) for k, v in report.items() if isinstance(v, (list, dict)) and k not in ("unresolved", "order")}
 	print("order:", " > ".join(report["order"]))
 	print("summary:", summary, "removed:", {k: len(v) for k, v in removed.items()})
+	for name, change in report.get("parent_changes", {}).items():
+		print(f"{name} since the record:", change)
 	for subject, miss in report["unresolved"].items():
 		print(subject, {k: (len(v["playset_breaks"]), sum(x["uses"] for x in v["playset_breaks"].values()), len(v["already_missing_on_base_game"])) for k, v in miss.items()})
 	return 0

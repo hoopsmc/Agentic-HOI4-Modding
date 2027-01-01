@@ -1,6 +1,6 @@
 ---
 name: hoi4-text-audio-research
-description: Use when a Hearts of Iron IV mod task needs sourced quotes, cultural remarks, slogans, title-like references, public-domain text, licensed music, sound cues, or audio source documentation.
+description: Use when a HOI4 mod task needs sourced quotes, cultural remarks, slogans, public-domain text, licensed music, sound cues, or audio source documentation.
 ---
 
 # HOI4 Text and Audio Research
