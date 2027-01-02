@@ -118,7 +118,7 @@ Leave out connections that feel artificial. Optional registry hooks, debug menus
 
 ### Feasibility check
 
-Before the spec commits to a mechanic, confirm with the reference tools, the game's documentation and vanilla precedent that each hook, effect, trigger and scope it relies on exists in the installed game and fires where the design needs it, and trace the real setters of every flag or variable the design reads. Record the result beside the spec item with its evidence tag: `[game-tested <version>]`, `[vanilla-confirmed <version>]`, `[docs]` or `[unverified]`. A mechanic that cannot be confirmed stays `[unverified]` and becomes a consultation question with a fallback, not a silent assumption.
+Before the spec commits to a mechanic, confirm with the reference tools, the game's documentation and vanilla precedent that each hook, effect, trigger and scope it relies on exists in the installed game and fires where the design needs it, and trace the real setters of every flag or variable the design reads. Record the result beside the spec item with its evidence tag: `[game-tested <version>]`, `[vanilla-confirmed <version>]`, `[docs]` or `[unverified]`. Design the strongest version first. "The engine cannot do this" needs the game version, the test and its result. Without them a mechanic stays `[unverified]`, and the smallest test that settles it is the first task of the plan. When a limit holds, record it with version and date and reach the same experience for the player by another route ([approach and references](approach-and-references.md)).
 
 
 ## 7. Depth and hidden connections

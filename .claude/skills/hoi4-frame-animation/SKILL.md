@@ -18,6 +18,8 @@ Always apply these rules:
 
 Work in this order: plan (`frame-planning`), produce (`frame-production-and-sheet`), package and hand off (`package-naming-and-gfx-handoff`), add `leader-portrait-overlays` when the animation sits over a leader portrait, and pass `quality-gates` before reporting completion.
 
+**Before the first sample:** open two to five real examples and name what each gives ([how](../hoi4-feature-planning/references/approach-and-references.md#4-references-that-were-opened)). One sample that settles the direction comes before volume.
+
 ## Reference map
 
 - [Source frames, brief and frame plan](references/frame-planning.md): Read before writing the animation brief or frame plan, or when judging whether a frame counts as real source art. Covers: What counts as a real source frame; Required animation brief; Frame plan.

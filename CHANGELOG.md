@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- New skill `hoi4-lua`: write a mod's logic in Lua with HOI4 Script Extender 0.4.0. It says when Lua beats script, how the two call each other, and brings every call and eight worked examples, from a reward to a monster's road. Windows from Lua wait for the extender's next repair, and the skill says so.
+- The `hoi4-script-extender` skill covers 0.4.0 as a whole: all abilities with what was seen in the game, how to choose between script, the extender and Lua, and an honest answer for players without it instead of a weaker copy of each feature.
+- Planning questions the approach first: what a plan rests on, which accepted limit was never tried, three ways that really differ in play, and examples that were opened with what each gives. The planner, the completion auditor and the brief for helpers follow it.
 - Pin HOI4 Blender Tools 0.1.2 (was 0.1.1).
 - The kit picks up every new release of our tools by itself. HOI4 Blender Tools is now included, with its checksum and a real installation before the change goes live.
 - Pin HOI4 Live Tools 1.7.0 (was 1.6.0).

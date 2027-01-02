@@ -1,6 +1,6 @@
 ---
 name: hoi4-3d-model-pipeline
-description: "Creates, rigs, animates, processes, exports, audits, and documents bounded HOI4 3D model packages from one approved source-informed picture per geometry task. The default route is Tripo in the user's own browser (by hand or through Claude in Chrome, no API and no key), then the Blender HOI4 adapter and HOI4 Blender Tools. Meshy is an optional provider kept only for jobs made before the Tripo route. A custom unit is complete on the game's own counters and sounds, and bespoke counter art is an optional upgrade. Does not perform final gameplay, GFX, or sound-definition wiring or claim in-game completion."
+description: "Creates, rigs, animates, processes, exports, audits, and documents bounded HOI4 3D model packages from one approved source-informed picture per geometry task. The default route is Tripo in the user's own browser, then the Blender HOI4 adapter and HOI4 Blender Tools. A custom unit is complete on the game's own counters and sounds, and bespoke counter art is an optional upgrade. Does not perform final gameplay, GFX, or sound-definition wiring or claim in-game completion."
 model: sonnet
 effort: high
 ---

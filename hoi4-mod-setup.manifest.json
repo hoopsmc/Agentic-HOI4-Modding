@@ -2495,6 +2495,7 @@
           "hoi4-comfyui*/**",
           "hoi4-live-playtest/**",
           "hoi4-portrait-production*/**",
+          "hoi4-lua/**",
           "hoi4-script-extender/**",
           "hoi4-super-events*/**"
         ]
@@ -8122,6 +8123,7 @@
           "hoi4-comfyui*/**",
           "hoi4-live-playtest/**",
           "hoi4-portrait-production*/**",
+          "hoi4-lua/**",
           "hoi4-script-extender/**",
           "hoi4-super-events*/**"
         ]
@@ -13781,6 +13783,7 @@
         "kind": "tree",
         "path": ".claude/skills",
         "include": [
+          "hoi4-lua/**",
           "hoi4-script-extender/**"
         ],
         "exclude": [
@@ -19026,6 +19029,7 @@
         "kind": "tree",
         "path": ".claude/skills",
         "include": [
+          "hoi4-lua/**",
           "hoi4-script-extender/**"
         ],
         "exclude": [
@@ -19044,7 +19048,20 @@
         "existing Script Extender skill with the same path"
       ],
       "conflict_policy": "replace_if_unmodified",
-      "validation": [],
+      "validation": [
+        {
+          "id": "extender.release",
+          "severity": "info",
+          "kind": "exists",
+          "target": ".claude/skills/hoi4-script-extender/SKILL.md",
+          "parameters": {
+            "release_version": "0.4.0",
+            "release_url": "https://github.com/hoopsmc/hoi4-script-extender/releases/download/v0.4.0/hoi4-script-extender-0.4.0-windows-x64.zip",
+            "release_sha256": "e1f729d333db6e626e4146836caa92a7f0b989dc524c10f67782540023ebf285",
+            "release_size": 33240490
+          }
+        }
+      ],
       "update": {
         "strategy": "replace_if_unmodified",
         "remove_obsolete": true,
@@ -22050,6 +22067,7 @@
           "hoi4-comfyui*/**",
           "hoi4-live-playtest/**",
           "hoi4-portrait-production*/**",
+          "hoi4-lua/**",
           "hoi4-script-extender/**",
           "hoi4-super-events*/**"
         ]
@@ -27575,6 +27593,7 @@
         "kind": "tree",
         "path": ".claude/skills",
         "include": [
+          "hoi4-lua/**",
           "hoi4-script-extender/**"
         ],
         "exclude": [
@@ -27710,6 +27729,7 @@
           "hoi4-comfyui*/**",
           "hoi4-live-playtest/**",
           "hoi4-portrait-production*/**",
+          "hoi4-lua/**",
           "hoi4-script-extender/**",
           "hoi4-super-events*/**"
         ]
@@ -33235,6 +33255,7 @@
         "kind": "tree",
         "path": ".claude/skills",
         "include": [
+          "hoi4-lua/**",
           "hoi4-script-extender/**"
         ],
         "exclude": [
@@ -33370,6 +33391,7 @@
           "hoi4-comfyui*/**",
           "hoi4-live-playtest/**",
           "hoi4-portrait-production*/**",
+          "hoi4-lua/**",
           "hoi4-script-extender/**",
           "hoi4-super-events*/**"
         ]
@@ -38895,6 +38917,7 @@
         "kind": "tree",
         "path": ".claude/skills",
         "include": [
+          "hoi4-lua/**",
           "hoi4-script-extender/**"
         ],
         "exclude": [
@@ -39030,6 +39053,7 @@
           "hoi4-comfyui*/**",
           "hoi4-live-playtest/**",
           "hoi4-portrait-production*/**",
+          "hoi4-lua/**",
           "hoi4-script-extender/**",
           "hoi4-super-events*/**"
         ]
@@ -44555,6 +44579,7 @@
         "kind": "tree",
         "path": ".claude/skills",
         "include": [
+          "hoi4-lua/**",
           "hoi4-script-extender/**"
         ],
         "exclude": [

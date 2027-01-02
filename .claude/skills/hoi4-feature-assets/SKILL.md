@@ -27,6 +27,8 @@ Generated source art: read [generation-and-review.md](references/generation-and-
 
 Before reporting an asset package or goal complete, read `completion-checklist.md`, which holds the coverage audit and the final checklist, and the "Super Events images" rules. Before declaring the whole feature complete, also run the workspace cleanup in `workspace-lfs-and-portrait-archive.md`.
 
+**Before the first sample:** open two to five real examples and name what each gives ([how](../hoi4-feature-planning/references/approach-and-references.md#4-references-that-were-opened)). One sample that settles the direction comes before volume.
+
 ## Previews
 
 Concepts, generated assets and their in-place renders are recorded with `.tools/preview/preview.py` under their own kinds (`concept`, `generated`, `rendered`), checked against the brief and shown with the kind label: `hoi4-project-rules/references/previews.md`.

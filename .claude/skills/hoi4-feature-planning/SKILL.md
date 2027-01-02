@@ -19,6 +19,7 @@ This file is a router. It keeps the preconditions and the rules that apply to ev
 
 Always apply:
 
+- For every larger plan, question the approach before you fix it: what it rests on, which limit was never tried, at least three really different ways for the central mechanic, and examples you opened with what each gives (`approach-and-references.md`).
 - Give text direction, never pasteable localisation, sample lines or draft wording (`spec-style-and-text-direction.md`).
 - Before committing to a mechanic, confirm it exists in the installed game and tag the evidence `[game-tested <version>]`, `[vanilla-confirmed <version>]`, `[docs]` or `[unverified]` ("Feasibility check" in `exploration-depth-and-feasibility.md`).
 - Every major spec needs achievements, an asset plan for everything visible, a real AI section, dynamic values instead of fixed ones, costs beyond political and command power, and effects strong enough to be felt (`achievements-and-asset-coverage.md`, `mechanics-costs-ai-and-effects.md`).
@@ -31,6 +32,7 @@ Final step: before writing the final prompt files and before the final response 
 
 ## Reference map
 
+- [Question the approach, start from real examples](references/approach-and-references.md): Read once for every larger plan, before the design is fixed. Covers: What the plan rests on; Limits nobody tried; Different ways before one is chosen; References that were opened.
 - [Exploration, depth and feasibility](references/exploration-depth-and-feasibility.md): Read while expanding a rough idea into a deep design, and before the spec commits to any mechanic. Covers: Depth standard; Research depth standard; What the specification should explore; Mod system awareness; Depth and hidden connections.
 - [Spec style and text direction](references/spec-style-and-text-direction.md): Read before writing tone and presentation direction, option humour and irony direction, or any other player-facing text direction in a spec. Covers: Writing style.
 - [Branching and escalation design](references/branching-and-escalation-design.md): Read before mapping decisions, rare variants, branches, baseline stages, escalation variants or escalation text. Covers: Full decision, rare variant, and branch mapping; Baseline stages and escalation variants; Escalation and uncertainty.

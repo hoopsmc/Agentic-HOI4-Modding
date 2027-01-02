@@ -48,7 +48,7 @@ Open matching skills before work:
 - `hoi4-debug-playtest`: only when the user names it or authorizes autonomous desktop playtesting.
 - What each skill covers: `skill-routing.md`.
 <!-- HOI4_MOD_SETUP:COMPONENT:workflow.script_extender:START -->
-- `hoi4-script-extender`: any `hse_` name or wish beyond normal script. Keep a fallback unless the user made the extender required.
+- `hoi4-script-extender`: design with it where normal script is the limit. `hoi4-lua`: logic that scores, sorts or searches.
 <!-- HOI4_MOD_SETUP:COMPONENT:workflow.script_extender:END -->
 
 <!-- HOI4_MOD_SETUP:COMPONENT:workflow.live_testing:START -->

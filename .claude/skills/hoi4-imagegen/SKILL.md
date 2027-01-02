@@ -7,6 +7,8 @@ description: Use when making or replacing HOI4 mod art (icons, event pictures, p
 
 Use the `hoi4_imagegen` MCP (tools `hoi4.image_*`). It owns canvas sizes, alpha, margins, DDS or TGA export, naming, versions and provenance, and it runs the processing of every family itself: the report card with its fixed shadow, the achievement triplet, the advisor card from the kit template, the portrait crop with the bundled YuNet detector, the flag ladder, the focus `_shine` sprite, frame strips, and a flat opaque picture for the opaque families. Do not build a second image pipeline, do not run the kit's Python tools by hand for an asset the tool makes, and do not write DDS files or sprite names by hand. HOI4 Agentic Setup installs the binary and the project MCP entry; the command-line `hoi4-imagegen` is in `.tools/image_generation/hoi4-imagegen/<release folder>/`, not on `PATH`. The facts here are those of release v1.0.3; `hoi4.image_families` is the live list. `hoi4-feature-assets` keeps the source rules, naming and handoff rules this loop follows.
 
+**Before the first sample:** open two to five real examples and name what each gives ([how](../hoi4-feature-planning/references/approach-and-references.md#4-references-that-were-opened)). One sample that settles the direction comes before volume.
+
 ## Previews
 
 Record each candidate you show as a `generated` preview (a concept as `concept`) with `.tools/preview/preview.py`, so the user sees its kind and the project gallery keeps it: `hoi4-project-rules/references/previews.md`.

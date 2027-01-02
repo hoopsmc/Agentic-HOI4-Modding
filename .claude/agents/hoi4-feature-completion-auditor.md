@@ -35,6 +35,8 @@ Each `SKILL.md` named below is a router. Open the `references/` files it points 
 - Relevant system skills for surfaces touched by the feature.
 
 Audit for:
+- a limit the plan, the spec or a report accepted without a try: "not possible in HOI4" with no game version, no place looked at and no test, or a weaker stand-in where script, the Script Extender or Lua could do the real thing. Name the limit, where you looked and the cheapest try (`approach-and-references.md` in hoi4-feature-planning)
+- references that were named and not opened, or that gave the design nothing
 - spec requirements not implemented
 - accepted plans under docs/plans that were not implemented, queued with a reason, rejected with a reason, or promoted into docs/specs
 - feature surfaces, event chains where present, documentation, tracking, optional registry gaps, and explicitly scoped external record gaps

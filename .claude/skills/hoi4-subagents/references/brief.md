@@ -33,10 +33,12 @@ Wanted:
 - Own idea, optional: <free to drop>
 - Unknown: <open points and what to assume>
 Context: <mod root, files to read first, exact errors, what was already checked or ruled out>
+Way: <the way chosen and why, what it rests on and how sure that is, the ways not taken, the examples opened and what each gives>
 Limits: <what may change, what stays as it is, who else works on which files>
 Done when: <what anyone can observe>
 Proof: <the command or page that shows it>
 If the request or a suggestion looks wrong, say so once, with the reason, and say what you would do instead. Then build what is fixed.
+A limit named here without a try is an assumption. If you find a way past it, say so before you build around it.
 ```
 
 Before sending, read the user's messages once more against the list: each wish has its line, and none became weaker.

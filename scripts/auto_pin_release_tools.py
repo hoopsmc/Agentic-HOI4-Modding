@@ -1,7 +1,8 @@
-"""Move the kit's pin of hoi4-imagegen, HOI4 Live Tools and HOI4 Blender Tools to their latest published release.
+"""Move the kit's pin of hoi4-imagegen, HOI4 Live Tools, HOI4 Blender Tools and HOI4 Script Extender to their latest published release.
 
     python scripts/auto_pin_release_tools.py [--imagegen latest|X.Y.Z|keep] [--live-tools latest|X.Y.Z|keep]
-        [--blender-tools latest|X.Y.Z|keep] [--github-output FILE]
+        [--blender-tools latest|X.Y.Z|keep]
+        [--script-extender latest|X.Y.Z|keep] [--github-output FILE]
 
 The tools are plain release files, so the pin is a version, a link, a size and a SHA-256 per file. Every file is downloaded and
 has to match the SHA-256 that GitHub states for it. A draft, a prerelease or an older version is never taken. Used by
@@ -170,16 +171,40 @@ def pin_blender_tools(root: Path, wanted: str) -> str | None:
     return new
 
 
+def pin_script_extender(root: Path, wanted: str) -> str | None:
+    """The kit installs no extender. HOI4 Agentic Setup reads the newest release from the rule `extender.release` of the manifest."""
+    text = (root / MANIFEST).read_text(encoding="utf-8")
+    block = re.search(r'"id": "extender\.release",.*?\n        \}', text, re.DOTALL)
+    if not block:
+        raise SystemExit(f"{MANIFEST} has no rule extender.release")
+    old = re.search(r'"release_version": "([^"]+)"', block[0])[1]
+    found = release("hoi4-script-extender", wanted, old)
+    if found is None:
+        return None
+    new = found["version"]
+    name = f"hoi4-script-extender-{new}-windows-x64.zip"
+    size, digest = checked(found, name)
+    fresh = re.sub(r'(?<="release_version": ")[^"]+', new, block[0])
+    fresh = re.sub(r'(?<="release_url": ")[^"]+', f"https://github.com/{OWNER}/hoi4-script-extender/releases/download/v{new}/{name}", fresh)
+    fresh = re.sub(r'(?<="release_sha256": ")[^"]+', digest, fresh)
+    fresh = re.sub(r'(?<="release_size": )\d+', str(size), fresh)
+    (root / MANIFEST).write_text(text.replace(block[0], fresh, 1), encoding="utf-8", newline="\n")
+    note(root, f"Name HOI4 Script Extender {new} as the version to install (was {old}).")
+    return new
+
+
 def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     parser.add_argument("--imagegen", default="latest", help="latest, X.Y.Z or keep")
     parser.add_argument("--live-tools", default="latest", help="latest, X.Y.Z or keep")
     parser.add_argument("--blender-tools", default="latest", help="latest, X.Y.Z or keep")
+    parser.add_argument("--script-extender", default="latest", help="latest, X.Y.Z or keep")
     parser.add_argument("--github-output", type=Path)
     arguments = parser.parse_args(argv)
     done = []
     for label, wanted, pin in (("hoi4-imagegen", arguments.imagegen, pin_imagegen), ("HOI4 Live Tools", arguments.live_tools, pin_live_tools),
-            ("HOI4 Blender Tools", arguments.blender_tools, pin_blender_tools)):
+            ("HOI4 Blender Tools", arguments.blender_tools, pin_blender_tools),
+            ("HOI4 Script Extender", arguments.script_extender, pin_script_extender)):
         version = None if wanted == "keep" else pin(root, wanted)
         if version:
             done.append(f"{label} {version}")

@@ -1,6 +1,6 @@
 # HOI4 modding kit
 
-Agentic HOI4 Modding is installed in this mod. `CLAUDE.md` normally holds its rules. If yours has a section "Required Reading Before Any Change", you have them and this file adds nothing.
+This folder is a mod with Agentic HOI4 Modding, or the kit's own source, whose rules are in `AGENTS.md`. `CLAUDE.md` normally holds its rules. If yours has a section "Required Reading Before Any Change", you have them and this file adds nothing.
 
 If it has not, the mod kept its own `CLAUDE.md`. That file wins wherever the two differ, and the kit's rules hold for the rest:
 

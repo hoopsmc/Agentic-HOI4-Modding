@@ -11,6 +11,8 @@ Building or repairing a GUI: edit, render with MCP live previews, look at the im
 
 `hoi4-decisions-missions` keeps presentation choice, action integrity, costs, requirements, AI equivalents, cleanup and balance. Use `hoi4-feature-assets` for reference images and final assets, `hoi4-frame-animation` for animation.
 
+**Before the first sample:** open two to five real examples and name what each gives ([how](../hoi4-feature-planning/references/approach-and-references.md#4-references-that-were-opened)). One sample that settles the direction comes before volume.
+
 ## Build a new window
 
 The look comes from the reference picture ([below](#from-the-reference-to-the-window)), the wiring from [own-window.md](references/own-window.md), one complete small window with its script, effects and texts. Open the other references only for the step that names them.

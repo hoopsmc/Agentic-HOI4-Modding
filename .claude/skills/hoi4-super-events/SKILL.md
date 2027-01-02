@@ -27,6 +27,8 @@ How to work:
 
 Costly to miss, with the full text in the references: never invent or misattribute a quote. Each super-event needs its own real, rights-verified musical track of 1 to 2 minutes with its own audio id. Never use generated tones, placeholders or defaults, and stop and report the blocker instead of faking a cue. Reserve one integer registration ID per super-event and never recycle it. For scripted-GUI surfaces `hoi4.gui_inspect` and `hoi4.gui_render` are mandatory before edits and after wiring. Update `GetSuperEventImage` in scripted localisation, or the slot shows default art. Do not wire only one part of the package.
 
+**Before the first sample:** open two to five real examples and name what each gives ([how](../hoi4-feature-planning/references/approach-and-references.md#4-references-that-were-opened)). One sample that settles the direction comes before volume.
+
 ## Previews
 
 A new super-event window gets a concept first and a checked `rendered` preview after wiring, through `.tools/preview/preview.py`: `hoi4-project-rules/references/previews.md`.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "HOI4 Lua"
+  short_description: "Write mod logic in Lua"
+  default_prompt: "Use $hoi4-lua to write this mod's logic in Lua, called from its decisions, events and on actions."
