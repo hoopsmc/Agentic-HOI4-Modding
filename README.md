@@ -134,7 +134,7 @@ To make a model from a picture you need one of two online services. We recommend
   <a href="https://hoi4factory.app/wiki/tools/kit-3d-units#meshy"><img src="https://hoi4factory.app/img/workshop/tool-pages/card-meshy.gif" width="100%" alt="Meshy is the other service for the step from picture to 3D model"></a>
 </p>
 
-Referral links: [Tripo](https://studio.tripo3d.ai/?utm_source=creator_invite&utm_medium=linkcopy&utm_campaign=referral_landing_page&invite_code=WZ7AIS&uid=2251799817726814) and [Meshy](https://www.meshy.ai/?utm_source=meshy&utm_medium=referral-program&utm_content=PDYWQV&share_type=invite-friends). We get a bonus when you sign up through them.
+Referral links: [Tripo](https://studio.tripo3d.ai/?utm_source=creator_invite&utm_medium=linkcopy&utm_campaign=referral_landing_page&invite_code=WZ7AIS&uid=2251799817726814) and [Meshy](https://www.meshy.ai/?utm_source=meshy&utm_medium=referral-program&utm_content=PDYWQV&share_type=invite-friends). You get a bonus when you sign up through them: Tripo gives you 30 extra credits and up to 90% off, Meshy gives you 500 extra credits after your first payment for a plan (January 2027). We get a bonus too.
 
 The [3D workflow](docs/3d-setup.md) uses Tripo or Meshy to make the model, then Blender and [HOI4 Blender Tools](https://github.com/hoopsmc/hoi4-blender-tools) to prepare the [unit for the game](docs/3d-units.md). [Desktop Setup](https://hoi4factory.app/downloads) offers it on Windows, Apple silicon Macs and Linux. The [3D reference](docs/3d-resources.md) covers the tools and examples.
 
