@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Pin HOI4 Blender Tools 0.1.2 (was 0.1.1).
 - The kit picks up every new release of our tools by itself. HOI4 Blender Tools is now included, with its checksum and a real installation before the change goes live.
 - Pin HOI4 Live Tools 1.7.0 (was 1.6.0).
 - The Linux guide no longer asks you to close Steam before HOI4 Live Tools starts the game.

@@ -6,7 +6,7 @@
   "sources": {
     "meshy_mcp": "npm:@meshy-ai/meshy-mcp-server@0.6.9",
     "blender_lab_mcp": "https://projects.blender.org/lab/blender_mcp.git@2cea8d566dde07fbac28a61d698909d69724e853",
-    "hoi4_blender_tools": "https://github.com/hoopsmc/hoi4-blender-tools/releases/download/v0.1.1/hoi4_blender_tools-0.1.1.zip"
+    "hoi4_blender_tools": "https://github.com/hoopsmc/hoi4-blender-tools/releases/download/v0.1.2/hoi4_blender_tools-0.1.2.zip"
   },
   "compatibility": {
     "blender": {
@@ -43,9 +43,9 @@
       }
     },
     "hoi4_blender_tools": {
-      "version": "0.1.1",
-      "sha256": "eb636bf32a10d1bbd666fb943c48658cbaaa4d6a8450e9ad19717af4709ab464",
-      "size": 153881,
+      "version": "0.1.2",
+      "sha256": "e941d9071aebb60678c1a41d06e111542181819f69b4042223b66423b2cbcda0",
+      "size": 162309,
       "blender_minors": [
         "5.1",
         "5.2",
