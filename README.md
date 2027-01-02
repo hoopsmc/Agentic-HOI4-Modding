@@ -60,14 +60,10 @@ This kit gives the agent its instructions, checks and reference pages. Two loops
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/how-zin-is-built"><img width="100%" src="https://hoi4factory.app/blog/how-zin-is-built/realm.webp" alt="The realm picker of ZIN with a row of rulers over a harbour at sunset"></a><br>Choosing a realm.</td>
-    <td width="50%" valign="top"><a href="https://hoi4factory.app/wiki/zin"><img width="100%" src="docs/media/gallery/zin-comic.webp" alt="A painted comic panel of a walled island city with bridges and sailing ships"></a><br>A painted comic panel of Aenor.</td>
-  </tr>
-  <tr>
-    <td colspan="2"><a href="https://hoi4factory.app/wiki/zin/heroes"><img width="100%" src="docs/media/gallery/zin-heroes.webp" alt="The Hall of Heroes window open over the campaign map"></a><br>The Hall of Heroes.</td>
-  </tr>
-  <tr>
     <td width="50%" valign="top"><a href="https://hoi4factory.app/blog/how-zin-is-built"><img width="100%" src="docs/media/gallery/zin-rune-table.webp" alt="The Rune Table of ZIN with signs around a sword"></a><br>The Rune Table, a preview made from the window files.</td>
-    <td width="50%" valign="top"><a href="https://hoi4factory.app/wiki/chaos-redux"><img width="100%" src="docs/media/gallery/chaos-meter.webp" alt="The Chaos Meter window of Chaos Redux listing what changed the world"></a><br>The Chaos Meter of <a href="https://hoi4factory.app/wiki/chaos-redux">Chaos Redux</a>.</td>
+  </tr>
+  <tr>
+    <td colspan="2"><a href="https://hoi4factory.app/wiki/chaos-redux"><img width="100%" src="docs/media/gallery/chaos-meter.webp" alt="The Chaos Meter window of Chaos Redux listing what changed the world"></a><br>The Chaos Meter of <a href="https://hoi4factory.app/wiki/chaos-redux">Chaos Redux</a>.</td>
   </tr>
 </table>
 
@@ -87,11 +83,7 @@ Models made for [Hearts of Iron IV](docs/3d-units.md), from infantry to ships. P
   </tr>
   <tr><th colspan="2">Infantry and riders</th></tr>
   <tr>
-    <td width="50%" valign="top"><img width="100%" src="docs/media/gallery/clone-infantry.webp" alt="Clone infantry in the game"><br><b>Clone infantry</b><br><a href="https://hoi4factory.app/wiki/chaos-redux">Chaos Redux</a>. A rifleman of the clone army.</td>
     <td width="50%" valign="top"><img width="100%" src="docs/media/gallery/assassin.webp" alt="Assassin in the game"><br><b>Assassin</b><br><a href="https://hoi4factory.app/wiki/chaos-redux">Chaos Redux</a>. A gunman of the Assassin Network.</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><img width="100%" src="docs/media/gallery/chaos-battalion.webp" alt="Chaos assault battalion in the game"><br><b>Chaos assault battalion</b><br><a href="https://hoi4factory.app/wiki/chaos-redux">Chaos Redux</a>. Infantry with gas masks.</td>
     <td width="50%" valign="top"><img width="100%" src="docs/media/gallery/zin-riders.webp" alt="Knight in the game"><br><b>Knight</b><br><a href="https://hoi4factory.app/wiki/zin">ZIN</a>. Armoured horse and rider.</td>
   </tr>
   <tr>
@@ -111,9 +103,6 @@ Models made for [Hearts of Iron IV](docs/3d-units.md), from infantry to ships. P
     <td width="50%" valign="top"><img width="100%" src="docs/media/gallery/tank.webp" alt="Heavy tank, rendered model"><br><b>Heavy tank</b> <sub>Render</sub><br>A second gun in the hull.</td>
     <td width="50%" valign="top"><img width="100%" src="docs/media/gallery/light-tank.webp" alt="Light tank, rendered model"><br><b>Light tank</b> <sub>Render</sub><br>Small turret, riveted hull.</td>
   </tr>
-  <tr>
-    <td colspan="2" align="center"><img width="50%" src="docs/media/gallery/bronze-tank.webp" alt="Bronze tank, rendered model"><br><b>Bronze tank</b> <sub>Render</sub><br>Blue panels and a domed turret.</td>
-  </tr>
   <tr><th colspan="2">Aircraft and ships</th></tr>
   <tr>
     <td width="50%" valign="top"><img width="100%" src="docs/media/gallery/bomber.webp" alt="Twin-engined bomber, rendered model"><br><b>Twin-engined bomber</b> <sub>Render</sub><br>Camouflage paint and two propellers.</td>
@@ -129,22 +118,23 @@ Models made for [Hearts of Iron IV](docs/3d-units.md), from infantry to ships. P
   </tr>
 </table>
 
-<table>
-  <tr>
-    <td width="50%"><img src="https://raw.githubusercontent.com/hoopsmc/Agentic-HOI4-Modding/main/docs/media/3d/k08-tank-picture.webp" alt="The reference picture of a bronze and blue light tank, made with hoi4-imagegen"></td>
-    <td width="50%"><img src="https://raw.githubusercontent.com/hoopsmc/Agentic-HOI4-Modding/main/docs/media/3d/k09-tank-model.webp" alt="The 3D model Tripo built from that picture, rendered in Blender"></td>
-  </tr>
-  <tr>
-    <td>The reference picture, made with hoi4-imagegen</td>
-    <td>The model Tripo built from it, before the kit turns it into game files</td>
-  </tr>
-</table>
-
 <p align="center">
   <img src="https://raw.githubusercontent.com/hoopsmc/Agentic-HOI4-Modding/main/docs/media/3d/k11-war-brood.webp" width="100%" alt="A large armoured creature unit stands among the armies on the map in the game">
 </p>
 
 In the game: the War-Brood of the Chaos Redux mod, made with the kit's 3D workflow, among the armies on the map. See [3D units](docs/3d-units.md) for the route and what is proven.
+
+To make a model from a picture you need one of two online services. We recommend Tripo, Meshy is the alternative. The cards open our guide.
+
+<p align="center">
+  <a href="https://hoi4factory.app/wiki/tools/kit-3d-units#tripo"><img src="https://hoi4factory.app/img/workshop/tool-pages/card-tripo.gif" width="100%" alt="Tripo makes the 3D model of a unit from your picture"></a>
+</p>
+
+<p align="center">
+  <a href="https://hoi4factory.app/wiki/tools/kit-3d-units#meshy"><img src="https://hoi4factory.app/img/workshop/tool-pages/card-meshy.gif" width="100%" alt="Meshy is the other service for the step from picture to 3D model"></a>
+</p>
+
+Referral links: [Tripo](https://studio.tripo3d.ai/?utm_source=creator_invite&utm_medium=linkcopy&utm_campaign=referral_landing_page&invite_code=WZ7AIS&uid=2251799817726814) and [Meshy](https://www.meshy.ai/?utm_source=meshy&utm_medium=referral-program&utm_content=PDYWQV&share_type=invite-friends). We get a bonus when you sign up through them.
 
 The [3D workflow](docs/3d-setup.md) uses Tripo or Meshy to make the model, then Blender and [HOI4 Blender Tools](https://github.com/hoopsmc/hoi4-blender-tools) to prepare the [unit for the game](docs/3d-units.md). [Desktop Setup](https://hoi4factory.app/downloads) offers it on Windows, Apple silicon Macs and Linux. The [3D reference](docs/3d-resources.md) covers the tools and examples.
 
