@@ -1,8 +1,9 @@
-"""Move the kit's pin of hoi4-imagegen and HOI4 Live Tools to their latest published release.
+"""Move the kit's pin of hoi4-imagegen, HOI4 Live Tools and HOI4 Blender Tools to their latest published release.
 
-    python scripts/auto_pin_release_tools.py [--imagegen latest|X.Y.Z|keep] [--live-tools latest|X.Y.Z|keep] [--github-output FILE]
+    python scripts/auto_pin_release_tools.py [--imagegen latest|X.Y.Z|keep] [--live-tools latest|X.Y.Z|keep]
+        [--blender-tools latest|X.Y.Z|keep] [--github-output FILE]
 
-Both tools are plain release files, so the pin is a version, a link, a size and a SHA-256 per file. Every file is downloaded and
+The tools are plain release files, so the pin is a version, a link, a size and a SHA-256 per file. Every file is downloaded and
 has to match the SHA-256 that GitHub states for it. A draft, a prerelease or an older version is never taken. Used by
 `.github/workflows/pin-release-tools.yml`, which installs and starts the new versions before main moves.
 """
@@ -24,6 +25,8 @@ LIVE = ".tools/mcp/bootstrap_hoi4_live_tools.py"
 MANIFEST = "hoi4-mod-setup.manifest.json"
 IMAGEGEN_DOCS = ("docs/image-generation-providers.md",)
 LIVE_DOCS = (".claude/skills/hoi4-live-playtest/references/hoi4-live-tools.md", "docs/known-limits.md", "docs/macos.md")
+BLENDER = ".tools/3d_pipeline/config/dependencies.lock.json"
+BLENDER_DOCS = (".tools/3d_pipeline/README.md",)
 VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 
 
@@ -149,20 +152,40 @@ def pin_live_tools(root: Path, wanted: str) -> str | None:
     return new
 
 
+def pin_blender_tools(root: Path, wanted: str) -> str | None:
+    text = (root / BLENDER).read_text(encoding="utf-8")
+    old = str(json.loads(text)["compatibility"]["hoi4_blender_tools"]["version"])
+    found = release("hoi4-blender-tools", wanted, old)
+    if found is None:
+        return None
+    new = found["version"]
+    name = f"hoi4_blender_tools-{new}.zip"
+    size, digest = checked(found, name)
+    edit(root, BLENDER, [
+        (r'^    "hoi4_blender_tools": "https://[^"]+"', f'    "hoi4_blender_tools": "https://github.com/{OWNER}/hoi4-blender-tools/releases/download/v{new}/{name}"'),
+        (r'^    "hoi4_blender_tools": \{\n      "version": "[^"]+",\n      "sha256": "[0-9a-f]{64}",\n      "size": \d+',
+            f'    "hoi4_blender_tools": {{\n      "version": "{new}",\n      "sha256": "{digest}",\n      "size": {size}')])
+    rename(root, BLENDER_DOCS, old, new)
+    note(root, f"Pin HOI4 Blender Tools {new} (was {old}).")
+    return new
+
+
 def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     parser.add_argument("--imagegen", default="latest", help="latest, X.Y.Z or keep")
     parser.add_argument("--live-tools", default="latest", help="latest, X.Y.Z or keep")
+    parser.add_argument("--blender-tools", default="latest", help="latest, X.Y.Z or keep")
     parser.add_argument("--github-output", type=Path)
     arguments = parser.parse_args(argv)
     done = []
-    for label, wanted, pin in (("hoi4-imagegen", arguments.imagegen, pin_imagegen), ("HOI4 Live Tools", arguments.live_tools, pin_live_tools)):
+    for label, wanted, pin in (("hoi4-imagegen", arguments.imagegen, pin_imagegen), ("HOI4 Live Tools", arguments.live_tools, pin_live_tools),
+            ("HOI4 Blender Tools", arguments.blender_tools, pin_blender_tools)):
         version = None if wanted == "keep" else pin(root, wanted)
         if version:
             done.append(f"{label} {version}")
     if arguments.github_output:
         with arguments.github_output.open("a", encoding="utf-8") as handle:
-            handle.write(f"changed={'true' if done else 'false'}\nwhat={' and '.join(done)}\n")
+            handle.write(f"changed={'true' if done else 'false'}\nwhat={' and '.join(done)}\nblender={'true' if any('Blender' in item for item in done) else 'false'}\n")
     print("pinned: " + (" and ".join(done) or "nothing new"))
     return 0
 
