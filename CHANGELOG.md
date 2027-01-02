@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Pin HOI4 Live Tools 1.7.0 (was 1.6.0).
 - The Linux guide no longer asks you to close Steam before HOI4 Live Tools starts the game.
 
 ## package-2027-01-01

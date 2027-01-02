@@ -18959,10 +18959,10 @@
               "--register",
               "none"
             ],
-            "release_version": "1.6.0",
-            "release_url": "https://github.com/hoopsmc/HOI4-Live-Tools/releases/download/v1.6.0/hoi4-live-tools-1.6.0.zip",
-            "release_sha256": "682cbc7e74e82eb46e3df44b255cb3dee77d5191609d966335f03b7814a8e164",
-            "release_size": 9158888,
+            "release_version": "1.7.0",
+            "release_url": "https://github.com/hoopsmc/HOI4-Live-Tools/releases/download/v1.7.0/hoi4-live-tools-1.7.0.zip",
+            "release_sha256": "7623133960559c1d4198e960f5d0d673ec2c567df63991ca6b874d4d4f1a6d7b",
+            "release_size": 9174986,
             "network_access": "Required to download the pinned HOI4 Live Tools release archive from https://github.com (checked against the pinned SHA-256 and size) and its Python dependencies (numpy, Pillow, opencv-python-headless) from https://pypi.org.",
             "expected_writes": [
               "%LOCALAPPDATA%/hoi4-live-tools/**"

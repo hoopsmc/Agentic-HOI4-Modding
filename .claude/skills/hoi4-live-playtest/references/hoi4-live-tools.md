@@ -116,16 +116,16 @@ It is separate from HOI4 Agent Tools (`hoi4_agent_tools`), which works on source
 
 **With HOI4 Agentic Setup.** Select **HOI4 Live Tools** under the optional workflows. The app installs the common skill and this provider reference, then runs the pinned bootstrap with `--register none`, verifies the release SHA-256 and installs the runtime for the current user. The app manages project registrations for the selected clients. The project readiness page shows **ready**, or **incomplete** with the reason.
 
-HOI4 Agentic Setup installs the release this package pins, 1.6.0. It reads one game build, the open beta 1.20.3.0.bb4c (9926), and its native reader refuses every other build with a message. On macOS (Apple silicon) it installs the native runtime (over 200 tools) and the Python server. Some windows and fields are not available on macOS with this build, and the release's [list of limits](https://github.com/hoopsmc/HOI4-Live-Tools/blob/master/docs/STATUS.md#limits-on-macos) names them. On Windows it installs the Python server with screen controls and, on x86_64, a native reader beside it that reads the running game. When the native reader refuses, the clock and state tools use their other sources. On Linux x86_64 it installs the native reader, which reads a game started with `hoi4-live start --test` and does not play it. There, run the bootstrap by hand: HOI4 Agentic Setup does not offer it on Linux yet. The bootstrap puts `"mode": "test"` into `config.json` of the install folder, so every session starts in testing mode. Without it Live Tools starts in play mode and the test tools (`hoi4_fire_event`, `hoi4_eval_effect`, `hoi4_console`) refuse. A mode the user wrote there stays. A campaign is started by its own tools.
+HOI4 Agentic Setup installs the release this package pins, 1.7.0. It reads one game build, the open beta 1.20.3.0.bb4c (9926), and its native reader refuses every other build with a message. On macOS (Apple silicon) it installs the native runtime (over 200 tools) and the Python server. Some windows and fields are not available on macOS with this build, and the release's [list of limits](https://github.com/hoopsmc/HOI4-Live-Tools/blob/master/docs/STATUS.md#limits-on-macos) names them. On Windows it installs the Python server with screen controls and, on x86_64, a native reader beside it that reads the running game. When the native reader refuses, the clock and state tools use their other sources. On Linux x86_64 it installs the native reader, which reads a game started with `hoi4-live start --test` and does not play it. There, run the bootstrap by hand: HOI4 Agentic Setup does not offer it on Linux yet. The bootstrap puts `"mode": "test"` into `config.json` of the install folder, so every session starts in testing mode. Without it Live Tools starts in play mode and the test tools (`hoi4_fire_event`, `hoi4_eval_effect`, `hoi4_console`) refuse. A mode the user wrote there stays. A campaign is started by its own tools.
 
-**By hand.** One line installs 1.6.0:
+**By hand.** One line installs 1.7.0:
 
 ```bash
-curl -fsSL https://github.com/hoopsmc/HOI4-Live-Tools/releases/download/v1.6.0/install.sh | sh
+curl -fsSL https://github.com/hoopsmc/HOI4-Live-Tools/releases/download/v1.7.0/install.sh | sh
 ```
 
 ```powershell
-irm https://github.com/hoopsmc/HOI4-Live-Tools/releases/download/v1.6.0/install.ps1 | iex
+irm https://github.com/hoopsmc/HOI4-Live-Tools/releases/download/v1.7.0/install.ps1 | iex
 ```
 
 Or download `hoi4-live-tools-<version>.zip` from <https://github.com/hoopsmc/HOI4-Live-Tools/releases>, unpack it anywhere and run `python install.py` on Windows or `python3 install.py` on macOS. The release's [Install guide](https://github.com/hoopsmc/HOI4-Live-Tools/blob/master/docs/INSTALL.md) lists the one-time macOS steps (memory access, Accessibility, Screen Recording). The installer downloads the native files for your computer and checks them against the release checksums. When you upgrade an earlier install on Windows, run the install command again, because the old updater can miss the native reader.
