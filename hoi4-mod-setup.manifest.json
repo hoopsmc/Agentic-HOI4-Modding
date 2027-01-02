@@ -1,7 +1,7 @@
 {
   "schema_version": "7.0.0",
   "manifest_id": "agentic-hoi4-modding",
-  "generated_for_revision": "4250354e0c3c7377ac67add7e6002350ff1e5e1a",
+  "generated_for_revision": "69b11bd31b87146fc232f28c298e1b336f794981",
   "repository": {
     "provider": "github",
     "owner": "hoopsmc",
@@ -13883,7 +13883,7 @@
         },
         {
           "path": ".claude/skills/hoi4-live-playtest/references/hoi4-live-tools.md",
-          "sha256": "ac63ce7d5753017285e0609738568d606417feb3070f789fdb88e9b1268959d0",
+          "sha256": "cb17019334a62e52de11155d4e1716951a762c615a3f9e29ebccdc4f8fd7ab32",
           "size": 21395
         },
         {
@@ -14196,7 +14196,7 @@
       "expected_files": [
         {
           "path": ".tools/mcp/bootstrap_hoi4_live_tools.py",
-          "sha256": "20b1e932ff6dbf87fb106c7c0f5f73843d5580ccddac0002170fe631dc59681d",
+          "sha256": "309f953de8a015f714f932d2b9f6e164d92600e97229b2cea2522d2fc8a6d182",
           "size": 13462
         }
       ]
@@ -18998,7 +18998,7 @@
       "expected_files": [
         {
           "path": ".claude/skills/hoi4-live-playtest/references/hoi4-live-tools.md",
-          "sha256": "ac63ce7d5753017285e0609738568d606417feb3070f789fdb88e9b1268959d0",
+          "sha256": "cb17019334a62e52de11155d4e1716951a762c615a3f9e29ebccdc4f8fd7ab32",
           "size": 21395
         }
       ],
@@ -27671,7 +27671,7 @@
         },
         {
           "path": ".claude/skills/hoi4-live-playtest/references/hoi4-live-tools.md",
-          "sha256": "ac63ce7d5753017285e0609738568d606417feb3070f789fdb88e9b1268959d0",
+          "sha256": "cb17019334a62e52de11155d4e1716951a762c615a3f9e29ebccdc4f8fd7ab32",
           "size": 21395
         },
         {
@@ -33331,7 +33331,7 @@
         },
         {
           "path": ".claude/skills/hoi4-live-playtest/references/hoi4-live-tools.md",
-          "sha256": "ac63ce7d5753017285e0609738568d606417feb3070f789fdb88e9b1268959d0",
+          "sha256": "cb17019334a62e52de11155d4e1716951a762c615a3f9e29ebccdc4f8fd7ab32",
           "size": 21395
         },
         {
@@ -38991,7 +38991,7 @@
         },
         {
           "path": ".claude/skills/hoi4-live-playtest/references/hoi4-live-tools.md",
-          "sha256": "ac63ce7d5753017285e0609738568d606417feb3070f789fdb88e9b1268959d0",
+          "sha256": "cb17019334a62e52de11155d4e1716951a762c615a3f9e29ebccdc4f8fd7ab32",
           "size": 21395
         },
         {
@@ -44651,7 +44651,7 @@
         },
         {
           "path": ".claude/skills/hoi4-live-playtest/references/hoi4-live-tools.md",
-          "sha256": "ac63ce7d5753017285e0609738568d606417feb3070f789fdb88e9b1268959d0",
+          "sha256": "cb17019334a62e52de11155d4e1716951a762c615a3f9e29ebccdc4f8fd7ab32",
           "size": 21395
         },
         {
