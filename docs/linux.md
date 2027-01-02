@@ -82,7 +82,7 @@ API-backed image routes use the same package-owned Python adapter. Saved keys st
 
 ## Live testing and 3D
 
-HOI4 Live Tools on x64 Linux (glibc 2.35 or newer) reads a running game and does not play it. Install it with `python3 .tools/mcp/bootstrap_hoi4_live_tools.py`, close Steam and start the game with `hoi4-live start --test`. HOI4 Agentic Setup does not offer it on Linux yet. The Tripo/Blender 3D workflow runs on x64 Linux, installed by HOI4 Agentic Setup's 3D component or by the kit's own commands (see [Set up the 3D workflow](3d-setup.md)). Manual testing registers no live server. See [the live setup guide](../.claude/skills/hoi4-live-playtest/references/setup.md) for bounded tests and capability gates.
+HOI4 Live Tools on x64 Linux (glibc 2.35 or newer) reads a running game and does not play it. Install it with `python3 .tools/mcp/bootstrap_hoi4_live_tools.py` and start the game with `hoi4-live start --test`. Steam may stay open. HOI4 Agentic Setup does not offer it on Linux yet. The Tripo/Blender 3D workflow runs on x64 Linux, installed by HOI4 Agentic Setup's 3D component or by the kit's own commands (see [Set up the 3D workflow](3d-setup.md)). Manual testing registers no live server. See [the live setup guide](../.claude/skills/hoi4-live-playtest/references/setup.md) for bounded tests and capability gates.
 
 ## Manifest compatibility
 
