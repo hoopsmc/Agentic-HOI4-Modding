@@ -15,7 +15,6 @@
 
 <p align="center">
   <a href="https://hoi4factory.app"><img src="https://hoi4factory.app/img/workshop/cards/website.gif" width="100%" alt="HOI4 Factory website"></a>
-  <a href="https://docs.hoi4factory.app/agentic-hoi4-modding-kit/"><img src="https://hoi4factory.app/img/workshop/cards/docs.gif" width="100%" alt="Documentation"></a>
   <a href="https://discord.gg/rAXesGcT2t"><img src="https://hoi4factory.app/img/workshop/cards/discord.gif" width="100%" alt="HOI4 Factory Discord"></a>
   <a href="https://www.youtube.com/@ChaosRedux"><img src="https://hoi4factory.app/img/workshop/cards/youtube.gif" width="100%" alt="Chaos Redux on YouTube"></a>
 </p>
@@ -45,15 +44,7 @@ This kit gives the agent its instructions, checks and reference pages. Two loops
   <img width="100%" src="docs/images/architecture/architecture-light.svg" alt="A modder describes a mod to a coding agent. In the offline loop the agent checks and renders the mod folder through HOI4 Agent Tools. In the live loop Hearts of Iron IV loads the mod, and HOI4 Live Tools plays it and returns a report to the agent. Content tools add art and models, and HOI4 Agentic Setup installs the kit and registers the MCP servers.">
 </picture>
 
-[How the workflow works](https://hoi4factory.app/blog/how-the-modding-workflow-works/) follows one mod through both loops. The kit is open source under the [Apache License 2.0](LICENSE).
-
-## Who uses it
-
-Numbers for the kit and the tools it works with, read on 31 December 2026.
-
-- [HOI4 Agentic Setup](https://github.com/hoopsmc/HOI4-Mod-Setup/releases), which installs this kit: 2,351 installer downloads since 13 October, without update checks.
-- [`hoi4-agent-tools` on npm](https://www.npmjs.com/package/hoi4-agent-tools): 8,022 downloads from 1 to 30 December. npm counts automated installs too.
-- Three independent projects on GitHub use the kit or its tools: a country mod, a voice assistant and a setup in which language models play the game against each other.
+[How the workflow works](https://hoi4factory.app/blog/how-the-modding-workflow-works/) follows one mod through both loops. The kit is open source under the [Apache License 2.0](LICENSE). Everything else is in the [documentation](https://docs.hoi4factory.app/agentic-hoi4-modding-kit/).
 
 ## Built with these tools
 
@@ -137,6 +128,23 @@ Models made for [Hearts of Iron IV](docs/3d-units.md), from infantry to ships. P
     <td width="50%" valign="top"><img width="100%" src="docs/media/gallery/bunker.webp" alt="Bunker, rendered model"><br><b>Bunker</b> <sub>Render</sub><br>Concrete, with two guns.</td>
   </tr>
 </table>
+
+<table>
+  <tr>
+    <td width="50%"><img src="https://raw.githubusercontent.com/hoopsmc/Agentic-HOI4-Modding/main/docs/media/3d/k08-tank-picture.webp" alt="The reference picture of a bronze and blue light tank, made with hoi4-imagegen"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/hoopsmc/Agentic-HOI4-Modding/main/docs/media/3d/k09-tank-model.webp" alt="The 3D model Tripo built from that picture, rendered in Blender"></td>
+  </tr>
+  <tr>
+    <td>The reference picture, made with hoi4-imagegen</td>
+    <td>The model Tripo built from it, before the kit turns it into game files</td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/hoopsmc/Agentic-HOI4-Modding/main/docs/media/3d/k11-war-brood.webp" width="100%" alt="A large armoured creature unit stands among the armies on the map in the game">
+</p>
+
+In the game: the War-Brood of the Chaos Redux mod, made with the kit's 3D workflow, among the armies on the map. See [3D units](docs/3d-units.md) for the route and what is proven.
 
 The [3D workflow](docs/3d-setup.md) uses Tripo or Meshy to make the model, then Blender and [HOI4 Blender Tools](https://github.com/hoopsmc/hoi4-blender-tools) to prepare the [unit for the game](docs/3d-units.md). [Desktop Setup](https://hoi4factory.app/downloads) offers it on Windows, Apple silicon Macs and Linux. The [3D reference](docs/3d-resources.md) covers the tools and examples.
 
